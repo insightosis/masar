@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="biology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التكاثر الجنسي في النباتات (2) · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+body{--petal:#f7b8c8;--petal2:#e2809b;--sepal:#8fd16a;--leaf2:#5fb02a;--fil:#c9a64a;--anther:#f2c94a;--pist:#b6e39a;--stig:#7cc350;--ovary:#d8f0c4;--ovule:#fff6dc;--pol:#f2c94a;--tube:#e0b84a;--egg:#e2557a;--polar:#f2b632;--male:#3d7fd1;--tnuc:#9a9a9a;--zyg:#9b59d0;--endo:#fbefcf;--coat:#a8703a;--fruit:#f6c48a;--soil:#c99a6b;--root:#efe3c8;--seed:#c46a3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--petal:#8a4a5e;--petal2:#d98aa3;--sepal:#4f8a37;--leaf2:#7cc350;--fil:#b8964a;--anther:#e0c050;--pist:#4f7a3a;--stig:#7cc350;--ovary:#33452a;--ovule:#4a4230;--pol:#e0c050;--tube:#d0aa45;--egg:#ff8aa8;--polar:#f0c050;--male:#7ab0ff;--tnuc:#b0b0b0;--zyg:#c08af0;--endo:#5a5036;--coat:#c08a50;--fruit:#9a6a3a;--soil:#6b4f35;--root:#d8cca8;--seed:#d0804a}}
+:root[data-theme="dark"] body{--petal:#8a4a5e;--petal2:#d98aa3;--sepal:#4f8a37;--leaf2:#7cc350;--fil:#b8964a;--anther:#e0c050;--pist:#4f7a3a;--stig:#7cc350;--ovary:#33452a;--ovule:#4a4230;--pol:#e0c050;--tube:#d0aa45;--egg:#ff8aa8;--polar:#f0c050;--male:#7ab0ff;--tnuc:#b0b0b0;--zyg:#c08af0;--endo:#5a5036;--coat:#c08a50;--fruit:#9a6a3a;--soil:#6b4f35;--root:#d8cca8;--seed:#d0804a}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--sky);box-shadow:var(--press)}
+.stage text,.mini text{font-family:var(--body);direction:ltr}
+.stage [data-part]{cursor:pointer}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.grad{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.grad span{padding:5px 12px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:var(--clay-sm);color:var(--text)}
+.grad b{color:var(--muted)}
+.info{margin-top:12px;padding:12px 16px;border-radius:20px;background:var(--soft);box-shadow:var(--clay-sm);min-height:84px}
+.info h3{margin:0 0 4px;font-size:1.05rem}
+.info p{margin:0;font-size:15px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--card);box-shadow:var(--clay-sm)}
+.dots i.on{background:var(--sc)}
+.srt .bins{grid-template-columns:repeat(3,1fr);gap:8px}
+.srt .bin{padding:8px 6px}
+.mini{display:block;width:100%;max-width:380px;height:auto;margin:10px auto 0;border-radius:18px;background:var(--sky)}
+</style>
+</head>
+<body style="--sc:#5fb02a">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الأحياء</span><span class="chip">الدرس 2-2 · ص 68 إلى 74</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الأولى: علم النباتات</p>
+  <h1 id="t">التكاثر الجنسي في النباتات (2)</h1>
+  <p>نبات <b>كرفس الماء</b> عنده حيلة غريبة: الزهرة الذكرية تطفو على سطح الماء، والأنثوية تصنع <b>حفرة صغيرة</b> في سطح الماء، فتنزلق فيها الذكرية وتصطدم بها. الأزهار تتلقّح بطرق كثيرة، لكنها كلها فيها <b>نفس التراكيب</b>. <mark>كيف تصير حبّة لقاح صغيرة بذرةً وثمرة؟</mark> تابع رحلتها في المختبر.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر: رحلة حبّة اللقاح</h2><span class="legend">اضغط على أجزاء الزهرة، ثم تقدّم خطوة خطوة</span></div>
+  <svg class="stage" id="flw" viewBox="0 0 400 300" role="img" aria-label="مقطع طولي في زهرة: سبلات وبتلات، أسدية من خيط ومتك، ومتاع من ميسم وقلم ومبيض فيه بويضة. الخطوات تعرض التلقيح ونمو أنبوبة اللقاح والإخصاب المزدوج وتكوّن البذرة والثمرة"></svg>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="info" id="info" aria-live="polite"><h3>اضغط على أي جزء</h3><p>جرّب البتلة، المتك، الميسم، المبيض...</p></div>
+  <div class="btns"><button class="go" type="button" id="next">الخطوة التالية ▶</button><button class="lite" type="button" id="back">من البداية ↺</button></div>
+  <p class="msg" id="fMsg" aria-live="polite"></p>
+  <p class="cap">رسم مبسّط من عندنا للفهم، مو بنفس مقاييس الزهرة الحقيقية.</p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym"><span class="bub"><span dir="ltr">n·2n·3n</span></span><div><h3>المجموعات الكروموسومية</h3><p><b>(n)</b> مجموعة واحدة، <b>(2n)</b> مجموعتان، <b>(3n)</b> ثلاث مجموعات (نسيج الأندوسبرم).</p><span class="hook">3n = نواة ذكرية + نواتان قطبيتان.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>✿</span></span><div><h3>الزهرة الكاملة والناقصة <span class="en">Complete · Incomplete Flower</span></h3><p>الكاملة فيها التراكيب الذكرية والأنثوية معاً، والناقصة فيها واحدة منهما فقط.</p><span class="hook">كاملة = ذكر وأنثى في نفس الزهرة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>❦</span></span><div><h3>السبلات والبتلات <span class="en">Sepals · Petals</span></h3><p>التراكيب العقيمة: السبلات (الكأس) خضراء تحمي، والبتلات (التويج) ملوّنة تجذب الحشرات.</p><span class="hook">عقيمة = ما تنتج أمشاجاً.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>♂</span></span><div><h3>السداة (الطلع) <span class="en">Stamen</span></h3><p>التركيب الذكري: <b>متك</b> <span class="en">Anther</span> ينتج حبوب اللقاح، فوق <b>خيط</b> <span class="en">Filament</span> يحمله.</p><span class="hook">المتك مصنع، الخيط عمود.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>♀</span></span><div><h3>المتاع <span class="en">Pistil</span></h3><p>التركيب الأنثوي في مركز الزهرة: <b>ميسم</b> <span class="en">Stigma</span> لزج، <b>قلم</b> <span class="en">Style</span>، <b>مبيض</b> <span class="en">Ovary</span>.</p><span class="hook">ميسم يمسك، قلم أنبوب، مبيض بيت البويضات.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>◉</span></span><div><h3>البويضة والنقير <span class="en">Ovule · Micropyle</span></h3><p>البويضة داخل المبيض، تتكوّن فيها الخلية البيضية. والنقير فتحتها اللي تدخل منها أنبوبة اللقاح.</p><span class="hook">النقير = باب البويضة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>·●</span></span><div><h3>الجرثومة الدقيقة والضخمة <span class="en">Microspore · Megaspore</span></h3><p>الدقيقة (n) في المتك تعطي حبوب اللقاح، والضخمة (n) في البويضة تعطي 8 أنوية.</p><span class="hook">دقيقة = ذكر، ضخمة = أنثى.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>⊙⊙</span></span><div><h3>النواة الأنبوبية والتوالدية <span class="en">Tube · Generative Nucleus</span></h3><p>نواتا حبّة اللقاح: الأنبوبية تساعد نموّ الأنبوبة، والتوالدية تعطي نواتين ذكريتين.</p><span class="hook">أنبوبية تبني الطريق، توالدية تولّد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>●●</span></span><div><h3>النواتان القطبيتان <span class="en">Polar Nuclei</span></h3><p>نواتان (n) في منتصف البويضة، تتّحدان مع النواة الذكرية الثانية.</p><span class="hook">في القطب الوسط، تصنعان الغذاء.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>×2</span></span><div><h3>الإخصاب المزدوج <span class="en">Double Fertilization</span></h3><p>نواة ذكرية + الخلية البيضية = زيجوت (2n)، ونواة ذكرية + النواتان القطبيتان = أندوسبرم (3n).</p><span class="hook">نواتان ذكريتان = إخصابان.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>◐</span></span><div><h3>الأندوسبرم (سويداء البذرة) <span class="en">Endosperm</span></h3><p>نسيج خلاياه (3n) يخزّن المواد الغذائية في البذرة.</p><span class="hook">لانش بوكس الجنين.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>⤒</span></span><div><h3>الإنبات <span class="en">Germination</span></h3><p>ظهور أولى الأوراق من البذرة ونموّها لما تناسبها الظروف.</p><span class="hook">بذرة "تصحى".</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>⟂</span></span><div><h3>الجذير والسويقة والريشة <span class="en">Radicle · Hypocotyl · Plumule</span></h3><p>الجذير ينمو لأسفل، والسويقة تحت الفلقية لأعلى حاملة الفلقتين والريشة (أوّل ساق وأوراق).</p><span class="hook">جذير = جذر صغير، ريشة = ريشة خضراء فوق.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">الزهرة: عضو التكاثر</h2></div>
+  <p>الزهرة مو بس شكل حلو وريحة زكية. هي <b>العضو التكاثري</b> في النباتات الزهرية (مغطّاة البذور). والأزهار <b>سوق متحوّرة</b> عليها أوراق وتراكيب متخصّصة للتكاثر. ولمعظم الأزهار ثلاثة أنواع من التراكيب: <b>ذكرية، أنثوية، عقيمة</b>.</p>
+  <div class="grid2" style="margin-top:10px">
+    <div class="box mint"><h3>زهرة كاملة <span class="en">Complete</span></h3><p>فيها التراكيب الذكرية <b>والأنثوية معاً</b>. أمثلة: <b>المنتور، المشمش، الفول</b>.</p></div>
+    <div class="box pink"><h3>زهرة ناقصة <span class="en">Incomplete</span></h3><p>فيها <b>إحداهما فقط</b> (ذكرية أو أنثوية). أمثلة: <b>التين، التوت، النخيل</b>.</p></div>
+  </div>
+  <h3 style="margin-top:16px">التراكيب العقيمة: حماية وجذب</h3>
+  <ul class="pts">
+    <li style="--b:var(--leaf2)"><b>الكأس</b>: المحيط الخارجي للزهرة، يحضن باقي التراكيب ويحميها. أوراقه (<b>السبلات</b>) عادةً خضراء، وعددها يختلف من زهرة لأخرى.</li>
+    <li style="--b:var(--petal2)"><b>التويج</b>: أوراقه (<b>البتلات</b>) ملوّنة ولها روائح تجذب الحشرات اللي تساعد في التلقيح. عددها يختلف من زهرة لأخرى، لكنه <b>ثابت في أزهار النوع الواحد</b>.</li>
+  </ul>
+  <h3 style="margin-top:14px">التراكيب التكاثرية</h3>
+  <ul class="pts">
+    <li style="--b:var(--anther)"><b>الأسدية (الطلع)</b>: الذكرية. كل سداة = <b>متك</b> ينتج حبوب اللقاح (فيها الأمشاج الذكرية) + <b>خيط</b> يحمل المتك.</li>
+    <li style="--b:var(--egg)"><b>المتاع</b>: الأنثوي، غالباً في مركز الزهرة. <b>الميسم</b> تحطّ عليه حبوب اللقاح وتنبت، لذلك لزج ودبق. <b>القلم</b> يصل الميسم بالمبيض. <b>المبيض</b> فيه بويضة أو أكثر حسب النوع.</li>
+  </ul>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["ذكرية","أنثوية","عقيمة"]'
+       data-items='[["المتك",0,"المتك جزء من السداة، وينتج حبوب اللقاح: ذكري."],["الخيط",0,"الخيط يحمل المتك، فهو جزء من السداة الذكرية."],["الميسم",1,"الميسم جزء من المتاع الأنثوي، عليه تحطّ حبوب اللقاح."],["القلم",1,"القلم يصل الميسم بالمبيض، جزء من المتاع."],["المبيض",1,"المبيض قاعدة المتاع، وفيه البويضات."],["السبلة",2,"السبلات تكوّن الكأس وتحمي الزهرة: عقيمة."],["البتلة",2,"البتلات تكوّن التويج وتجذب الحشرات: عقيمة."]]'
+       data-ok="ممتاز! الذكرية: المتك والخيط (السداة). الأنثوية: الميسم والقلم والمبيض (المتاع). العقيمة: السبلات والبتلات.">
+    <h3>وزّع أجزاء الزهرة <span class="k">نشاط</span></h3>
+    <p>كل جزء في صندوقه: ذكري، أنثوي، أو عقيم.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">تكوّن الأمشاج</h2></div>
+  <p>النباتات الزهرية فيها <b>تعاقب أجيال</b> مثل باقي النباتات، لكن الطور المشيجي هنا <b>صغير جداً</b>: يقتصر على تكوين الأمشاج، وما يكوّن نباتات مستقلة مثل الحزازيات والسرخسيات.</p>
+  <h3 style="margin-top:14px">في المتك: حبوب اللقاح</h3>
+  <div class="grad">
+    <span style="background:var(--p-sky)">خلية (2n)</span><b>← ميوزي ←</b>
+    <span style="background:var(--p-butter)">4 جراثيم دقيقة (n)</span><b>← ميتوزي ←</b>
+    <span style="background:var(--p-peach)">حبوب لقاح</span>
+  </div>
+  <p style="margin-top:10px">حبوب اللقاح هي في مجموعها <b>النباتات المشيجية الذكرية</b>. وكل حبّة فيها <b>نواتان</b>: <b>نواة أنبوبية</b> و<b>نواة توالدية</b>.</p>
+  <h3 style="margin-top:14px">في البويضة: ثماني أنوية</h3>
+  <div class="grad">
+    <span style="background:var(--p-sky)">خلية (2n)</span><b>← ميوزي ←</b>
+    <span style="background:var(--p-butter)">4 خلايا (n): تزول 3</span><b>←</b>
+    <span style="background:var(--p-pink)">جرثومة ضخمة (n)</span><b>← 3 انقسامات ميتوزية ←</b>
+    <span style="background:var(--p-mint)">8 أنوية (n)</span>
+  </div>
+  <div class="two" style="margin-top:12px">
+    <div>
+      <p>الأنوية الثماني تترتّب في <b>ثلاث مجموعات</b>:</p>
+      <ul class="pts">
+        <li style="--b:var(--egg)"><b>في الأسفل (عند النقير) 3:</b> الخلية البيضية <span class="en">Egg Cell</span> + نواتان مساعدتان تتفتّتان بعد الإخصاب.</li>
+        <li style="--b:var(--polar)"><b>في المنتصف 2:</b> النواتان القطبيتان.</li>
+        <li style="--b:var(--tnuc)"><b>في الأعلى 3:</b> الأنوية متقابلة الأقطاب، تتفتّت أيضاً بعد الإخصاب.</li>
+      </ul>
+      <p style="margin-top:8px">الأنوية الثماني مع السيتوبلازم حولها = <b>الطور المشيجي الأنثوي</b>. <b>ثلاث فقط</b> لها دور مهم: <b>الخلية البيضية والنواتان القطبيتان</b>. والخمس الباقية تختفي مع الإخصاب.</p>
+    </div>
+    <svg class="mini" viewBox="0 0 300 250" role="img" aria-label="بويضة فيها ثماني أنوية: ثلاث متقابلة الأقطاب في الأعلى، نواتان قطبيتان في المنتصف، وفي الأسفل عند النقير الخلية البيضية ونواتان مساعدتان">
+      <ellipse cx="110" cy="122" rx="62" ry="98" fill="var(--ovule)" stroke="var(--leaf2)" stroke-width="3"/>
+      <path d="M100 220 L110 236 L120 220" fill="var(--sky)" stroke="var(--leaf2)" stroke-width="3"/>
+      <circle cx="94" cy="50" r="8" fill="var(--tnuc)"/><circle cx="110" cy="40" r="8" fill="var(--tnuc)"/><circle cx="126" cy="50" r="8" fill="var(--tnuc)"/>
+      <circle cx="98" cy="118" r="9" fill="var(--polar)"/><circle cx="122" cy="118" r="9" fill="var(--polar)"/>
+      <circle cx="110" cy="190" r="13" fill="var(--egg)"/><circle cx="88" cy="182" r="7" fill="var(--p-pink)" stroke="var(--egg)" stroke-width="1.5"/><circle cx="132" cy="182" r="7" fill="var(--p-pink)" stroke="var(--egg)" stroke-width="1.5"/>
+      <line x1="136" y1="46" x2="186" y2="46" stroke="var(--muted)" stroke-width="1"/><text x="190" y="50" font-size="12" font-weight="700" fill="var(--text)">متقابلة الأقطاب</text>
+      <line x1="133" y1="118" x2="186" y2="118" stroke="var(--muted)" stroke-width="1"/><text x="190" y="122" font-size="12" font-weight="700" fill="var(--text)">نواتان قطبيتان</text>
+      <line x1="123" y1="192" x2="186" y2="192" stroke="var(--muted)" stroke-width="1"/><text x="190" y="196" font-size="12" font-weight="700" fill="var(--egg)">الخلية البيضية</text>
+      <text x="190" y="212" font-size="11" fill="var(--muted)">+ نواتان مساعدتان</text>
+      <text x="110" y="248" font-size="11" font-weight="700" text-anchor="middle" fill="var(--text)">النقير</text>
+    </svg>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">التلقيح والإخصاب</h2></div>
+  <p>لما <b>ينضج المتك</b> ينفجر غلافه، فتتناثر حبوب اللقاح وتنتقل إلى <b>ميسم</b> الزهرة. وهذا اسمه <b>التلقيح</b> <span class="en">Pollination</span>.</p>
+  <div class="grid2" style="margin-top:10px">
+    <div class="box butter"><h3>تلقيح ذاتي <span class="en">Self Pollination</span></h3><p>من متك زهرة إلى <b>ميسمها هي</b>.</p></div>
+    <div class="box sky"><h3>تلقيح خلطي <span class="en">Cross Pollination</span></h3><p>من المتك إلى ميسم <b>زهرة أخرى من النوع نفسه</b>. وهو <b>الأكثر انتشاراً</b>. يساعده <b>الهواء والحشرات والماء</b>.</p></div>
+  </div>
+  <h3 style="margin-top:16px">من الميسم إلى البويضة</h3>
+  <ol class="pts">
+    <li style="--b:var(--stig)">حبّة اللقاح تلتصق على الميسم اللزج و<b>تنبت</b>، فتكوّن <b>أنبوبة اللقاح</b>.</li>
+    <li style="--b:var(--tube)">الأنبوبة تمتدّ <b>عبر القلم</b> إلى المبيض، حاملة النواتين: الأنبوبية والتوالدية.</li>
+    <li style="--b:var(--tnuc)"><b>النواة الأنبوبية</b> تساعد في نموّ الأنبوبة، ثم <b>تزول</b> مع نهاية نموّها.</li>
+    <li style="--b:var(--male)"><b>النواة التوالدية (n)</b> تنقسم <b>ميتوزياً</b> فتعطي نواتين (n)، تصيران <b>النواتين الذكريتين</b> بعد ما يستطيل شكلهما.</li>
+  </ol>
+
+  <h3 style="margin-top:16px">الإخصاب المزدوج</h3>
+  <div class="grid2">
+    <div class="box pink"><h3>الإخصاب الأول</h3><p>نواة ذكرية تدخل البويضة <b>عبر النقير</b> وتتّحد مع <b>الخلية البيضية</b> = <b>الزيجوت (البيضة المخصّبة) 2n</b>.</p></div>
+    <div class="box butter"><h3>الإخصاب الثاني</h3><p>النواة الذكرية الثانية تخصّب <b>النواتين القطبيتين</b> = نسيج <b>الأندوسبرم 3n</b> يخزّن الغذاء.</p></div>
+  </div>
+  <p class="tip" style="margin-top:12px"><b>انتبه:</b> الإخصاب المزدوج <b>ما يحدث إلا في النباتات مغطّاة البذور</b>.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! نواة ذكرية (n) + نواتان قطبيتان (n + n) = نسيج ثلاثي المجموعة (3n): الأندوسبرم، مخزن غذاء البذرة.">
+    <h3>اكمل المعادلة <span class="k">نشاط</span></h3>
+    <p>النواة الذكرية الثانية + النواتان القطبيتان = <span class="gap"></span></p>
+    <div class="opts">
+      <button class="pc" data-no="الزيجوت من اتّحاد النواة الذكرية مع الخلية البيضية، وهو 2n.">الزيجوت (2n)</button>
+      <button class="pc" data-ok>الأندوسبرم (3n)</button>
+      <button class="pc" data-no="غلاف البذرة يتكوّن من جدار البويضة، ما له علاقة بالإخصاب.">غلاف البذرة</button>
+      <button class="pc" data-no="عدّ المجموعات: n من النواة الذكرية + n + n من القطبيتين. كم تطلع؟">نسيج (2n)</button>
+    </div>
+  </div>
+
+  <h3 style="margin-top:16px">بعد الإخصاب</h3>
+  <ul class="pts">
+    <li style="--b:var(--zyg)">يبدأ <b>الطور الجرثومي (البوغي)</b>: الزيجوت ينقسم انقسامات ميتوزية فيتكوّن <b>الجنين</b> <span class="en">Embryo</span>.</li>
+    <li style="--b:var(--coat)"><b>البويضة تصبح بذرة</b>، وجدار البويضة يتحوّل إلى <b>غلاف البذرة</b>.</li>
+    <li style="--b:var(--fruit)"><b>المبيض</b> والأنسجة حوله تتحوّل إلى <b>ثمرة</b> <span class="en">Fruit</span> تغلّف البذرة أو البذور.</li>
+  </ul>
+
+  <div class="act" data-act="order" data-key="order" data-rtl
+       data-answer='["حبّة اللقاح على الميسم","أنبوبة اللقاح عبر القلم","التوالدية تعطي نواتين ذكريتين","الدخول عبر النقير","إخصاب مزدوج"]'
+       data-extra='["النواة الأنبوبية تخصّب البيضة"]'
+       data-ok="ممتاز! هذه رحلة حبّة اللقاح كاملة، ونهايتها زيجوت (2n) وأندوسبرم (3n)."
+       data-no="القطع الحمراء في غير مكانها. ابدأ من الميسم، ثم الأنبوبة، ثم انقسام التوالدية، ثم النقير. والنواة الأنبوبية ما تخصّب شي: تزول.">
+    <h3>رتّب الرحلة <span class="k">نشاط</span></h3>
+    <p>رتّب خطوات الإخصاب من البداية (فيه قطعة دخيلة).</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">الإنبات</h2></div>
+  <p>انتشار البذور بعيداً عن النبتة الأم يساعد النباتات تنتشر على مساحات واسعة وفي بيئات مختلفة:</p>
+  <div class="grid2" style="margin-top:8px">
+    <div class="box sky"><h3>بالرياح</h3><p>بذور <b>خفيفة الوزن</b> تحملها الرياح.</p></div>
+    <div class="box butter"><h3>على أجسام الحيوانات</h3><p>بذور لها <b>خطّافات</b> تثبّتها بأجسام الحيوانات فتنقلها لأماكن بعيدة.</p></div>
+    <div class="box peach"><h3>بفضلات الحيوانات</h3><p>الحيوان ياكل الثمرة، والبذور <b>غير القابلة للهضم</b> تنتشر مع فضلاته.</p></div>
+  </div>
+  <p style="margin-top:12px">ولما تكون الظروف مناسبة، تظهر من البذرة أولى الأوراق وتنمو: هذا هو <b>الإنبات</b>. وهذه مراحله في <b>بذرة ثنائية الفلقة</b> (مثل الفاصوليا):</p>
+  <svg class="mini" viewBox="0 0 380 230" role="img" aria-label="أربع مراحل إنبات بذرة ثنائية الفلقة: البذرة يخرج منها الجذير لأسفل، ثم السويقة منحنية لأعلى، ثم تستقيم وتنفرج الفلقتان، ثم تخضر الريشة وتكبر الأوراق وتذبل الفلقتان" style="max-width:380px">
+    <rect x="0" y="140" width="380" height="90" fill="var(--soil)" opacity=".55"/>
+    <line x1="0" y1="140" x2="380" y2="140" stroke="var(--soil)" stroke-width="3"/>
+    <!-- 1 seed + radicle -->
+    <ellipse cx="48" cy="160" rx="16" ry="11" fill="var(--seed)"/>
+    <path d="M40 168 Q36 186 42 204" fill="none" stroke="var(--root)" stroke-width="4" stroke-linecap="round"/>
+    <!-- 2 hooked hypocotyl -->
+    <path d="M136 210 Q130 170 134 140 Q138 110 122 112 Q112 114 114 128" fill="none" stroke="var(--sepal)" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="114" cy="134" rx="12" ry="9" fill="var(--seed)"/>
+    <path d="M136 205 Q140 214 132 222 M136 200 Q128 210 126 220" fill="none" stroke="var(--root)" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 3 straight, cotyledons open -->
+    <path d="M228 215 L228 88" fill="none" stroke="var(--sepal)" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="214" cy="90" rx="14" ry="8" fill="var(--seed)" transform="rotate(-20 214 90)"/>
+    <ellipse cx="242" cy="90" rx="14" ry="8" fill="var(--seed)" transform="rotate(20 242 90)"/>
+    <path d="M228 86 Q222 74 228 66 Q234 74 228 86" fill="var(--leaf2)"/>
+    <path d="M228 200 Q236 212 230 224 M228 196 Q218 206 216 220 M228 206 Q240 214 244 222" fill="none" stroke="var(--root)" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 4 seedling -->
+    <path d="M326 224 L326 40" fill="none" stroke="var(--sepal)" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="312" cy="112" rx="9" ry="5" fill="var(--seed)" opacity=".55" transform="rotate(30 312 112)"/>
+    <path d="M326 60 Q300 40 292 58 Q306 70 326 60Z" fill="var(--leaf2)"/>
+    <path d="M326 52 Q352 30 362 48 Q348 62 326 52Z" fill="var(--leaf2)"/>
+    <path d="M326 196 Q340 208 334 226 M326 190 Q310 204 306 224 M326 204 Q348 210 356 226 M326 210 Q316 218 318 228" fill="none" stroke="var(--root)" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="48" y="128" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">1 الجذير</text>
+    <text x="134" y="90" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">2 منحنية</text>
+    <text x="228" y="48" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">3 تستقيم</text>
+    <text x="326" y="22" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">4 الريشة</text>
+  </svg>
+  <ol class="pts" style="margin-top:10px">
+    <li style="--b:var(--seed)">الجنين ياخذ طاقته من <b>الغذاء المخزّن</b> في البذرة، فيمزّق غلافها ويكوّن <b>جذيراً</b> و<b>سويقة تحت فلقية</b>.</li>
+    <li style="--b:var(--root)">الجذير يمتدّ في التربة <b>لأسفل</b>، والسويقة تنمو <b>لأعلى</b> حاملة الفلقتين والريشة، وتكون أول الأمر <b>منحنية لأسفل</b>.</li>
+    <li style="--b:var(--sepal)">بعدين تستقيم وتنفرج الفلقتان، فتتعرّض الريشة للضوء والهواء. الفلقتان تضمحلّان شيئاً فشيئاً و<b>تسقطان</b> بعد ما يُستنفد غذاؤهما.</li>
+    <li style="--b:var(--leaf2)">الريشة تخضرّ وتكبر وتتميّز فيها الساق والأوراق: <b>مجموع خضري</b>. والجذير يتفرّع: <b>مجموع جذري</b>.</li>
+  </ol>
+  <p class="tip" style="margin-top:10px">هذا اسمه <b>الإنبات الهوائي</b>، لأن <b>الفلقتين تظهران في الهواء فوق سطح التربة</b>.</p>
+
+  <h3 style="margin-top:16px">عوامل بيئية تؤثّر في الإنبات</h3>
+  <div class="grid2">
+    <div class="box sky"><h3>الماء</h3><p>في أول الإنبات ينشّط <b>الإنزيمات</b>، ومنها اللي تحوّل <b>النشا إلى سكر</b>: مصدر الطاقة الأساسي لنمو الجنين.</p></div>
+    <div class="box peach"><h3>درجة الحرارة</h3><p>البذور تحتاج حرارة <b>معتدلة أو دافئة</b>. لهذا يكثر النمو في <b>الربيع</b>، فتنبت بذور كثيرة كانت كامنة.</p></div>
+    <div class="box mint"><h3>الأكسجين</h3><p><b>ما يحدث إنبات بدونه</b>: البذور النابتة تتنفّس بمعدّل سريع، خصوصاً في البداية. ومعدّل استهلاكه يعتمد على نوع الغذاء المخزّن.</p></div>
+    <div class="box butter"><h3>الضوء</h3><p>يؤثّر في بعض البذور فقط. <b>التبغ والخس والجزر</b> تحتاجه: بذور <b>صغيرة</b> غذاؤها قليل، فتُنثر على وجه التراب. <b>الحمّص والفاصوليا</b> يعيق إنباتها: بذور <b>كبيرة</b> غذاؤها كثير، فتُخفى في التربة.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">مثال محلول: عدّ الكروموسومات</h2></div>
+  <div class="qbox">نبات زهري خلاياه الجسمية فيها <b>20</b> كروموسوماً <span dir="ltr">(2n = 20)</span>. كم كروموسوماً في: (أ) الجرثومة الدقيقة، (ب) النواة التوالدية، (ج) الخلية البيضية، (د) الزيجوت، (هـ) خلية الأندوسبرم؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>طريقة التفكير:</b> إذا <span dir="ltr">2n = 20</span> فإن <span dir="ltr">n = 10</span>. وكل نواة اسأل: هل هي من انقسام ميوزي (n)، أو من اتّحاد أنوية (نجمع)؟</span></li>
+    <li><span><b>(أ) الجرثومة الدقيقة:</b> من انقسام ميوزي في المتك، إذن (n) = <span class="ans">10</span>.</span></li>
+    <li><span><b>(ب) النواة التوالدية:</b> من انقسام ميتوزي للجرثومة الدقيقة، والميتوزي ما يغيّر العدد: (n) = <span class="ans">10</span>.</span></li>
+    <li><span><b>(ج) الخلية البيضية:</b> من أنوية الجرثومة الضخمة (n) = <span class="ans">10</span>.</span></li>
+    <li><span><b>(د) الزيجوت:</b> نواة ذكرية (n) + خلية بيضية (n) = (2n) = <span class="ans">20</span>.</span></li>
+    <li><span><b>(هـ) الأندوسبرم:</b> نواة ذكرية (n) + نواتان قطبيتان (n + n) = (3n) = <span class="ans">30</span>.</span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">7</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">8</span><h2 id="sd">في حياتنا</h2></div>
+  <div class="life">
+    <div class="card"><h3>الخنفساء والزهرة</h3><p>بعض الخنافس تنتقل من زهرة إلى زهرة تدوّر على حبوب اللقاح لتتغذّى، فتنقل اللقاح معها وتساعد في التلقيح الخلطي.</p></div>
+    <div class="card"><h3>زراعة الفاصوليا</h3><p>لما تزرع حبّة فاصوليا أو حمّص <b>تدفنها في التربة</b>، لأن الضوء يعيق إنباتها. أما بذور الخس الصغيرة فتنثرها على السطح.</p></div>
+    <div class="card"><h3>ليش الربيع أخضر؟</h3><p>الدفء والماء يوقظان البذور الكامنة، فتنبت أعداد كبيرة منها مرة وحدة.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">9</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>زهرة النخيل تحتوي على التراكيب الذكرية فقط أو الأنثوية فقط. تُسمّى:</p>
+      <div class="opts"><button>زهرة كاملة</button><button data-ok>زهرة ناقصة</button><button>زهرة عقيمة</button></div>
+      <p class="why" hidden>الصحيح: الناقصة تحتوي على إحدى التراكيب الذكرية أو الأنثوية فقط، مثل التين والتوت والنخيل. الكاملة فيها الاثنان، مثل المنتور والمشمش والفول.</p></div>
+    <div class="q"><p>ما مصير النواة الأنبوبية في حبّة اللقاح؟</p>
+      <div class="opts"><button>تخصّب الخلية البيضية فتكوّن الزيجوت</button><button>تتّحد مع النواتين القطبيتين</button><button data-ok>تساعد في نمو أنبوبة اللقاح ثم تزول</button></div>
+      <p class="why" hidden>الصحيح: النواة الأنبوبية تساعد في نمو الأنبوبة وتزول مع نهاية نموّها. اللي يخصّب هما النواتان الذكريتان الناتجتان من انقسام النواة التوالدية.</p></div>
+    <div class="q"><p>لماذا يُسمّى إنبات بذرة الفاصوليا إنباتاً هوائياً؟</p>
+      <div class="opts"><button data-ok>لأن الفلقتين تظهران في الهواء فوق سطح التربة</button><button>لأن البذرة تحتاج الهواء (الأكسجين) لتنبت</button><button>لأن بذورها تنتشر بالرياح</button></div>
+      <p class="why" hidden>الصحيح: التسمية سببها مكان الفلقتين: السويقة تحملهما لأعلى فتظهران فوق سطح التربة. صحيح أن الأكسجين لازم للإنبات، لكنه ليس سبب التسمية.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>التراكيب</b>: ذكرية = الأسدية (متك + خيط). أنثوية = المتاع (ميسم + قلم + مبيض فيه بويضات). عقيمة = السبلات (الكأس) والبتلات (التويج).</li>
+      <li><b>الإخصاب المزدوج</b> (مغطّاة البذور فقط): نواة ذكرية + خلية بيضية = زيجوت (2n)، ونواة ذكرية + نواتان قطبيتان = أندوسبرم (3n). البويضة تصير بذرة والمبيض ثمرة.</li>
+      <li><b>الإنبات</b>: جذير لأسفل وسويقة لأعلى تحمل الفلقتين والريشة (إنبات هوائي). عوامله: الماء، الحرارة، الأكسجين، والضوء لبعض البذور.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الأحياء، الصف الحادي عشر، الوحدة الأولى، ص 68 إلى 74</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"bio-u1-2-2"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- lab: the journey of a pollen grain (simplified drawing) ---------- */
+var PARTS={
+  sepal:["السبلة (الكأس)","Sepal","عقيم","أوراق خضراء تكوّن المحيط الخارجي للزهرة، تحضن باقي التراكيب وتحميها."],
+  petal:["البتلة (التويج)","Petal","عقيم","ملوّنة ولها رائحة تجذب الحشرات اللي تساعد في التلقيح. عددها ثابت في أزهار النوع الواحد."],
+  anther:["المتك","Anther","ذكري","جزء السداة اللي ينتج حبوب اللقاح. فيه خلايا (2n) تنقسم ميوزياً فتعطي جراثيم دقيقة (n)."],
+  filament:["الخيط","Filament","ذكري","يحمل المتك. السداة = متك + خيط."],
+  stigma:["الميسم","Stigma","أنثوي","تحطّ عليه حبوب اللقاح وتنبت، لذلك لزج ودبق."],
+  style:["القلم","Style","أنثوي","يصل بين الميسم والمبيض، وفيه تمتدّ أنبوبة اللقاح."],
+  ovary:["المبيض","Ovary","أنثوي","قاعدة المتاع، فيه بويضة أو أكثر. بعد الإخصاب يتحوّل إلى ثمرة."],
+  ovule:["البويضة","Ovule","أنثوي","فيها الخلية البيضية (الوردية، عند النقير) والنواتان القطبيتان (الصفراوان). بعد الإخصاب تصير بذرة."]
+};
+var STEPS=[
+  "الخطوة 0: الزهرة الكاملة. اضغط على الأجزاء وتعرّف عليها، ثم اضغط \"الخطوة التالية\".",
+  "التلقيح: نضج المتك وانفجر، فانتقلت حبوب اللقاح إلى الميسم اللزج. هنا من نفس الزهرة (ذاتي)، والأكثر انتشاراً من زهرة أخرى (خلطي).",
+  "حبّة اللقاح نبتت على الميسم، وأنبوبة اللقاح تمتدّ عبر القلم إلى المبيض، حاملة النواة الأنبوبية (الرمادية) والنواة التوالدية (الزرقاء).",
+  "النواة التوالدية انقسمت ميتوزياً فأعطت نواتين ذكريتين (n). والنواة الأنبوبية زالت بعد ما ساعدت في نمو الأنبوبة.",
+  "الإخصاب المزدوج عبر النقير: نواة ذكرية + الخلية البيضية = زيجوت (2n)، ونواة ذكرية + النواتان القطبيتان = أندوسبرم (3n).",
+  "الزيجوت صار جنيناً، البويضة صارت بذرة (جدارها = غلاف البذرة)، والمبيض صار ثمرة. البتلات والأسدية ذبلت."
+];
+var svg=$("flw"),step=0,sel=null,grow=1,anim=0;
+var TUBE="M200 98 L200 192 Q228 206 224 236 Q220 252 200 250";
+function draw(){
+  var s='',fade=step>=5?' opacity=".25"':'',k;
+  var hl=function(p){return sel===p?' stroke="var(--sc)" stroke-width="3.5"':'';};
+  s+='<rect x="194" y="262" width="12" height="38" fill="var(--leaf2)"/>';
+  /* petals */
+  s+='<g data-part="petal"'+fade+'><path d="M184 250 C120 240 60 200 66 150 C110 150 160 190 182 222Z" fill="var(--petal)" stroke="var(--petal2)" stroke-width="2"'+hl("petal")+'/>';
+  s+='<path d="M216 250 C280 240 340 200 334 150 C290 150 240 190 218 222Z" fill="var(--petal)" stroke="var(--petal2)" stroke-width="2"'+hl("petal")+'/></g>';
+  /* sepals */
+  s+='<g data-part="sepal"><path d="M182 258 C160 262 130 256 118 240 C140 236 168 242 184 250Z" fill="var(--sepal)" stroke="var(--leaf2)" stroke-width="1.5"'+hl("sepal")+'/>';
+  s+='<path d="M218 258 C240 262 270 256 282 240 C260 236 232 242 216 250Z" fill="var(--sepal)" stroke="var(--leaf2)" stroke-width="1.5"'+hl("sepal")+'/></g>';
+  s+='<ellipse cx="200" cy="258" rx="30" ry="9" fill="var(--sepal)"/>';
+  /* stamens */
+  [[170,250,136,124,134,114],[230,250,264,124,266,114]].forEach(function(a){
+    s+='<g data-part="filament"'+fade+'><line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+a[2]+'" y2="'+a[3]+'" stroke="transparent" stroke-width="16"/><line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+a[2]+'" y2="'+a[3]+'" stroke="'+(sel==="filament"?"var(--sc)":"var(--fil)")+'" stroke-width="4" stroke-linecap="round"/></g>';
+    s+='<g data-part="anther"'+fade+'><ellipse cx="'+a[4]+'" cy="'+a[5]+'" rx="10" ry="15" fill="var(--anther)" stroke="var(--fil)" stroke-width="2"'+hl("anther")+'/></g>';});
+  /* pistil: ovary, ovule, style, stigma */
+  var ripe=step>=5;
+  s+='<g data-part="ovary"><ellipse cx="200" cy="222" rx="'+(ripe?44:34)+'" ry="'+(ripe?38:32)+'" fill="'+(ripe?"var(--fruit)":"var(--ovary)")+'" stroke="var(--leaf2)" stroke-width="2"'+hl("ovary")+'/></g>';
+  s+='<g data-part="style"><rect x="194" y="96" width="12" height="100" rx="5" fill="var(--pist)" stroke="var(--leaf2)" stroke-width="1.5"'+hl("style")+'/></g>';
+  s+='<g data-part="stigma"><ellipse cx="200" cy="92" rx="20" ry="9" fill="var(--stig)" stroke="var(--leaf2)" stroke-width="1.5"'+hl("stigma")+'/></g>';
+  s+='<g data-part="ovule"><ellipse cx="200" cy="228" rx="15" ry="20" fill="'+(ripe?"var(--coat)":"var(--ovule)")+'" stroke="var(--leaf2)" stroke-width="2"'+hl("ovule")+'/>';
+  if(step>=4){s+='<ellipse cx="200" cy="226" rx="'+(ripe?10:11)+'" ry="'+(ripe?14:15)+'" fill="var(--endo)"/>';}
+  if(ripe){s+='<path d="M196 238 Q192 226 200 218 Q206 226 202 238Z" fill="var(--zyg)"/>';}
+  else if(step>=4){s+='<circle cx="200" cy="240" r="5.5" fill="var(--zyg)"/>';}
+  else{s+='<circle cx="200" cy="240" r="5" fill="var(--egg)"/><circle cx="196" cy="224" r="3.5" fill="var(--polar)"/><circle cx="204" cy="224" r="3.5" fill="var(--polar)"/>';}
+  s+='</g>';
+  /* pollen and tube */
+  if(step===1){s+='<path d="M262 104 Q240 60 214 84" fill="none" stroke="var(--pol)" stroke-width="2" stroke-dasharray="3 5"/>';
+    for(k=0;k<4;k++)s+='<circle cx="'+(190+k*7)+'" cy="'+(86-(k%2)*3)+'" r="3.5" fill="var(--pol)" stroke="var(--fil)" stroke-width="1"/>';}
+  if(step>=2&&step<=4){
+    for(k=0;k<2;k++)s+='<circle cx="'+(193+k*14)+'" cy="85" r="3.5" fill="var(--pol)" stroke="var(--fil)" stroke-width="1"/>';
+    s+='<path id="tb" d="'+TUBE+'" fill="none" stroke="var(--tube)" stroke-width="3" stroke-linecap="round"/>';
+    var tip=tubePoint(step===2?grow:1);
+    if(step===2){s+='<circle cx="'+(tip[0]).toFixed(1)+'" cy="'+(tip[1]-7).toFixed(1)+'" r="3.2" fill="var(--tnuc)"/><circle cx="'+(tip[0]).toFixed(1)+'" cy="'+(tip[1]+1).toFixed(1)+'" r="3.8" fill="var(--male)"/>';}
+    if(step===3){s+='<circle cx="'+(tip[0]+4).toFixed(1)+'" cy="'+(tip[1]-6).toFixed(1)+'" r="3.4" fill="var(--male)"/><circle cx="'+(tip[0]-2).toFixed(1)+'" cy="'+(tip[1]-1).toFixed(1)+'" r="3.4" fill="var(--male)"/>';}
+  }
+  /* labels for the fertilisation result */
+  if(step===4){s+='<line x1="212" y1="240" x2="300" y2="262" stroke="var(--muted)" stroke-width="1"/><text x="304" y="266" font-size="12" font-weight="800" fill="var(--zyg)">2n زيجوت</text>';
+    s+='<line x1="210" y1="220" x2="300" y2="196" stroke="var(--muted)" stroke-width="1"/><text x="304" y="200" font-size="12" font-weight="800" fill="var(--text)">3n أندوسبرم</text>';}
+  if(ripe){s+='<text x="300" y="214" font-size="12" font-weight="800" fill="var(--text)">ثمرة</text><line x1="244" y1="214" x2="296" y2="210" stroke="var(--muted)" stroke-width="1"/>';
+    s+='<text x="300" y="262" font-size="12" font-weight="800" fill="var(--text)">بذرة فيها جنين</text><line x1="214" y1="236" x2="296" y2="258" stroke="var(--muted)" stroke-width="1"/>';}
+  if(sel&&PARTS[sel]){s+='<text x="200" y="28" font-size="15" font-weight="800" text-anchor="middle" fill="var(--text)">'+PARTS[sel][0]+'</text>';}
+  svg.innerHTML=s;
+  if(step===2&&grow<1){var p=svg.querySelector("#tb");if(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-grow);}}
+  var d='';for(k=0;k<STEPS.length;k++)d+='<i class="'+(k<=step?"on":"")+'"></i>';$("dots").innerHTML=d;
+  $("fMsg").textContent=STEPS[step];$("fMsg").className="msg"+(step===STEPS.length-1?" ok":"");
+  $("next").disabled=step===STEPS.length-1;
+}
+var tubePath=null;
+function tubePoint(f){if(!tubePath){var NS="http://www.w3.org/2000/svg",hs=document.createElementNS(NS,"svg");hs.setAttribute("width","0");hs.setAttribute("height","0");hs.setAttribute("aria-hidden","true");hs.style.position="absolute";hs.style.overflow="hidden";
+    tubePath=document.createElementNS(NS,"path");tubePath.setAttribute("d",TUBE);hs.appendChild(tubePath);document.body.appendChild(hs);}
+  var L=tubePath.getTotalLength(),p=tubePath.getPointAtLength(L*Math.max(0.02,f));return [p.x,p.y];}
+function info(p){var a=PARTS[p];$("info").innerHTML='<h3>'+a[0]+' <span class="en">'+a[1]+'</span> · <span style="color:var(--sc)">'+a[2]+'</span></h3><p>'+a[3]+'</p>';}
+svg.addEventListener("click",function(e){var g=e.target.closest("[data-part]");if(!g)return;sel=g.getAttribute("data-part");info(sel);draw();});
+$("next").addEventListener("click",function(){if(step>=STEPS.length-1)return;step++;cancelAnimationFrame(anim);
+  if(step===2&&!reduce){grow=0;var t0=null;(function f(ts){if(t0===null)t0=ts;grow=Math.min(1,(ts-t0)/1600);draw();if(grow<1)anim=requestAnimationFrame(f);})(performance.now());}
+  else{grow=1;draw();}});
+$("back").addEventListener("click",function(){cancelAnimationFrame(anim);step=0;grow=1;sel=null;$("info").innerHTML="<h3>اضغط على أي جزء</h3><p>جرّب البتلة، المتك، الميسم، المبيض...</p>";draw();});
+draw();
+})();
+</script>
+</body>
+</html>

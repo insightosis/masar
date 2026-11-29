@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استكشاف النماذج الأسية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+body{--plane:#f1edff;--grid:#ddd5fb;--axis:#8b86b3;--curve:#3d8be0;--dec:#e0485f;--ghost:#b9b1e6;--pt:#17b388}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plane:#24203d;--grid:#363057;--axis:#a7a2cf;--curve:#6fb4ff;--dec:#ff7d8f;--ghost:#5d5689;--pt:#4fd8ac}}
+:root[data-theme="dark"] body{--plane:#24203d;--grid:#363057;--axis:#a7a2cf;--curve:#6fb4ff;--dec:#ff7d8f;--ghost:#5d5689;--pt:#4fd8ac}
+.stage{display:block;width:100%;height:auto;border-radius:20px;background:var(--plane);box-shadow:var(--press);margin-top:10px}
+.sq{max-width:420px;margin-inline:auto}
+.small-plot{max-width:320px;margin-inline:auto}
+.fbox{overflow-x:auto;text-align:center;padding:6px 0}
+.tbl{overflow-x:auto;margin-top:10px}
+.tbl table{border-collapse:separate;border-spacing:4px;margin:0 auto;direction:ltr}
+.tbl td,.tbl th{padding:5px 9px;border-radius:10px;background:var(--card);box-shadow:var(--clay-sm);text-align:center;font-family:"Noto Serif",Georgia,serif;font-size:15px;white-space:nowrap}
+.tbl th{background:var(--soft);font-style:italic}
+.tbl td.hl{background:var(--p-mint)}
+.tbl td.mul{background:transparent;box-shadow:none;color:var(--muted);font-size:12.5px;padding:0 2px}
+.act .gap{direction:ltr;unicode-bidi:isolate}
+.act[data-act=gap] .pc{font-family:"Noto Serif",Georgia,serif}
+.srt .bins{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.srt .it{direction:ltr;unicode-bidi:isolate;font-family:"Noto Serif",Georgia,serif}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.seg button{font:inherit;font-size:14px;padding:6px 12px;border-radius:14px;border:0;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);cursor:pointer;direction:ltr}
+.seg button[aria-pressed=true]{background:var(--p-lav);box-shadow:var(--press);font-weight:700}
+.legend i.ln{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:4px}
+.two-plots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two-plots figure{margin:0}
+.two-plots figcaption{text-align:center;font-size:14px;font-weight:700;margin-top:4px}
+@media (max-width:420px){.two-plots{grid-template-columns:1fr}}
+.steps .ans,.steps span[dir=ltr]{white-space:nowrap}
+.two-plots .stage{max-width:280px;margin-inline:auto}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الرياضيات</span><span class="chip">الدرس 4-1 · ص 126 إلى 131</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الرابعة: الدوال الأسية واللوغاريتمية</p>
+  <h1 id="t">استكشاف النماذج الأسية</h1>
+  <p>بطولة كرة قدم صالات في الكويت فيها <b>64 فريقاً</b>، واللي يخسر يطلع. بعد كل دور يبقى <b>نصف</b> الفرق. سيارة جديدة تخسر تقريباً <b>نفس النسبة</b> من قيمتها كل سنة. وعدد السكان يزيد <b>بنسبة ثابتة</b>. <mark>كلها تمشي بنفس القاعدة: اضرب في نفس الرقم كل خطوة.</mark> هذه اسمها <b>الدالة الأسية</b>.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر: <span dir="ltr">y = ab<sup>x</sup></span></h2><span class="legend"><span><i style="background:var(--curve)"></i>نمو</span><span><i style="background:var(--dec)"></i>تضاؤل</span><span><i style="background:var(--pt)"></i>النقطة (0, a)</span></span></div>
+  <p class="cap" style="margin-top:4px">اختر الأساس b:</p>
+  <div class="seg" role="group" aria-label="اختر الأساس b" id="bSeg">
+    <button type="button" data-b="0.25" aria-pressed="false">b = 0.25</button>
+    <button type="button" data-b="0.5" aria-pressed="false">b = 0.5</button>
+    <button type="button" data-b="0.85" aria-pressed="false">b = 0.85</button>
+    <button type="button" data-b="1.5" aria-pressed="false">b = 1.5</button>
+    <button type="button" data-b="2" aria-pressed="true">b = 2</button>
+    <button type="button" data-b="3" aria-pressed="false">b = 3</button>
+  </div>
+  <svg class="stage sq" id="plot" viewBox="0 0 360 300" role="img" aria-label="بيان الدالة الأسية y يساوي a ضرب b أس x، مع نقاط عند x من سالب 3 إلى 3"></svg>
+  <div class="controls">
+    <div class="ctl"><label for="aa">الثابت: <b id="aL" dir="ltr">a = 1</b></label><input type="range" dir="ltr" id="aa" min="0.5" max="4" step="0.5" value="1" aria-describedby="aL"></div>
+  </div>
+  <div class="tbl" id="tbl"></div>
+  <p class="msg" id="pMsg" aria-live="polite"></p>
+  <p class="cap">الصف الصغير تحت الجدول يبيّن: كل ما زادت x بواحد، تنضرب y في نفس الرقم b. وعند <bdi dir="ltr">x = 0</bdi> تكون <bdi dir="ltr">y = a</bdi> دائماً.</p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span dir="ltr">ab<sup>x</sup></span></span><div><h3>الدالة الأسية <span class="en">Exponential Function</span></h3><p>دالة على الصورة <span dir="ltr">y = ab<sup>x</sup></span>، والمتغيّر x في <b>الأُس</b>.</p><span class="hook">x فوق، مو تحت: هذا اللي يفرقها عن دوال القوى.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>a</span></span><div><h3>الثابت a</h3><p>عدد ثابت <span dir="ltr">a ∈ ℝ*</span> (حقيقي غير الصفر). وهو قيمة y عند <span dir="ltr">x = 0</span>: القيمة الابتدائية.</p><span class="hook">a = نقطة البداية (0, a).</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>b</span></span><div><h3>الأساس b <span class="en">Base</span></h3><p><span dir="ltr">b ∈ ℝ⁺ − {1}</span>: موجب ولا يساوي 1. هو الرقم اللي <b>نضرب فيه كل خطوة</b>.</p><span class="hook">b = 1 ما يغيّر شي، فمستبعد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span dir="ltr">b &gt; 1</span></span><div><h3>نمو أسي وعامل النمو <span class="en">Exponential Growth · Growth Factor</span></h3><p>لما <span dir="ltr">b &gt; 1</span> (و a موجب) تمثّل الدالة نمواً أسياً، و b هو <b>عامل النمو</b>.</p><span class="hook">أكبر من 1 = تكبر.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span dir="ltr">0&lt;b&lt;1</span></span><div><h3>تضاؤل أسي وعامل التضاؤل <span class="en">Exponential Decay · Decay Factor</span></h3><p>لما <span dir="ltr">0 &lt; b &lt; 1</span> (و a موجب) تمثّل تضاؤلاً أسياً، و b هو <b>عامل التضاؤل</b>.</p><span class="hook">كسر بين 0 و 1 = تصغر.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>I</span></span><div><h3>معدل التغير <span class="en">Rate of Change</span></h3><p>نسبة التزايد (موجبة) أو التناقص (سالبة) كل خطوة، كعدد عشري. ومنه عامل التغير: <span dir="ltr">b = 1 + I</span>.</p><span class="hook">2.44% ⇐ <span dir="ltr">I = 0.0244</span>.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>%</span></span><div><h3>النسبة المئوية للتغير <span class="en">Percent of Change</span></h3><p>(مقدار التغير ÷ القيمة الابتدائية) × <span dir="ltr">100%</span>، ومقدار التغير = النهائية − الابتدائية.</p><span class="hook">سالبة = نقصان.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>×b</span></span><div><h3>عامل التغير <span class="en">Variation Factor</span></h3><p>الرقم b اللي يتغيّر به المقدار كل خطوة: عامل نمو أو عامل تضاؤل.</p><span class="hook">"كم مرة" بدل "كم زيادة".</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">من 64 فريقاً إلى بطل واحد</h2></div>
+  <p>نرجع للبطولة: 64 فريقاً، وكل مباراة يطلع الخاسر. إذن بعد كل دور يبقى <b>نصف</b> الفرق:</p>
+  <div class="tbl"><table>
+    <tr><th>x (الدور)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>y (الفرق)</th><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td class="hl">1</td></tr>
+  </table></div>
+  <ul class="pts" style="margin-top:12px">
+    <li style="--b:var(--sc)">نحتاج <b>6 أدوار</b> حتى يبقى فريق واحد.</li>
+    <li style="--b:var(--dec)">البيان <b>مو خط مستقيم</b>: النقص في الدور الأول 32 فريقاً، وفي الأخير فريق واحد. الفرق مو ثابت.</li>
+    <li style="--b:var(--curve)">الثابت هو <b>النسبة</b>: كل دور = نصف اللي قبله. يعني <span dir="ltr">y = 64(½)<sup>x</sup></span>.</li>
+  </ul>
+  <p class="tip" style="margin-top:10px"><b>الفكرة كلها:</b> الدالة الخطية تزيد بـ <b>جمع</b> نفس الرقم كل خطوة، والدالة الأسية تتغيّر بـ <b>ضرب</b> نفس الرقم كل خطوة.</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">الدالة الأسية: نمو أو تضاؤل</h2></div>
+  <div class="law wide" style="background:var(--p-lav);margin-top:6px;text-align:center">
+    <h3>الدالة</h3>
+    <div class="fbox"><span class="f">y = ab<sup>x</sup></span></div><div class="fbox"><span class="f" style="font-size:.85em">∀x ∈ ℝ ,  a ∈ ℝ* ,  b ∈ ℝ⁺ − {1}</span></div>
+    <p>تسمى <b>دالة أسية</b>، a عدد ثابت و b الأساس.</p>
+  </div>
+  <p style="margin-top:12px">والدالة الأسية اللي فيها <span dir="ltr">a &gt; 0</span> نستخدمها نموذجاً للنمو أو للتضاؤل، حسب قيمة b:</p>
+  <div class="two-plots">
+    <figure><svg class="stage" id="gGrow" viewBox="0 0 200 170" role="img" aria-label="منحنى نمو أسي يرتفع بسرعة إلى اليمين ويمر بالنقطة (0, 1)" style="margin-top:0"></svg><figcaption style="color:var(--curve)">نمو أسي: <span dir="ltr">b &gt; 1</span></figcaption></figure>
+    <figure><svg class="stage" id="gDecay" viewBox="0 0 200 170" role="img" aria-label="منحنى تضاؤل أسي ينخفض إلى اليمين ويقترب من محور x ويمر بالنقطة (0, 1)" style="margin-top:0"></svg><figcaption style="color:var(--dec)">تضاؤل أسي: <span dir="ltr">0 &lt; b &lt; 1</span></figcaption></figure>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="box sky"><h3>مثال: <span dir="ltr">y = 2<sup>x</sup></span></h3><p>جدول القيم من <span dir="ltr">x = −3</span> إلى 3: <span dir="ltr">0.125, 0.25, 0.5, 1, 2, 4, 8</span>. بما أن <span dir="ltr">b = 2 &gt; 1</span>: <b>نمو أسي</b>، عامل النمو <span dir="ltr">b = 2</span>.</p></div>
+    <div class="box pink"><h3>مثال: <span dir="ltr">y = 4(½)<sup>x</sup></span></h3><p>القيم: <span dir="ltr">32, 16, 8, 4, 2, 1, 0.5</span>. بما أن <span dir="ltr">0 &lt; b = ½ &lt; 1</span>: <b>تضاؤل أسي</b>، عامل التضاؤل <span dir="ltr">b = ½</span>.</p></div>
+  </div>
+  <p class="tip" style="margin-top:12px"><b>طريقة الحل في الكتاب:</b> (1) اصنع جدول قيم، (2) مثّل النقاط بيانياً وصل بينها بمنحنى، (3) قارن b بالواحد وحدّد العامل. جرّبها في المختبر فوق: اختر <span dir="ltr">b = 0.5</span> و <span dir="ltr">a = 4</span>.</p>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["نمو أسي","تضاؤل أسي"]'
+       data-items='[["y = 3ˣ",0,"الأساس 3 أكبر من 1: نمو."],["y = 4(2)ˣ",0,"الأساس 2 أكبر من 1: نمو، والـ 4 مجرد نقطة البداية."],["y = 0.5(3)ˣ",0,"لا تنخدع بالـ 0.5: هذا a. الأساس 3 أكبر من 1، فهي نمو."],["y = 5(1.02)ˣ",0,"1.02 أكبر من 1 ولو بشوي: نمو."],["y = (⅓)ˣ",1,"الأساس ⅓ بين 0 و 1: تضاؤل."],["y = 2(0.1)ˣ",1,"الأساس 0.1 بين 0 و 1: تضاؤل."],["y = 100(0.85)ˣ",1,"0.85 أقل من 1: تضاؤل (مثل قيمة السيارة)."]]'
+       data-ok="ممتاز! انظر للأساس b فقط: أكبر من 1 نمو، بين 0 و 1 تضاؤل. والثابت a ما يحدّد النوع.">
+    <h3>نمو ولا تضاؤل؟ <span class="k">نشاط</span></h3>
+    <p>كل دالة في صندوقها (a موجب في الكل).</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">من النسبة المئوية إلى b</h2></div>
+  <p>كثير من المسائل ما تعطيك b مباشرة، تعطيك <b>معدل التغير I</b>: "يزيد 2.44% سنوياً" أو "ينقص 15%". حوّل النسبة إلى عدد عشري، ثم:</p>
+  <div class="law wide" style="background:var(--p-butter);margin-top:8px;text-align:center"><h3>عامل التغير</h3><div class="fbox"><span class="f">b = 1 + I</span></div><p>I موجب للتزايد (b أكبر من 1)، وسالب للتناقص (b أقل من 1).</p></div>
+  <h3 style="margin:16px 0 6px">مثال: سكان الكويت من المواطنين</h3>
+  <div class="qbox">معدل التزايد السكاني للمواطنين في الكويت يُقدّر بـ <span dir="ltr">2.44%</span>، وعددهم سنة 2007 كان <span dir="ltr">1 038 598</span>. كوّن الدالة، ثم قدّر العدد سنة 2013 بافتراض أن المعدل ثابت.</div>
+  <ol class="steps">
+    <li><span>عامل النمو: <span dir="ltr">I = 2.44% = 2.44 ÷ 100 = 0.0244</span> ⇐ <span class="f">b = 1 + 0.0244 = 1.0244</span></span></li>
+    <li><span>x عدد السنوات بعد 2007. عند <span dir="ltr">x = 0</span>: <span dir="ltr">1 038 598 = a(1.0244)<sup>0</sup> = a × 1</span> ⇐ <span dir="ltr">a = 1 038 598</span> (لأن أي عدد غير صفري أُسّه صفر يساوي واحداً)</span></li>
+    <li><span>الدالة: <span class="f">y = 1 038 598(1.0244)<sup>x</sup></span></span></li>
+    <li><span>2013 هي السنة السادسة: <span dir="ltr">x = 6</span> ⇐ <span dir="ltr">y = 1 038 598(1.0244)<sup>6</sup> ≈ <span class="ans">1 200 231</span></span></span></li>
+  </ol>
+  <p class="cap">تفكير ناقد: التوقع قد لا يكون دقيقاً، لأن معدل التزايد الحقيقي ما يبقى ثابتاً سنة بعد سنة.</p>
+
+  <div class="act" data-act="type" data-key="type" data-answer="1321731" data-tol="1500"
+       data-ok="صح! 2017 هي السنة العاشرة: ⁦y = 1 038 598(1.0244)¹⁰ ≈ 1 321 731⁩ مواطناً تقريباً."
+       data-hint="من 2007 إلى 2017 كم سنة؟ عوّض بها مكان x في ⁦y = 1 038 598(1.0244)ˣ⁩."
+       data-no="ليست هذه. تأكّد أن ⁦x = 10⁩ (مو 2017)، وأنك رفعت 1.0244 للأُس قبل ما تضرب.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>من نفس المثال: إذا بقي معدل التزايد ثابتاً، كم تتوقع عدد المواطنين سنة <b>2017</b>؟ (اكتب العدد بدون فواصل)</p>
+  </div>
+
+  <h3 style="margin:18px 0 6px">انخفاض (تضاؤل) القيمة</h3>
+  <p>السلعة تفقد قيمتها مع الزمن t أو الاستهلاك. ولما تفقد <b>تقريباً نفس النسبة المئوية</b> كل عام، نمثّل انخفاض القيمة بدالة أسية.</p>
+  <div class="law wide" style="background:var(--p-mint);margin-top:8px;text-align:center"><h3>النسبة المئوية للتغير</h3><div class="fbox" style="font-weight:800;font-size:1.05rem">(مقدار التغير ÷ القيمة الابتدائية) × <span dir="ltr">100%</span></div><p>علماً أن مقدار التغير = القيمة النهائية − القيمة الابتدائية.</p></div>
+  <h3 style="margin:14px 0 6px">مثال: سيارة</h3>
+  <div class="qbox">سيارة قيمتها <span dir="ltr">20 000</span> دينار، وبعد سنة صارت حوالى <span dir="ltr">17 000</span> دينار، وتنخفض بنفس النسبة كل سنة. قدّر قيمتها في نهاية السنة السادسة.</div>
+  <ol class="steps">
+    <li><span>نسبة التغير: <span dir="ltr">(17 000 − 20 000) ÷ 20 000 = −0.15</span> ⇐ <span dir="ltr">−0.15 × 100% = −15%</span>: تنخفض 15% في العام الأول.</span></li>
+    <li><span>عامل الانخفاض: <span class="f">b = 1 + I = 1 − 0.15 = 0.85</span></span></li>
+    <li><span>عند <span dir="ltr">x = 0</span>: <span dir="ltr">20 000 = a(0.85)<sup>0</sup></span> ⇐ <span dir="ltr">a = 20 000</span>، فالدالة <span class="f">y = 20 000(0.85)<sup>x</sup></span></span></li>
+    <li><span><span dir="ltr">x = 6</span>: <span dir="ltr">y = 20 000(0.85)<sup>6</sup> ≈ 7 542.99</span> ⇐ <span class="ans">حوالى 7540 ديناراً</span></span></li>
+  </ol>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! تناقص 8% يعني ⁦I = −0.08⁩، و ⁦b = 1 + (−0.08) = 0.92⁩: كل سنة يبقى 92% من القيمة.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>هاتف يفقد <b>8%</b> من قيمته كل سنة، فدالته <span dir="ltr">y = 300 b<sup>x</sup></span> فيها <span dir="ltr">b =</span> <span class="gap"></span></p>
+    <div class="opts">
+      <button class="pc" data-no="0.08 هي I نفسها (مقدار النقص)، مو العامل. العامل = 1 + I.">0.08</button>
+      <button class="pc" data-no="1.08 للتزايد 8%. هنا تناقص، فـ I سالبة.">1.08</button>
+      <button class="pc" data-ok>0.92</button>
+      <button class="pc" data-no="الأساس لازم يكون موجباً. ⁦b = 1 + I = 1 − 0.08⁩.">−0.08</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">دالة أسية من نقطتين</h2></div>
+  <p>لو عندك <b>نقطتين</b> على البيان، تقدر تكتب الدالة. الفكرة: عوّض كل نقطة في <span dir="ltr">y = ab<sup>x</sup></span> فتطلع معادلتين، و<b>اقسم</b> وحدة على الثانية فيختفي a.</p>
+  <div class="grid2" style="margin-top:8px">
+    <div class="box lav"><h3>مثال سريع: (1, 6) و (2, 18)</h3><p><span dir="ltr">ab = 6</span> و <span dir="ltr">ab² = 18</span>. اقسم: <span dir="ltr">b = 18 ÷ 6 = 3</span>. ثم <span dir="ltr">a = 6 ÷ 3 = 2</span>. ⇐ <span dir="ltr">y = 2(3)<sup>x</sup></span>.</p></div>
+    <div class="box butter"><h3>تحقّق دائماً</h3><p>عوّض النقطتين في الجواب: <span dir="ltr">2(3)¹ = 6</span> ✓ و <span dir="ltr">2(3)² = 18</span> ✓.</p></div>
+  </div>
+  <p class="cap" style="margin-top:8px">والكتاب يحلّها بطريقة التعويض: من الأولى <span dir="ltr">a = 2 ÷ b²</span>، ثم يعوّض في الثانية ويستخدم <b>خاصية قسمة الأسس</b>. نفس النتيجة.</p>
+
+  <h3 style="margin:16px 0 6px">مثال محلول</h3>
+  <div class="qbox">اكتب دالة أسية بالصورة <span dir="ltr">y = ab<sup>x</sup></span> يمر بيانها بالنقطتين <span dir="ltr">H(2, 4)</span> و <span dir="ltr">S(3, 16)</span>.</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span>عوّض <span dir="ltr">H(2, 4)</span>: <span class="f">ab² = 4</span> ⇐ <span dir="ltr">a = 4 ÷ b²</span></span></li>
+    <li><span>عوّض <span dir="ltr">S(3, 16)</span>: <span class="f">ab³ = 16</span></span></li>
+    <li><span>عوّض عن a: <span dir="ltr">(4 ÷ b²) × b³ = 16</span> ⇐ خاصية قسمة الأسس: <span dir="ltr">4b<sup>3−2</sup> = 16</span> ⇐ <span dir="ltr">4b = 16</span> ⇐ <span class="ans" dir="ltr">b = 4</span></span></li>
+    <li><span><span dir="ltr">a = 4 ÷ 4² = 4 ÷ 16</span> ⇐ <span class="ans" dir="ltr">a = ¼</span></span></li>
+    <li><span>الدالة: <span class="f">y = ¼(4)<sup>x</sup></span>. تحقّق: <span dir="ltr">¼ × 16 = 4</span> ✓ و <span dir="ltr">¼ × 64 = 16</span> ✓. و <span dir="ltr">b = 4 &gt; 1</span>: نمو أسي.</span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">6</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">7</span><h2 id="sd">في حياتنا</h2></div>
+  <div class="life">
+    <div class="card"><h3>البطولات بخروج المغلوب</h3><p>64 فريقاً تحتاج 6 أدوار، و128 تحتاج 7. ضاعفنا الفرق وزاد دور واحد بس، لأن العدد ينقسم على 2 كل دور.</p></div>
+    <div class="card"><h3>شراء سيارة</h3><p>السيارة تخسر الجزء الأكبر من قيمتها بالدينار في أول السنوات، لأن 15% من مبلغ كبير أكبر من 15% من مبلغ صغير.</p></div>
+    <div class="card"><h3>التأريخ بالكربون المشع</h3><p>مشروع الوحدة: علماء الآثار يقدّرون عمر قطعة أثرية من تضاؤل الكربون 14 فيها، وهو تضاؤل أسي.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">8</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>الدالة <span dir="ltr">y = 0.5(3)<sup>x</sup></span> تمثّل:</p>
+      <div class="opts"><button data-ok>نمواً أسياً، وعامل النمو 3</button><button>تضاؤلاً أسياً، وعامل التضاؤل 0.5</button><button>نمواً أسياً، وعامل النمو 0.5</button></div>
+      <p class="why" hidden>الصحيح: النوع يحدّده الأساس b = 3 وهو أكبر من 1، فهي نمو وعامل النمو 3. أما 0.5 فهو الثابت a (قيمة y عند x = 0).</p></div>
+    <div class="q"><p>عدد طيور في محمية يتناقص بمعدل <span dir="ltr">4%</span> سنوياً. عامل التضاؤل هو:</p>
+      <div class="opts"><button>0.04</button><button data-ok>0.96</button><button>1.04</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">I = −0.04</span>، و <span dir="ltr">b = 1 + I = 0.96</span>. أما 1.04 فلتزايد 4%.</p></div>
+    <div class="q"><p>دالة أسية <span dir="ltr">y = ab<sup>x</sup></span> يمر بيانها بالنقطتين <span dir="ltr">(0, 5)</span> و <span dir="ltr">(1, 10)</span>. هي:</p>
+      <div class="opts"><button>y = 2(5)<sup>x</sup></button><button>y = 10(0.5)<sup>x</sup></button><button data-ok>y = 5(2)<sup>x</sup></button></div>
+      <p class="why" hidden>الصحيح: عند x = 0 تكون y = a، إذن a = 5. ثم <span dir="ltr">5b = 10</span> ⇐ <span dir="ltr">b = 2</span>.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>الدالة الأسية</b>: <span dir="ltr">y = ab<sup>x</sup></span>، <span dir="ltr">a ∈ ℝ*</span>، <span dir="ltr">b ∈ ℝ⁺ − {1}</span>. تضرب في b كل خطوة، و <span dir="ltr">(0, a)</span> نقطة البداية.</li>
+      <li><b>النوع (a &gt; 0)</b>: <span dir="ltr">b &gt; 1</span> نمو أسي و b عامل النمو، <span dir="ltr">0 &lt; b &lt; 1</span> تضاؤل أسي و b عامل التضاؤل.</li>
+      <li><b>من النسبة</b>: <span dir="ltr">b = 1 + I</span> (I سالبة للتناقص). النسبة المئوية للتغير = (النهائية − الابتدائية) ÷ الابتدائية × 100%. ومن نقطتين: عوّض واقسم.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الرياضيات، الصف الحادي عشر، الوحدة الرابعة، ص 126 إلى 131</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"math-u4-4-1"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function n3(v){var r=Math.round(v*1000)/1000;if(Object.is(r,-0))r=0;return String(r).replace("-","−");}
+function plane(W,H,X0,X1,Y0,Y1,pad,step,xlab,ylab,tag){
+  var P={px:function(x){return pad+(x-X0)/(X1-X0)*(W-2*pad);},py:function(y){return H-pad-(y-Y0)/(Y1-Y0)*(H-2*pad);}},s="",g;
+  for(g=Math.ceil(X0/step)*step;g<=X1+1e-9;g+=step)s+='<line x1="'+P.px(g).toFixed(1)+'" y1="'+pad+'" x2="'+P.px(g).toFixed(1)+'" y2="'+(H-pad)+'" stroke="var(--grid)" stroke-width="1"/>';
+  for(g=Math.ceil(Y0/step)*step;g<=Y1+1e-9;g+=step)s+='<line x1="'+pad+'" y1="'+P.py(g).toFixed(1)+'" x2="'+(W-pad)+'" y2="'+P.py(g).toFixed(1)+'" stroke="var(--grid)" stroke-width="1"/>';
+  s+='<line x1="'+pad+'" y1="'+P.py(0)+'" x2="'+(W-pad)+'" y2="'+P.py(0)+'" stroke="var(--axis)" stroke-width="1.8"/><line x1="'+P.px(0)+'" y1="'+pad+'" x2="'+P.px(0)+'" y2="'+(H-pad)+'" stroke="var(--axis)" stroke-width="1.8"/>';
+  s+='<g font-size="11" fill="var(--axis)" direction="ltr" text-anchor="middle">';
+  (xlab||[]).forEach(function(v){if(v)s+='<text x="'+P.px(v)+'" y="'+(P.py(0)+13)+'">'+n3(v)+'</text>';});
+  (ylab||[]).forEach(function(v){if(v)s+='<text x="'+(P.px(0)-10)+'" y="'+(P.py(v)+4)+'">'+n3(v)+'</text>';});
+  s+='<text x="'+(W-pad-6)+'" y="'+(P.py(0)-6)+'" font-style="italic">x</text><text x="'+(P.px(0)+9)+'" y="'+(pad+10)+'" font-style="italic">y</text></g>';
+  P.cid="cp"+tag;P.clip='<defs><clipPath id="'+P.cid+'"><rect x="'+pad+'" y="'+pad+'" width="'+(W-2*pad)+'" height="'+(H-2*pad)+'"/></clipPath></defs>';P.svg=s;return P;}
+function curve(P,f,x0,x1){var d="",n=240;for(var i=0;i<=n;i++){var x=x0+(x1-x0)*i/n,y=f(x);if(y>1e3)y=1e3;d+=(i?"L":"M")+P.px(x).toFixed(1)+" "+P.py(y).toFixed(1);}return d;}
+function dot(P,x,y,c,r){return '<circle cx="'+P.px(x).toFixed(1)+'" cy="'+P.py(y).toFixed(1)+'" r="'+(r||5)+'" fill="'+c+'" stroke="var(--card)" stroke-width="2"/>';}
+
+/* ---------- lab: y = a b^x ---------- */
+var B=2;
+function lab(){
+  var a=+$("aa").value,P=plane(360,300,-3.4,3.4,-0.6,10.6,14,1,[-3,-2,-1,1,2,3],[2,4,6,8,10],"L"),s=P.clip+P.svg;
+  var f=function(x){return a*Math.pow(B,x);},grow=B>1,col=grow?"var(--curve)":"var(--dec)",x;
+  s+='<g clip-path="url(#'+P.cid+')"><path d="'+curve(P,f,-3.4,3.4)+'" fill="none" stroke="'+col+'" stroke-width="3.6"/>';
+  for(x=-3;x<=3;x++){var y=f(x);if(y<=10.6)s+=dot(P,x,y,col,4.5);}
+  s+=dot(P,0,a,"var(--pt)",6.5)+'</g>';
+  $("plot").innerHTML=s;
+  var r1='<tr><th>x</th>',r2='<tr><th>y</th>',r3='<tr><td class="mul"></td>';
+  for(x=-3;x<=3;x++){r1+='<td>'+n3(x)+'</td>';r2+='<td'+(x===0?' class="hl"':'')+'>'+n3(f(x))+'</td>';r3+='<td class="mul">'+(x<3?'×'+n3(B)+' →':'')+'</td>';}
+  $("tbl").innerHTML='<table>'+r1+'</tr>'+r2+'</tr>'+r3+'</tr></table>';
+  $("aL").textContent="a = "+n3(a);
+  var I=Math.round((B-1)*100),m,iso="⁦",ie="⁩";
+  if(grow)m=iso+"b = "+n3(B)+" > 1"+ie+": نمو أسي، وعامل النمو "+n3(B)+". كل خطوة تزيد y بنسبة "+I+"% ("+iso+"I = "+n3(B-1)+ie+").";
+  else m=iso+"0 < b = "+n3(B)+" < 1"+ie+": تضاؤل أسي، وعامل التضاؤل "+n3(B)+". كل خطوة تنقص y بنسبة "+(-I)+"% ("+iso+"I = "+n3(B-1)+ie+").";
+  m+=" والمنحنى يمر بـ "+iso+"(0, "+n3(a)+")"+ie+" لأن "+iso+"b⁰ = 1"+ie+".";
+  $("pMsg").textContent=m;$("pMsg").className="msg";
+}
+[].forEach.call(document.querySelectorAll("#bSeg button"),function(b){b.addEventListener("click",function(){
+  B=+b.dataset.b;[].forEach.call(document.querySelectorAll("#bSeg button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});lab();});});
+$("aa").addEventListener("input",lab);lab();
+
+/* ---------- small growth / decay pictures ---------- */
+function small(id,b,col){var P=plane(200,170,-3.4,3.4,-0.6,5.6,10,1,[-3,-2,-1,1,2,3],[1,2,3,4,5],id),s=P.clip+P.svg;
+  s+='<g clip-path="url(#'+P.cid+')"><path d="'+curve(P,function(x){return Math.pow(b,x);},-3.4,3.4)+'" fill="none" stroke="'+col+'" stroke-width="3"/>'+dot(P,0,1,"var(--pt)",4.5)+'</g>';$(id).innerHTML=s;}
+small("gGrow",2,"var(--curve)");small("gDecay",0.5,"var(--dec)");
+})();
+</script>
+</body>
+</html>

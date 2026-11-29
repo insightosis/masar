@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="physics">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القوة الطاردة المركزية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr]{unicode-bidi:isolate;white-space:nowrap}
+.plab{display:block;width:100%;height:auto;border-radius:22px;background:var(--sky);box-shadow:var(--press)}
+.plab text,.mini text{direction:ltr}
+.mini{display:block;width:100%;max-width:360px;height:auto;margin:8px auto 0;border-radius:16px;background:var(--sky)}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cmp div{padding:10px 12px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:14.5px}
+.cmp div:first-child{background:var(--p-mint)}.cmp div:last-child{background:var(--p-pink)}
+.cmp .hd{display:block;font-family:var(--display);color:var(--ink);margin-bottom:2px}
+@media (max-width:420px){.cmp{grid-template-columns:1fr}}
+.views{display:flex;flex-wrap:wrap;gap:8px}
+.steps .ans{white-space:nowrap}
+.steps span[dir=ltr],.steps .f{white-space:normal}
+</style>
+</head>
+<body style="--sc:#f07c2a">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الفيزياء</span><span class="chip">الدرس 2-3 · ص 61 إلى 65</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الأولى: الحركة · الفصل الثاني: الحركة الدائرية</p>
+  <h1 id="t">القوة الطاردة المركزية</h1>
+  <p>في لعبة الدوّامة بالملاهي تحسّ إن شي <b>يدزّك للخارج</b> بقوة. لكن الشخص الواقف برّا يقول: "ما في أحد يدزّك!" <mark>مين فيكم صادق؟</mark> الجواب يعتمد على <b>وين واقف</b>. جرّب الشوفتين في المختبر تحت.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">كرة على نابض فوق منصة تدور</h2><span class="legend"><b class="y">النابض</b> للداخل، <b class="x">v</b> السرعة، <b class="gg">طاردة</b> خيالية</span></div>
+  <svg class="plab" id="plab" viewBox="0 0 400 300" role="img" aria-label="منظر علوي لمنصة دائرية تدور وعليها كرة مربوطة بنابض في المركز، ويمكن رؤيتها من الأرض أو من فوق المنصة"></svg>
+  <div class="btns">
+    <div class="views" role="group" aria-label="من وين تشوف؟"><button class="tg" id="vOut" type="button" aria-pressed="true">أنا واقف على الأرض</button><button class="tg" id="vIn" type="button" aria-pressed="false">أنا راكب على المنصة</button></div>
+  </div>
+  <div class="btns">
+    <button class="go" id="cut" type="button">اقطع النابض ✂</button>
+    <button class="lite" id="again" type="button">من جديد ↺</button>
+  </div>
+  <p class="msg" id="pMsg" aria-live="polite"></p>
+  <p class="cap">نفس الحركة بالضبط، مرسومة مرتين: مرة من إطار ثابت على الأرض، ومرة من إطار يدور مع المنصة. بعد ما تقطع النابض، بدّل بين الشوفتين وقارن أثر الكرة.</p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي بتحتاجها في هذا الدرس.</p>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>⇤⇥</span></span><div><h3>القوة الطاردة المركزية <span class="en">Centrifugal Force</span></h3><p>قوة <b>للخارج</b> بعيداً عن المركز، تظهر فقط لمن يدور مع النظام. "طرد مركزي" يعني الهروب من المركز.</p><span class="hook">طاردة = تطرد من الوسط، لكنها "وهمية".</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>F<sub>c</sub></span></span><div><h3>القوة الجاذبة المركزية <span class="en">Centripetal Force</span></h3><p>القوة الحقيقية اللي تسبّب الحركة الدائرية، واتجاهها دائماً <b>نحو المركز</b>: <span dir="ltr">F<sub>c</sub> = mv² ÷ r</span>.</p><span class="hook">من الدرس اللي فات: يدك على الخيط.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>⌖</span></span><div><h3>الإطار المرجعي <span class="en">Frame of Reference</span></h3><p>المكان اللي <b>نشوف ونقيس منه</b> الحركة. نفس الجسم ممكن يكون ساكن في إطار ومتحرّك في إطار ثاني.</p><span class="hook">أنت ساكن داخل القطار، وسريع بالنسبة للأرض.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>⟳</span></span><div><h3>الإطار المرجعي الدوّار <span class="en">Rotating Reference Frame</span></h3><p>إطار <b>يدور مع النظام</b>، مثل الحشرة داخل العلبة الدوّارة أو الراكب في الدوّامة. فيه بس تظهر القوة الطاردة.</p><span class="hook">تدور معه، فتحسّ بـ "دزّة" للخارج.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>→</span></span><div><h3>القصور الذاتي <span class="en">Inertia</span></h3><p>ميل الجسم المتحرّك إنه <b>يكمل في خط مستقيم</b>. هو السبب الحقيقي ورا إحساس "الطرد".</p><span class="hook">الجسم "كسلان": ما يغيّر اتجاهه إلا بقوة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>?F</span></span><div><h3>القوة الخيالية (الزائفة) <span class="en">Fictitious Force</span></h3><p>قوة <b>ما تنتج عن تفاعل بين جسمين</b>، بل عن الدوران، فما لها رد فعل. الطاردة المركزية منها.</p><span class="hook">ما في "أحد" يدزّك، فما في أحد تدزّه بالمقابل.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>g</span></span><div><h3>الجاذبية الزائفة <span class="en">Simulated Gravity</span></h3><p>إحساس يشبه الجاذبية الأرضية، تصنعه القوة الطاردة داخل مركبة فضاء تدور.</p><span class="hook">محطة تدور = أرضية تشدّك مثل الأرض.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>ω</span></span><div><h3>السرعة الدائرية (الزاوية) <span class="en">Rotational Speed</span></h3><p>سرعة الدوران بالـ <b dir="ltr">rad/s</b>. ومعها <span dir="ltr">v = rω</span>.</p><span class="hook">كم تلفّ المنصة في الثانية.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>r</span></span><div><h3>المسافة نصف القطرية <span class="en">Radial Distance</span></h3><p>بُعد الجسم عن <b>محور الدوران</b>، بالـ <b>m</b>.</p><span class="hook">عند المحور r = 0: ما في أي إحساس بالطرد.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">اعتقاد شائع وخاطئ</h2></div>
+  <p>أغلب الناس يقولون: لما تلفّ علبة مربوطة بخيط، فيه <b>قوة طاردة</b> تسحبها للخارج. ولو انقطع الخيط، "القوة الطاردة" هي اللي رمتها بعيد.</p>
+  <p>بس الواقع: لما ينقطع الخيط تمشي العلبة في <b>خط مستقيم مماس</b> لمسارها، لا للخارج على امتداد الخيط. ليش؟ لأنها صارت <b>بدون أي قوة</b>، فتكمل بسرعتها مثل ما هي (القصور الذاتي).</p>
+
+  <div class="two">
+    <div>
+      <h3>سيارة توقفت فجأة</h3>
+      <p>بدون حزام أمان تندفع للأمام نحو الزجاج. ما تقول "شي دزّني"، لأنك تعرف السبب: <b>غابت القوة</b> اللي كان الحزام بيعطيك إياها.</p>
+      <h3 style="margin-top:12px">سيارة تلفّ يسار بقوة</h3>
+      <p>تحسّ إنك تنزلق نحو <b>الباب اليمين</b>. نفس القصة: جسمك يبي يكمل مستقيم، والسيارة لفّت من تحتك. السبب <b>عدم وجود قوة جاذبة مركزية كافية</b> تلفّك، مو قوة طاردة.</p>
+    </div>
+    <svg class="mini" viewBox="0 0 300 230" role="img" aria-label="منظر علوي لسيارة تلف يساراً، ومسار الراكب المتقطع يكمل مستقيماً للأمام فيقترب من الباب الأيمن">
+      <path d="M220 225 L220 150 A90 90 0 0 0 130 60 L20 60" fill="none" stroke="var(--muted)" stroke-width="34" opacity=".28"/>
+      <path d="M220 225 L220 150 A90 90 0 0 0 130 60 L20 60" fill="none" stroke="var(--card)" stroke-width="2" stroke-dasharray="9 8"/>
+      <g transform="translate(212 118) rotate(-62)"><rect x="-22" y="-13" width="44" height="26" rx="7" fill="var(--path)" stroke="var(--card)" stroke-width="1.5"/><rect x="8" y="-10" width="9" height="20" rx="3" fill="var(--p-sky)"/><circle cx="-4" cy="-5" r="4.5" fill="var(--p-butter)" stroke="var(--text)" stroke-width="1"/></g>
+      <line x1="220" y1="150" x2="220" y2="34" stroke="var(--vx)" stroke-width="3" stroke-dasharray="5 5"/>
+      <path d="M220 22 L214 36 L226 36Z" fill="var(--vx)"/>
+      <text x="230" y="40" font-size="12" font-weight="700" fill="var(--vx)">الراكب يكمل</text>
+      <text x="230" y="55" font-size="12" font-weight="700" fill="var(--vx)">مستقيم</text>
+      <text x="110" y="100" font-size="12" font-weight="700" fill="var(--text)">السيارة تلفّ يسار</text>
+      <path d="M150 112 Q175 120 185 140" fill="none" stroke="var(--text)" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <p class="cap">الخط المتقطع: الطريق اللي يبي جسمك يكمل فيه. السيارة تنحرف عنه، فتحسّ إنك "انرميت" نحو الباب.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! الحزام يسحبك نحو مركز المنعطف ويخلّيك تلفّ مع السيارة. هذه قوة جاذبة مركزية حقيقية.">
+    <h3>حزام الأمان في المنعطف <span class="k">نشاط</span></h3>
+    <p>أنت لابس الحزام والسيارة تنعطف. الحزام يضغط عليك بقوة <span class="gap"></span></p>
+    <div class="opts">
+      <button class="pc" data-no="الطاردة تشير للخارج، والحزام يشدّك للداخل حتى تلفّ مع السيارة. وبعدين الطاردة خيالية ما يبذلها أي جسم.">طاردة مركزية</button>
+      <button class="pc" data-ok>جاذبة مركزية</button>
+      <button class="pc" data-no="الحزام فعلاً يضغط عليك، وإلا ما كنت بتلفّ مع السيارة. اسأل: باتجاه المركز ولا بعيد عنه؟">ما يؤثّر بأي قوة</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">قوة واحدة فقط على العلبة</h2></div>
+  <div class="two">
+    <div>
+      <p>خلّنا نعدّ القوى على العلبة وهي تدور (ونهمل الجاذبية والاحتكاك مع الهواء):</p>
+      <ul class="pts">
+        <li style="--b:var(--vy)"><b>على العلبة:</b> قوة واحدة بس، من الخيط، <b>نحو المركز</b>. هذه هي القوة الجاذبة المركزية.</li>
+        <li style="--b:var(--g)"><b>على الخيط:</b> العلبة تشدّ الخيط <b>للخارج</b>. هذه القوة الخارجية تؤثّر على <b>الخيط</b> لا على العلبة.</li>
+      </ul>
+      <p style="margin-top:8px">يعني اللي تحسّه في يدك (شدّة للخارج) هو أثر العلبة على الخيط. أما العلبة نفسها فما عليها أي قوة للخارج.</p>
+    </div>
+    <svg class="mini" viewBox="0 0 320 200" role="img" aria-label="يد في المركز وخيط إلى علبة، سهم وردي على العلبة نحو المركز هو قوة الخيط على العلبة، وسهم أخضر على طرف الخيط للخارج هو قوة العلبة على الخيط">
+      <circle cx="80" cy="100" r="62" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <circle cx="80" cy="100" r="11" fill="var(--p-peach)" stroke="var(--path)" stroke-width="2"/>
+      <text x="80" y="132" font-size="11" text-anchor="middle" fill="var(--muted)">يدك</text>
+      <line x1="80" y1="100" x2="196" y2="100" stroke="var(--text)" stroke-width="1.8"/>
+      <rect x="198" y="86" width="26" height="28" rx="6" fill="var(--path)" stroke="var(--card)" stroke-width="2"/>
+      <line x1="198" y1="78" x2="160" y2="78" stroke="var(--vy)" stroke-width="3.5" stroke-linecap="round"/><path d="M150 78 L162 72 L162 84Z" fill="var(--vy)"/>
+      <text x="150" y="66" font-size="11" font-weight="700" fill="var(--vy)">الخيط على العلبة</text>
+      <line x1="186" y1="124" x2="240" y2="124" stroke="var(--g)" stroke-width="3.5" stroke-linecap="round"/><path d="M250 124 L238 118 L238 130Z" fill="var(--g)"/>
+      <text x="196" y="146" font-size="11" font-weight="700" fill="var(--g)">العلبة على الخيط</text>
+      <text x="160" y="182" font-size="11" text-anchor="middle" fill="var(--muted)">كل سهم على جسم مختلف</text>
+    </svg>
+  </div>
+
+  <h3 style="margin-top:16px">حشرة داخل علبة تدور</h3>
+  <p>تخيّل حشرة صغيرة داخل علبة أسطوانية تلفّ بسرعة. <b>جدار العلبة</b> يضغط على أقدام الحشرة نحو المركز، فيعطيها القوة الجاذبة المركزية اللي تخلّيها تلفّ. والحشرة بدورها تضغط على أرضية العلبة.</p>
+  <p>من مكاننا <b>برّا العلبة وثابتين</b>: القوة الوحيدة على الحشرة هي قوة العلبة على أقدامها. ما في أي قوة طاردة عليها، تماماً مثل ما ما في قوة طاردة تدزّ الراكب نحو باب السيارة.</p>
+  <div class="tip"><b>الخلاصة:</b> أثر القوة الطاردة المركزية <b>ما يرجع لأي قوة حقيقية</b>. يرجع إلى <b>القصور الذاتي</b>: ميل الأجسام المتحرّكة إنها تكمل في خط مستقيم لما تغيب القوى المركزية.</div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">كل شي يعتمد على وين واقف</h2></div>
+  <p>في الفيزياء، نظرتنا للحركة تعتمد على <b>الإطار المرجعي</b> اللي نشوف منه. وأنت قاعد في قطار سريع: سرعتك <b>صفر</b> بالنسبة للقطار واللي جالسين معك، لكنها <b>كبيرة جداً</b> بالنسبة لشخص واقف على الأرض. وهذا بالضبط ينطبق على القوة الطاردة المركزية.</p>
+  <div class="cmp">
+    <div><b class="hd">من برّا (إطار ثابت)</b>الحشرة تلفّ في دائرة. عليها قوة واحدة: <b>الجاذبة المركزية</b> من قاع العلبة. <b>ما في قوة طاردة.</b></div>
+    <div><b class="hd">من داخل العلبة (إطار دوّار)</b>الحشرة ساكنة أمامك. عليها قوتان: <b>الجاذبة المركزية</b> من العلبة، و<b>الطاردة المركزية</b> للخارج.</div>
+  </div>
+  <p style="margin-top:12px">بالنسبة للحشرة، القوة الطاردة تبدو <b>حقيقية مثل جاذبية الأرض</b>: تشدّها نحو "أرضية" العلبة. لكن بينهم فرق جوهري:</p>
+  <div class="cmp">
+    <div><b class="hd">جاذبية الأرض: حقيقية</b><b>تفاعل بين كتلتين</b>: كتلتك وكتلة الأرض. الأرض تشدّك، وأنت تشدّ الأرض (رد الفعل).</div>
+    <div><b class="hd">الطاردة المركزية: خيالية</b>نتيجة <b>الدوران</b>، مو تفاعل بين جسمين. <b>ما لها رد فعل</b>: ما في شي تشدّه بالمقابل.</div>
+  </div>
+  <p class="tip" style="margin-top:12px"><b>لهذا</b> يعتبرها الفيزيائيون <b>قوة خيالية افتراضية (زائفة)</b>، ما تشبه قوى التجاذب المادّي ولا القوة الكهربائية ولا النووية. لكن لمن يعيش <b>داخل النظام الدوّار</b> هي قوة "حقيقية" مثل الجاذبية، وموجودة دائماً داخل الأنظمة الدوّارة.</p>
+  <p class="cap"><span class="help">رجّع للمختبر</span>اقطع النابض وأنت "على المنصة": الكرة تنحني بعيداً عن المركز كأن شي يطردها. بدّل إلى "على الأرض": نفس الحركة خط مستقيم!</p>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["مشاهد واقف على الأرض","مشاهد يدور مع النظام"]'
+       data-items='[["يرى قوة واحدة على الحشرة، نحو المركز",0,"من برّا ما في قوة طاردة: بس قاع العلبة يدفع الحشرة نحو المركز."],["يرى قوة تدفع الحشرة نحو قاع العلبة للخارج",1,"القوة الطاردة تظهر فقط لمن يدور مع العلبة."],["يرى النابض يسحب الكرة في حركة دائرية",0,"من الأرض تشوف الكرة تلفّ، والنابض هو اللي يلفّها."],["يرى الكرة تشدّ النابض وتنجذب للخارج",1,"الراكب يشوف الكرة ساكنة، فيفسّر شدّ النابض بقوة للخارج."],["يقول: الراكب مال للباب بسبب القصور الذاتي",0,"المشاهد الثابت يفسّر الميل بأن الجسم يكمل مستقيماً، بدون قوة طاردة."],["يحسّ بجاذبية زائفة تشدّه نحو الحافة الخارجية",1,"الجاذبية الزائفة يحسّها من يدور داخل المحطة."]]'
+       data-ok="ممتاز! المشاهد الثابت يشوف قوة جاذبة مركزية بس. المشاهد الدوّار يضيف قوة طاردة حتى يفسّر سكون الأشياء حوله.">
+    <h3>مين يشوف إيش؟ <span class="k">نشاط</span></h3>
+    <p>وزّع كل جملة على المشاهد اللي يقولها.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">جاذبية مصنوعة بالدوران</h2></div>
+  <p class="cap" style="margin-top:-4px"><span class="help">فقرة إثرائية من الكتاب</span>تشرح فائدة القوة الطاردة في مركبات الفضاء.</p>
+  <p>تخيّل حشرات تعيش داخل إطار عجلة درّاجة. لو رمينا العجلة من طائرة عالية وهي <b>ما تدور</b>، تسقط سقوطاً حرّاً وتطفو الحشرات بحرّية: <b>انعدام وزن</b>.</p>
+  <p>لكن لو <b>أدرنا العجلة</b>، تحسّ الحشرات إنها مندفعة نحو السطح الخارجي، ومع سرعة مناسبة تحسّ بـ <b>جاذبية زائفة</b> تماماً مثل جاذبية الأرض اللي تعوّدت عليها. وهذا حلم العلماء لمحطات الفضاء: تدور، فيمشي الناس فيها بشكل طبيعي بدون انعدام وزن.</p>
+  <div class="two">
+    <div>
+      <ul class="pts">
+        <li style="--b:var(--vy)">عجلة الجاذبية الزائفة تتناسب <b>طردياً مع المسافة نصف القطرية</b> ومع <b>مربّع السرعة الدائرية</b>.</li>
+        <li style="--b:var(--vx)">ضاعف المسافة عن المحور تتضاعف العجلة. ثلاث مرات؟ تزيد ثلاث مرات.</li>
+        <li style="--b:var(--g)">عند <b>المحور نفسه</b> (المسافة صفر): ما في عجلة، يعني <b>0g</b>.</li>
+        <li style="--b:var(--path)">المنشأة الصغيرة لازم تدور <b>بسرعة عالية</b> حتى تعطي g. ومحاكاة جاذبية الأرض براحة تحتاج قطر حوالي <span dir="ltr">(2)km</span>.</li>
+      </ul>
+    </div>
+    <svg class="mini" viewBox="0 0 300 240" role="img" aria-label="محطة فضاء دائرية تدور، عند المحور 0g، وفي منتصف المسافة 0.5g، وعند الحافة الخارجية 1g">
+      <circle cx="150" cy="118" r="100" fill="var(--p-lav)" stroke="var(--path)" stroke-width="4"/>
+      <circle cx="150" cy="118" r="50" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <circle cx="150" cy="118" r="6" fill="var(--text)"/>
+      <line x1="150" y1="118" x2="250" y2="118" stroke="var(--muted)" stroke-width="1.2"/>
+      <circle cx="150" cy="118" r="0" fill="none"/>
+      <text x="150" y="104" font-size="13" font-weight="800" text-anchor="middle" fill="var(--text)">0g</text>
+      <circle cx="200" cy="118" r="6" fill="var(--vx)"/><text x="200" y="104" font-size="13" font-weight="800" text-anchor="middle" fill="var(--vx)">0.5g</text>
+      <circle cx="244" cy="118" r="6" fill="var(--vy)"/><text x="232" y="146" font-size="13" font-weight="800" text-anchor="middle" fill="var(--vy)">1g</text>
+      <path d="M200 30 A100 100 0 0 1 236 58" fill="none" stroke="var(--text)" stroke-width="2"/><path d="M242 66 L230 60 L239 52Z" fill="var(--text)"/>
+      <text x="150" y="234" font-size="11" text-anchor="middle" fill="var(--muted)">المحور ← منتصف المسافة ← الحافة الخارجية</text>
+    </svg>
+  </div>
+  <p class="cap"><span class="help">ربط بالدرس 2-1</span>هذا التناسب هو نفسه <span dir="ltr">a<sub>c</sub> = v² ÷ r = rω²</span> (لأن <span dir="ltr">v = rω</span>): مع ω ثابتة، العجلة تتناسب مع r.</p>
+
+  <div class="act" data-act="type" data-key="type" data-answer="0.5" data-tol="0.01"
+       data-ok="صح! العجلة تتناسب مع المسافة من المحور: نصف المسافة = نصف العجلة، يعني 0.5g. تقدر ترقص باليه هناك براحة!"
+       data-hint="المحطة كلها تدور بنفس ω. والعجلة ⁦rω²⁩ تتناسب طردياً مع r. نصف r يعني كم من g؟"
+       data-no="ليست هذه. تذكّر: عند المحور 0g، وعند الحافة 1g، والعلاقة طردية خطية مع المسافة.">
+    <h3>كم تحسّ بالجاذبية؟ <span class="k">نشاط</span></h3>
+    <p>محطة فضاء تدور بحيث يحسّ الساكنون عند <b>الحافة الخارجية</b> بجاذبية <b>1g</b>. لو مشى واحد منهم إلى <b>منتصف المسافة</b> بين المحور والحافة، كم <b>g</b> يحسّ؟ (اكتب الرقم فقط)</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">مثال محلول: كرة على نابض</h2></div>
+  <div class="qbox">كرة حديد كتلتها <span dir="ltr">(0.5)kg</span> مربوطة بنابض في مركز منصة أفقية تدور بسرعة زاوية <span dir="ltr">ω = (5)rad/s</span>، والكرة على بعد <span dir="ltr">(0.4)m</span> من المحور. يراقبها مشاهدان: واحد على المنصة وواحد واقف على الأرض. (أ) احسب السرعة المماسية للكرة. (ب) احسب قوة النابض على الكرة. (ج) ماذا يقول كل مشاهد عن القوى على الكرة؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>حلّل:</b> المعلوم <span dir="ltr">m = (0.5)kg</span> و <span dir="ltr">r = (0.4)m</span> و <span dir="ltr">ω = (5)rad/s</span>. المطلوب v و F<sub>c</sub> وتفسير المشاهدين.</span></li>
+    <li><span><b>(أ)</b> <span dir="ltr"><span class="f">v = r ω = 0.4 × 5</span> = <span class="ans">(2)m/s</span></span></span></li>
+    <li><span><b>(ب)</b> النابض هو اللي يلفّ الكرة، فقوته هي الجاذبة المركزية:<br><span dir="ltr"><span class="f">F<sub>c</sub> = m v² ÷ r = 0.5 × 2² ÷ 0.4</span> = <span class="ans">(5)N</span></span>، نحو المحور.</span></li>
+    <li><span><b>(ج) المشاهد على الأرض:</b> الكرة تلفّ في دائرة، وعليها قوة واحدة <span dir="ltr">(5)N</span> من النابض نحو المركز. <b>ما في قوة طاردة.</b><br><b>المشاهد على المنصة:</b> الكرة ساكنة أمامه والنابض مشدود، فيقول: النابض يسحبها <span dir="ltr">(5)N</span> للداخل، و<b>قوة طاردة</b> <span dir="ltr">(5)N</span> تسحبها للخارج، فتتوازن.</span></li>
+    <li><span><b>قيّم:</b> الاثنين يحسبون نفس قوة النابض <span dir="ltr">(5)N</span>. الفرق في <b>التفسير</b> فقط: القوة الطاردة يحتاجها المشاهد الدوّار وحده، وما لها رد فعل، لذلك هي خيالية.</span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">7</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">8</span><h2 id="sd">في حياتنا</h2></div>
+  <div class="life">
+    <div class="card"><h3>دلو الماء</h3><p>املأ دلواً لنصفه ولفّه في دائرة رأسية بسرعة كافية: ما ينسكب الماء حتى وهو مقلوب فوق راسك. الدلو "يسقط" بنفس سرعة سقوط الماء، فيبقى الماء داخله.</p></div>
+    <div class="card"><h3>القطار الدوّار</h3><p>مصمّمو القطارات الدوّارة في المدن الترفيهية يستخدمون قوانين الحركة الدائرية حتى تكون اللفّات مثيرة <b>وآمنة</b> في نفس الوقت، بدون قوى كبيرة على الركاب.</p></div>
+    <div class="card"><h3>الدوّامة في الملاهي</h3><p>تحسّ إنك ملزوق في الجدار. من برّا: الجدار يدفعك نحو المركز ويلفّك. من داخل: "قوة" تدزّك للجدار. نفس الحركة، تفسيرين.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">9</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>سيارة تنعطف يساراً بقوة، فتميل أنت نحو الباب الأيمن. ما السبب؟</p>
+      <div class="opts"><button>قوة طاردة مركزية حقيقية تدفعك نحو الباب</button><button data-ok>جسمك يميل للاستمرار في خط مستقيم (القصور الذاتي) ولا توجد قوة جاذبة مركزية كافية تلفّك</button><button>وزنك يميل نحو الباب الأيمن في المنعطف</button></div>
+      <p class="why" hidden>الصحيح: ما في قوة تدفعك للخارج. السيارة لفّت وجسمك يكمل مستقيماً بالقصور الذاتي، إلى أن يضغط عليك الباب أو الحزام بقوة جاذبة مركزية.</p></div>
+    <div class="q"><p>لماذا تُسمّى القوة الطاردة المركزية التي تشعر بها الحشرة داخل العلبة الدوّارة قوة خيالية (زائفة)؟</p>
+      <div class="opts"><button>لأنها صغيرة جداً ولا يمكن قياسها</button><button>لأنها تتجه نحو المركز دائماً</button><button data-ok>لأنها ليست نتيجة تفاعل بين جسمين بل نتيجة الدوران، فليس لها رد فعل</button></div>
+      <p class="why" hidden>الصحيح: جاذبية الأرض تفاعل بين كتلتين ولها رد فعل. أما الطاردة فتظهر فقط في الإطار الدوّار بسبب الدوران، ولا يوجد جسم يبذلها ولا شيء تشدّه بالمقابل.</p></div>
+    <div class="q"><p>كرة مربوطة بنابض على منصة تدور. مشاهد <b>واقف على الأرض</b> يراقبها. ماذا يرى؟</p>
+      <div class="opts"><button data-ok>النابض يسحب الكرة نحو المركز فتتحرك في دائرة</button><button>الكرة تشدّ النابض وتنجذب للخارج بقوة طاردة</button><button>الكرة ساكنة لا تتحرك</button></div>
+      <p class="why" hidden>الصحيح: من إطار ثابت على الأرض لا توجد قوة طاردة. الكرة تدور، وقوة النابض نحو المركز هي القوة الجاذبة المركزية. المشاهد على المنصة هو اللي يرى الكرة ساكنة تنجذب للخارج.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>الخطأ الشائع</b>: لا توجد قوة تطرد العلبة أو الراكب للخارج. لو انقطع الخيط تمشي العلبة في خط مستقيم <b>مماس</b> للمسار، بسبب <b>القصور الذاتي</b>.</li>
+      <li><b>الإطار المرجعي</b>: من إطار ثابت توجد الجاذبة المركزية فقط. من إطار دوّار تظهر الجاذبة <b>والطاردة</b> معاً.</li>
+      <li><b>خيالية</b>: الطاردة ليست تفاعلاً بين جسمين بل نتيجة الدوران، ولا رد فعل لها. وتصنع جاذبية زائفة تتناسب مع المسافة من المحور (<span dir="ltr">0g</span> عند المحور).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الفيزياء، الصف الحادي عشر، الوحدة الأولى، ص 61 إلى 65</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"phy-u1-2-3"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function arrow(x1,y1,x2,y2,c,w,dash){var dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<4)return "";
+  var ux=dx/L,uy=dy/L,h=Math.min(9,L*.5),bx=x2-ux*h,by=y2-uy*h;
+  return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>'+
+   '<path d="M'+x2.toFixed(1)+' '+y2.toFixed(1)+' L'+(bx-uy*h*.6).toFixed(1)+' '+(by+ux*h*.6).toFixed(1)+' L'+(bx+uy*h*.6).toFixed(1)+' '+(by-ux*h*.6).toFixed(1)+'Z" fill="'+c+'"/>';}
+
+/* lab: ball on a spring on a turntable, seen from the ground or from the turntable */
+var svg=$("plab"),CX=150,CY=150,RP=118,RB=78,W=0.9,SHOW=Math.PI/2;
+var st={t:0,inside:false,cut:false,tc:0,p0:null,v0:null,trail:[],done:false,tend:0},last=null,anim=0;
+function rot(p,a){var c=Math.cos(a),s=Math.sin(a);return [p[0]*c-p[1]*s,p[0]*s+p[1]*c];}
+function view(){return st.inside?SHOW-W*st.t:0;}            /* angle added to every world point */
+function scr(p){return [CX+p[0],CY-p[1]];}
+function ballWorld(t){if(!st.cut||t<st.tc){var a=W*t;return [RB*Math.cos(a),RB*Math.sin(a)];}
+  var d=(st.done?Math.min(t,st.tend):t)-st.tc;return [st.p0[0]+st.v0[0]*d,st.p0[1]+st.v0[1]*d];}
+function spring(a,b){var dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,n=9,s='M'+a[0].toFixed(1)+' '+a[1].toFixed(1);
+  for(var i=1;i<n;i++){var f=i/n,o=(i%2?1:-1)*6;s+=' L'+(a[0]+dx*f-uy*o).toFixed(1)+' '+(a[1]+dy*f+ux*o).toFixed(1);}
+  return '<path d="'+s+' L'+b[0].toFixed(1)+' '+b[1].toFixed(1)+'" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/>';}
+function draw(){
+  var V=view(),s='',plat=W*st.t+V,i;
+  s+='<rect x="4" y="4" width="292" height="292" rx="18" fill="none" stroke="var(--gridline)" stroke-width="1.2"/>';
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+RP+'" fill="var(--card)" stroke="var(--path)" stroke-width="3"/>';
+  for(i=0;i<6;i++){var a=plat+i*Math.PI/3,e=scr([RP*Math.cos(a),RP*Math.sin(a)]);
+    s+='<line x1="'+CX+'" y1="'+CY+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="var(--gridline)" stroke-width="1.5"/>';}
+  /* a rider fixed on the turntable, and a person standing on the ground */
+  var rid=scr([(RP-14)*Math.cos(plat+Math.PI*0.75),(RP-14)*Math.sin(plat+Math.PI*0.75)]);
+  s+='<circle cx="'+rid[0].toFixed(1)+'" cy="'+rid[1].toFixed(1)+'" r="7" fill="var(--p-butter)" stroke="var(--text)" stroke-width="1.5"/>';
+  s+='<text x="'+rid[0].toFixed(1)+'" y="'+(rid[1]+20).toFixed(1)+'" font-size="10" text-anchor="middle" fill="var(--text)">راكب</text>';
+  var gp=scr(rot([0,-RP-18],V));
+  s+='<circle cx="'+gp[0].toFixed(1)+'" cy="'+gp[1].toFixed(1)+'" r="7" fill="var(--p-mint)" stroke="var(--text)" stroke-width="1.5"/>';
+  s+='<text x="'+gp[0].toFixed(1)+'" y="'+(gp[1]-11).toFixed(1)+'" font-size="10" text-anchor="middle" fill="var(--text)">أرض</text>';
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="6" fill="var(--text)"/>';
+  /* trail */
+  if(st.trail.length>1){var d='';st.trail.forEach(function(q,k){var p=scr(st.inside?rot(q.p,SHOW-W*q.t):q.p);d+=(k?' L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);});
+    s+='<path d="'+d+'" fill="none" stroke="var(--path)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>';}
+  var bw=ballWorld(st.t),b=scr(rot(bw,V)),u=[(CX-b[0]),(CY-b[1])],L=Math.hypot(u[0],u[1])||1;u=[u[0]/L,u[1]/L];
+  if(!st.cut){
+    s+=spring([CX,CY],b);s+='<circle cx="'+CX+'" cy="'+CY+'" r="6" fill="var(--text)"/>';
+    s+=arrow(b[0]+u[0]*12,b[1]+u[1]*12,b[0]+u[0]*48,b[1]+u[1]*48,"var(--vy)",5);
+    if(st.inside)s+=arrow(b[0]-u[0]*12,b[1]-u[1]*12,b[0]-u[0]*44,b[1]-u[1]*44,"var(--g)",4,true);
+    else{var vt=rot([-Math.sin(W*st.t),Math.cos(W*st.t)],V);s+=arrow(b[0],b[1],b[0]+vt[0]*40,b[1]-vt[1]*40,"var(--vx)",4);}
+  }else{
+    var ce=scr(rot([st.p0[0]*0.3,st.p0[1]*0.3],st.inside?SHOW-W*st.tc:0));
+    s+='<line x1="'+CX+'" y1="'+CY+'" x2="'+ce[0].toFixed(1)+'" y2="'+ce[1].toFixed(1)+'" stroke="var(--text)" stroke-width="1.8"/>';
+  }
+  s+='<circle cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="10" fill="var(--path)" stroke="var(--card)" stroke-width="2"/>';
+  /* side panel: what this observer counts */
+  var y0=36;
+  s+='<text x="350" y="'+y0+'" font-size="12" font-weight="800" text-anchor="middle" fill="var(--text)">القوى</text>';
+  s+='<text x="350" y="'+(y0+16)+'" font-size="12" font-weight="800" text-anchor="middle" fill="var(--text)">على الكرة</text>';
+  if(st.cut){if(st.inside){s+='<text x="350" y="'+(y0+50)+'" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">تبدو له</text><rect x="314" y="'+(y0+60)+'" width="72" height="28" rx="10" fill="var(--p-mint)"/><text x="350" y="'+(y0+79)+'" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">طاردة</text>';}
+    else s+='<text x="350" y="'+(y0+56)+'" font-size="22" font-weight="800" text-anchor="middle" fill="var(--text)">0</text><text x="350" y="'+(y0+76)+'" font-size="11" text-anchor="middle" fill="var(--muted)">لا شيء</text>';}
+  else{
+    s+='<rect x="314" y="'+(y0+34)+'" width="72" height="28" rx="10" fill="var(--p-pink)"/><text x="350" y="'+(y0+53)+'" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">النابض</text>';
+    if(st.inside)s+='<rect x="314" y="'+(y0+70)+'" width="72" height="28" rx="10" fill="var(--p-mint)"/><text x="350" y="'+(y0+89)+'" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">طاردة</text>';
+  }
+  s+='<text x="350" y="282" font-size="11" text-anchor="middle" fill="var(--muted)">'+(st.inside?'إطار دوّار':'إطار ثابت')+'</text>';
+  svg.innerHTML=s;
+}
+function msg(){var m=$("pMsg");
+  if(!st.cut){m.className="msg";m.textContent=st.inside?
+    "على المنصة: الكرة ساكنة أمامك والنابض مشدود. حتى تفسّر سكونها تقول: النابض يسحبها للداخل، وقوة طاردة (السهم المتقطع) تسحبها للخارج.":
+    "من الأرض: الكرة تلفّ في دائرة. عليها قوة واحدة فقط: النابض يسحبها نحو المركز (جاذبة مركزية). ما في أي قوة للخارج.";return;}
+  m.className="msg ok";m.textContent=st.inside?
+    "على المنصة: تشوف الكرة تنحني بعيداً عن المركز كأن قوة تطردها. بدّل إلى \"على الأرض\" وشوف نفس الحركة.":
+    "من الأرض: انقطع النابض فصارت بدون قوة، فمشت في خط مستقيم على المماس. ما في شي طردها للخارج.";}
+function tick(ts){
+  if(last===null)last=ts;var dt=Math.min((ts-last)/1000,0.05);last=ts;st.t+=dt;
+  if(st.cut&&!st.done){var bw=ballWorld(st.t);st.trail.push({p:bw,t:st.t});if(Math.hypot(bw[0],bw[1])>RP+22){st.done=true;st.tend=st.t;}}
+  draw();if(st.cut&&st.done){anim=0;return;}anim=requestAnimationFrame(tick);}
+function cut(){if(st.cut)return;st.cut=true;st.done=false;st.tc=st.t;var a=W*st.t;
+  st.p0=[RB*Math.cos(a),RB*Math.sin(a)];st.v0=[-RB*W*Math.sin(a),RB*W*Math.cos(a)];st.trail=[{p:st.p0,t:st.t}];
+  if(reduce){var T=st.t;for(var k=1;k<=60;k++){var tt=T+k*0.05,bw=ballWorld(tt);st.trail.push({p:bw,t:tt});if(Math.hypot(bw[0],bw[1])>RP+22){st.t=tt;break;}}st.done=true;st.tend=st.t;}
+  $("cut").disabled=true;msg();draw();}
+function reset(){st.cut=false;st.done=false;st.trail=[];$("cut").disabled=false;msg();draw();if(!anim&&!reduce){last=null;anim=requestAnimationFrame(tick);}}
+function setView(inside){st.inside=inside;$("vOut").setAttribute("aria-pressed",String(!inside));$("vIn").setAttribute("aria-pressed",String(inside));msg();draw();}
+$("vOut").addEventListener("click",function(){setView(false);});
+$("vIn").addEventListener("click",function(){setView(true);});
+$("cut").addEventListener("click",cut);
+$("again").addEventListener("click",reset);
+msg();draw();
+if(!reduce)anim=requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
