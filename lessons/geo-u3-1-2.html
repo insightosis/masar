@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="geology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تركيب الصخور النارية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr]{unicode-bidi:isolate}
+body{--plate:#fff4ea;--um:#cfe8dc;--maf:#dcd6ea;--int:#d6e8f7;--fel:#fbdcea;--dk:#5d5662;--dk2:#7b6f86;--lt:#f7efe2;--lt2:#f3c6d6;--lt3:#cfe3f5;--glass:#2d2733;--sheen:#8f86a8;--hi:#2f8fd8;--line:#7d6a92;--ca:#7aa7d9;--na:#f2b8cf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plate:#2a2238;--um:#2f4a40;--maf:#3d3652;--int:#2f4357;--fel:#553047;--dk:#9c92a8;--dk2:#b3a8c0;--lt:#e9dcc6;--lt2:#d99ab3;--lt3:#a9c9e6;--glass:#141018;--sheen:#6d6488;--hi:#7cc4ff;--line:#c9b6e6;--ca:#5b8fc8;--na:#c9789a}}
+:root[data-theme="dark"] body{--plate:#2a2238;--um:#2f4a40;--maf:#3d3652;--int:#2f4357;--fel:#553047;--dk:#9c92a8;--dk2:#b3a8c0;--lt:#e9dcc6;--lt2:#d99ab3;--lt3:#a9c9e6;--glass:#141018;--sheen:#6d6488;--hi:#7cc4ff;--line:#c9b6e6;--ca:#5b8fc8;--na:#c9789a}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--plate);box-shadow:var(--press)}
+canvas.stage{image-rendering:pixelated;aspect-ratio:2/1}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pick .tg{font-size:14px;padding:7px 12px}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.slide{display:flex;align-items:center;gap:10px;margin-top:10px}
+.slide input{flex:1;accent-color:var(--sc)}
+.slide output{font-weight:800;min-width:5.5em;text-align:center;direction:ltr}
+.grp{margin-top:10px;padding:14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm)}
+.grp h3{margin:0 0 6px}
+.grp dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:15px}
+.grp dt{font-weight:700;color:var(--muted)}
+.grp dd{margin:0}
+.meter{position:relative;height:16px;border-radius:9px;background:linear-gradient(90deg,var(--lt),var(--dk));margin:8px 0 2px;direction:ltr}
+.meter i{position:absolute;top:-3px;bottom:-3px;border-radius:9px;border:3px solid var(--hi);background:transparent}
+.mlab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);direction:ltr}
+.trend{display:grid;gap:6px;margin-top:10px}
+.trend div{padding:8px 12px;border-radius:14px;font-size:14px;box-shadow:var(--clay-sm);background:var(--card)}
+.tx{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.tx .card{padding:10px}
+.tx .card h3{margin:0 0 2px;font-size:1rem}
+.tx .card p{margin:0;font-size:13.5px}
+@media (max-width:420px){.tx{grid-template-columns:1fr}}
+.act[data-act=match] .pc,.act[data-act=gap] .opts .pc{font-family:var(--body);font-style:normal}
+</style>
+</head>
+<body style="--sc:#e2653f">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الجيولوجيا</span><span class="chip">الدرس 1-2 · ص 70 إلى 79</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثالثة: مواد الأرض (2) · الفصل الأول: الصخور النارية</p>
+  <h1 id="t">تركيب الصخور النارية</h1>
+  <p>صهارة واحدة، وتطلع منها صخور <b>داكنة ثقيلة</b> وصخور <b>فاتحة خفيفة</b>! السر: المعادن ما تتجمّد كلّها مع بعض، كل معدن له <mark>درجة حرارة</mark> يتبلور عندها. نزّل الحرارة في المختبر وشوف مين يطلع أوّل.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر سلسلة باون</h2><span class="legend"><span><i style="background:var(--sc);width:10px;height:10px"></i>يتبلور الآن</span><span><i style="background:var(--dk2);width:10px;height:10px"></i>تبلّر</span></span></div>
+  <svg class="stage" id="bowSvg" viewBox="0 0 400 270" role="img" aria-label="سلسلة تفاعل باون: فرع غير متواصل وفرع متواصل يلتقيان في الأسفل، مع مجموعات الصخور حسب درجة الحرارة" style="margin-top:8px"></svg>
+  <div class="slide"><label for="tSl">برّد الصهارة</label><input id="tSl" type="range" min="750" max="1200" step="10" value="1200" dir="ltr" aria-describedby="bowOut"><output id="tOut" for="tSl">⁦1200°C⁩</output></div>
+  <div class="labout" id="bowOut" aria-live="polite"></div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">مصطلحات الدرس</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>⇣</span></span><div><h3>سلسلة تفاعل باون <span class="en">Bowen's Reaction Series</span></h3><p>ترتيب تبلور المعادن من الصهارة حسب <b>درجة حرارة التجمّد</b>، من ⁦~1200°C⁩ إلى ⁦~750°C⁩.</p><span class="hook">طابور: كل معدن ينتظر حرارته.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>◌</span></span><div><h3>فلسية (جرانيتية) <span class="en">Felsic / Granitic</span></h3><p>صخور يسود فيها <b>الكوارتز والفلسبار</b> الفاتحة، سيليكا حوالى ⁦70%⁩.</p><span class="hook">فلسية = فلسبار + سيليكا.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>●</span></span><div><h3>مافية (بازلتية) <span class="en">Mafic / Basaltic</span></h3><p>غنية بـ<b>الحديد والمغنيسيوم</b>، داكنة وأكثف من الجرانيتية.</p><span class="hook">Ma = مغنيسيوم، F = حديد (Fe).</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>◐</span></span><div><h3>وسيطة (أنديزيتية) <span class="en">Intermediate / Andesitic</span></h3><p>بين البازلتية والجرانيتية، فيها ⁦25%⁩ على الأقل معادن داكنة.</p><span class="hook">نسبة لجبال الأنديز.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>■</span></span><div><h3>فوق مافية <span class="en">Ultramafic</span></h3><p>كلّها تقريباً معادن <b>حديد ومغنيسيوم</b>، مثل <b>البريدوتيت</b>.</p><span class="hook">"فوق" المافية في الدُّكنة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>▦</span></span><div><h3>النسيج <span class="en">Texture</span></h3><p>المظهر العام للصخر: <b>حجم وشكل وترتيب</b> بلوراته المتشابكة.</p><span class="hook">النسيج يحكي قصّة التبريد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>⬢</span></span><div><h3>بلورات بارزة <span class="en">Phenocrysts</span></h3><p>البلورات <b>الكبيرة</b> في الصخر البورفيري، وحولها <b>الكتلة السفلية Groundmass</b> الدقيقة.</p><span class="hook">زبيب كبير في كيكة ناعمة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>SiO₂</span></span><div><h3>محتوى السيليكا <span class="en">Silica Content</span></h3><p>نسبة <span dir="ltr">SiO₂</span> في الصخر، <b>مؤشّر</b> نعرف منه تركيبه الكيميائي.</p><span class="hook">ميزان: سيليكا أكثر = أفتح.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">سلسلة باون: فرعان وطابور واحد</h2></div>
+  <p>في عام ⁦1928⁩ أجرى العالم <b>"باون"</b> وزملاؤه تجارب في المختبر، وفسّروا أن المعادن <b>تتبلور بحسب درجات تجمّد</b> المادّة المنصهرة، وأنه ممكن نحصل على صخور <b>فلسية ومافية</b> من نوع واحد من الصهارة الأم. السلسلة جزءان:</p>
+  <div class="vs" style="margin-top:10px">
+    <div class="box lav"><h3>غير متواصلة (المتقطّعة)</h3><p><span dir="ltr">Discontinuous Series</span><br>معادن غنية بـ<b>الحديد والمغنيسيوم</b>: <b>أوليفين ← بيروكسين ← أمفيبول ← ميكا (بيوتيت)</b>. كل معدن <b>يختلف</b> عن اللي قبله في تركيبه الكيميائي والبلوري وخواصّه الفيزيائية، فهي "متقطّعة".</p></div>
+    <span class="mid">+</span>
+    <div class="box sky"><h3>متواصلة</h3><p><span dir="ltr">Continuous Series</span><br>معادن <b>البلاجيوكليز</b> نفسها تتغيّر شوي شوي: تبدأ <b>غنية بالكالسيوم</b> (مثل البيتاونيت <span dir="ltr">Bytownite</span>) في الحرارة العالية، وتنتهي <b>غنية بالصوديوم</b> (مثل الألبيت <span dir="ltr">Albite</span>).</p></div>
+  </div>
+  <p style="margin-top:10px">بعد تبلور <b>الألبيت والبيوتيت</b>، الصهير المتبقّي يصير <b>أغنى بالسيليكات</b>، فيتكوّن: <b>الفلسبار البوتاسي ثم المسكوفيت وأخيراً الكوارتز</b>. يعني الصخور تتدرّج من <b>فوق مافية</b> (غنية بالحديد والمغنيسيوم) إلى <b>فلسية</b> (غنية بالسيليكات).</p>
+  <p class="tip" style="margin-top:10px"><b>قاعدة:</b> كل فئة صخور تتكوّن من المعادن اللي <b>تتبلور ضمن مدى درجة الحرارة نفسه</b>. الأوليفين أوّل واحد، والكوارتز آخر واحد.</p>
+
+  <div class="act" data-act="order" data-key="order" data-rtl
+       data-answer='["أوليفين","بيروكسين","أمفيبول","بيوتيت","فلسبار بوتاسي","مسكوفيت","كوارتز"]'
+       data-extra='["ألبيت"]'
+       data-ok="ممتاز! الفرع غير المتواصل: أوليفين، بيروكسين، أمفيبول، بيوتيت، ثم الصهير الغني بالسيليكا: فلسبار بوتاسي، مسكوفيت، كوارتز."
+       data-no="راجع: الألبيت من الفرع المتواصل (البلاجيوكليز) وليس من هذا الطابور. والأوليفين أوّل، والكوارتز آخر.">
+    <h3>رتّب الطابور <span class="k">نشاط</span></h3>
+    <p>رتّب المعادن من <b>أعلى</b> حرارة تبلور إلى <b>أدنى</b> حرارة، بالفرع غير المتواصل ثم نهاية السلسلة. في قطعة من الفرع الثاني ما لها مكان هنا.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">سيليكات داكنة وسيليكات فاتحة</h2></div>
+  <p>لمّا تبرد الصهارة وتتصلّب، تتّحد عناصرها وتكوّن مجموعتين رئيستين من المعادن السيليكاتية:</p>
+  <div class="vs" style="margin-top:10px">
+    <div class="box lav"><h3>السيليكات الداكنة</h3><p><span dir="ltr">Dark Silicates</span><br>غنية بـ<b>الحديد و/أو المغنيسيوم</b>، وسيليكاها <b>قليلة نسبياً</b>.<br>أمثلة: الأوليفين، البيروكسين، الأمفيبول، الميكا السوداء (البيوتيت).</p></div>
+    <span class="mid">↔</span>
+    <div class="box peach"><h3>السيليكات الفاتحة</h3><p><span dir="ltr">Light Silicates</span><br><b>خالية</b> من الحديد والمغنيسيوم، فيها <b>بوتاسيوم وصوديوم وكالسيوم</b> بدلاً منهما، و<b>أغنى بالسيليكا</b>.<br>أمثلة: الكوارتز، الميكا البيضاء (المسكوفيت)، والفلسبارات.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>سؤال مكرر:</b> أكثر مجموعة معدنية وفرة هي <b>الفلسبارات</b>، وتكوّن <b>أكثر من ⁦40%⁩</b> من معظم الصخور النارية.</p>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["سيليكات داكنة","سيليكات فاتحة"]'
+       data-items='[["أوليفين",0,"الأوليفين غني بالحديد والمغنيسيوم، فهو داكن."],["كوارتز",1,"الكوارتز خالٍ من الحديد والمغنيسيوم وغني بالسيليكا، فهو فاتح."],["بيوتيت (ميكا سوداء)",0,"البيوتيت هو الميكا السوداء، غني بالحديد والمغنيسيوم."],["مسكوفيت (ميكا بيضاء)",1,"المسكوفيت هو الميكا البيضاء، من السيليكات الفاتحة."],["بيروكسين",0,"البيروكسين من معادن الحديد والمغنيسيوم الداكنة."],["فلسبار",1,"الفلسبارات فاتحة، فيها بوتاسيوم وصوديوم وكالسيوم بدل الحديد والمغنيسيوم."],["أمفيبول",0,"الأمفيبول من السيليكات الداكنة."]]'
+       data-ok="ممتاز! الداكنة: أوليفين، بيروكسين، أمفيبول، بيوتيت. الفاتحة: كوارتز، مسكوفيت، فلسبارات.">
+    <h3>داكن أم فاتح؟ <span class="k">نشاط</span></h3>
+    <p>ضع كل معدن في مجموعته.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">المجموعات التركيبية الأربع</h2></div>
+  <p>اضغط على كل مجموعة وشوف بطاقتها (من جدول 7 وشكل 66 في الكتاب):</p>
+  <div class="pick" id="grpPick" role="group" aria-label="مجموعات الصخور النارية"></div>
+  <div class="grp" id="grpCard" aria-live="polite"></div>
+  <div class="trend">
+    <div>كلّما اتّجهنا نحو <b>الفلسية</b>: تزايد <b>السيليكا</b> (من ⁦40%⁩ إلى ⁦75%⁩) وتزايد <b>البوتاسيوم والصوديوم</b>.</div>
+    <div>كلّما اتّجهنا نحو <b>فوق المافية</b>: تزايد <b>الحديد والمغنيسيوم والكالسيوم</b>، وترتفع درجة الحرارة اللي يبدأ عندها الانصهار من ⁦700°C⁩ إلى ⁦1200°C⁩.</div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> الجرانيت والريوليت <b>نفس التركيب</b> (فلسي)، الفرق في <b>النسيج</b> فقط: الجرانيت خشن الحبيبات، والريوليت دقيق الحبيبات. ونفس الشي: جابرو/بازلت، ديوريت/أنديزيت، بريدوتيت/كوماتيت.</p>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">نسيج الصخور النارية</h2></div>
+  <p><b>النسيج</b> يصف المظهر العام للصخر حسب <b>حجم وشكل وترتيب</b> بلوراته المتشابكة، ومهم لأنه يكشف <b>البيئة</b> اللي تكوّن فيها الصخر ومصدره.</p>
+  <h3 style="margin-top:12px">ثلاثة عوامل تتحكّم في حجم البلورات</h3>
+  <ol class="pts" style="padding-inline-start:20px">
+    <li><b>معدّل تبريد الصهارة</b>: العامل <b>السائد</b>.</li>
+    <li><b>كمية السيليكا</b> الموجودة.</li>
+    <li><b>كمية الغازات الذائبة</b> في الصهارة.</li>
+  </ol>
+  <p>لمّا تفقد الصهارة حرارتها، تقلّ قدرة أيوناتها على الحركة. فكّر في ناس في ساحة يدوّرون على مجموعتهم: لو عندهم وقت طويل، يتجمّعون في <b>مجموعات قليلة كبيرة</b>. لو الوقت قصير، يوقفون في <b>مجموعات كثيرة صغيرة</b>. ولو فجأة وقف كل شي، يبقون <b>متفرّقين بلا ترتيب</b>: هذا الزجاج.</p>
+
+  <div class="panel" style="margin:10px 0 0">
+    <div class="lab-head"><h3 style="margin:0">مختبر التبريد</h3></div>
+    <canvas class="stage" id="cool" width="200" height="100" role="img" aria-label="محاكاة تبلّر الصهارة: بلورات تنمو حسب سرعة التبريد" style="margin-top:8px"></canvas>
+    <div class="pick" id="coolPick" role="group" aria-label="سرعة التبريد">
+      <button class="tg" type="button" aria-pressed="true" data-m="0">بطيء جداً (في الأعماق)</button>
+      <button class="tg" type="button" aria-pressed="false" data-m="1">سريع (لافا رقيقة)</button>
+      <button class="tg" type="button" aria-pressed="false" data-m="2">على مرحلتين</button>
+      <button class="tg" type="button" aria-pressed="false" data-m="3">سريع جداً</button>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="go" type="button" id="coolGo">برّد</button></div>
+    <div class="labout" id="coolOut" aria-live="polite"></div>
+  </div>
+
+  <h3 style="margin-top:14px">أنواع النسيج</h3>
+  <div class="tx">
+    <div class="card"><h3>(أ) دقيق التبلور <span class="en" dir="ltr">Aphanitic</span></h3><p>تبريد <b>سريع</b> عند السطح أو في كتل صغيرة قريبة منه. البلورات صغيرة جداً، نميّز معادنها <b>بالمجهر فقط</b>. مثل البازلت والريوليت.</p></div>
+    <div class="card"><h3>(ب) خشن التبلور <span class="en" dir="ltr">Phaneritic</span></h3><p>كتل كبيرة تتصلّب <b>ببطء</b> بعيداً عن السطح. بلورات كبيرة متساوية تقريباً، نعرف معادنها <b>بدون مجهر</b>. مثل الجرانيت والجابرو.</p></div>
+    <div class="card"><h3>(ج) بورفيري <span class="en" dir="ltr">Porphyritic</span></h3><p>صهارة فيها بلورات كبيرة <b>انتقلت</b> إلى مكان يبرد أسرع. بلورات بارزة كبيرة في كتلة سفلية دقيقة. الصخر اسمه <b>بورفيري Porphyry</b>.</p></div>
+    <div class="card"><h3>(د) زجاجي <span class="en" dir="ltr">Glassy</span></h3><p>تبريد <b>سريع جداً</b> ما يعطي الأيونات وقتاً تنتظم في شبكة بلورية. مثل <b>الأوبسيديان</b> وشعر بيلي.</p></div>
+    <div class="card"><h3>(هـ) إسفنجي (فقاعي) <span class="en" dir="ltr">Vesicular</span></h3><p>فجوات تركتها <b>فقاعات الغاز</b> وهي تهرب من اللافا المتصلّبة، في الجزء العلوي منها. مثل <b>السكوريا والبيومس</b>.</p></div>
+    <div class="card"><h3>(و) فتاتي <span class="en" dir="ltr">Pyroclastic</span></h3><p>دمج وتصلّب <b>فتات</b> يقذفه ثوران شديد (رماد، نطاف منصهرة، كتل). مثل <b>الطفة الملتحمة Welded Tuff</b>، يشبه الصخور الرسوبية.</p></div>
+    <div class="card"><h3>(ز) بجماتيتي <span class="en" dir="ltr">Pegmatitic</span></h3><p>بلورات متشابكة قطرها <b>أكبر من ⁦1 cm⁩</b>، في المراحل المتأخرة لمّا يكثر <b>الماء والمواد المتطايرة</b> (كلور، فلور، كبريت). تركيبه يشبه الجرانيت.</p></div>
+    <div class="card"><h3>من جدول 7</h3><p>بورفيري: يسبق اسم الصخر عند وجود بلورات كبيرة. زجاجي: أوبسيديان. إسفنجي: بيومس. فتاتي: صخر فتاتي (فتات أصغر من ⁦2 mm⁩)، بريشيا بركانية (أكبر من ⁦2 mm⁩).</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> التبريد السريع <b>ليس السبب الوحيد</b> للنسيج الزجاجي. الصهارة <b>الغنية بالسيليكا</b> تكوّن سلاسل طويلة تعيق حركة الأيونات وتزيد <b>اللزوجة</b>، فالصهارة الجرانيتية اللزجة جداً قد تتصلّب أوبسيديان. أما الصهارة البازلتية (سيليكا قليلة) فهي <b>سائلة</b>، وغالباً تعطي صخوراً دقيقة الحبيبات.</p>
+
+  <div class="act" data-act="match" data-key="match"
+       data-pairs='[["خشن التبلور","تبريد بطيء في عمق القشرة"],["دقيق التبلور","تبريد سريع عند السطح أو قربه"],["بورفيري","تبريد على مرحلتين: بلورات كبيرة في كتلة دقيقة"],["زجاجي","تبريد سريع جداً بلا بلورات"],["إسفنجي","فجوات من هروب فقاعات الغاز"],["بجماتيتي","بلورات أكبر من 1 cm بسبب الماء والمواد المتطايرة"]]'
+       data-ok="ممتاز! وتذكّر: كلّما كان التبريد أبطأ، كانت البلورات أقل وأكبر.">
+    <h3>وصّل النسيج بسببه <span class="k">نشاط</span></h3>
+    <p>اختر نسيجاً، ثم طريقة تكوّنه.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">السيليكا مؤشّر، واللون يحكي الوزن</h2></div>
+  <p><b>السيليكون والأكسجين</b> أكثر عنصرين وفرة في الصخور النارية، لذلك <b>محتوى السيليكا <span dir="ltr">SiO₂</span></b> مؤشّر مهم على التركيب الكيميائي:</p>
+  <div class="vs" style="margin-top:10px">
+    <div class="box mint"><h3>سيليكا قليلة</h3><p>أقل من ⁦45%⁩ في <b>فوق المافية</b>. فيها كميات كبيرة من <b>الحديد والمغنيسيوم والكالسيوم</b>.</p></div>
+    <span class="mid">↔</span>
+    <div class="box pink"><h3>سيليكا عالية</h3><p>أكثر من ⁦70%⁩ في <b>الجرانيتية</b>. فيها القليل جداً من تلك العناصر، لكنها غنية بـ<b>الصوديوم والبوتاسيوم</b>.</p></div>
+  </div>
+  <p style="margin-top:12px">ونقسم الصخور النارية أيضاً إلى مجموعتين تؤثّران في <b>لونها ووزنها النوعي</b>:</p>
+  <div class="vs" style="margin-top:8px">
+    <div class="box peach"><h3>مجموعة الفلسبار</h3><p>سيليكا <b>وفيرة</b>، ومعادن الحديد والمغنيسيوم <b>نادرة</b>: لون <b>فاتح</b> ووزن نوعي <b>خفيف</b>. مثل <b>الريوليت</b>.</p></div>
+    <span class="mid">↔</span>
+    <div class="box lav"><h3>مجموعة الأوجيت</h3><p>معادن الحديد والمغنيسيوم <b>كثيرة</b>، والسيليكا <b>نادرة</b>: لون <b>داكن</b> ووزن نوعي <b>ثقيل</b>. مثل <b>البازلت</b>.</p></div>
+  </div>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! سيليكا عالية جداً، يعني فلسي: فاتح وخفيف، وبلوراته الصغيرة تعني تبريداً سريعاً، فهو ريوليت.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>صخر بركاني <b>دقيق الحبيبات</b>، فيه سيليكا ⁦72%⁩ ومعادن داكنة قليلة جداً. هذا الصخر هو <span class="gap"></span></p>
+    <div class="opts">
+      <button class="pc" data-no="البازلت دقيق الحبيبات أيضاً، لكنه مافي: سيليكا قليلة ومعادن داكنة كثيرة.">بازلت</button>
+      <button class="pc" data-no="الجرانيت فلسي فعلاً، لكنه خشن الحبيبات لأنه برد ببطء في الأعماق.">جرانيت</button>
+      <button class="pc" data-ok>ريوليت</button>
+      <button class="pc" data-no="البريدوتيت فوق مافي: سيليكا أقل من 45% وكلّه تقريباً معادن حديد ومغنيسيوم.">بريدوتيت</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">مثال محلول: مراجعة الدرس</h2></div>
+  <div class="qbox">(1) كيف يؤثّر معدّل التبريد في التبلور؟ (2) ما العاملان الآخران؟ (3) لماذا تكون البلورات في البجماتيتات كبيرة جداً؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>التبريد البطيء</b> (كتلة ضخمة في العمق، عشرات أو مئات آلاف السنين): تتكوّن أنوية بلورية <b>قليلة</b>، والأيونات تتحرّك بحرّية وتنضم لها، فتنمو بلورات <b>أقل وأكبر</b>.</span></li>
+    <li><span><b>التبريد السريع</b> (لافا رقيقة): بلورات <b>أكثر وأصغر</b>. وإذا كان سريعاً جداً، ما في وقت لتنتظم الأيونات، فيتكوّن <b>زجاج</b>.</span></li>
+    <li><span><b>العاملان الآخران</b>: كمية <b>السيليكا</b>، وكمية <b>الغازات الذائبة</b> في الصهارة.</span></li>
+    <li><span><span class="ans">البجماتيتات تتكوّن في المراحل المتأخرة لمّا يكون الماء والمواد المتطايرة نسبة عالية غير عادية من الصهير، فالبيئة السائلة تعزّز التبلور وتنمو بلورات أكبر من ⁦1 cm⁩.</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">8</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">9</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>مشرط من صخر</h3><p>اليوم تُستخدم مشارط من <b>الأوبسيديان</b> في العمليات الجراحية الدقيقة، لأنها تترك ندوباً أقل بكثير من مشارط الصلب. وقديماً صنع منه الأمريكيون الأصليون رؤوس الأسهم بفضل مكسره المحاري الحاد.</p></div>
+    <div class="card"><h3>كيف يُصنع الزجاج؟</h3><p>بنفس الطريقة تقريباً منذ ⁦2000⁩ عام: نصهر رمل الكوارتز ونبرّده بسرعة قبل أن تنتظم الذرات. هذا بالضبط ما تفعله الطبيعة في الأوبسيديان.</p></div>
+    <div class="card"><h3>شعر بيلي</h3><p>براكين هاواي تقذف أحياناً اللافا البازلتية عشرات الأمتار في الهواء، فتتكوّن جدائل من الزجاج البركاني اسمها <b>شعر بيلي Pele's Hair</b>.</p></div>
+    <div class="card"><h3><span class="help">من أهداف الدرس</span>صخور تسمّد التربة</h3><p>لمّا تتفتّت الصخور النارية مثل البازلت والرماد البركاني، تطلق عناصر مثل <b>البوتاسيوم والكالسيوم والمغنيسيوم والحديد</b> فتصير التربة البركانية خصبة، ويُستعمل مسحوق بعضها <b>سماداً طبيعياً</b>.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">10</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>أول معدن يتبلور من الصهارة في سلسلة باون هو:</p>
+      <div class="opts"><button>الكوارتز</button><button data-ok>الأوليفين</button><button>المسكوفيت</button></div>
+      <p class="why" hidden>الصحيح: الأوليفين، أوّل الفرع غير المتواصل عند ⁦~1200°C⁩. الكوارتز آخر معدن يتبلور، والمسكوفيت قبله.</p></div>
+    <div class="q"><p>صخر نسيجه بلورات كبيرة يحيط بها قالب من بلورات صغيرة. نسيجه:</p>
+      <div class="opts"><button>بجماتيتي</button><button>خشن التبلور</button><button data-ok>بورفيري</button></div>
+      <p class="why" hidden>الصحيح: بورفيري. البلورات الكبيرة (البارزة) تكوّنت ببطء، ثم انتقلت الصهارة لمكان يبرد أسرع فتكوّنت الكتلة السفلية الدقيقة.</p></div>
+    <div class="q"><p>صخر داكن اللون وثقيل الوزن النوعي، غني بالحديد والمغنيسيوم. هو من:</p>
+      <div class="opts"><button data-ok>المافية (مجموعة الأوجيت)</button><button>الفلسية (مجموعة الفلسبار)</button><button>الجرانيتية</button></div>
+      <p class="why" hidden>الصحيح: المافية (البازلتية)، من مجموعة الأوجيت: معادن حديد ومغنيسيوم كثيرة وسيليكا نادرة، فهي داكنة وثقيلة. الفلسية فاتحة وخفيفة.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>سلسلة باون:</b> غير متواصلة (أوليفين، بيروكسين، أمفيبول، بيوتيت) ومتواصلة (بلاجيوكليز من غني بالكالسيوم إلى غني بالصوديوم)، ثم فلسبار بوتاسي، مسكوفيت، كوارتز.</li>
+      <li><b>التركيب:</b> فوق مافية (بريدوتيت)، مافية (جابرو/بازلت)، وسيطة (ديوريت/أنديزيت)، فلسية (جرانيت/ريوليت). السيليكا من أقل من ⁦45%⁩ إلى أكثر من ⁦70%⁩.</li>
+      <li><b>النسيج</b> يحدّده معدّل التبريد (السائد) والسيليكا والغازات: بطيء = بلورات أقل وأكبر، سريع = أكثر وأصغر، سريع جداً = زجاج.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الجيولوجيا، الصف الحادي عشر، الوحدة الثالثة، ص 70 إلى 79</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"geo-u3-1-2"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function pressed(box,k){[].forEach.call(box.children,function(x,j){x.setAttribute("aria-pressed",j===k?"true":"false");});}
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- lab 1: Bowen's reaction series ---------- */
+var TOP=1200,BOT=750;
+function Y(T){return 36+(TOP-T)/(TOP-BOT)*214;}
+var BANDS=[[1200,1110,"--um","فوق مافية","بريدوتيت / كوماتيت"],[1110,975,"--maf","مافية","جابرو / بازلت"],[975,880,"--int","وسيطة","ديوريت / أنديزيت"],[880,750,"--fel","فلسية","جرانيت / ريوليت"]];
+var DIS=[["أوليفين",1200,1120],["بيروكسين",1130,1030],["أمفيبول",1040,950],["بيوتيت",960,880]];
+var END=[["فلسبار بوتاسي",880,835],["مسكوفيت",840,795],["كوارتز",800,750]];
+var PL=[1200,880];
+function state(T,a){if(T>=1195)return 0;return T>a[1]?0:(T>=a[2]?2:1);} /* 0 not yet, 2 now, 1 done */
+function boxFill(s){return s===2?"var(--sc)":(s===1?"var(--dk2)":"var(--card)");}
+function boxInk(s){return s===0?"var(--muted)":"#fff";}
+var CURT=1200;
+function drawBow(T){
+  CURT=T;var h="";
+  BANDS.forEach(function(b){var y1=Y(b[0]),y2=Y(b[1]);h+='<rect x="0" y="'+y1.toFixed(1)+'" width="400" height="'+(y2-y1).toFixed(1)+'" fill="var('+b[2]+')"/>';
+    h+='<text x="362" y="'+((y1+y2)/2-2).toFixed(1)+'" font-size="13" font-weight="700" fill="var(--text)" text-anchor="middle">'+b[3]+'</text>';
+    h+='<text x="362" y="'+((y1+y2)/2+12).toFixed(1)+'" font-size="10" fill="var(--text)" text-anchor="middle">'+b[4]+'</text>';});
+  h+='<text x="200" y="22" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">حرارة مرتفعة (حوالى ⁦1200°C⁩)</text>';
+  h+='<text x="200" y="265" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">حرارة منخفضة (حوالى ⁦750°C⁩)</text>';
+  h+='<line x1="0" y1="'+Y(T).toFixed(1)+'" x2="400" y2="'+Y(T).toFixed(1)+'" stroke="var(--hi)" stroke-width="2" stroke-dasharray="6 5"/>';
+  /* discontinuous branch (right) */
+  DIS.forEach(function(m,i){var s=state(T,m),y=Y((m[1]+m[2])/2);
+    if(i)h+='<line x1="262" y1="'+(Y((DIS[i-1][1]+DIS[i-1][2])/2)+11).toFixed(1)+'" x2="262" y2="'+(y-11).toFixed(1)+'" stroke="var(--line)" stroke-width="2"/>';
+    h+='<rect x="222" y="'+(y-11).toFixed(1)+'" width="80" height="22" rx="11" fill="'+boxFill(s)+'" stroke="var(--line)" stroke-width="'+(s===2?2.5:1)+'"/>';
+    h+='<text x="262" y="'+(y+4).toFixed(1)+'" font-size="13" font-weight="700" fill="'+boxInk(s)+'" text-anchor="middle">'+m[0]+'</text>';});
+  var ym=(Y(1200)+Y(880))/2;h+='<text x="212" y="'+ym.toFixed(1)+'" font-size="10.5" fill="var(--text)" text-anchor="middle" transform="rotate(-90 212 '+ym.toFixed(1)+')">غير متواصلة</text>';
+  /* continuous branch (left): plagioclase bar */
+  var y1=Y(PL[0]),y2=Y(PL[1]),sP=state(T,["",PL[0],PL[1]]),yc=Math.max(y1,Math.min(y2,Y(T)));
+  h+='<defs><linearGradient id="plg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ca)"/><stop offset="1" stop-color="var(--na)"/></linearGradient></defs>';
+  h+='<rect x="120" y="'+y1.toFixed(1)+'" width="26" height="'+(y2-y1).toFixed(1)+'" rx="13" fill="var(--card)" stroke="var(--line)"/>';
+  if(T<TOP)h+='<rect x="120" y="'+y1.toFixed(1)+'" width="26" height="'+(yc-y1).toFixed(1)+'" rx="13" fill="url(#plg)"/>';
+  h+='<text x="162" y="'+(y1+(y2-y1)*.5).toFixed(1)+'" font-size="11" font-weight="700" fill="var(--text)" text-anchor="middle" transform="rotate(-90 162 '+(y1+(y2-y1)*.5).toFixed(1)+')">بلاجيوكليز</text>';
+  h+='<text x="84" y="'+(y1+12).toFixed(1)+'" font-size="10" fill="var(--text)" text-anchor="middle">غني بالكالسيوم</text>';
+  h+='<text x="84" y="'+(y2-4).toFixed(1)+'" font-size="10" fill="var(--text)" text-anchor="middle">غني بالصوديوم</text>';
+  h+='<text x="84" y="'+((y1+y2)/2+4).toFixed(1)+'" font-size="9.5" fill="var(--text)" text-anchor="middle">متواصلة</text>';
+  if(sP===2)h+='<circle cx="133" cy="'+yc.toFixed(1)+'" r="7" fill="var(--sc)" stroke="#fff" stroke-width="2"/>';
+  /* merge arrows */
+  h+='<path d="M262 '+(Y(920)+11).toFixed(1)+' L210 '+(Y(857)-12).toFixed(1)+'" stroke="var(--line)" stroke-width="2" fill="none"/>';
+  h+='<path d="M146 '+y2.toFixed(1)+' L180 '+(Y(857)-12).toFixed(1)+'" stroke="var(--line)" stroke-width="2" fill="none"/>';
+  END.forEach(function(m){var s=state(T,m),y=Y((m[1]+m[2])/2);
+    h+='<rect x="150" y="'+(y-10).toFixed(1)+'" width="100" height="20" rx="10" fill="'+boxFill(s)+'" stroke="var(--line)" stroke-width="'+(s===2?2.5:1)+'"/>';
+    h+='<text x="200" y="'+(y+4).toFixed(1)+'" font-size="11.5" font-weight="700" fill="'+boxInk(s)+'" text-anchor="middle">'+m[0]+'</text>';});
+  /* temperature line */
+  var yt=Y(T);
+  h+='<rect x="2" y="'+(yt-10).toFixed(1)+'" width="44" height="20" rx="8" fill="var(--hi)"/><text x="24" y="'+(yt+4).toFixed(1)+'" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" direction="ltr">'+T+'°C</text>';
+  $("bowSvg").innerHTML=h;
+  /* text */
+  var now=[];DIS.concat(END).forEach(function(m){if(state(T,m)===2)now.push(m[0]);});
+  if(sP===2)now.unshift(T>1040?"بلاجيوكليز غني بالكالسيوم":"بلاجيوكليز يزداد صوديوم");
+  var band=BANDS.filter(function(b){return T<=b[0]&&T>=b[1];})[0]||BANDS[3];
+  var msg=T>=1195?'الصهارة كلّها سائلة. حرّك المؤشّر لتبرّدها، وراقب أي معدن يتبلور <b>أوّلاً</b>.':
+    'عند ⁦'+T+'°C⁩ يتبلور الآن: <b>'+now.join("، ")+'</b>. المعادن في هذا المدى تكوّن صخوراً <b>'+band[3]+'</b> ('+band[4]+').';
+  if(T<=760)msg+=' <b>الكوارتز آخر معدن</b>، والصهير المتبقّي قبله كان أغنى بالسيليكا.';
+  $("bowOut").innerHTML=msg;
+  $("tOut").textContent="⁦"+T+"°C⁩";
+}
+$("tSl").addEventListener("input",function(){drawBow(1950-this.value);});
+/* the range runs 750..1200 left to right; we map so moving right cools */
+$("tSl").value=750;drawBow(1200);
+
+/* ---------- composition groups ---------- */
+var G=[
+ ["فوق مافية","Ultramafic","أوليفين، بيروكسين","فلسبار بلاجيوكليزي غني بالكالسيوم","بريدوتيت","كوماتيت (نادر)","أقل من ⁦45%⁩",[85,100],"نادرة على السطح، لكن البريدوتيت هو المكوّن الأساسي لطبقة <b>الوشاح العلوي</b>."],
+ ["مافية (بازلتية)","Mafic","بيروكسين، فلسبار بلاجيوكليزي غني بالكالسيوم","أمفيبول، أوليفين","جابرو","بازلت","قليلة",[45,85],"داكنة بسبب الحديد وأكثف من الجرانيتية. تكوّن <b>قاع المحيط</b> وكثيراً من <b>الجزر البركانية</b>، وسيولاً حممية واسعة على القارات."],
+ ["وسيطة (أنديزيتية)","Intermediate","أمفيبول، فلسبار بلاجيوكليزي غني بالصوديوم والكالسيوم","بيروكسين، بيوتيت","ديوريت","أنديزيت","متوسّطة",[25,45],"⁦25%⁩ على الأقل معادن داكنة. ترافق <b>النشاط البركاني عند حواف القارات</b>."],
+ ["فلسية (جرانيتية)","Felsic","كوارتز، فلسبار بوتاسي، فلسبار بلاجيوكليزي غني بالصوديوم","أمفيبول، مسكوفيت، بيوتيت","جرانيت","ريوليت","حوالى ⁦70%⁩",[0,25],"حوالى ⁦10%⁩ فقط معادن داكنة (بيوتيت وأمفيبول). المكوّنات الرئيسية <b>للقشرة القارية</b>."]];
+var gk=1;
+function drawG(){
+  var g=G[gk];
+  $("grpCard").innerHTML='<h3>'+g[0]+' <span class="en" dir="ltr">'+g[1]+'</span></h3><dl>'+
+   '<dt>المعادن الغالبة</dt><dd>'+g[2]+'</dd><dt>المعادن الملحقة</dt><dd>'+g[3]+'</dd>'+
+   '<dt>خشن الحبيبات</dt><dd><b>'+g[4]+'</b></dd><dt>دقيق الحبيبات</dt><dd><b>'+g[5]+'</b></dd>'+
+   '<dt>السيليكا</dt><dd>'+g[6]+'</dd><dt>المعادن الداكنة</dt><dd>⁦'+g[7][0]+'%⁩ إلى ⁦'+g[7][1]+'%⁩</dd></dl>'+
+   '<div class="meter" aria-hidden="true"><i style="left:'+g[7][0]+'%;width:'+(g[7][1]-g[7][0])+'%"></i></div><div class="mlab"><span>فاتح ⁦0%⁩</span><span>داكن ⁦100%⁩</span></div>'+
+   '<p style="margin:8px 0 0">'+g[8]+'</p>';
+  pressed($("grpPick"),gk);
+}
+G.forEach(function(g,k){var b=document.createElement("button");b.type="button";b.className="tg";b.textContent=g[0];b.addEventListener("click",function(){gk=k;drawG();});$("grpPick").appendChild(b);});
+drawG();
+
+/* ---------- lab 2: cooling rate and crystal size ---------- */
+var W=200,H=100,cv=$("cool"),ctx=cv.getContext("2d"),img=ctx.createImageData(W,H);
+var MODE=0,ARR=null,OWN=null,COL=null,TT=1,anim=null;
+var SEED=7;function rnd(){SEED=(SEED*16807)%2147483647;return SEED/2147483647;}
+function hex(c){c=c.trim();if(c[0]==="#"){if(c.length===4)c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)];}var m=c.match(/\d+/g);return m?[+m[0],+m[1],+m[2]]:[128,128,128];}
+function tok(n){return hex(getComputedStyle(document.body).getPropertyValue(n)||"#888");}
+var PAL;function pal(){PAL={melt:[240,120,70],glass:tok("--glass"),sheen:tok("--sheen"),m:[tok("--lt"),tok("--lt2"),tok("--lt3"),tok("--dk"),tok("--dk2"),tok("--lt")]};}
+function build(){
+  SEED=11+MODE*7;var S=[];
+  function add(n,t0,v){for(var i=0;i<n;i++)S.push([rnd()*W,rnd()*H,t0,v,Math.floor(rnd()*6)]);}
+  if(MODE===0)add(9,0,55);
+  else if(MODE===1)add(90,0,22);
+  else if(MODE===2){add(6,0,40);add(260,.55,40);}
+  ARR=new Float32Array(W*H);OWN=new Int16Array(W*H);
+  for(var y=0;y<H;y++)for(var x=0;x<W;x++){var best=9,bo=-1;
+    for(var i=0;i<S.length;i++){var s=S[i],dx=x-s[0],dy=(y-s[1]),a=s[2]+Math.sqrt(dx*dx+dy*dy)/s[3];if(a<best){best=a;bo=i;}}
+    ARR[y*W+x]=best;OWN[y*W+x]=bo;}
+  var M=0;for(var q=0;q<W*H;q++)if(ARR[q]>M)M=ARR[q];var k=.9/Math.max(M,.01);for(q=0;q<W*H;q++)ARR[q]*=k;
+  COL=S.map(function(s){return s[4];});
+}
+function paint(){
+  var d=img.data;
+  for(var p=0;p<W*H;p++){var c,j=p*4,x=p%W,y=(p/W)|0;
+    if(MODE===3){var g=Math.min(1,TT*1.6),sh=((x+y*1.4)%70<6)?1:0;c=TT<.05?PAL.melt:mix(PAL.melt,sh?mix(PAL.glass,PAL.sheen,.45):PAL.glass,g);}
+    else if(ARR[p]<=TT*1.0){c=PAL.m[COL[OWN[p]]];var edge=false;
+      if(x>0&&OWN[p-1]!==OWN[p]&&ARR[p-1]<=TT)edge=true;if(y>0&&OWN[p-W]!==OWN[p]&&ARR[p-W]<=TT)edge=true;
+      if(edge)c=PAL.glass;}
+    else c=PAL.melt;
+    d[j]=c[0];d[j+1]=c[1];d[j+2]=c[2];d[j+3]=255;}
+  ctx.putImageData(img,0,0);
+}
+function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+var CT=['<b>تبريد بطيء جداً</b> (كتلة ضخمة في العمق، عشرات أو مئات آلاف السنين): أنوية قليلة، والأيونات تتحرّك بحرّية لتنضم لها. النتيجة: بلورات <b>أقل وأكبر</b>، نسيج <b>خشن التبلور</b> مثل الجرانيت والجابرو.',
+ '<b>تبريد سريع</b> (لافا رقيقة عند السطح): أنوية كثيرة في نفس الوقت. النتيجة: بلورات <b>أكثر وأصغر</b>، نسيج <b>دقيق التبلور</b> نحتاج المجهر لنميّز معادنه.',
+ '<b>على مرحلتين</b>: بلورات كبيرة نمت ببطء في العمق، ثم ثارت الصهارة إلى مكان يبرد أسرع فتجمّد الباقي بلورات صغيرة. النتيجة: نسيج <b>بورفيري</b> (بلورات بارزة في كتلة سفلية).',
+ '<b>تبريد سريع جداً</b>: ما في وقت تنتظم الأيونات في شبكة بلورية. النتيجة: <b>زجاج</b> بلا بلورات، مثل <b>الأوبسيديان</b>.'];
+function coolRun(){
+  if(anim)cancelAnimationFrame(anim);build();
+  if(RM){TT=1;paint();$("coolOut").innerHTML=CT[MODE];return;}
+  var t0=null,D=MODE===3?1400:3600;$("coolOut").innerHTML="الصهارة تبرد…";
+  function st(ts){if(t0===null)t0=ts;TT=Math.min(1,(ts-t0)/D);paint();if(TT<1)anim=requestAnimationFrame(st);else $("coolOut").innerHTML=CT[MODE];}
+  anim=requestAnimationFrame(st);
+}
+[].forEach.call($("coolPick").children,function(b){b.addEventListener("click",function(){MODE=+b.dataset.m;pressed($("coolPick"),MODE);if(anim)cancelAnimationFrame(anim);build();TT=0;paint();$("coolOut").innerHTML='اضغط <b>برّد</b> وراقب البلورات.';});});
+$("coolGo").addEventListener("click",coolRun);
+pal();build();TT=0;paint();$("coolOut").innerHTML='اختر سرعة التبريد، ثم اضغط <b>برّد</b>.';
+window.addEventListener("masar-theme",function(){pal();paint();drawBow(CURT);});
+})();
+</script>
+</body>
+</html>

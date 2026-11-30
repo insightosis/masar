@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدوال الأسية وتمثيلها بيانياً · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+body{--plane:#f1edff;--grid:#ddd5fb;--axis:#8b86b3;--curve:#3d8be0;--dec:#e0485f;--ghost:#b9b1e6;--pt:#17b388}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plane:#24203d;--grid:#363057;--axis:#a7a2cf;--curve:#6fb4ff;--dec:#ff7d8f;--ghost:#5d5689;--pt:#4fd8ac}}
+:root[data-theme="dark"] body{--plane:#24203d;--grid:#363057;--axis:#a7a2cf;--curve:#6fb4ff;--dec:#ff7d8f;--ghost:#5d5689;--pt:#4fd8ac}
+.stage{display:block;width:100%;height:auto;border-radius:20px;background:var(--plane);box-shadow:var(--press);margin-top:10px}
+.sq{max-width:420px;margin-inline:auto}
+.small-plot{max-width:320px;margin-inline:auto}
+.fbox{overflow-x:auto;text-align:center;padding:6px 0}
+.tbl{overflow-x:auto;margin-top:10px}
+.tbl table{border-collapse:separate;border-spacing:4px;margin:0 auto;direction:ltr}
+.tbl td,.tbl th{padding:5px 9px;border-radius:10px;background:var(--card);box-shadow:var(--clay-sm);text-align:center;font-family:"Noto Serif",Georgia,serif;font-size:15px;white-space:nowrap}
+.tbl th{background:var(--soft);font-style:italic}
+.tbl td.hl{background:var(--p-mint)}
+.tbl td.mul{background:transparent;box-shadow:none;color:var(--muted);font-size:12.5px;padding:0 2px}
+.act .gap{direction:ltr;unicode-bidi:isolate}
+.act[data-act=gap] .pc{font-family:"Noto Serif",Georgia,serif}
+.srt .bins{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.srt .it{direction:ltr;unicode-bidi:isolate;font-family:"Noto Serif",Georgia,serif}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.seg button{font:inherit;font-size:14px;padding:6px 12px;border-radius:14px;border:0;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);cursor:pointer;direction:ltr}
+.seg button[aria-pressed=true]{background:var(--p-lav);box-shadow:var(--press);font-weight:700}
+.legend i.ln{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:4px}
+.two-plots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two-plots figure{margin:0}
+.two-plots figcaption{text-align:center;font-size:14px;font-weight:700;margin-top:4px}
+@media (max-width:420px){.two-plots{grid-template-columns:1fr}}
+.steps .ans,.steps span[dir=ltr]{white-space:nowrap}
+.two-plots .stage{max-width:280px;margin-inline:auto}
+.ghost{stroke-dasharray:6 5}
+.act[data-act=gap] .pc,.act[data-act=match] .pc{font-family:var(--body);font-style:normal}
+.frm{text-align:center;margin-top:8px}
+.msg span[dir=ltr]{white-space:nowrap}
+.tbl td,.tbl th{padding:4px 7px;font-size:14px}
+.ebtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الرياضيات</span><span class="chip">الدرس 4-2 · ص 132 إلى 137</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الرابعة: الدوال الأسية واللوغاريتمية</p>
+  <h1 id="t">الدوال الأسية وتمثيلها بيانياً</h1>
+  <p>عرفنا <span dir="ltr">y = ab<sup>x</sup></span>. اليوم نلعب بالمنحنى نفسه: <b>نقلبه</b> مثل صورة في المرآة، و<b>نزحلقه</b> يمين ويسار وفوق وتحت، بدون ما نرسمه من الصفر. كل رقم في الدالة له <mark>وظيفة</mark>. جرّب في المختبر.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر: <span dir="ltr">y = a(b)<sup>x−h</sup> + k</span></h2><span class="legend"><span><i class="ln" style="background:var(--ghost)"></i>دالة المرجع</span><span><i class="ln" style="background:var(--curve)"></i>الدالة الجديدة</span><span><i class="ln" style="background:var(--dec)"></i><span dir="ltr">y = k</span></span></span></div>
+  <p class="cap" style="margin-top:4px">الأساس b:</p>
+  <div class="seg" role="group" aria-label="اختر الأساس b" id="bSeg">
+    <button type="button" data-b="2" aria-pressed="true">b = 2</button>
+    <button type="button" data-b="3" aria-pressed="false">b = 3</button>
+    <button type="button" data-b="0.5" aria-pressed="false">b = ½</button>
+    <button type="button" data-b="0.3333333333" aria-pressed="false">b = ⅓</button>
+  </div>
+  <p class="cap" style="margin-top:8px">الثابت a:</p>
+  <div class="seg" role="group" aria-label="اختر الثابت a" id="aSeg">
+    <button type="button" data-a="-2" aria-pressed="false">a = −2</button>
+    <button type="button" data-a="-1" aria-pressed="false">a = −1</button>
+    <button type="button" data-a="0.5" aria-pressed="false">a = ½</button>
+    <button type="button" data-a="1" aria-pressed="true">a = 1</button>
+    <button type="button" data-a="2" aria-pressed="false">a = 2</button>
+  </div>
+  <svg class="stage sq" id="plot" viewBox="0 0 360 300" role="img" aria-label="بيان دالة أسية بعد الانعكاس والانسحاب، مع دالة المرجع بخط متقطّع"></svg>
+  <div class="controls">
+    <div class="ctl"><label for="hh">انسحاب أفقي: <b id="hL" dir="ltr">h = 0</b></label><input type="range" dir="ltr" id="hh" min="-3" max="3" step="1" value="0" aria-describedby="hL"></div>
+    <div class="ctl"><label for="kk">انسحاب رأسي: <b id="kL" dir="ltr">k = 0</b></label><input type="range" dir="ltr" id="kk" min="-3" max="3" step="1" value="0" aria-describedby="kL"></div>
+  </div>
+  <p class="frm"><span class="f" id="fx">y = 2<sup>x</sup></span></p>
+  <p class="msg" id="pMsg" aria-live="polite"></p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span dir="ltr">a</span></span><div><h3>الثابت a</h3><p><span dir="ltr">a ≠ 0</span>: يمدّ المنحنى أو يضغطه، ولو كان <b>سالباً</b> يقلبه تحت المحور السيني.</p><span class="hook">إشارة a = فوق أو تحت.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span dir="ltr">b</span></span><div><h3>الأساس b</h3><p><span dir="ltr">b &gt; 0 , b ≠ 1</span>. أكبر من 1: يصعد. بين 0 و 1: ينزل.</p><span class="hook">b يحدّد الاتجاه والانحدار.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>⇋</span></span><div><h3>انعكاس <span class="en">Reflexion</span></h3><p>قلب البيان حول محور، مثل صورتك في المرآة.</p><span class="hook">المرآة ما تغيّر الشكل، تقلبه.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>⇢</span></span><div><h3>انسحاب <span class="en">Translation</span></h3><p>زحلقة البيان كلّه بدون قلب ولا تغيير شكل.</p><span class="hook">نفس المنحنى، عنوان جديد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span dir="ltr">h</span></span><div><h3>الانسحاب الأفقي h</h3><p>في <span dir="ltr">(x − h)</span>: h موجب يمين، h سالب يسار.</p><span class="hook">x + 2 = x − (−2): يسار!</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span dir="ltr">k</span></span><div><h3>الانسحاب الرأسي k</h3><p>يُجمع في الآخر: k موجب فوق، k سالب تحت. والخط <span dir="ltr">y = k</span> يقترب منه المنحنى.</p><span class="hook">k = الأرضية الجديدة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span dir="ltr">ab<sup>rx</sup></span></span><div><h3>الصورة <span dir="ltr">y = ab<sup>rx</sup></span></h3><p>دوال أسية فيها ثابت <span dir="ltr">r ≠ 0</span> مضروب في x داخل الأس.</p><span class="hook">r يسرّع أو يبطّئ المنحنى.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>e</span></span><div><h3>الرمز e <span class="en">Symbol e</span></h3><p>عدد غير نسبي <span dir="ltr">e ≈ 2.71828</span>، أساس للنمو أو التضاؤل <b>المستمر</b>.</p><span class="hook">e ≈ 2.718: "2.7 ثم 1828".</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">بكتيريا تتضاعف كل ساعة</h2></div>
+  <p>عدد البكتيريا (بالآلاف) بعد t ساعة هو <span dir="ltr">f(t) = a · b<sup>t</sup></span>. لاحظنا: <span dir="ltr">f(0) = 1</span>، والعدد <b>يتضاعف كل ساعة</b>، وعلى فترات متساوية <b>عامل النمو هو نفسه</b>.</p>
+  <ul class="pts" style="margin-top:10px">
+    <li style="--b:var(--sc)"><span dir="ltr">f(0) = a · b⁰ = a = 1</span>، والتضاعف كل ساعة يعني <span dir="ltr">b = 2</span>، إذن <span class="f" style="font-size:1.1rem">f(t) = 2<sup>t</sup></span>.</li>
+    <li style="--b:var(--curve)">نصف ساعة مرّتين = ساعة. عامل النمو على نصف ساعة × نفسه = 2، يعني <span dir="ltr">√2 = 2<sup>0.5</sup> ≈ 1.41</span>.</li>
+    <li style="--b:var(--pt)">ربع ساعة أربع مرّات = ساعة: <span dir="ltr">2<sup>0.25</sup> ≈ 1.19</span>.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>t</th><td>0</td><td>0.5</td><td>1</td><td>1.5</td><td>2</td></tr>
+    <tr><th>f(t)</th><td>1</td><td>1.41</td><td class="hl">2</td><td>2.83</td><td class="hl">4</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>t</th><td>2.5</td><td>3</td><td>3.5</td><td>4</td></tr>
+    <tr><th>f(t)</th><td>5.66</td><td class="hl">8</td><td>11.31</td><td class="hl">16</td></tr>
+  </table></div>
+  <p class="cap">بالآلة الحاسبة: كل قيمة في الجدول تساوي <span dir="ltr">g(t) = 2<sup>t</sup></span> تماماً. الأُس ممكن يكون كسراً عادياً.</p>
+
+  <div class="act" data-act="type" data-key="type" data-answer="1.19" data-tol="0.01"
+       data-ok="صح! ربع ساعة: ⁦2^0.25 ≈ 1.19⁩، وأربع أرباع: ⁦1.19 × 1.19 × 1.19 × 1.19 ≈ 2⁩."
+       data-hint="ابحث عن عدد إذا ضربته في نفسه 4 مرّات يعطي 2، يعني ⁦2^0.25⁩."
+       data-no="ليس هذا. ربع ساعة يعني الأس 0.25: احسب ⁦2^0.25⁩ وقرّب لأقرب جزء من مئة.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>ما عامل النمو للبكتيريا على فترة <b>ربع ساعة</b>؟ (قرّب لأقرب جزء من مئة)</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">دور a و b: انعكاسان</h2></div>
+  <p>ندرس <span dir="ltr">y = ab<sup>x</sup></span> حيث <span dir="ltr">a ≠ 0 , b &gt; 0 , b ≠ 1</span>.</p>
+  <div class="two-plots">
+    <figure><svg class="stage" id="gPos" viewBox="0 0 200 170" role="img" aria-label="منحنيات 2 أس x و 4 أس x و 7 أس x وانعكاساتها في المحور الصادي، كلها تمر بالنقطة (0, 1)" style="margin-top:0"></svg><figcaption>أولاً: a موجب</figcaption></figure>
+    <figure><svg class="stage" id="gNeg" viewBox="0 0 200 170" role="img" aria-label="منحنيات سالب 2 أس x وسالب 4 أس x وسالب 7 أس x وانعكاساتها، كلها تمر بالنقطة (0, −1)" style="margin-top:0"></svg><figcaption>ثانياً: a سالب</figcaption></figure>
+  </div>
+  <div class="seg" role="group" aria-label="اختر المنحنيات" id="refSeg" style="justify-content:center">
+    <button type="button" data-r="0" aria-pressed="true">y = b<sup>x</sup></button>
+    <button type="button" data-r="1" aria-pressed="false">y = b<sup>−x</sup></button>
+    <button type="button" data-r="2" aria-pressed="false">الاثنان</button>
+  </div>
+  <p class="cap" style="text-align:center">المنحنيات: <span style="color:var(--curve)">b = 2</span> ، <span style="color:var(--pt)">b = 4</span> ، <span style="color:var(--dec)">b = 7</span></p>
+  <div class="grid2" style="margin-top:8px">
+    <div class="box sky"><h3>انعكاس في المحور الصادي</h3><p>بيان <span dir="ltr">y = b<sup>−x</sup></span> هو انعكاس لبيان <span dir="ltr">y = b<sup>x</sup></span> في <b>المحور الصادي</b>. مثلاً <span dir="ltr">(½)<sup>x</sup> = (2)<sup>−x</sup></span>. ونفس الشي: <span dir="ltr">−b<sup>−x</sup></span> انعكاس لـ <span dir="ltr">−b<sup>x</sup></span>.</p></div>
+    <div class="box pink"><h3>انعكاس في المحور السيني</h3><p>بيان <span dir="ltr">y = −b<sup>x</sup></span> هو انعكاس لبيان <span dir="ltr">y = b<sup>x</sup></span> في <b>المحور السيني</b>: كل نقطة <span dir="ltr">(x, y)</span> تصير <span dir="ltr">(x, −y)</span>.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>قاعدة سريعة:</b> الإشارة <b>قدّام</b> (على a) تقلب فوق/تحت، والإشارة <b>في الأس</b> (على x) تقلب يمين/يسار. وكل منحنيات <span dir="ltr">y = b<sup>x</sup></span> تمر بـ <span dir="ltr">(0, 1)</span>، ومنحنيات <span dir="ltr">y = −b<sup>x</sup></span> بـ <span dir="ltr">(0, −1)</span>.</p>
+
+  <h3 style="margin:16px 0 6px">مثال (1)</h3>
+  <div class="qbox">مثّل بيانياً <span dir="ltr">y = 3<sup>x</sup></span> و <span dir="ltr">y = (⅓)<sup>x</sup></span> في نفس المستوى الإحداثي.</div>
+  <div class="tbl"><table>
+    <tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+    <tr><th>3<sup>x</sup></th><td>0.111</td><td>0.333</td><td class="hl">1</td><td>3</td><td>9</td><td>27</td></tr>
+    <tr><th>(⅓)<sup>x</sup></th><td>9</td><td>3</td><td class="hl">1</td><td>0.333</td><td>0.111</td><td>0.037</td></tr>
+  </table></div>
+  <p class="cap">لاحظ: نفس الأرقام بالعكس. البيانان متناظران حول المحور الصادي، ويتقاطعان في <span dir="ltr">(0, 1)</span>.</p>
+
+  <h3 style="margin:16px 0 6px">مثال (2)</h3>
+  <div class="qbox">مثّل بيانياً <span dir="ltr">y = ½(2)<sup>x</sup></span> و <span dir="ltr">y = −½(2)<sup>x</sup></span> في نفس المستوى.</div>
+  <div class="tbl"><table>
+    <tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+    <tr><th>½(2)<sup>x</sup></th><td>⅛</td><td>¼</td><td class="hl">½</td><td>1</td><td>2</td><td>4</td></tr>
+    <tr><th>−½(2)<sup>x</sup></th><td>−⅛</td><td>−¼</td><td class="hl">−½</td><td>−1</td><td>−2</td><td>−4</td></tr>
+  </table></div>
+  <p class="cap">كل قيمة صارت سالبة: انعكاس في <b>المحور السيني</b>. والمنحنى يمر بـ <span dir="ltr">(0, a)</span> = <span dir="ltr">(0, ½)</span> و <span dir="ltr">(0, −½)</span>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">دور h و k: انسحاب</h2></div>
+  <div class="law wide" style="background:var(--p-mint);margin-top:6px;text-align:center">
+    <h3>الانسحاب</h3>
+    <div class="fbox"><span class="f">y = a(b)<sup>x−h</sup> + k</span></div>
+    <p>بيانها <b>انسحاب</b> لبيان دالة المرجع <span dir="ltr">y = ab<sup>x</sup></span> بمقدار <b>h وحدة أفقياً</b> و <b>k وحدة رأسياً</b>.</p>
+  </div>
+
+  <h3 style="margin:16px 0 6px">مثال (3)</h3>
+  <div class="qbox">مثّل بيانياً <span dir="ltr">y₁ = 8(½)<sup>x</sup></span>، ومنها مثّل <span dir="ltr">y₂ = 8(½)<sup>x+2</sup> + 3</span>.</div>
+  <ol class="steps">
+    <li><span>جدول <span dir="ltr">f₁(x) = 8(½)<sup>x</sup></span>: عند <span dir="ltr">x = 0, 1, 2, 3, 4, 5, 6</span> القيم <span dir="ltr">8, 4, 2, 1, 0.5, 0.25, 0.125</span>.</span></li>
+    <li><span><span dir="ltr">x + 2 = x − (−2)</span> ⇐ <span class="f">h = −2 , k = 3</span></span></li>
+    <li><span>اسحب بيان المرجع <b>وحدتين إلى اليسار</b> و<b>3 وحدات إلى الأعلى</b>: النقطة <span dir="ltr">(2, 2)</span> تصير <span dir="ltr">(0, 5)</span>.</span></li>
+    <li><span>تحقّق: <span dir="ltr">f₂(0) = 8(½)² + 3 = 2 + 3 = <span class="ans">5</span></span> ✓. والمنحنى يقترب من الخط <span dir="ltr">y = 3</span> بدل محور x.</span></li>
+  </ol>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> <span dir="ltr">x + 2</span> معناها <b>يسار</b> وليس يمين، لأن <span dir="ltr">h = −2</span>. جرّبها في المختبر: <span dir="ltr">b = ½ , a = 2</span> ثم h و k.</p>
+
+  <div class="act" data-act="match" data-key="match"
+       data-pairs='[["y = (½)ˣ","انعكاس 2ˣ في المحور الصادي"],["y = −2ˣ","انعكاس 2ˣ في المحور السيني"],["y = 2ˣ⁺²","انسحاب 2ˣ وحدتين يساراً"],["y = 2ˣ⁻³","انسحاب 2ˣ 3 وحدات يميناً"],["y = 2ˣ − 4","انسحاب 2ˣ 4 وحدات للأسفل"],["y = 2ˣ + 1","انسحاب 2ˣ وحدة للأعلى"]]'
+       data-ok="ممتاز! الإشارة قدّام: محور سيني. الإشارة في الأس: محور صادي. داخل الأس: يمين/يسار بعكس الإشارة. برّا: فوق/تحت.">
+    <h3>وصّل الدالة بحركتها <span class="k">نشاط</span></h3>
+    <p>كل دالة مأخوذة من <span dir="ltr">y = 2<sup>x</sup></span>. اختر دالة ثم ما حدث لبيانها.</p>
+  </div>
+
+  <h3 style="margin:18px 0 6px">الصورة <span dir="ltr">y = ab<sup>rx</sup></span></h3>
+  <p>بعض الدوال الأسية على الصورة <span dir="ltr">y = ab<sup>rx</sup></span> حيث r ثابت و <span dir="ltr">r ≠ 0</span>.</p>
+  <h3 style="margin:12px 0 6px">مثال (4)</h3>
+  <div class="qbox">مثّل بيانياً <span dir="ltr">f(x) = <sup>1</sup>⁄<sub>9</sub>(3)<sup>2x</sup></span>.</div>
+  <div class="tbl"><table>
+    <tr><th>x</th><td>0</td><td>0.5</td><td>1</td><td>1.5</td><td>2</td><td>2.5</td></tr>
+    <tr><th>f(x)</th><td>0.11</td><td>0.33</td><td class="hl">1</td><td>3</td><td>9</td><td>27</td></tr>
+  </table></div>
+  <p class="cap">لأن <span dir="ltr">r = 2</span>، كل <b>نصف</b> وحدة في x تضرب y في 3. بالتعويض: <span dir="ltr">f(1) = <sup>1</sup>⁄<sub>9</sub> × 3² = 1</span>.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! ⁦x − 3 = x − h⁩ يعني ⁦h = 3⁩: انسحاب 3 وحدات يميناً، و ⁦k = 1⁩: وحدة للأعلى.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>بيان <span dir="ltr">y₃ = 2(3)<sup>x−3</sup> + 1</span> هو انسحاب لبيان <span dir="ltr">y = 2(3)<sup>x</sup></span>: <span class="gap"></span></p>
+    <div class="opts">
+      <button class="pc" data-no="الإشارة داخل الأس معكوسة: x − 3 يعني h = 3 موجب، فالحركة يميناً.">3 وحدات يساراً ووحدة للأعلى</button>
+      <button class="pc" data-ok>3 وحدات يميناً ووحدة للأعلى</button>
+      <button class="pc" data-no="k = +1 تعني للأعلى، والحركة الأفقية يميناً لأن h = 3.">3 وحدات يميناً ووحدة للأسفل</button>
+      <button class="pc" data-no="الـ 1 خارج الأس فهي حركة رأسية، والـ 3 داخل الأس فهي أفقية.">وحدة يميناً و3 وحدات للأعلى</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">الرمز e</h2></div>
+  <p>خذ الدالة <span dir="ltr">y = (1 + <sup>1</sup>⁄<sub>x</sub>)<sup>x</sup></span>. كل ما كبّرنا x، تقترب y من عدد واحد. جرّب:</p>
+  <div class="ebtn" id="eBtns"></div>
+  <p class="msg" id="eMsg" aria-live="polite" style="direction:rtl"></p>
+  <p>هذا العدد اسمه <b>e</b>: عدد <b>غير نسبي</b> يساوي تقريباً <span dir="ltr">2.71828</span>. الدوال الأسية اللي أساسها e تصف <b>النمو أو التضاؤل المستمر</b>. وفي الآلة الحاسبة مفتاح <b dir="ltr">e</b> أو <b dir="ltr">e<sup>x</sup></b>.</p>
+  <p class="note" style="margin-top:8px">معلومة: أول من استخدم الرمز e هو الرياضي السويسري <b>أويلر</b> عام 1748.</p>
+  <h3 style="margin:14px 0 6px">مثال (5)</h3>
+  <div class="grid2">
+    <div class="box lav"><h3>بالآلة الحاسبة (لأقرب جزء من ألف)</h3><p><span dir="ltr">e² ≈ 7.389</span> ، <span dir="ltr">e<sup>−1</sup> ≈ 0.368</span> ، <span dir="ltr">e<sup>1/3</sup> ≈ 1.396</span> ، <span dir="ltr">e<sup>3/4</sup> ≈ 2.117</span> ، <span dir="ltr">4e<sup>−1.5</sup> ≈ 0.893</span></p></div>
+    <div class="box butter"><h3>بيان <span dir="ltr">y = e<sup>x</sup></span></h3><p><span dir="ltr">x: −2, −1, 0, 1, 2, 3</span><br><span dir="ltr">y: 0.135, 0.37, 1, 2.718, 7.39, 20</span><br>نمو أسي لأن <span dir="ltr">e &gt; 1</span>، ويمر بـ <span dir="ltr">(0, 1)</span>.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">مثال محلول: التكنيشيوم في المستشفى</h2></div>
+  <div class="qbox"><b>فترة نصف العمر</b> لمادة مشعّة هي الوقت اللازم لتتضاءل (تتحلّل) نصفها. مستشفى يحضّر <span dir="ltr">100 mg</span> من التكنيشيوم <span dir="ltr">(Tc − 99m)</span>، نصف عمره <span dir="ltr">6 h</span>. (a) ضع جدولاً للكمية المتبقية كل 6 ساعات لمدة 36 ساعة. (b) اكتب الدالة. (c) أوجد الكمية بعد 75 ساعة.</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span>(a) كل 6 ساعات تنقسم الكمية على 2: <span dir="ltr">0 h: 100</span> ، <span dir="ltr">6 h: 50</span> ، <span dir="ltr">12 h: 25</span> ، <span dir="ltr">18 h: 12.5</span> ، <span dir="ltr">24 h: 6.25</span> ، <span dir="ltr">30 h: 3.125</span> ، <span dir="ltr">36 h: 1.5625</span> (mg).</span></li>
+    <li><span>(b) الكمية الابتدائية <span dir="ltr">a = 100 mg</span>، عامل التضاؤل <span dir="ltr">b = ½</span>. إذا x عدد الساعات، فعدد أنصاف العمر <span dir="ltr">(<sup>1</sup>⁄<sub>6</sub>)x</span> ⇐ <span class="f">y = 100(½)<sup>x/6</sup></span></span></li>
+    <li><span>(c) عوّض <span dir="ltr">x = 75</span>: <span dir="ltr">y = 100(½)<sup>75/6</sup> = 100(½)<sup>12.5</sup> ≈ 0.01726</span></span></li>
+    <li><span><span class="ans">يبقى حوالى ⁦0.017 mg⁩ بعد ⁦75 h⁩.</span></span></li>
+  </ol>
+  <p class="cap">هذه دالة على الصورة <span dir="ltr">y = ab<sup>rx</sup></span> مع <span dir="ltr">r = <sup>1</sup>⁄<sub>6</sub></span>.</p>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">7</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">8</span><h2 id="sd">في حياتنا</h2></div>
+  <div class="life">
+    <div class="card"><h3>الطب النووي</h3><p>التكنيشيوم <span dir="ltr">Tc − 99m</span> يُستخدم لتشخيص أمراض الغدّة الدرقية والمخ والكبد والكلى. ولأن نصف عمره 6 ساعات فقط، يختفي من الجسم بسرعة بعد الفحص.</p></div>
+    <div class="card"><h3>المختبر</h3><p>البكتيريا اللي تتضاعف كل ساعة: من 1000 إلى 16 000 خلال 4 ساعات فقط. لهذا نحفظ الأكل في الثلاجة لنبطّئ النمو.</p></div>
+    <div class="card"><h3>الآلة الحاسبة</h3><p>مفتاح <span dir="ltr">e<sup>x</sup></span> موجود لأن النمو المستمر (مثل الفوائد المركّبة باستمرار) يستعمل الأساس e.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">9</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>بيان <span dir="ltr">y = (4)<sup>−x</sup></span> هو انعكاس لبيان <span dir="ltr">y = 4<sup>x</sup></span> في:</p>
+      <div class="opts"><button>المحور السيني</button><button data-ok>المحور الصادي</button><button>المستقيم y = 1</button></div>
+      <p class="why" hidden>الصحيح: المحور الصادي. الإشارة السالبة على x (في الأس) تقلب يمين/يسار. أما <span dir="ltr">−4<sup>x</sup></span> فانعكاس في المحور السيني.</p></div>
+    <div class="q"><p>بيان <span dir="ltr">y = 8(½)<sup>x+2</sup> + 3</span> هو انسحاب لبيان <span dir="ltr">y = 8(½)<sup>x</sup></span>:</p>
+      <div class="opts"><button>وحدتين يميناً و3 للأعلى</button><button data-ok>وحدتين يساراً و3 للأعلى</button><button>3 يساراً ووحدتين للأعلى</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">x + 2 = x − (−2)</span> إذن <span dir="ltr">h = −2</span> (يسار)، و <span dir="ltr">k = 3</span> (أعلى).</p></div>
+    <div class="q"><p>قيمة <span dir="ltr">e<sup>−1</sup></span> لأقرب جزء من ألف:</p>
+      <div class="opts"><button>2.718</button><button>−2.718</button><button data-ok>0.368</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">e<sup>−1</sup> = 1 ÷ e ≈ 0.368</span>. الأس السالب يعطي مقلوب العدد، لا عدداً سالباً.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>انعكاس:</b> <span dir="ltr">y = b<sup>−x</sup></span> انعكاس <span dir="ltr">y = b<sup>x</sup></span> في المحور الصادي، و <span dir="ltr">y = −b<sup>x</sup></span> انعكاسه في المحور السيني.</li>
+      <li><b>انسحاب:</b> <span dir="ltr">y = a(b)<sup>x−h</sup> + k</span> هو بيان <span dir="ltr">y = ab<sup>x</sup></span> مسحوباً h أفقياً و k رأسياً (<span dir="ltr">x + 2</span> يعني يسار).</li>
+      <li><b>e ≈ 2.71828</b> عدد غير نسبي، أساس النمو والتضاؤل المستمر. ونصف العمر: <span dir="ltr">y = a(½)<sup>x/T</sup></span> مثل <span dir="ltr">100(½)<sup>x/6</sup></span>.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الرياضيات، الصف الحادي عشر، الوحدة الرابعة، ص 132 إلى 137</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"math-u4-4-2"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function n3(v){var r=Math.round(v*1000)/1000;if(Object.is(r,-0))r=0;return String(r).replace("-","−");}
+function plane(W,H,X0,X1,Y0,Y1,pad,step,xlab,ylab,tag){
+  var P={px:function(x){return pad+(x-X0)/(X1-X0)*(W-2*pad);},py:function(y){return H-pad-(y-Y0)/(Y1-Y0)*(H-2*pad);}},s="",g;
+  for(g=Math.ceil(X0/step)*step;g<=X1+1e-9;g+=step)s+='<line x1="'+P.px(g).toFixed(1)+'" y1="'+pad+'" x2="'+P.px(g).toFixed(1)+'" y2="'+(H-pad)+'" stroke="var(--grid)" stroke-width="1"/>';
+  for(g=Math.ceil(Y0/step)*step;g<=Y1+1e-9;g+=step)s+='<line x1="'+pad+'" y1="'+P.py(g).toFixed(1)+'" x2="'+(W-pad)+'" y2="'+P.py(g).toFixed(1)+'" stroke="var(--grid)" stroke-width="1"/>';
+  s+='<line x1="'+pad+'" y1="'+P.py(0)+'" x2="'+(W-pad)+'" y2="'+P.py(0)+'" stroke="var(--axis)" stroke-width="1.8"/><line x1="'+P.px(0)+'" y1="'+pad+'" x2="'+P.px(0)+'" y2="'+(H-pad)+'" stroke="var(--axis)" stroke-width="1.8"/>';
+  s+='<g font-size="11" fill="var(--axis)" direction="ltr" text-anchor="middle">';
+  (xlab||[]).forEach(function(v){if(v)s+='<text x="'+P.px(v)+'" y="'+(P.py(0)+13)+'">'+n3(v)+'</text>';});
+  (ylab||[]).forEach(function(v){if(v)s+='<text x="'+(P.px(0)-10)+'" y="'+(P.py(v)+4)+'">'+n3(v)+'</text>';});
+  s+='<text x="'+(W-pad-6)+'" y="'+(P.py(0)-6)+'" font-style="italic">x</text><text x="'+(P.px(0)+9)+'" y="'+(pad+10)+'" font-style="italic">y</text></g>';
+  P.cid="cp"+tag;P.clip='<defs><clipPath id="'+P.cid+'"><rect x="'+pad+'" y="'+pad+'" width="'+(W-2*pad)+'" height="'+(H-2*pad)+'"/></clipPath></defs>';P.svg=s;return P;}
+function curve(P,f,x0,x1){var d="",n=300;for(var i=0;i<=n;i++){var x=x0+(x1-x0)*i/n,y=f(x);if(y>1e3)y=1e3;if(y<-1e3)y=-1e3;d+=(i?"L":"M")+P.px(x).toFixed(1)+" "+P.py(y).toFixed(1);}return d;}
+function dot(P,x,y,c,r){return '<circle cx="'+P.px(x).toFixed(1)+'" cy="'+P.py(y).toFixed(1)+'" r="'+(r||5)+'" fill="'+c+'" stroke="var(--card)" stroke-width="2"/>';}
+function pressed(sel,el){[].forEach.call(document.querySelectorAll(sel),function(x){x.setAttribute("aria-pressed",x===el?"true":"false");});}
+
+/* ---------- lab: y = a b^(x-h) + k ---------- */
+var B=2,A=1,BN={"2":"2","3":"3","0.5":"½","0.3333333333":"⅓"},AN={"-2":"−2","-1":"−","0.5":"½","1":"","2":"2"};
+function lab(){
+  var h=+$("hh").value,k=+$("kk").value,P=plane(360,300,-5.4,5.4,-6.4,8.4,14,1,[-4,-2,2,4],[-6,-4,-2,2,4,6,8],"L"),s=P.clip+P.svg;
+  var ref=function(x){return A*Math.pow(B,x);},f=function(x){return A*Math.pow(B,x-h)+k;};
+  s+='<g clip-path="url(#'+P.cid+')">';
+  s+='<line x1="14" y1="'+P.py(k).toFixed(1)+'" x2="346" y2="'+P.py(k).toFixed(1)+'" stroke="var(--dec)" stroke-width="2" stroke-dasharray="7 6"/>';
+  s+='<path class="ghost" d="'+curve(P,ref,-5.4,5.4)+'" fill="none" stroke="var(--ghost)" stroke-width="3"/>';
+  s+='<path d="'+curve(P,f,-5.4,5.4)+'" fill="none" stroke="var(--curve)" stroke-width="3.6"/>';
+  s+=dot(P,0,A,"var(--ghost)",4.5)+dot(P,h,A+k,"var(--pt)",6.5)+'</g>';
+  $("plot").innerHTML=s;
+  $("hL").textContent="h = "+n3(h);$("kL").textContent="k = "+n3(k);
+  var bs=BN[String(B)],base=B<1?"("+bs+")":bs,ex=h===0?"x":(h>0?"x−"+h:"x+"+(-h)),as=AN[String(A)];
+  var fx="y = "+as+((as===""||as==="−")?base:"("+bs+")")+"<sup>"+ex+"</sup>"+(k?(k>0?" + "+k:" − "+(-k)):"");
+  $("fx").innerHTML=fx;
+  function L(t){return '<span dir="ltr">'+t+'</span>';}
+  function U(n){n=Math.abs(n);return n===1?"وحدة واحدة":(n===2?"وحدتين":n+" وحدات");}
+  var m=[],r=B===0.5?"2":"3";
+  m.push(B>1?L("b &gt; 1")+": المنحنى الأساسي يصعد إلى اليمين.":L("0 &lt; b &lt; 1")+": "+L("("+bs+")<sup>x</sup> = "+r+"<sup>−x</sup>")+"، أي انعكاس "+L("y = "+r+"<sup>x</sup>")+" في المحور الصادي.");
+  if(A<0)m.push("a سالب: انعكاس في المحور السيني، فالمنحنى تحت الخط "+L("y = "+n3(k))+".");
+  if(h)m.push(L("h = "+n3(h))+": انسحاب "+U(h)+" "+(h>0?"يميناً":"يساراً")+".");
+  if(k)m.push(L("k = "+n3(k))+": انسحاب "+U(k)+" "+(k>0?"للأعلى":"للأسفل")+"، والمنحنى يقترب من الخط "+L("y = "+n3(k))+".");
+  m.push("النقطة الخضراء: "+L("(0, "+n3(A)+")")+" انتقلت إلى "+L("("+n3(h)+", "+n3(A+k)+")")+".");
+  $("pMsg").innerHTML=m.join(" ");
+}
+[].forEach.call(document.querySelectorAll("#bSeg button"),function(b){b.addEventListener("click",function(){B=+b.dataset.b;if(b.dataset.b==="0.3333333333")B=1/3;pressed("#bSeg button",b);lab();});});
+[].forEach.call(document.querySelectorAll("#aSeg button"),function(b){b.addEventListener("click",function(){A=+b.dataset.a;pressed("#aSeg button",b);lab();});});
+$("hh").addEventListener("input",lab);$("kk").addEventListener("input",lab);lab();
+
+/* ---------- reflections pictures ---------- */
+var RM=0,BS=[[2,"var(--curve)"],[4,"var(--pt)"],[7,"var(--dec)"]];
+function refl(id,sg){
+  var P=plane(200,170,-4.4,4.4,sg>0?-0.8:-5.8,sg>0?5.8:0.8,10,1,[-4,-2,2,4],sg>0?[1,3,5]:[-1,-3,-5],id),s=P.clip+P.svg;
+  s+='<g clip-path="url(#'+P.cid+')">';
+  BS.forEach(function(q){
+    if(RM!==1)s+='<path d="'+curve(P,function(x){return sg*Math.pow(q[0],x);},-4.4,4.4)+'" fill="none" stroke="'+q[1]+'" stroke-width="2.6"/>';
+    if(RM!==0)s+='<path d="'+curve(P,function(x){return sg*Math.pow(q[0],-x);},-4.4,4.4)+'" fill="none" stroke="'+q[1]+'" stroke-width="2.6"'+(RM===2?' stroke-dasharray="5 4"':'')+'/>';
+  });
+  s+=dot(P,0,sg,"var(--text)",4)+'</g>';$(id).innerHTML=s;}
+function refAll(){refl("gPos",1);refl("gNeg",-1);}
+[].forEach.call(document.querySelectorAll("#refSeg button"),function(b){b.addEventListener("click",function(){RM=+b.dataset.r;pressed("#refSeg button",b);refAll();});});
+refAll();
+
+/* ---------- approaching e ---------- */
+[1,2,10,100,1000,10000].forEach(function(x){var b=document.createElement("button");b.type="button";b.className="tg";b.setAttribute("dir","ltr");b.textContent="x = "+x;
+  b.addEventListener("click",function(){var v=Math.pow(1+1/x,x);$("eMsg").innerHTML="عند <span dir=\"ltr\">x = "+x+"</span>: <span dir=\"ltr\">(1 + 1/"+x+")<sup>"+x+"</sup> ≈ <b>"+v.toFixed(4)+"</b></span>"+(x>=1000?" ، قريبة جداً من <b dir=\"ltr\">e ≈ 2.71828</b>.":" ، كبّر x أكثر.");pressed("#eBtns button",b);});
+  $("eBtns").appendChild(b);});
+$("eMsg").textContent="اضغط على قيمة لـ x.";
+})();
+</script>
+</body>
+</html>

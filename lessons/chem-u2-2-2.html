@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="chemistry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العوامل المؤثرة على الذوبانية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr]{unicode-bidi:isolate}
+body{--plate:#eefaf5;--glassB:#fffdf2;--beak:#9a93b8;--liq:#d8f1fb;--liqHot:#ffe1d1;--sol:#4f7fd1;--cry:#ffffff;--cryS:#9a93b8;--gas:#d9536b;--bad2:#d63b5a;--seed:#f5b83f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plate:#1f2b2a;--glassB:#3a3550;--beak:#8a83a8;--liq:#21404f;--liqHot:#4a2f33;--sol:#8fb4ff;--cry:#d9d9e4;--cryS:#6d6488;--gas:#ff8fa2;--bad2:#ff7d96;--seed:#e0a530}}
+:root[data-theme="dark"] body{--plate:#1f2b2a;--glassB:#3a3550;--beak:#8a83a8;--liq:#21404f;--liqHot:#4a2f33;--sol:#8fb4ff;--cry:#d9d9e4;--cryS:#6d6488;--gas:#ff8fa2;--bad2:#ff7d96;--seed:#e0a530}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--plate);box-shadow:var(--press)}
+.fx{direction:ltr;unicode-bidi:isolate;font-family:"Noto Serif",Georgia,serif;white-space:nowrap}
+.fx sub,.fx sup{font-size:.66em}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick .tg{font-size:14px;padding:7px 12px}
+.pick .tg.fx{min-width:56px}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.cap2{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--muted)}
+.slide{display:flex;align-items:center;gap:10px;margin-top:10px}
+.slide input{flex:1;accent-color:var(--sc)}
+.slide output{font-weight:800;min-width:5em;text-align:center;direction:ltr}
+.tbl{overflow-x:auto;margin-top:10px}
+.tbl table{border-collapse:separate;border-spacing:3px;margin:0 auto;font-size:13.5px}
+.tbl td,.tbl th{padding:4px 7px;border-radius:9px;background:var(--card);box-shadow:var(--clay-sm);text-align:center;white-space:nowrap}
+.tbl th{background:var(--soft)}
+.tbl td.fx{font-size:13.5px}
+.tbl tr.gas td{background:var(--p-pink)}
+.fac{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}
+.fac div{padding:12px 6px;border-radius:18px;box-shadow:var(--clay-sm);font-size:14px;font-weight:700}
+.fac span{display:block;font-size:1.6rem;line-height:1.3}
+@media (max-width:420px){.fac{grid-template-columns:1fr}}
+.act[data-act=sort] .it,.act[data-act=match] .pc,.act[data-act=gap] .opts .pc{font-style:normal}
+</style>
+</head>
+<body style="--sc:#17b388">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الكيمياء</span><span class="chip">الدرس 2-2 · ص 51 إلى 58</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثانية: المحاليل · الفصل الثاني</p>
+  <h1 id="t">العوامل المؤثرة على الذوبانية في المحاليل</h1>
+  <p>ليش السكّر الناعم يذوب أسرع من مكعّب السكّر؟ وليش الشاي الحار يذيب أكثر؟ وليش المشروب الغازي "يفقد طعمه" إذا خلّيته مفتوح؟ كل هذا عن <mark>كم</mark> يذوب، و<mark>بأي سرعة</mark>. ابدأ بالكأس: أضف ملحاً لين ما يقدر الماء يذيب أكثر.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر الكأس (⁦100 g⁩ ماء)</h2><span class="legend"><span><i style="background:var(--sol);width:10px;height:10px"></i>مذاب</span><span><i style="background:var(--cry);width:10px;height:10px;outline:1px solid var(--cryS)"></i>بلورات غير ذائبة</span></span></div>
+  <p class="cap2">المادّة:</p>
+  <div class="pick" id="sPick" role="group" aria-label="اختر المادّة"></div>
+  <p class="cap2">درجة الحرارة:</p>
+  <div class="pick" id="tPick" role="group" aria-label="اختر درجة الحرارة"></div>
+  <svg class="stage" id="bkSvg" viewBox="0 0 400 230" role="img" aria-label="كأس فيها 100 جرام ماء، مع جسيمات المذاب الذائبة والبلورات غير الذائبة في القاع" style="margin-top:10px"></svg>
+  <div class="row" style="margin-top:8px"><button class="go" type="button" data-add="5">+ ⁦5 g⁩</button><button class="go" type="button" data-add="20">+ ⁦20 g⁩</button><button class="lite" type="button" id="seed" hidden>أضف بلورة بدء التبلور</button><button class="lite" type="button" id="reset">من جديد</button></div>
+  <div class="labout" id="bkOut" aria-live="polite"></div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>S</span></span><div><h3>الذوبانية <span class="en">Solubility</span></h3><p><b>كتلة</b> المادّة اللي تذوب في كمية معيّنة من المذيب عند درجة حرارة معيّنة لتكوّن محلولاً <b>مشبّعاً</b>. وحدتها هنا <span dir="ltr">g/100 g H₂O</span> أو <span dir="ltr">g/L</span>.</p><span class="hook">S = "السعة" القصوى للمذيب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>P</span></span><div><h3>الضغط <span class="en">Pressure</span></h3><p>ضغط الغاز <b>فوق سطح</b> السائل، بوحدة <span dir="ltr">atm</span> أو <span dir="ltr">kPa</span>.</p><span class="hook">P يدفع الغاز للداخل.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span dir="ltr" style="font-size:.8em">S₁/P₁</span></span><div><h3>قانون هنري <span class="en">Henry's Law</span></h3><p>عند ثبوت الحرارة: <span dir="ltr">S₁/P₁ = S₂/P₂</span>. 1 للحالة الأولى، 2 للحالة الثانية.</p><span class="hook">ضاعف الضغط؟ تتضاعف الذوبانية.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>■</span></span><div><h3>محلول مشبّع <span class="en">Saturated Solution</span></h3><p>فيه <b>أكبر كمية</b> من المذاب في كمية معيّنة من المذيب عند درجة حرارة ثابتة.</p><span class="hook">الكأس "شبعان".</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>□</span></span><div><h3>محلول غير مشبّع <span class="en">Unsaturated Solution</span></h3><p>محلول <b>لا يزال يستطيع</b> إذابة مذاب.</p><span class="hook">فيه مكان لسه.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>▣</span></span><div><h3>محلول فوق مشبّع <span class="en">Supersaturated Solution</span></h3><p>فيه مذاب <b>أكثر</b> من الكمية اللي تكفي لتشبّعه عند درجة حرارة معيّنة.</p><span class="hook">أكل فوق الشبع، وأي بلورة تخلّيه يطلّع الزيادة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>⇄</span></span><div><h3>اتّزان ديناميكي</h3><p>في المحلول المشبّع: <b>معدّل سرعة الذوبان = معدّل سرعة التبلور</b>.</p><span class="hook">ناس داخلين وطالعين بنفس العدد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>≋</span></span><div><h3>يمتزج كلّياً / عديم الامتزاج <span class="en">Miscible / Immiscible</span></h3><p>سائلان يذوبان في بعض بأي كمية (ماء وإيثانول)، أو لا يذوب أحدهما في الآخر (زيت وماء).</p><span class="hook">الشبيه يذيب الشبيه.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">المحلول المشبّع: الكأس "شبعان"</h2></div>
+  <p>أضف <span dir="ltr">36 g</span> من كلوريد الصوديوم إلى <span dir="ltr">100 g</span> ماء عند <span dir="ltr">25 °C</span>: يذوب كلّه. أضف <span dir="ltr">1 g</span> زيادة وحرّك مهما طال التحريك: يذوب <b>⁦0.2 g⁩ فقط</b>. ليش؟</p>
+  <p>جزيئات الماء تتحرّك باستمرار وتصطدم بالملح المتبقّي فتفصل أيونات <span class="fx">Na<sup>+</sup></span> و <span class="fx">Cl<sup>−</sup></span>. لكن في نفس الوقت، <b>عدد مساوٍ</b> من الأيونات الذائبة يرجع ويترسّب ويتبلور. يعني جسيمات تطلع من الصلب للسائل، وجسيمات ترجع، و<b>كتلة البلورات تبقى ثابتة</b>. هذا <b>اتّزان ديناميكي</b>: معدّل الذوبان = معدّل التبلور.</p>
+  <div class="vs" style="margin-top:10px">
+    <div class="box lav"><h3>غير مشبّع</h3><p>لا يزال يستطيع إذابة مذاب.</p></div>
+    <span class="mid">→</span>
+    <div class="box peach"><h3>مشبّع</h3><p>أضفنا مذاباً وحرّكنا، وبقي <b>قسم غير ذائب</b>. مثال: <span dir="ltr">36.2 g NaCl</span> في <span dir="ltr">100 g</span> ماء عند <span dir="ltr">25 °C</span>.</p></div>
+  </div>
+
+  <h3 style="margin:16px 0 6px">سائل في سائل</h3>
+  <p>يمتزج سائلان إذا ذاب أحدهما في الآخر:</p>
+  <ul class="pts" style="margin-top:6px">
+    <li style="--b:var(--sc)"><b>يمتزج امتزاجاً كلّياً <span dir="ltr">Miscible</span></b>: يذوب أحدهما في الآخر مهما كانت الكمية، مثل <b>الماء والإيثانول</b>.</li>
+    <li style="--b:var(--p-butter)"><b>امتزاج جزئي</b>: كل منهما شحيح الذوبان في الآخر، مثل <b>الماء وثنائي إيثيل الإيثر</b>.</li>
+    <li style="--b:var(--bad2)"><b>عديم الامتزاج <span dir="ltr">Immiscible</span></b>: لا يذوب أحدهما في الآخر، مثل <b>الزيت والخل</b>، و<b>الزيت والماء</b>.</li>
+  </ul>
+  <p class="tip" style="margin-top:10px"><b>قاعدة سريعة:</b> الأشياء المتشابهة تذوب بعضها مع بعض: المواد المذابة تذوب في المذيبات اللي تجمعها <b>خواص مشتركة</b>.</p>
+
+  <h3 style="margin:16px 0 6px">جدول (6): الذوبانية <span dir="ltr">(g/100 g H₂O)</span></h3>
+  <div class="tbl"><table>
+    <tr><th>المادّة</th><th>0 °C</th><th>20 °C</th><th>50 °C</th><th>100 °C</th></tr>
+    <tr><td class="fx">NaCl</td><td>35.7</td><td>36.0</td><td>37.0</td><td>39.2</td></tr>
+    <tr><td class="fx">KCl</td><td>28.0</td><td>34.2</td><td>42.6</td><td>56.3</td></tr>
+    <tr><td class="fx">KClO<sub>3</sub></td><td>4.0</td><td>7.4</td><td>19.3</td><td>56.0</td></tr>
+    <tr><td class="fx">NaNO<sub>3</sub></td><td>74.0</td><td>88.0</td><td>114.0</td><td>182.0</td></tr>
+    <tr><td class="fx">AgNO<sub>3</sub></td><td>122.0</td><td>216.0</td><td>455.0</td><td>733.0</td></tr>
+    <tr><td class="fx">C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></td><td>179.0</td><td>204.0</td><td>260.4</td><td>487.0</td></tr>
+    <tr><td class="fx">Na<sub>2</sub>SO<sub>4</sub></td><td>60.0</td><td>50.0</td><td>41.0</td><td>40.0</td></tr>
+    <tr><td class="fx">Ca(OH)<sub>2</sub></td><td>0.189</td><td>0.173</td><td>−</td><td>0.07</td></tr>
+    <tr class="gas"><td class="fx">O<sub>2</sub> *</td><td>0.0070</td><td>0.0053</td><td>0.0026</td><td>0.0</td></tr>
+    <tr class="gas"><td class="fx">CO<sub>2</sub> *</td><td>0.335</td><td>0.169</td><td>0.076</td><td>0.0</td></tr>
+  </table></div>
+  <p class="cap">* الغازات تحت ضغط كلّي <span dir="ltr">101 kPa</span>. صفوف مختارة من الجدول؛ الكتاب فيه أيضاً مركّبات مثل <span class="fx">BaSO<sub>4</sub></span> و <span class="fx">PbCl<sub>2</sub></span> و <span class="fx">LiBr</span>.</p>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> أغلب المواد الصلبة تزيد ذوبانيتها مع الحرارة، لكن <b>ليس كلّها</b>: انظر <span class="fx">Na<sub>2</sub>SO<sub>4</sub></span> و <span class="fx">Ca(OH)<sub>2</sub></span>. و<b>الغازات</b> كلّها تقلّ ذوبانيتها كلّما سخن الماء.</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">العوامل المؤثّرة</h2></div>
+  <p>طبيعة <b>المذاب والمذيب</b> تحدّد الذوبانية. وفي عوامل تحدّد <b>سرعة</b> الذوبان، وكلّها تزيد <b>تلامس المذيب بالمذاب</b>:</p>
+  <div class="fac">
+    <div style="background:var(--p-sky)"><span>↻</span>الخلط والتقليب<br><small style="font-weight:400">ملعقة السكّر في الشاي</small></div>
+    <div style="background:var(--p-butter)"><span>⚒</span>الطحن (مساحة السطح)<br><small style="font-weight:400">الهاون والمدقّة: جسيمات صغيرة، سطح أكبر</small></div>
+    <div style="background:var(--p-peach)"><span>♨</span>درجة الحرارة<br><small style="font-weight:400">تسخين المحلول</small></div>
+  </div>
+  <p style="margin-top:12px"><b>ليش الحرارة تسرّع؟</b> عند درجة حرارة أعلى تزيد <b>طاقة حركة</b> جزيئات الماء، فتزيد احتمالات <b>وقوّة</b> اصطدامها بسطح البلورات، فيذوب المذاب أسرع. تخيّل ناس يدفون باب: كل ما كانوا أسرع وأكثر، انفتح أسرع.</p>
+
+  <h3 style="margin:16px 0 6px">الغازات: الحرارة تطردها</h3>
+  <p>ذوبانية الغازات <b>أكبر في الماء البارد</b>. لمّا تغلي ماء، تشوف فقاعات <b>قبل</b> الغليان: هذه غازات الهواء الذائبة (الأكسجين والنيتروجين) تكتسب طاقة حركية وتطلع. وكلّما ارتفعت الحرارة، قلّت ذوبانيتهما.</p>
+  <p class="note" style="margin-top:8px"><b>التلوّث الحراري:</b> مصنع يأخذ ماء بارداً من نهر ويرجعه ساخناً، فيقلّ <b>الأكسجين المذاب</b> في النهر، وهذا يضرّ الحياة النباتية والحيوانية المائية.</p>
+
+  <h3 style="margin:16px 0 6px">الضغط وقانون هنري</h3>
+  <p>تزداد ذوبانية الغاز كلّما زاد <b>الضغط الجزيئي له على سطح المحلول</b>. المشروبات الغازية تُعبّأ تحت ضغط عالٍ من <span class="fx">CO<sub>2</sub></span>. لمّا تفتح الزجاجة يقلّ الضغط فوق السطح، فيقلّ <span class="fx">CO<sub>2</sub></span> الذائب وتطلع الفقاعات، ولو تركتها مفتوحة يتغيّر طعمها.</p>
+  <div class="law wide" style="background:var(--p-butter);margin-top:10px;text-align:center">
+    <h3>قانون هنري <span dir="ltr">Henry's Law</span></h3>
+    <div class="fbox" style="direction:ltr"><span class="f"><span class="frac"><span>S<sub>1</sub></span><span>P<sub>1</sub></span></span> = <span class="frac"><span>S<sub>2</sub></span><span>P<sub>2</sub></span></span></span></div>
+    <p>عند ثبوت درجة الحرارة، ذوبانية الغاز في سائل <b>(S)</b> تتناسب <b>طردياً</b> مع الضغط <b>(P)</b> فوق سطح السائل.</p>
+  </div>
+
+  <div class="panel" style="margin:12px 0 0">
+    <div class="lab-head"><h3 style="margin:0">مختبر الزجاجة</h3><span class="legend"><span><i style="background:var(--gas);width:10px;height:10px"></i>جزيء غاز</span></span></div>
+    <svg class="stage" id="hySvg" viewBox="0 0 400 210" role="img" aria-label="زجاجة فيها سائل وغاز فوقه، عدد جزيئات الغاز الذائبة يزيد مع الضغط" style="margin-top:8px"></svg>
+    <div class="slide"><label for="pSl">الضغط فوق السطح</label><input id="pSl" type="range" min="0.5" max="4" step="0.5" value="3.5" dir="ltr"><output id="pOut" for="pSl">3.5 atm</output></div>
+    <div class="row" style="margin-top:8px"><button class="lite" type="button" id="openB">افتح الزجاجة (⁦1 atm⁩)</button></div>
+    <div class="labout" id="hyOut" aria-live="polite"></div>
+  </div>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["تزيد ذوبانية الغاز","تقلّل ذوبانية الغاز"]'
+       data-items='[["زيادة ضغط الغاز فوق السائل",0,"قانون هنري: الذوبانية تتناسب طردياً مع الضغط."],["تبريد الماء",0,"ذوبانية الغازات أكبر في الماء البارد."],["فتح زجاجة المشروب الغازي",1,"يقلّ الضغط فوق السطح فيقلّ الغاز الذائب وتطلع الفقاعات."],["تسخين الماء",1,"الجزيئات تكتسب طاقة حركية وتطلع: الذوبانية تقلّ."],["إرجاع ماء ساخن إلى النهر",1,"يرفع حرارة النهر فيقلّ الأكسجين المذاب (تلوّث حراري)."],["تعبئة الزجاجة تحت ضغط عالٍ من CO₂",0,"الضغط العالي يدفع كميات كبيرة من الغاز إلى المشروب."]]'
+       data-ok="ممتاز! ضغط أعلى أو حرارة أقل = غاز ذائب أكثر.">
+    <h3>زيادة أم نقصان؟ <span class="k">نشاط</span></h3>
+    <p>ضع كل موقف في صندوقه.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">مثال محلول: قانون هنري</h2></div>
+  <div class="qbox">احسب ذوبانية غاز <span dir="ltr">(g/L)</span> عند ضغط <span dir="ltr">1 atm</span>، إذا علمت أن ذوبانيته <span dir="ltr">0.77 g/L</span> عند ضغط <span dir="ltr">3.5 atm</span> (الحرارة ثابتة عند <span dir="ltr">25 °C</span>).</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>حلّل:</b> المعلوم <span dir="ltr">P₁ = 3.5 atm</span> ، <span dir="ltr">S₁ = 0.77 g/L</span> ، <span dir="ltr">P₂ = 1.0 atm</span>. غير المعلوم <span dir="ltr">S₂ = ? g/L</span>.</span></li>
+    <li><span><b>احسب:</b> من <span dir="ltr">S₁/P₁ = S₂/P₂</span> ⇐ <span class="f" style="font-size:1.05rem">S<sub>2</sub> = S<sub>1</sub> × P<sub>2</sub> ÷ P<sub>1</sub></span></span></li>
+    <li><span><span dir="ltr">S₂ = 0.77 g/L × 1.0 atm ÷ 3.5 atm = <span class="ans">0.22 g/L</span></span></span></li>
+    <li><span><b>قيّم:</b> الضغط نزل لحوالى <b>⅓</b> قيمته، فالذوبانية لازم تنزل لحوالى <b>⅓</b>: <span dir="ltr">0.77 ÷ 3.5 ≈ 0.22</span> ✓.</span></li>
+  </ol>
+
+  <div class="act" data-act="type" data-key="type" data-answer="0.44" data-tol="0.01"
+       data-ok="صح! ⁦S₂ = 0.16 × 288 ÷ 104 ≈ 0.44 g/L⁩. الضغط زاد، فالذوبانية زادت."
+       data-hint="⁦S₂ = S₁ × P₂ ÷ P₁⁩. الوحدة kPa في البسط والمقام فتختصر."
+       data-no="ليس هذا. عوّض: ⁦0.16 × 288 ÷ 104⁩، والجواب لازم يكون أكبر من 0.16 لأن الضغط زاد.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>ذوبانية غاز في الماء <span dir="ltr">0.16 g/L</span> عند ضغط <span dir="ltr">104 kPa</span>. ما ذوبانيته عندما يزداد الضغط إلى <span dir="ltr">288 kPa</span>؟ (الحرارة ثابتة، اكتب بـ <span dir="ltr">g/L</span>)</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">المحلول فوق المشبّع</h2></div>
+  <ol class="pts" style="padding-inline-start:20px">
+    <li>محلول <b>مشبّع</b> فيه زيادة قليلة من المادّة الصلبة.</li>
+    <li>نرفع حرارته: جزء من الزيادة أو كلّها يذوب.</li>
+    <li>نتركه <b>يبرد ببطء</b> إلى حرارته الأصلية: الزيادة <b>لا تتبلور دائماً فوراً</b> (لا تترسّب).</li>
+    <li>صار عندنا محلول فيه مذاب <b>أكثر</b> من الكمية اللي تكفي لتشبّعه: <b>محلول فوق مشبّع</b>. جرّبها في مختبر الكأس: ذوّب كل شي عند <span dir="ltr">100 °C</span> ثم اختر حرارة أقل.</li>
+  </ol>
+  <div class="grid2" style="margin-top:10px">
+    <div class="box butter"><h3>سكّر النبات</h3><p>نضع <b>بلورات بدء التبلور</b> في محلول سكّر فوق مشبّع، فيتبلور السكّر على شكل سلسلة بلورات يحبّها الأطفال.</p></div>
+    <div class="box sky"><h3>الأمطار الاصطناعية</h3><p><b>بذر السحب</b>: هواء فوق مشبّع ببخار الماء نرشّ فيه بلورات دقيقة من <b>يوديد الفضّة</b> <span class="fx">AgI</span>. جزيئات الماء تنجذب لأنيونات اليوديد وتكوّن قطرات تكبر وتسقط مطراً.</p></div>
+  </div>
+
+  <div class="act" data-act="match" data-key="match"
+       data-pairs='[["محلول مشبّع","أكبر كمية مذاب عند حرارة ثابتة"],["محلول غير مشبّع","لا يزال يستطيع إذابة مذاب"],["محلول فوق مشبّع","مذاب أكثر مما يكفي لتشبّعه"],["الذوبانية","كتلة المادّة التي تذوب لتكوّن محلولاً مشبّعاً"],["يمتزج كلّياً","ماء وإيثانول بأي كمية"],["عديم الامتزاج","زيت وماء"]]'
+       data-ok="ممتاز! وتذكّر: المشبّع في اتّزان ديناميكي، والفوق مشبّع تكفيه بلورة بدء تبلور ليطلّع الزيادة.">
+    <h3>وصّل المصطلح بمعناه <span class="k">نشاط</span></h3>
+    <p>اختر مصطلحاً، ثم معناه.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">6</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">7</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>ماء القنينة</h3><p>الماء اللي نشتريه <b>ليس ماءً صافياً</b>: فيه معادن وأيونات ومركّبات تختلف حسب مصدر الماء والصخور اللي ضُخّ منها. اقرأ الملصق!</p></div>
+    <div class="card"><h3>شاي مثلّج</h3><p>السكّر المتبلّر الناعم يذوب أسرع من المكعّبات (مساحة سطح أكبر)، وكلاهما يذوب أسرع في الشاي الساخن أو مع التحريك.</p></div>
+    <div class="card"><h3>سمك النهر</h3><p>صيف حار أو ماء مصانع ساخن يعني أكسجين مذاب أقل، فتختنق الأسماك.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">8</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>كتلة <span class="fx">NaCl</span> التي يمكن إذابتها في <span dir="ltr">7.5 × 10² g</span> ماء عند <span dir="ltr">20 °C</span> (من الجدول: <span dir="ltr">36.0 g/100 g</span>):</p>
+      <div class="opts"><button>36.0 g</button><button data-ok>270 g</button><button>2700 g</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">750 g</span> ماء = <span dir="ltr">7.5 × 100 g</span>، إذن <span dir="ltr">7.5 × 36.0 = 270 g</span>. الـ 36.0 لكل <span dir="ltr">100 g</span> ماء فقط.</p></div>
+    <div class="q"><p>ذوبانية غاز <span dir="ltr">3.6 g/L</span> عند <span dir="ltr">1 atm</span>. الضغط اللازم لتصير <span dir="ltr">9.5 g/L</span> عند نفس الحرارة:</p>
+      <div class="opts"><button>0.38 atm</button><button data-ok>2.6 atm</button><button>34 atm</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">P₂ = S₂ × P₁ ÷ S₁ = 9.5 × 1 ÷ 3.6 ≈ 2.6 atm</span>. نريد ذوبانية أكبر، فلازم ضغط أكبر من <span dir="ltr">1 atm</span>.</p></div>
+    <div class="q"><p>لتحويل محلول <b>مشبّع</b> إلى <b>غير مشبّع</b> (لمعظم المواد الصلبة):</p>
+      <div class="opts"><button>نضيف مذاباً</button><button data-ok>نضيف مذيباً أو نرفع الحرارة</button><button>نبرّده</button></div>
+      <p class="why" hidden>الصحيح: مذيب أكثر يعني مكاناً لمذاب أكثر، والحرارة الأعلى تزيد ذوبانية معظم المواد الصلبة. إضافة مذاب أو التبريد تفعل العكس.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>المشبّع</b> فيه أكبر كمية مذاب عند حرارة ثابتة (اتّزان: ذوبان = تبلور)، و<b>غير المشبّع</b> يذيب أكثر، و<b>فوق المشبّع</b> فيه أكثر مما يكفي لتشبّعه.</li>
+      <li><b>سرعة الذوبان</b> تزيد بالتقليب والطحن والتسخين. ذوبانية معظم <b>الصلبة</b> تزيد بالحرارة، وذوبانية <b>الغازات</b> تقلّ بالحرارة.</li>
+      <li><b>قانون هنري:</b> <span dir="ltr">S₁/P₁ = S₂/P₂</span>، ذوبانية الغاز تتناسب طردياً مع الضغط فوق السائل عند ثبوت الحرارة.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الكيمياء، الصف الحادي عشر، الوحدة الثانية، ص 51 إلى 58</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"chem-u2-2-2"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function pressed(box,k){[].forEach.call(box.children,function(x,j){x.setAttribute("aria-pressed",j===k?"true":"false");});}
+function L(t){return '<span dir="ltr">'+t+'</span>';}
+function g1(v){return (Math.round(v*10)/10).toString();}
+
+/* ---------- lab 1: beaker with 100 g water (table 6 values) ---------- */
+var SUB=[["NaCl","NaCl",[35.7,36.0,37.0,39.2]],["KCl","KCl",[28.0,34.2,42.6,56.3]],["KClO₃","KClO<sub>3</sub>",[4.0,7.4,19.3,56.0]],["NaNO₃","NaNO<sub>3</sub>",[74.0,88.0,114.0,182.0]]];
+var TS=[0,20,50,100],si=0,ti=1,M=0,SUP=false,DIS=0;
+function cap(){return SUB[si][2][ti];}
+function settle(prevCap){
+  var c=cap();
+  if(SUP&&M<=c)SUP=false;
+  if(!SUP){
+    if(prevCap!==undefined&&DIS>c&&DIS===M&&c<prevCap){SUP=true;DIS=M;return;}
+    DIS=Math.min(M,c);
+  }
+}
+var P=[];(function(){var s=5;function r(){s=(s*16807)%2147483647;return s/2147483647;}for(var i=0;i<160;i++)P.push([r(),r(),r()]);})();
+function draw(){
+  var c=cap(),h="",hot=TS[ti]>=50;
+  h+='<rect x="120" y="40" width="160" height="170" rx="16" fill="var(--glassB)" stroke="var(--beak)" stroke-width="3"/>';
+  h+='<rect x="124" y="70" width="152" height="136" rx="12" fill="'+(hot?"var(--liqHot)":"var(--liq)")+'"/>';
+  var nd=Math.round(Math.min(160,DIS/ (SUB[si][2][3]) *160));
+  for(var i=0;i<nd;i++){var p=P[i];h+='<circle cx="'+(132+p[0]*136).toFixed(1)+'" cy="'+(78+p[1]*112).toFixed(1)+'" r="2.4" fill="var(--sol)" opacity=".85"/>';}
+  var und=M-DIS;
+  if(und>0){var ph=Math.min(40,4+und*0.9),w=Math.min(140,30+und*3);
+    h+='<path d="M'+(200-w/2)+' 204 Q200 '+(204-ph*2).toFixed(1)+' '+(200+w/2)+' 204 Z" fill="var(--cry)" stroke="var(--cryS)" stroke-width="1.5"/>';
+    if(!SUP&&und>0){h+='<path d="M175 178 q-14 -10 -4 -24" fill="none" stroke="var(--text)" stroke-width="1.6" marker-end="url(#ah)"/><path d="M228 152 q14 10 4 24" fill="none" stroke="var(--text)" stroke-width="1.6" marker-end="url(#ah)"/>';}}
+  h='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--text)"/></marker></defs>'+h;
+  /* side gauges (outside the beaker, own space) */
+  h+='<text x="60" y="30" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">أضفت</text>';
+  h+='<text x="60" y="52" font-size="15" font-weight="800" fill="var(--text)" text-anchor="middle" direction="ltr">'+g1(M)+' g</text>';
+  h+='<text x="60" y="90" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">ذاب</text>';
+  h+='<text x="60" y="112" font-size="15" font-weight="800" fill="var(--sol)" text-anchor="middle" direction="ltr">'+g1(DIS)+' g</text>';
+  h+='<text x="60" y="150" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">لم يذب</text>';
+  h+='<text x="60" y="172" font-size="15" font-weight="800" fill="var(--text)" text-anchor="middle" direction="ltr">'+g1(M-DIS)+' g</text>';
+  h+='<text x="340" y="30" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">الذوبانية</text>';
+  h+='<text x="340" y="52" font-size="15" font-weight="800" fill="var(--sc)" text-anchor="middle" direction="ltr">'+c+' g</text>';
+  h+='<text x="340" y="70" font-size="10.5" fill="var(--text)" text-anchor="middle">لكل ⁦100 g⁩ ماء</text>';
+  var st=SUP?"فوق مشبّع":(M>=c-1e-9&&M>0?"مشبّع":"غير مشبّع"),col=SUP?"var(--p-pink)":(st==="مشبّع"?"var(--p-peach)":"var(--p-mint)");
+  h+='<rect x="292" y="120" width="96" height="34" rx="17" fill="'+col+'"/><text x="340" y="142" font-size="13" font-weight="800" fill="var(--text)" text-anchor="middle">'+st+'</text>';
+  h+='<text x="200" y="28" font-size="13" font-weight="700" fill="var(--text)" text-anchor="middle" direction="ltr">'+TS[ti]+' °C</text>';
+  $("bkSvg").innerHTML=h;
+  var name=L(SUB[si][1]),m;
+  if(SUP)m='المحلول <b>فوق مشبّع</b>: فيه '+L(g1(DIS)+" g")+' ذائبة، والذوبانية عند '+L(TS[ti]+" °C")+' هي '+L(c+" g")+' فقط. برد ببطء فلم تتبلور الزيادة. جرّب <b>بلورة بدء التبلور</b>.';
+  else if(M===0)m='اختر المادّة والحرارة، ثم أضف المذاب.';
+  else if(M<c)m='<b>غير مشبّع</b>: ذاب كل '+L(g1(M)+" g")+' من '+name+'، والماء لا يزال يستطيع إذابة '+L(g1(c-M)+" g")+' أخرى.';
+  else if(M-DIS<1e-9)m='<b>مشبّع</b> بالضبط: '+L(c+" g")+' هي أكبر كمية من '+name+' تذوب في '+L("100 g")+' ماء عند '+L(TS[ti]+" °C")+'.';
+  else m='<b>مشبّع</b>: ذاب '+L(g1(DIS)+" g")+' فقط وبقي '+L(g1(M-DIS)+" g")+' في القاع. الأسهم: <b>اتّزان ديناميكي</b>، معدّل الذوبان = معدّل التبلور، وكتلة البلورات ثابتة. جرّب حرارة أعلى.';
+  $("bkOut").innerHTML=m;
+  $("seed").hidden=!SUP;
+}
+SUB.forEach(function(s,k){var b=document.createElement("button");b.type="button";b.className="tg fx";b.innerHTML=s[1];b.addEventListener("click",function(){si=k;M=0;DIS=0;SUP=false;pressed($("sPick"),si);draw();});$("sPick").appendChild(b);});
+TS.forEach(function(t,k){var b=document.createElement("button");b.type="button";b.className="tg";b.innerHTML=L(t+" °C");b.addEventListener("click",function(){var pc=cap();ti=k;settle(pc);pressed($("tPick"),ti);draw();});$("tPick").appendChild(b);});
+[].forEach.call(document.querySelectorAll("[data-add]"),function(b){b.addEventListener("click",function(){M+=+b.dataset.add;if(SUP){SUP=false;}settle();draw();});});
+$("seed").addEventListener("click",function(){SUP=false;settle();draw();$("bkOut").innerHTML+=' <b>البلورة كفت!</b> تبلورت الزيادة ونزلت للقاع، والمحلول رجع <b>مشبّعاً</b>.';});
+$("reset").addEventListener("click",function(){M=0;DIS=0;SUP=false;draw();});
+pressed($("sPick"),si);pressed($("tPick"),ti);draw();
+
+/* ---------- lab 2: Henry's law bottle ---------- */
+var K=0.77/3.5,Q=[];(function(){var s=9;function r(){s=(s*16807)%2147483647;return s/2147483647;}for(var i=0;i<90;i++)Q.push([r(),r()]);})();
+function hy(){
+  var p=+$("pSl").value,S=K*p,h="";
+  h+='<path d="M150 20 h40 v22 q0 10 20 24 q30 20 30 44 v80 q0 10 -10 10 h-120 q-10 0 -10 -10 v-80 q0 -24 30 -44 q20 -14 20 -24 z" fill="var(--glassB)" stroke="var(--beak)" stroke-width="3"/>';
+  h+='<rect x="104" y="104" width="132" height="86" rx="8" fill="var(--liq)"/>';
+  var ng=Math.round(p*6),nd=Math.round(S*26);
+  for(var i=0;i<ng;i++){var q=Q[i];h+='<circle cx="'+(150+q[0]*42).toFixed(1)+'" cy="'+(52+q[1]*46).toFixed(1)+'" r="3.2" fill="var(--gas)"/>';}
+  for(i=0;i<nd;i++){q=Q[89-i];h+='<circle cx="'+(112+q[0]*116).toFixed(1)+'" cy="'+(112+q[1]*70).toFixed(1)+'" r="3" fill="var(--gas)" opacity=".75"/>';}
+  h+='<text x="330" y="60" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">الضغط P</text><text x="330" y="82" font-size="16" font-weight="800" fill="var(--text)" text-anchor="middle" direction="ltr">'+p+' atm</text>';
+  h+='<text x="330" y="126" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">الذوبانية S</text><text x="330" y="148" font-size="16" font-weight="800" fill="var(--sc)" text-anchor="middle" direction="ltr">'+S.toFixed(2)+' g/L</text>';
+  h+='<text x="330" y="176" font-size="11" fill="var(--text)" text-anchor="middle" direction="ltr">S/P = '+K.toFixed(2)+'</text>';
+  $("hySvg").innerHTML=h;
+  $("pOut").textContent=p+" atm";
+  $("hyOut").innerHTML='عند '+L(p+" atm")+' تكون الذوبانية '+L(S.toFixed(2)+" g/L")+'. النسبة '+L("S/P")+' ثابتة دائماً ('+L(K.toFixed(2))+')، هذا قانون هنري.'+(p===1?' هذا ما يصير لمّا <b>تفتح الزجاجة</b>: من '+L("0.77 g/L")+' إلى '+L("0.22 g/L")+'، والفرق يطلع فقاعات.':'');
+}
+$("pSl").addEventListener("input",hy);
+$("openB").addEventListener("click",function(){$("pSl").value=1;hy();});
+hy();
+})();
+</script>
+</body>
+</html>
