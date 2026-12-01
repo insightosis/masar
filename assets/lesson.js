@@ -144,11 +144,16 @@
     var h = $("#hideSol"), st = $("#steps"); if (!h || !st) return;
     h.addEventListener("click", function () { var on = h.getAttribute("aria-pressed") !== "true"; h.setAttribute("aria-pressed", String(on)); st.classList.toggle("hide", on); h.textContent = on ? "أظهِر الحل" : "أخفِ الحل وجرّب أولاً"; });
   }
+  /* Latin/math runs inside Arabic text (e.g. "<AB> + <BC> = <AC>") are isolated left-to-right so they read in order. */
+  var RUN = /[<(A-Za-z0-9α-ωΑ-Ω‖√|−-][A-Za-z0-9α-ωΑ-Ω<>=+−\-_,.()⃗√¹²³‖|×÷\/±⇒⇔≤≥≠°′″'·:₀-₉⁰-⁹⁺⁻→⇌ ]*[A-Za-z0-9α-ωΑ-Ω>)⃗¹²³‖|°′″₀-₉⁰-⁹⁺⁻]/g;
+  function ltr(t) { t = String(t); var out = "", last = 0, m; RUN.lastIndex = 0;
+    while ((m = RUN.exec(t))) { var r = m[0]; out += esc(t.slice(last, m.index)) + (/[A-Za-zα-ωΑ-Ω<>=+⇒⇔→]/.test(r) && /[A-Za-z0-9α-ωΑ-Ω]/.test(r) ? '<bdi dir="ltr">' + esc(r) + "</bdi>" : esc(r)); last = m.index + r.length; }
+    return out + esc(t.slice(last)); }
   function gold() {
     var el = $("#gold"); if (!el || !window.Lab) return; var me = Lab.lesson(ID); if (!me) return;
     var TAG = { exam: "سؤال مكرر", fast: "قاعدة سريعة", trap: "فخ" };
     var star = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#f2a51f"/></svg>';
-    el.innerHTML = (me.gold || []).map(function (g) { return '<div class="gp">' + star + '<p><span class="lb ' + g.type + '">' + TAG[g.type] + "</span>" + esc(g.text) + "</p></div>"; }).join("");
+    el.innerHTML = (me.gold || []).map(function (g) { return '<div class="gp">' + star + '<p><span class="lb ' + g.type + '">' + TAG[g.type] + "</span>" + ltr(g.text) + "</p></div>"; }).join("");
   }
   function links() {
     if (!window.Lab || !window.LAB) return; var me = Lab.lesson(ID), S = LAB.subjects, el = $("#links");

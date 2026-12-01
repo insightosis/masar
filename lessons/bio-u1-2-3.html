@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="biology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التكاثر اللاجنسي في النباتات · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+body{--soil:#e9d2b4;--soil2:#d8b98f;--stem:#5fb02a;--leaf:#8fd16a;--root:#b08a5a;--store:#f2c94a;--bulb:#f3e3c4;--pet1:#f28aa8;--pet2:#f2c94a;--pet3:#8fb4ff;--pet4:#c79bf2;--pet5:#ff9f6e;--wilt:#b9b1a6;--sun:#ffb347}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--soil:#4a3a2c;--soil2:#5c4834;--stem:#7cc350;--leaf:#4f8a37;--root:#c9a26a;--store:#c9a828;--bulb:#6b5d44;--pet1:#e27a98;--pet2:#e0c050;--pet3:#7aa2f0;--pet4:#b48ae0;--pet5:#f08a5a;--wilt:#7d756c;--sun:#e09a3a}}
+:root[data-theme="dark"] body{--soil:#4a3a2c;--soil2:#5c4834;--stem:#7cc350;--leaf:#4f8a37;--root:#c9a26a;--store:#c9a828;--bulb:#6b5d44;--pet1:#e27a98;--pet2:#e0c050;--pet3:#7aa2f0;--pet4:#b48ae0;--pet5:#f08a5a;--wilt:#7d756c;--sun:#e09a3a}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--sky);box-shadow:var(--press)}
+.stage text{font-family:var(--body)}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pick .tg{font-size:14px;padding:7px 12px}
+.cap2{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--muted)}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.info{margin-top:10px;padding:12px 16px;border-radius:20px;background:var(--soft);box-shadow:var(--clay-sm);min-height:84px}
+.info h3{margin:0 0 4px;font-size:1.05rem}
+.info p{margin:0;font-size:15px}
+.ben{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.ben .card{padding:10px 12px}
+.ben .card h3{margin:0 0 4px;font-size:1rem}
+.ben .card ul{margin:0;padding-inline-start:18px;font-size:14px}
+@media (max-width:420px){.ben{grid-template-columns:1fr}}
+.srt .bin h4{font-size:13.5px}
+</style>
+</head>
+<body style="--sc:#5fb02a">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الأحياء</span><span class="chip">الدرس 2-3 · ص 75 إلى 82</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الأولى: علم النباتات · الفصل الثاني</p>
+  <h1 id="t">التكاثر اللاجنسي في النباتات</h1>
+  <p>أكلت مرّة <b>عنباً بلا بذور</b> أو <b>برتقال أبو سرّة</b>؟ هذه نباتات ما جات من بذرة، جات من <mark>نسخة</mark> من نبتة ثانية. نبتة فراولة وحدة تقدر تعبّي الحوض بنسخ منها. اليوم: كيف النبات "ينسخ" نفسه، وكيف الإنسان يستفيد من هذا.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر النسخ: جنسي أم لاجنسي؟</h2></div>
+  <p class="cap2">طريقة التكاثر:</p>
+  <div class="pick" id="mPick" role="group" aria-label="طريقة التكاثر">
+    <button class="tg" type="button" aria-pressed="true" data-m="0">لاجنسي (خضري)</button>
+    <button class="tg" type="button" aria-pressed="false" data-m="1">جنسي (إخصاب)</button>
+  </div>
+  <p class="cap2">البيئة:</p>
+  <div class="pick" id="ePick" role="group" aria-label="البيئة">
+    <button class="tg" type="button" aria-pressed="true" data-e="0">مستقرّة وغنية بالموارد</button>
+    <button class="tg" type="button" aria-pressed="false" data-e="1">تغيّرت: موجة حرّ</button>
+  </div>
+  <svg class="stage" id="clSvg" viewBox="0 0 400 230" role="img" aria-label="نبتة أم وستّ نباتات ناتجة، متطابقة في التكاثر اللاجنسي ومتنوّعة في التكاثر الجنسي" style="margin-top:10px"></svg>
+  <div class="row" style="margin-top:8px"><button class="go" type="button" id="clGo">أنتج جيلاً جديداً</button></div>
+  <div class="labout" id="clOut" aria-live="polite"></div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">مصطلحات الدرس</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>⧉</span></span><div><h3>التكاثر الخضري <span class="en">Vegetative Reproduction</span></h3><p>التكاثر اللاجنسي اللي يحدث <b>طبيعياً</b> في النباتات بجزء منها: ساق أو جذر أو ورقة.</p><span class="hook">خضري = من أجزاء النبتة الخضراء، بلا بذرة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>〰</span></span><div><h3>الرئد أو الترقيد <span class="en">Stolon</span></h3><p>طمر ساق النبتة في التربة عند ملامستها لها، والساق الجارية تحمل <b>براعم</b> تنمو نباتات جديدة.</p><span class="hook">"خيط" الفراولة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>✂</span></span><div><h3>التعقيل <span class="en">Cutting</span></h3><p>نأخذ قطعة من الساق أو الورقة أو برعم الورقة أو الجذر، ونغرسها في تربة تناسب نموّها.</p><span class="hook">قصّ، ازرع، استنى.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>⊕</span></span><div><h3>التطعيم <span class="en">Budding</span></h3><p>قطعة فيها <b>برعم واحد</b> (<b>الطعم</b>) نضعها على ساق نبتة أخرى (<b>الأصل</b>).</p><span class="hook">الطعم فوق، الأصل تحت.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>⚗</span></span><div><h3>زراعة الأنسجة <span class="en">Tissue Culture</span></h3><p>إنماء نبتة كاملة من <b>خلايا مفردة</b> أو قطع صغيرة من الأوراق أو الساق أو الجذور، في وسط <b>معقّم ومغذٍّ</b>.</p><span class="hook">نبتة في أنبوب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>★</span></span><div><h3>Totipotency والكالوس <span class="en">Callus</span></h3><p>قدرة كثير من الخلايا النباتية على تكوين <b>نبتة كاملة</b>. والكالوس: كتلة خلايا <b>غير متمايزة</b> تتطوّر إلى نبتة.</p><span class="hook">خلية وحدة تعرف تسوّي النبتة كلّها.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>◍</span></span><div><h3>التكاثر البكري <span class="en">Apomixis</span></h3><p>ينمو <b>الجنين</b> من <b>بويضة غير مخصّبة</b> عند النباتات الزهرية.</p><span class="hook">بذرة بلا إخصاب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>≈</span></span><div><h3>الزراعة في الماء <span class="en">Hydroponics</span></h3><p>إنتاج المحاصيل في الماء <b>بدون تربة</b>، بمحاليل غنية بالمغذّيات المعدنية أو وسط خامل.</p><span class="hook">هيدرو = ماء.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">لماذا يتكاثر النبات لاجنسياً؟</h2></div>
+  <div class="vs" style="margin-top:6px">
+    <div class="box sky"><h3>جنسي</h3><p>اتّحاد نواة <b>الأمشاج</b> من فردين (إخصاب)، فتنتج <b>تنوّعات وراثية كثيرة</b>.</p></div>
+    <span class="mid">↔</span>
+    <div class="box mint"><h3>لاجنسي</h3><p><b>لا إخصاب</b>، فتنتج أفراد جديدة <b>مطابقة وراثياً</b> للنبتة الأم: استنساخات نباتية طبيعية.</p></div>
+  </div>
+  <ul class="pts" style="margin-top:12px">
+    <li style="--b:var(--sc)">في البيئة <b>المستقرّة والغنية بالموارد</b>: اللاجنسي <b>أسرع</b> ويُنتج نباتات <b>متكيّفة</b> مع هذه البيئة.</li>
+    <li style="--b:var(--p-butter)">لمّا <b>تتغيّر الظروف</b>: تتكاثر جنسياً، فتطلع نباتات بصفات وراثية <b>جديدة</b> قد تزيد فرصها للبقاء.</li>
+    <li style="--b:var(--p-peach)">بعض النباتات تتكاثر لاجنسياً في أوقات معيّنة، وغيرها في <b>معظم</b> دورة حياتها، وقد تتضاعف بسرعة لدرجة أنها <b>تزاحم</b> النباتات الأخرى.</li>
+  </ul>
+  <p class="tip" style="margin-top:10px"><b>قاعدة سريعة:</b> القدرة على الطريقتين <b>فائدة كبيرة</b>: لاجنسي للسرعة في الاستقرار، وجنسي للتنوّع وقت التغيير. جرّب البيئتين في المختبر.</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">طرق التكاثر الخضري الطبيعي</h2></div>
+  <p>التراكيب تختلف، فتختلف الطرق. اضغط على كل تركيب:</p>
+  <div class="pick" id="stPick" role="group" aria-label="تراكيب التكاثر الخضري"></div>
+  <svg class="stage" id="stSvg" viewBox="0 0 400 200" role="img" aria-label="رسم مقطع في التربة يبيّن التركيب المختار وكيف تنمو منه نبتة جديدة" style="margin-top:10px"></svg>
+  <div class="info" id="stInfo" aria-live="polite"></div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> الريزومات والكورمات والأبصال والدرنات كلها <b>سوق</b> (أو أجزاء من الساق) تحت الأرض، <b>ليست جذوراً</b>. والبصلة تخزّن الغذاء في <b>أوراق شحمية</b>، بينما الكورمة تخزّنه في الساق نفسها.</p>
+
+  <div class="act" data-act="match" data-key="match"
+       data-pairs='[["الرئد (الساق الجارية)","الفراولة وياسنت الماء"],["الريزومات","الخيزران والزنجبيل"],["الكورمات","القلقاس والزعفران والجلاديولاس"],["الأبصال","البصل والسوسن والزنبق"],["الدرنات","البطاطس"]]'
+       data-ok="ممتاز! وتذكّر: ياسنت الماء يسدّ مجاري الأنهار، و10 نباتات منه تصير أكثر من 600 000 في عام.">
+    <h3>وصّل التركيب بنباتاته <span class="k">نشاط</span></h3>
+    <p>اختر تركيباً، ثم النباتات اللي تتكاثر به.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">التكاثر الخضري الاصطناعي</h2></div>
+  <p>لمّا <b>الإنسان</b> يستخدم التكاثر الخضري لإنتاج نباتات جديدة. طرقه: <b>التعقيل، والتطعيم، والترقيد، وزراعة الأنسجة</b>.</p>
+  <div class="grid2" style="margin-top:10px">
+    <div class="box butter"><h3>1. التعقيل</h3><p>قطعة ساق أو ورقة أو برعم ورقة أو قطعة جذر، تُغرس في تربة مناسبة. مثل: <b>الورود، العنب، اللبلاب، توت العليق، التفاح، قصب السكّر</b>.</p></div>
+    <div class="box sky"><h3>2. التطعيم</h3><p><b>الطعم</b> (قطعة فيها برعم واحد) على ساق <b>الأصل</b>، في <b>الربيع أو الخريف</b>، لأشجار الفاكهة والحمضيات مثل <b>التفاح والليمون الهندي (الجريب فروت)</b>. نوعاه: <b>بالبرعم</b> و<b>بالقلم</b>.</p></div>
+    <div class="box peach"><h3>3. الرئد أو الترقيد</h3><p>المزارع <b>يطمر</b> أجزاء من سوق ممتدّة فوق الأرض <b>وهي لا تزال متّصلة</b> بالنبتة الأساسية، فتنمو نبتة جديدة، مثل <b>الفراولة</b>.</p></div>
+    <div class="box lav"><h3>4. زراعة الأنسجة</h3><p>ابتكرها <b>ستيوارد</b> عام 1958: أنمى <b>نبتة جزر كاملة</b> من قطع صغيرة من جذورها. تعتمد على <b>Totipotency</b>، ولها دور أساسي في إنتاج المحاصيل تجارياً.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>سؤال مكرر:</b> شروط نجاح التطعيم: <b>طعم من شجرة خالية من الأمراض</b>، و<b>الطعم والأصل من فصيلة نباتية واحدة</b>، و<b>تغطية مكان الطعم</b> ليبقى رطباً ويمنع دخول الجراثيم.</p>
+
+  <h3 style="margin:16px 0 6px">تطبيقان لزراعة الأنسجة</h3>
+  <div class="vs">
+    <div class="box mint"><h3>(أ) زراعة الميرستيم</h3><p><span dir="ltr">Meristem Culture</span>: أصغر جزء من الساق فيه خلايا <b>غير متمايزة</b>، تصير <b>كالوس</b> ثم نبتة كاملة. تُستعمل لإنتاج <b>حمضيات وبطاطا خالية من الفيروسات</b>.</p></div>
+    <span class="mid">+</span>
+    <div class="box pink"><h3>(ب) زراعة البروتوبلاست</h3><p><span dir="ltr">Protoplast Culture</span>: خلايا نباتية <b>فقدت جدارها الخلوي السيليلوزي</b> تنمو نباتات كاملة. و<b>انصهار البروتوبلاست</b> تعديل وراثي: نضيف هرمونات مثل <b>السيتوكينين</b> لإنتاج <b>نباتات هجينة</b>.</p></div>
+  </div>
+
+  <div class="act" data-act="order" data-key="order" data-rtl
+       data-answer='["عيّنة نسيج من النبتة","وسط معقّم ومغذٍّ","كالوس غير متمايز","فصل الأنسجة وزراعة خلايا منفردة","نبتة جديدة"]'
+       data-extra='["إخصاب البويضة"]'
+       data-ok="ممتاز! عيّنة، وسط مغذٍّ، كالوس، خلايا منفردة، ثم نبتة كاملة. ولا إخصاب أبداً: هذا تكاثر لاجنسي."
+       data-no="راجع شكل زراعة الأنسجة: العيّنة أوّلاً، ثم الكالوس، ثم الخلايا المنفردة، ثم النبتة. والإخصاب ليس له مكان هنا.">
+    <h3>رتّب زراعة الأنسجة <span class="k">نشاط</span></h3>
+    <p>رتّب الخطوات من البداية للنهاية. في قطعة زائدة.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">فوائد التكاثر الخضري الاصطناعي</h2></div>
+  <p>ساعد الإنسان في <b>الحفاظ</b> على أنواع كثيرة، و<b>التخلّص</b> من أنواع غير مرغوب فيها واستبدالها بمرغوب فيها، و<b>إكثار نباتات يصعب تكاثرها بالبذور</b>، وإنتاج نباتات <b>متشابهة</b> ومشابهة للنبتة الأم.</p>
+  <div class="ben">
+    <div class="card"><h3>التعقيل</h3><ul><li>سهولة الحصول على قطع من النباتات.</li><li>نتائج <b>سريعة</b>: الورود بالتعقيل أسرع من زرع البذور.</li></ul></div>
+    <div class="card"><h3>التطعيم</h3><ul><li>إكثار أصناف معيّنة: <b>عدّة أنواع فاكهة على جذع شجرة واحدة</b>.</li><li>أحياناً <b>التغلّب على الأمراض</b>.</li></ul></div>
+    <div class="card"><h3>الترقيد</h3><ul><li>سهل ولا يحتاج عناية كبيرة كالتعقيل.</li><li><b>وقت أقصر</b> من التعقيل والتطعيم.</li><li><b>مضمون النجاح</b>: الساق متّصلة بالأم حتى تتكوّن الجذور.</li></ul></div>
+    <div class="card"><h3>زراعة الأنسجة</h3><ul><li>إكثار نباتات بصفات <b>نادرة أو مرغوب فيها</b>: الأوركيد والبنفسج الإفريقي.</li><li>نباتات سليمة <b>خالية من الأمراض الفيروسية</b>.</li></ul></div>
+  </div>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["التعقيل","التطعيم","الترقيد","زراعة الأنسجة"]'
+       data-items='[["الورود أسرع من زرع البذور",0,"هذه من فوائد التعقيل: نتائج سريعة."],["سهولة الحصول على قطع النبات",0,"التعقيل يعتمده المزارعون لسهولة الحصول على القطع."],["عدّة أنواع فاكهة على جذع واحد",1,"هذا التطعيم: كل طعم يعطي صنفه على نفس الأصل."],["مضمون النجاح لأن الساق متّصلة بالأم",2,"الترقيد: الساق تبقى متّصلة بالنبتة الأم حتى تتكوّن الجذور."],["أقصر وقتاً من التعقيل والتطعيم",2,"الترقيد يحتاج وقتاً أقصر نسبياً."],["إكثار الأوركيد والبنفسج الإفريقي",3,"زراعة الأنسجة لإكثار النباتات ذات الصفات النادرة أو المرغوب فيها."],["نباتات خالية من الأمراض الفيروسية",3,"زراعة الأنسجة (والميرستيم خصوصاً) تنتج نباتات سليمة من الفيروسات."]]'
+       data-ok="ممتاز! كل طريقة ولها ميزتها.">
+    <h3>لأي طريقة هذه الفائدة؟ <span class="k">نشاط</span></h3>
+    <p>ضع كل فائدة تحت طريقتها.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">التكاثر البكري في النباتات الزهرية</h2></div>
+  <p>في <b>التكاثر البكري <span dir="ltr">Apomixis</span></b> ينمو <b>الجنين</b> من <b>بويضة <span dir="ltr">Ovule</span> غير مخصّبة</b>. أهم أنواعه:</p>
+  <div class="grid2" style="margin-top:10px">
+    <div class="box sky"><h3>غير المتكرّر</h3><p><span dir="ltr">Non Recurrent</span>: الخلية الأم (الجرثومية الأنثوية الضخمة <span dir="ltr">Megaspore</span>) تنقسم <b>ميوزياً</b>، فيتكوّن كيس جنيني <b>أحادي</b> المجموعة الكروموسومية، يعطي نبتة لها <b>نصف</b> كروموسومات الأم. <b>لا يتكرّر</b> من جيل لآخر.</p></div>
+    <div class="box butter"><h3>اللاجنسي الجرثومي</h3><p><span dir="ltr">Sporophytic</span>: الأجنّة لا تتكوّن من اتّحاد أمشاج، بل من خلايا <b>النوسيلة <span dir="ltr">Nucellus</span></b> أو بعض <b>أغلفة البذرة</b>. مهم في عدّة أنواع من <b>الحمضيات</b>.</p></div>
+    <div class="box lav"><h3>المتكرّر</h3><p><span dir="ltr">Recurrent</span>: <b>الأكثر تعقيداً</b>. عدد الكروموسومات في الكيس الجنيني <b>نفس</b> عددها في الأم بسبب <b>عدم اكتمال الانقسام الميوزي</b>. الجنين من خلايا المنشأ <span dir="ltr">Archesporial Cells</span> أو أجزاء النوسيلة.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> غير المتكرّر = <b>نصف</b> الكروموسومات (أحادي)، والمتكرّر = <b>نفس</b> العدد. ركّز على هذا الفرق.</p>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">علم الزراعة في الماء</h2></div>
+  <p>العلماء اكتشفوا أن النباتات <b>تمتصّ المعادن الأساسية في صورة أيونات لاعضوية ذائبة</b> في مياه الريّ. فإذا أضفنا المغذّيات للماء صناعياً، <b>ما نحتاج التربة</b>. الوسط ممكن يكون محلولاً مغذّياً، أو وسطاً خاملاً مثل <b>البرليت، الفيرموكيوليت، الصوف المعدني</b>. وهي تقنية نموذجية في البحوث البيولوجية والتدريس.</p>
+  <div class="vs" style="margin-top:10px">
+    <div class="box mint"><h3>فوائد</h3><p>• الزراعة في <b>أي مكان</b> بغضّ النظر عن التربة.<br>• تكاليف ريّ أقل: <b>إعادة استخدام الماء</b>.<br>• تلوّث أقل من الأسمدة الزائدة.<br>• حصاد أسهل و<b>أعلى إنتاجية</b>.<br>• لا أمراض وآفات تربة (فطريات، حشرات، أعشاب)، ومبيدات أقل.</p></div>
+    <span class="mid">↔</span>
+    <div class="box pink"><h3>سيّئات</h3><p>• أي فشل في النظام = <b>موت سريع</b> للنباتات.<br>• خطر الكائنات الممرضة بسبب <b>الرطوبة العالية</b>.<br>• تحتاج <b>أسمدة كثيرة</b> مختلفة وأنظمة احتواء.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s8">
+  <div class="sec-head"><span class="num">8</span><h2 id="s8">مثال محلول: مراجعة الدرس</h2></div>
+  <div class="qbox">(1) أيّهما يحتاج وقتاً أقل لإظهار نباتات جديدة: الترقيد أم التعقيل؟ فسّر. (2) ما الخاصية النباتية اللي مكّنت العلماء من استبدال التربة بالماء؟ (3) ما وجه الشبه والاختلاف بين التكاثر الخضري الاصطناعي والطبيعي؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>الترقيد</b> أسرع: يحتاج وقتاً قصيراً نسبةً إلى التعقيل أو التطعيم، لأن الساق الجارية تبقى <b>متّصلة بالنبتة الأم</b> وتتغذّى منها حتى تتكوّن جذور النبتة الجديدة، ولهذا هو أيضاً مضمون النجاح.</span></li>
+    <li><span>النباتات <b>تمتصّ المعادن الأساسية في صورة أيونات لاعضوية ذائبة</b> في الماء، فإضافة المغذّيات للماء تغني عن التربة.</span></li>
+    <li><span><b>الشبه:</b> كلاهما لاجنسي (بلا إخصاب) وينتج نباتات <b>مطابقة وراثياً</b> للأم من أجزاء نباتية.</span></li>
+    <li><span><span class="ans">الاختلاف: الطبيعي يحدث من تلقاء نفسه بتراكيب مثل الرئد والدرنات والأبصال، والاصطناعي يقوم به الإنسان (تعقيل، تطعيم، ترقيد، زراعة أنسجة).</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">9</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">10</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>البطاطس في المطبخ</h3><p>"العيون" على حبّة البطاطس <b>براعم</b>. اترك حبّة فترة طويلة وتشوفها تنبت، مستخدمة <b>النشا</b> المخزّن فيها.</p></div>
+    <div class="card"><h3>شجرة بخمس فواكه</h3><p>بالتطعيم ممكن شجرة وحدة تحمل أكثر من صنف فاكهة، لأن كل طعم يعطي صنفه.</p></div>
+    <div class="card"><h3>خسّ بلا تربة</h3><p>مزارع الزراعة المائية تنتج خضاراً في أماكن تربتها غير صالحة، وتعيد استخدام الماء، وهذا مهم في البلدان قليلة المياه.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">11</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>النباتات الناتجة من التكاثر اللاجنسي:</p>
+      <div class="opts"><button>متنوّعة وراثياً لأنها من فردين</button><button data-ok>مطابقة وراثياً للنبتة الأم</button><button>تحمل نصف كروموسومات الأم دائماً</button></div>
+      <p class="why" hidden>الصحيح: لا إخصاب في التكاثر اللاجنسي، فالأفراد الجديدة مطابقة وراثياً للأم (استنساخات). التنوّع من التكاثر الجنسي.</p></div>
+    <div class="q"><p>البصل يتكاثر بالأبصال، وهي:</p>
+      <div class="opts"><button>جذور منتفخة تخزّن النشا</button><button>سوق أفقية فوق التربة</button><button data-ok>سوق تحت أرضية تحمل أوراقاً شحمية متحوّرة لتخزين الغذاء</button></div>
+      <p class="why" hidden>الصحيح: الأبصال سوق تحت الأرض تحمل أوراقاً شحمية تخزّن الغذاء. السوق الأفقية تحت التربة هي الريزومات، والساق الجارية فوق التربة هي الرئد.</p></div>
+    <div class="q"><p>لإنتاج بطاطا وحمضيات <b>خالية من الفيروسات</b> نستخدم:</p>
+      <div class="opts"><button data-ok>زراعة الميرستيم</button><button>التعقيل</button><button>التكاثر البكري المتكرّر</button></div>
+      <p class="why" hidden>الصحيح: زراعة الميرستيم، تأخذ أصغر جزء من الساق بخلايا غير متمايزة (كالوس) فتنمو نبتة كاملة سليمة.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>اللاجنسي</b> بلا إخصاب، ينتج نباتات <b>مطابقة وراثياً</b>. الطبيعي (الخضري): <b>رئد، ريزومات، كورمات، أبصال، درنات</b>.</li>
+      <li><b>الاصطناعي:</b> تعقيل، تطعيم (طعم على أصل)، ترقيد، زراعة أنسجة (ميرستيم، بروتوبلاست)، ولكل منها فوائده.</li>
+      <li><b>التكاثر البكري:</b> جنين من بويضة غير مخصّبة (غير متكرّر، جرثومي، متكرّر). <b>الزراعة في الماء:</b> بلا تربة، بمحاليل مغذّية.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الأحياء، الصف الحادي عشر، الوحدة الأولى، ص 75 إلى 82</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"bio-u1-2-3"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function pressed(box,k){[].forEach.call(box.children,function(x,j){x.setAttribute("aria-pressed",j===k?"true":"false");});}
+
+/* ---------- lab: clones vs variety ---------- */
+var MD=0,EN=0,GEN=null,seed=3;
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+var PET=["--pet1","--pet2","--pet3","--pet4","--pet5"];
+function plant(x,y,s,col,tough,dead){
+  var h="",st=dead?"var(--wilt)":"var(--stem)",lf=dead?"var(--wilt)":"var(--leaf)";
+  if(dead){h+='<path d="M'+x+' '+y+' q2 -'+(26*s)+' '+(14*s)+' -'+(30*s)+'" fill="none" stroke="'+st+'" stroke-width="'+(3*s)+'" stroke-linecap="round"/>';
+    h+='<circle cx="'+(x+16*s)+'" cy="'+(y-27*s)+'" r="'+(6*s)+'" fill="var(--wilt)"/>';return h;}
+  h+='<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y-40*s)+'" stroke="'+st+'" stroke-width="'+(3*s)+'" stroke-linecap="round"/>';
+  var lw=tough?11:8;
+  h+='<ellipse cx="'+(x-8*s)+'" cy="'+(y-16*s)+'" rx="'+(lw*s)+'" ry="'+(4*s)+'" fill="'+lf+'" transform="rotate(-25 '+(x-8*s)+' '+(y-16*s)+')"/>';
+  h+='<ellipse cx="'+(x+8*s)+'" cy="'+(y-24*s)+'" rx="'+(lw*s)+'" ry="'+(4*s)+'" fill="'+lf+'" transform="rotate(25 '+(x+8*s)+' '+(y-24*s)+')"/>';
+  for(var i=0;i<5;i++){var a=i/5*Math.PI*2;h+='<circle cx="'+(x+Math.cos(a)*6*s).toFixed(1)+'" cy="'+(y-44*s+Math.sin(a)*6*s).toFixed(1)+'" r="'+(4.6*s)+'" fill="var('+col+')"/>';}
+  h+='<circle cx="'+x+'" cy="'+(y-44*s)+'" r="'+(3*s)+'" fill="var(--store)"/>';
+  return h;
+}
+function draw(){
+  var h='<rect x="0" y="190" width="400" height="40" fill="var(--soil)"/>';
+  if(EN===1)h+='<circle cx="370" cy="30" r="16" fill="var(--sun)"/><text x="370" y="62" font-size="11" font-weight="700" fill="var(--text)" text-anchor="middle">حرّ</text>';
+  h+='<text x="200" y="20" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">النبتة الأم</text>';
+  h+=plant(200,96,1.25,"--pet1",false,false);
+  h+='<line x1="20" y1="110" x2="380" y2="110" stroke="var(--line)" stroke-dasharray="4 5" opacity=".5"/>';
+  if(GEN){GEN.forEach(function(g,i){var x=45+i*62;h+=plant(x,190,1,g.c,g.t,EN===1&&!g.t);});
+    h+='<text x="200" y="128" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">الجيل الجديد</text>';}
+  $("clSvg").innerHTML=h;
+}
+function run(){
+  seed=MD?Math.floor(Math.random()*1e6)+7:3;GEN=[];
+  for(var i=0;i<6;i++){if(MD===0)GEN.push({c:"--pet1",t:false});else{var c=PET[Math.floor(rnd()*5)],t=rnd()<.45;GEN.push({c:c,t:t});}}
+  if(MD===1){GEN[1].t=false;GEN[2].t=true;GEN[4].t=!GEN[3].t;}
+  draw();msg();
+}
+function msg(){
+  var m;
+  if(!GEN){$("clOut").innerHTML='اختر الطريقة والبيئة، ثم اضغط <b>أنتج جيلاً جديداً</b>. (النبتة الأم أوراقها رفيعة: ما تتحمّل الحرّ.)';return;}
+  var alive=GEN.filter(function(g){return EN===0||g.t;}).length;
+  if(MD===0)m='<b>لاجنسي:</b> لا إخصاب، فكل النباتات <b>مطابقة وراثياً</b> للأم (نفس اللون ونفس الأوراق). ';
+  else m='<b>جنسي:</b> اتّحاد أمشاج من فردين، فطلعت <b>تنوّعات وراثية</b>: ألوان مختلفة، وبعضها أوراقه أعرض تتحمّل الحرّ. ';
+  if(EN===0)m+=MD===0?'في البيئة <b>المستقرّة والغنية بالموارد</b> هذا ممتاز: أسرع، والنباتات <b>متكيّفة</b> مع البيئة.':'كلها عاشت، لكن في البيئة المستقرّة التكاثر اللاجنسي <b>أسرع</b>.';
+  else m+='الظروف <b>تغيّرت</b>: عاش '+alive+' من 6. '+(MD===0?'كلها نسخ من أم ما تتحمّل الحرّ، فذبلت كلّها.':'الصفات الجديدة زادت فرص بعضها للبقاء.');
+  $("clOut").innerHTML=m;
+}
+[].forEach.call($("mPick").children,function(b){b.addEventListener("click",function(){MD=+b.dataset.m;pressed($("mPick"),MD);GEN=null;draw();msg();});});
+[].forEach.call($("ePick").children,function(b){b.addEventListener("click",function(){EN=+b.dataset.e;pressed($("ePick"),EN);draw();msg();});});
+$("clGo").addEventListener("click",run);
+draw();msg();
+
+/* ---------- vegetative structures ---------- */
+function soil(){return '<rect x="0" y="0" width="400" height="80" fill="var(--sky)"/><rect x="0" y="80" width="400" height="120" fill="var(--soil)"/><line x1="0" y1="80" x2="400" y2="80" stroke="var(--soil2)" stroke-width="3"/>';}
+function sprout(x,y,s){s=s||1;return '<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y-36*s)+'" stroke="var(--stem)" stroke-width="3" stroke-linecap="round"/><ellipse cx="'+(x-9*s)+'" cy="'+(y-24*s)+'" rx="'+(10*s)+'" ry="'+(4.5*s)+'" fill="var(--leaf)" transform="rotate(-30 '+(x-9*s)+' '+(y-24*s)+')"/><ellipse cx="'+(x+9*s)+'" cy="'+(y-32*s)+'" rx="'+(10*s)+'" ry="'+(4.5*s)+'" fill="var(--leaf)" transform="rotate(30 '+(x+9*s)+' '+(y-32*s)+')"/>';}
+function roots(x,y){return '<path d="M'+x+' '+y+' l-8 18 M'+x+' '+y+' l0 22 M'+x+' '+y+' l8 18" stroke="var(--root)" stroke-width="2" fill="none"/>';}
+var ST=[
+ ["الرئد (الترقيد)","Stolon",function(){var h=soil();h+=sprout(70,80,1.3)+roots(70,80);
+   h+='<path d="M70 70 Q150 40 200 78 Q260 40 330 78" fill="none" stroke="var(--stem)" stroke-width="4"/>';
+   h+=sprout(200,80)+roots(200,82)+sprout(330,80)+roots(330,82);
+   h+='<circle cx="200" cy="80" r="5" fill="var(--store)"/><circle cx="330" cy="80" r="5" fill="var(--store)"/>';return h;},
+   "طمر ساق النبتة في التربة عند ملامستها لها. الساق <b>الجارية</b> تحمل براعم كثيرة، ينمو كل برعم <b>نبتة جديدة</b> تستقل أو تبقى متّصلة بالأم.","الفراولة، ياسنت الماء (نبات مائي يسدّ مجاري الأنهار والقنوات: 10 نباتات تصير أكثر من 600 000 نبتة في العام)."],
+ ["الريزومات","Rhizomes",function(){var h=soil();h+='<path d="M40 120 C120 112 200 128 360 118" fill="none" stroke="var(--root)" stroke-width="9" stroke-linecap="round"/>';
+   [80,190,300].forEach(function(x){h+=sprout(x,80)+'<line x1="'+x+'" y1="80" x2="'+x+'" y2="118" stroke="var(--stem)" stroke-width="3"/>'+roots(x,124);});return h;},
+   "ساق، في معظم الأحيان <b>أفقية تحت سطح التربة</b>. من براعمها تخرج جذور في الأرض، فتنمو نباتات جديدة.","الخيزران، الزنجبيل."],
+ ["الكورمات","Corms",function(){var h=soil();h+='<ellipse cx="200" cy="130" rx="44" ry="30" fill="var(--store)" stroke="var(--root)" stroke-width="2"/>';
+   h+='<path d="M170 122 h60 M168 136 h64" stroke="var(--root)" stroke-width="1.5" opacity=".6"/>'+sprout(200,80,1.3)+'<line x1="200" y1="80" x2="200" y2="100" stroke="var(--stem)" stroke-width="3"/>'+roots(200,160);return h;},
+   "سوق تمتدّ تحت التربة، <b>تنمو وتتحوّر لتخزّن المواد الغذائية</b> في الساق نفسها.","القلقاس، الزعفران، الجلاديولاس."],
+ ["الأبصال","Bulbs",function(){var h=soil();h+='<path d="M200 96 C150 110 150 168 200 168 C250 168 250 110 200 96 Z" fill="var(--bulb)" stroke="var(--root)" stroke-width="2"/>';
+   h+='<path d="M200 100 C172 116 172 160 200 162 M200 100 C228 116 228 160 200 162 M200 104 C186 124 186 156 200 160 M200 104 C214 124 214 156 200 160" fill="none" stroke="var(--root)" stroke-width="1.5" opacity=".7"/>';
+   h+='<rect x="186" y="162" width="28" height="6" rx="3" fill="var(--root)"/>'+roots(200,168);
+   h+='<path d="M200 98 L192 40 M200 98 L208 40 M200 98 L200 34" stroke="var(--stem)" stroke-width="4" stroke-linecap="round"/>';return h;},
+   "سوق تحت أرضية تحمل <b>أوراقاً شحمية متحوّرة</b> لتخزين المواد الغذائية (الحلقات اللي تشوفها لمّا تقطع البصلة).","البصل، السوسن، الزنبق."],
+ ["الدرنات","Tubers",function(){var h=soil();h+=sprout(120,80,1.2)+'<path d="M120 80 Q120 110 160 120 M120 80 Q110 120 240 130" fill="none" stroke="var(--stem)" stroke-width="2.5"/>';
+   h+='<ellipse cx="190" cy="125" rx="34" ry="22" fill="var(--store)" stroke="var(--root)" stroke-width="2"/><ellipse cx="275" cy="140" rx="30" ry="20" fill="var(--store)" stroke="var(--root)" stroke-width="2"/>';
+   [[176,118],[204,130],[268,134],[288,146]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="var(--root)"/>';});
+   h+=sprout(290,124,.6);return h;},
+   "<b>أجزاء أرضية منتفخة</b> من النبتة تحتوي على <b>براعم</b> (العيون). تنمو البراعم تحت التربة مستخدمة <b>النشا</b> المخزّن.","البطاطس (درنات من ساقها)."]];
+var sk=0;
+function drawSt(){var s=ST[sk];$("stSvg").innerHTML=s[2]();$("stInfo").innerHTML='<h3>'+s[0]+' <span class="en" dir="ltr">'+s[1]+'</span></h3><p>'+s[3]+'</p><p style="margin-top:6px"><b>أمثلة:</b> '+s[4]+'</p>';pressed($("stPick"),sk);}
+ST.forEach(function(s,k){var b=document.createElement("button");b.type="button";b.className="tg";b.textContent=s[0];b.addEventListener("click",function(){sk=k;drawSt();});$("stPick").appendChild(b);});
+drawSt();
+})();
+</script>
+</body>
+</html>
