@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدوال اللوغاريتمية وتمثيلها بيانياً · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+span[dir=ltr]{white-space:nowrap}
+body{--plane:#f1edff;--grid:#ddd5fb;--axis:#8b86b3;--curve:#3d8be0;--dec:#e0485f;--ghost:#b9b1e6;--pt:#17b388;--mir:#e3a21a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plane:#24203d;--grid:#363057;--axis:#a7a2cf;--curve:#6fb4ff;--dec:#ff7d8f;--ghost:#5d5689;--pt:#4fd8ac;--mir:#ffc95a}}
+:root[data-theme="dark"] body{--plane:#24203d;--grid:#363057;--axis:#a7a2cf;--curve:#6fb4ff;--dec:#ff7d8f;--ghost:#5d5689;--pt:#4fd8ac;--mir:#ffc95a}
+.stage{display:block;width:100%;height:auto;border-radius:20px;background:var(--plane);box-shadow:var(--press);margin-top:10px}
+.sq{max-width:400px;margin-inline:auto}
+.fbox{overflow-x:auto;text-align:center;padding:6px 0}
+.tbl{overflow-x:auto;margin-top:10px}
+.tbl table{border-collapse:separate;border-spacing:4px;margin:0 auto;direction:ltr}
+.tbl td,.tbl th{padding:4px 7px;border-radius:10px;background:var(--card);box-shadow:var(--clay-sm);text-align:center;font-family:"Noto Serif",Georgia,serif;font-size:14px;white-space:nowrap}
+.tbl th{background:var(--soft);font-style:italic}
+.tbl td.hl{background:var(--p-mint)}
+.tbl th.ar{font-family:var(--body);font-style:normal;direction:rtl}
+.act .gap{direction:ltr;unicode-bidi:isolate}
+.act[data-act=gap] .pc{font-family:"Noto Serif",Georgia,serif}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.seg button{font:inherit;font-size:14px;padding:6px 12px;border-radius:14px;border:0;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);cursor:pointer;direction:ltr}
+.seg button[aria-pressed=true]{background:var(--p-lav);box-shadow:var(--press);font-weight:700}
+.legend i.ln{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:4px}
+.steps .ans,.steps span[dir=ltr]{white-space:nowrap}
+.ghost{stroke-dasharray:6 5}
+.frm{text-align:center;margin-top:8px}
+.msg span[dir=ltr]{white-space:nowrap}
+.map{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:10px;text-align:center}
+.map .side{padding:12px 8px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm)}
+.map .side b{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.map .f{font-size:1.25rem}
+.map .arr{font-size:22px;color:var(--sc)}
+.cb{color:var(--dec);font-weight:700}.cx{color:var(--pt);font-weight:700}.cy{color:var(--curve);font-weight:700}
+.rich{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:10px;direction:ltr}
+.rich span{display:block;text-align:center;font-size:12px;padding:6px 0;border-radius:10px;background:var(--card);box-shadow:var(--clay-sm);font-family:"Noto Serif",Georgia,serif}
+.rich span.on{background:var(--p-peach);font-weight:700}
+.rich span.on2{background:var(--p-sky);font-weight:700}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الرياضيات</span><span class="chip">الدرس 4-3 · ص 138 إلى 143</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الرابعة: الدوال الأسية واللوغاريتمية</p>
+  <h1 id="t">الدوال اللوغاريتمية وتمثيلها بيانياً</h1>
+  <p>في الدالة الأسية نعرف الأس ونحسب الناتج: <span dir="ltr">2<sup>3</sup> = 8</span>. اليوم نلعبها <b>بالعكس</b>: نعرف الناتج 8، ونسأل: <mark>كم الأس؟</mark> الجواب اسمه <b>اللوغاريتم</b>. ومنحناه هو منحنى الدالة الأسية في <b>مرآة</b>.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر المرآة</h2><span class="legend"><span><i class="ln" style="background:var(--curve)"></i><span dir="ltr">y = b<sup>x</sup></span></span><span><i class="ln" style="background:var(--dec)"></i><span dir="ltr">y = log<sub>b</sub> x</span></span><span><i class="ln" style="background:var(--ghost)"></i><span dir="ltr">y = x</span></span></span></div>
+  <p class="cap" style="margin-top:4px">الأساس b:</p>
+  <div class="seg" role="group" aria-label="اختر الأساس b" id="bSeg">
+    <button type="button" data-b="2" aria-pressed="true">b = 2</button>
+    <button type="button" data-b="3" aria-pressed="false">b = 3</button>
+    <button type="button" data-b="6" aria-pressed="false">b = 6</button>
+    <button type="button" data-b="10" aria-pressed="false">b = 10</button>
+  </div>
+  <svg class="stage sq" id="plot" viewBox="0 0 340 340" role="img" aria-label="بيان الدالة الأسية والدالة اللوغاريتمية بنفس الأساس، وكل منهما انعكاس للآخر في المستقيم y = x"></svg>
+  <div class="controls">
+    <div class="ctl"><label for="tt">حرّك النقطة: الأس <b id="tL" dir="ltr">x = 1</b></label><input type="range" dir="ltr" id="tt" min="-2" max="3" step="0.5" value="1" aria-describedby="tL"></div>
+  </div>
+  <p class="msg" id="pMsg" aria-live="polite"></p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span dir="ltr">log<sub>b</sub></span></span><div><h3>لوغاريتم y للأساس b <span class="en">Logarithm</span></h3><p>هو <b>الأس</b> اللي نرفع له b عشان يطلع y.</p><span class="hook">اللوغاريتم = سؤال "كم الأس؟".</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span dir="ltr">b</span></span><div><h3>الأساس b</h3><p>عدد موجب ولا يساوي 1: <span dir="ltr">b ∈ ℝ<sup>+</sup> − {1}</span>.</p><span class="hook">الأساس يكتب صغيراً تحت log.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span dir="ltr">y</span></span><div><h3>العدد (الناتج)</h3><p>في <span dir="ltr">y = b<sup>x</sup></span> هو الناتج، ولازم يكون <b>موجباً</b>: <span dir="ltr">y ∈ ℝ<sup>+</sup></span>.</p><span class="hook">لا لوغاريتم لصفر أو سالب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span dir="ltr">x</span></span><div><h3>الأس (اللوغاريتم)</h3><p>أي عدد حقيقي: موجب، سالب، صفر أو كسر.</p><span class="hook">الأس هو الجواب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span dir="ltr">⟺</span></span><div><h3>إذا وفقط إذا</h3><p>كل جملة من الجملتين تؤدي للثانية: <span dir="ltr">y = b<sup>x</sup> ⟺ log<sub>b</sub> y = x</span>.</p><span class="hook">سهم في الاتجاهين = نفس المعنى.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span dir="ltr">log x</span></span><div><h3>اللوغاريتم المعتاد <span class="en">Common Logarithm</span></h3><p><span dir="ltr">log</span> بدون أساس مكتوب يعني الأساس 10: <span dir="ltr">log 4 = log<sub>10</sub> 4</span>.</p><span class="hook">ما في أساس؟ إذن 10.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span dir="ltr">f(x)</span></span><div><h3>الدالة اللوغاريتمية <span class="en">Logarithmic Function</span></h3><p><span dir="ltr">f(x) = log<sub>b</sub> x</span> حيث <span dir="ltr">x &gt; 0</span>، وهي معكوس الدالة الأسية.</p><span class="hook">نفس منحنى bˣ في مرآة y = x.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span dir="ltr">pH</span></span><div><h3>الحموضة pH و <span dir="ltr">[H<sup>+</sup>]</span></h3><p><span dir="ltr">pH = −log[H<sup>+</sup>]</span>، و <span dir="ltr">[H<sup>+</sup>]</span> تركيز أيون الهيدروجين.</p><span class="hook">pH أصغر = حموضة أكثر.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">مقياس ريختر: كل درجة × 30</h2></div>
+  <p>قوة الزلزال تقيس <b>الطاقة المنطلقة</b> E. في مقياس ريختر: كل ما زادت القوة <b>درجة واحدة</b>، تتضرب الطاقة في <b>30</b>. يعني زلزال قوته 5 يطلق طاقة تساوي 30 ضعف زلزال قوته 4.</p>
+  <div class="rich" id="rich" aria-hidden="true"></div>
+  <div class="controls">
+    <div class="ctl"><label for="m1">الزلزال الأقوى: <b id="m1L" dir="ltr">8.0</b></label><input type="range" dir="ltr" id="m1" min="1" max="9" step="0.1" value="8" aria-describedby="m1L"></div>
+    <div class="ctl"><label for="m2">الزلزال الأضعف: <b id="m2L" dir="ltr">6.8</b></label><input type="range" dir="ltr" id="m2" min="0" max="9" step="0.1" value="6.8" aria-describedby="m2L"></div>
+  </div>
+  <p class="msg" id="rMsg" aria-live="polite"></p>
+
+  <h3 style="margin:16px 0 6px">مثال (1)</h3>
+  <div class="qbox">زلزال مكسيكو 1995 قوته <span dir="ltr">8.0</span>، وزلزال واشنطن 2011 قوته <span dir="ltr">6.8</span>. كم مرة طاقة زلزال مكسيكو أكبر؟</div>
+  <ol class="steps">
+    <li><span>طاقة مكسيكو <span dir="ltr">= E × 30<sup>8</sup></span>، وطاقة واشنطن <span dir="ltr">= E × 30<sup>6.8</sup></span>.</span></li>
+    <li><span><span dir="ltr">(E × 30<sup>6.8</sup>) × x = E × 30<sup>8</sup></span> ⇐ <span dir="ltr">x = 30<sup>8</sup> ÷ 30<sup>6.8</sup> = 30<sup>1.2</sup></span></span></li>
+    <li><span><span class="ans">⁦x ≈ 59.2⁩ مرة تقريباً.</span> جرّب في المختبر فوق: 7 و 4.9 (حاول أن تحل 1).</span></li>
+  </ol>
+  <p class="cap">لاحظ: الطاقة تتضاعف أسياً، والمقياس يعطينا <b>الأس</b> فقط. هذا هو دور اللوغاريتم.</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">الصورة الأسية والصورة اللوغاريتمية</h2></div>
+  <p>نفس الجملة مكتوبة بطريقتين. في <span dir="ltr">y = b<sup>x</sup></span>: <span class="cb">b الأساس</span>، <span class="cx">x الأس</span>، <span class="cy">y الناتج</span>. إذا عرفنا b و y وأردنا x، نكتبها <b>بالصورة اللوغاريتمية</b>:</p>
+  <div class="map">
+    <div class="side"><b>الصورة الأسية</b><span class="f"><span class="cy">y</span> = <span class="cb">b</span><sup class="cx">x</sup></span></div>
+    <span class="arr" aria-hidden="true">⟺</span>
+    <div class="side"><b>الصورة اللوغاريتمية</b><span class="f"><span class="cx">x</span> = log<sub class="cb">b</sub> <span class="cy">y</span></span></div>
+  </div>
+  <p class="cap" style="text-align:center">الأساس يبقى أساساً في الصورتين، والأس صار هو اللوغاريتم، والناتج صار هو العدد.</p>
+
+  <div class="law wide" style="background:var(--p-butter);margin-top:12px;text-align:center">
+    <h3>تعريف</h3>
+    <p><span dir="ltr">∀ y ∈ ℝ<sup>+</sup> , b ∈ ℝ<sup>+</sup> − {1}</span></p>
+    <p>يتعين عدد حقيقي x بحيث يكون:</p>
+    <div class="fbox"><span class="f">y = b<sup>x</sup> ⟺ log<sub>b</sub> y = x</span></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>لماذا b ≠ 1؟</b> لأن <span dir="ltr">1 = 1<sup>1</sup> = 1<sup>2</sup> = 1<sup>3</sup> = …</span> فلو سألنا "<span dir="ltr">log<sub>1</sub> 1</span> كم؟" يطلع 1 و 2 و 3 … كلها. الجواب ليس وحيداً، لذلك <span dir="ltr">log<sub>1</sub> y</span> <b>غير معيّن</b>.</p>
+
+  <h3 style="margin:16px 0 6px">تدريب: الصورتان جنباً إلى جنب</h3>
+  <div class="tbl"><table>
+    <tr><th class="ar">الصورة الأسية</th><td>7<sup>2</sup> = 49</td><td>10<sup>3</sup> = 1000</td><td>4<sup>½</sup> = 2</td><td>(½)<sup>4</sup> = <sup>1</sup>⁄<sub>16</sub></td><td>5<sup>−2</sup> = <sup>1</sup>⁄<sub>25</sub></td><td>12<sup>0</sup> = 1</td></tr>
+    <tr><th class="ar">الصورة اللوغاريتمية</th><td>log<sub>7</sub> 49 = 2</td><td>log<sub>10</sub> 1000 = 3</td><td>log<sub>4</sub> 2 = ½</td><td>log<sub>½</sub> <sup>1</sup>⁄<sub>16</sub> = 4</td><td>log<sub>5</sub> <sup>1</sup>⁄<sub>25</sub> = −2</td><td class="hl">log<sub>12</sub> 1 = 0</td></tr>
+  </table></div>
+  <p class="cap">آخر عمود: أي أساس أس صفر = 1، إذن <span dir="ltr">log<sub>b</sub> 1 = 0</span> دائماً. وأيضاً <span dir="ltr">b<sup>1</sup> = b</span> إذن <span dir="ltr">log<sub>b</sub> b = 1</span>.</p>
+
+  <div class="act" data-act="order" data-key="order" data-answer='["log₃","243","=","5"]' data-extra='["log₅"]'
+       data-ok="ممتاز! ⁦3⁵ = 243⁩ تكتب ⁦log₃ 243 = 5⁩: الأساس 3 ينزل تحت log، والأس 5 صار هو الجواب."
+       data-no="القطع الحمراء في غير مكانها. الأساس في ⁦3⁵⁩ هو 3، فيكتب تحت log، والعدد 243 بعده، والأس 5 بعد علامة =.">
+    <h3>رتّب القانون <span class="k">نشاط</span></h3>
+    <p>اكتب <span dir="ltr">3<sup>5</sup> = 243</span> بالصورة اللوغاريتمية. اضغط القطع بالترتيب (من اليسار)، وفي القطع قطعة زائدة.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">حساب قيمة لوغاريتم</h2></div>
+  <p>الحيلة: حوّل اللوغاريتم إلى <b>صورة أسية</b>، ثم اكتب الطرفين <b>بنفس الأساس</b>، ثم ساوِ الأسس.</p>
+  <h3 style="margin:14px 0 6px">مثال (2)</h3>
+  <div class="qbox">أوجد قيمة <span dir="ltr">log<sub>8</sub> 16</span>.</div>
+  <ol class="steps">
+    <li><span>افرض أن <span dir="ltr">log<sub>8</sub> 16 = x</span></span></li>
+    <li><span>حوّل إلى صورة أسية: <span dir="ltr">16 = 8<sup>x</sup></span></span></li>
+    <li><span>اكتب الطرفين بالأساس 2: <span dir="ltr">2<sup>4</sup> = 2<sup>3x</sup></span></span></li>
+    <li><span>ساوِ الأسس: <span dir="ltr">4 = 3x</span> ⇐ <span class="ans">⁦log₈ 16 = 4/3⁩</span></span></li>
+  </ol>
+
+  <div class="act" data-act="type" data-key="type" data-answer="1.5" data-tol="0.001"
+       data-ok="صح! ⁦9ˣ = 27⁩ يعني ⁦3²ˣ = 3³⁩، إذن ⁦2x = 3⁩ و ⁦x = 3/2 = 1.5⁩."
+       data-hint="9 و 27 كلاهما قوة للعدد 3: ⁦9 = 3²⁩ و ⁦27 = 3³⁩. ساوِ الأسس."
+       data-no="ليس هذا. اكتب ⁦9ˣ = 27⁩ بالأساس 3 ثم ساوِ الأسس. واكتب الجواب كعدد عشري.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>أوجد قيمة <span dir="ltr">log<sub>9</sub> 27</span>. (اكتبها كعدد عشري)</p>
+  </div>
+
+  <p class="note" style="margin-top:12px"><b>ملاحظة:</b> <span dir="ltr">log x</span> هو <b>اللوغاريتم المعتاد</b> ذو الأساس 10، أي <span dir="ltr">log<sub>10</sub> x</span> تكتب <span dir="ltr">log x</span>. مثلاً <span dir="ltr">log 100 = 2</span> لأن <span dir="ltr">10<sup>2</sup> = 100</span>. وفي الآلة الحاسبة زر <b dir="ltr">log</b> يحسبه.</p>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">مثال محلول: أي عصير أكثر حموضة؟</h2></div>
+  <div class="qbox">العلماء يقيسون الحموضة بـ <span dir="ltr">pH = −log[H<sup>+</sup>]</span>، وهي تزيد كل ما زاد تركيز أيون الهيدروجين. pH عصير الليمون <span dir="ltr">2.3</span>، و pH الحليب <span dir="ltr">6.6</span>. أوجد <span dir="ltr">[H<sup>+</sup>]</span> لكل منهما بالصورة العلمية، وأيهما أكثر حموضة؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span>الليمون: <span dir="ltr">2.3 = −log[H<sup>+</sup>]</span> ⇐ <span dir="ltr">log[H<sup>+</sup>] = −2.3</span></span></li>
+    <li><span>صورة أسية (الأساس 10): <span dir="ltr">[H<sup>+</sup>] = 10<sup>−2.3</sup> ≈ 5 × 10<sup>−3</sup></span> (بالآلة الحاسبة)</span></li>
+    <li><span>الحليب: <span dir="ltr">log[H<sup>+</sup>] = −6.6</span> ⇐ <span dir="ltr">[H<sup>+</sup>] = 10<sup>−6.6</sup> ≈ 2.5 × 10<sup>−7</sup></span></span></li>
+    <li><span><span dir="ltr">5 × 10<sup>−3</sup> &gt; 2.5 × 10<sup>−7</sup></span>، إذن تركيز الهيدروجين في العصير أكبر: <span class="ans">عصير الليمون أكثر حموضة.</span></span></li>
+  </ol>
+  <p class="tip" style="margin-top:10px"><b>قاعدة سريعة:</b> <span dir="ltr">[H<sup>+</sup>] = 10<sup>−pH</sup></span>. حاول أن تحل 3: شراب القيقب <span dir="ltr">pH = 5.2</span> ⇐ <span dir="ltr">[H<sup>+</sup>] = 10<sup>−5.2</sup> ≈ 6.3 × 10<sup>−6</sup></span>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">الدالة اللوغاريتمية ومجالها</h2></div>
+  <div class="law wide" style="background:var(--p-mint);margin-top:6px;text-align:center">
+    <h3>تعريف: الدالة اللوغاريتمية</h3>
+    <p><span dir="ltr">∀ x &gt; 0 , b ∈ ℝ<sup>+</sup> − {1}</span></p>
+    <div class="fbox"><span class="f">f : ℝ<sup>+</sup> → ℝ , f(x) = log<sub>b</sub> x</span></div>
+    <p>تسمى دالة لوغاريتمية أساسها b. والدوال اللوغاريتمية هي <b>معكوسات</b> الدوال الأسية.</p>
+  </div>
+  <p style="margin-top:10px"><b>المجال:</b> اللي داخل اللوغاريتم لازم يكون <b>أكبر من صفر</b>. نكتب المتباينة ونحلّها.</p>
+  <h3 style="margin:14px 0 6px">مثال (4): أوجد المجال</h3>
+  <div class="grid2">
+    <div class="box sky"><h3 dir="ltr" style="text-align:left">y = log<sub>5</sub>(6x)</h3><p><span dir="ltr">6x &gt; 0 ⇒ x &gt; 0</span><br>المجال <span dir="ltr">(0, +∞)</span></p></div>
+    <div class="box pink"><h3 dir="ltr" style="text-align:left">f(x) = log(3 − x)</h3><p><span dir="ltr">3 − x &gt; 0 ⇒ x &lt; 3</span><br>المجال <span dir="ltr">(−∞, 3)</span></p></div>
+    <div class="box lav"><h3 dir="ltr" style="text-align:left">g(x) = log<sub>2</sub>(x<sup>2</sup>)</h3><p><span dir="ltr">x<sup>2</sup> &gt; 0 ⇒ |x| &gt; 0</span> أي <span dir="ltr">x &gt; 0</span> أو <span dir="ltr">x &lt; 0</span><br>المجال <span dir="ltr">(−∞, 0) ∪ (0, ∞)</span> أو <span dir="ltr">ℝ − {0}</span></p></div>
+    <div class="box butter"><h3 dir="ltr" style="text-align:left">h(x) = 4log<sub>3</sub>(5 − 3x)</h3><p><span dir="ltr">5 − 3x &gt; 0 ⇒ −3x &gt; −5 ⇒ x &lt; <sup>5</sup>⁄<sub>3</sub></span><br>المجال <span dir="ltr">(−∞, <sup>5</sup>⁄<sub>3</sub>)</span></p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> عند القسمة على عدد <b>سالب</b> (مثل −3) تنقلب المتباينة: <span dir="ltr">−3x &gt; −5</span> تصير <span dir="ltr">x &lt; <sup>5</sup>⁄<sub>3</sub></span>. وتذكّر: مربع أي عدد حقيقي ≥ 0، فـ <span dir="ltr">x<sup>2</sup> + 1</span> دائماً موجب.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! ⁦1 − x > 0⁩ يعني ⁦x < 1⁩، فالمجال ⁦(−∞, 1)⁩.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>مجال الدالة <span dir="ltr">g(x) = log<sub>7</sub>(1 − x)</span> هو: <span class="gap"></span></p>
+    <div class="opts">
+      <button class="pc" data-no="هذا لو كان داخل اللوغاريتم x − 1. هنا ⁦1 − x > 0⁩، أي ⁦x < 1⁩.">(1, ∞)</button>
+      <button class="pc" data-ok>(−∞, 1)</button>
+      <button class="pc" data-no="داخل اللوغاريتم ليس x فقط. حلّ ⁦1 − x > 0⁩.">(0, ∞)</button>
+      <button class="pc" data-no="ℝ تصلح لو كان داخل اللوغاريتم موجباً دائماً مثل ⁦x² + 1⁩، لكن ⁦1 − x⁩ يصير سالباً عندما ⁦x > 1⁩.">ℝ</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">التمثيل البياني: المرآة y = x</h2></div>
+  <p>بيان <span dir="ltr">y = 10<sup>x</sup></span> يمر بالنقطتين <span dir="ltr">(0, 1)</span> و <span dir="ltr">(1, 10)</span>، وبيان <span dir="ltr">y = log x</span> يمر بـ <span dir="ltr">(1, 0)</span> و <span dir="ltr">(10, 1)</span>. نفس الأرقام <b>بعد التبديل</b>. كل منحنى <b>انعكاس للآخر في المستقيم <span dir="ltr">y = x</span></b>، لأن كل دالة معكوس الأخرى. جرّب b = 10 في المختبر.</p>
+  <h3 style="margin:14px 0 6px">مثال (5): ارسم <span dir="ltr">y = log<sub>2</sub> x</span> ومعكوسها</h3>
+  <ol class="steps">
+    <li><span>كوّن جدول <span dir="ltr">y = 2<sup>x</sup></span> وارسمه.</span></li>
+    <li><span>ارسم المستقيم <span dir="ltr">y = x</span>.</span></li>
+    <li><span>اعكس إحداثيات كل نقطة <span dir="ltr">(x, y) → (y, x)</span> وارسم <span dir="ltr">y = log<sub>2</sub> x</span>.</span></li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th>x</th><td>−1</td><td>0</td><td>1</td><td>2</td></tr>
+    <tr><th>y = 2<sup>x</sup></th><td>0.5</td><td class="hl">1</td><td>2</td><td>4</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>x</th><td>0.5</td><td class="hl">1</td><td>2</td><td>4</td></tr>
+    <tr><th>y = log<sub>2</sub> x</th><td>−1</td><td>0</td><td>1</td><td>2</td></tr>
+  </table></div>
+  <p class="cap">نفس الطريقة لـ <span dir="ltr">y = log<sub>3</sub> x</span> (حاول أن تحل 5): من <span dir="ltr">(−1, ⅓), (0, 1), (1, 3), (2, 9)</span> إلى <span dir="ltr">(⅓, −1), (1, 0), (3, 1), (9, 2)</span>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s8">
+  <div class="sec-head"><span class="num">8</span><h2 id="s8">انسحاب الدوال اللوغاريتمية</h2></div>
+  <div class="law wide" style="background:var(--p-sky);margin-top:6px;text-align:center">
+    <h3>الانسحاب</h3>
+    <div class="fbox"><span class="f">y = log<sub>b</sub>(x − h) + k</span></div>
+    <p>بيانها <b>انسحاب</b> لبيان دالة المرجع <span dir="ltr">y = log<sub>b</sub> x</span> بمقدار <b>h وحدة أفقياً</b> و <b>k وحدة رأسياً</b>.</p>
+  </div>
+  <div class="seg" role="group" aria-label="اختر الدالة" id="trSeg" style="justify-content:center;margin-top:12px">
+    <button type="button" data-i="0" aria-pressed="true">y = log<sub>6</sub>(x + 2) − 3</button>
+    <button type="button" data-i="1" aria-pressed="false">y = log<sub>3</sub>(x − 3) + 1</button>
+  </div>
+  <svg class="stage sq" id="trPlot" viewBox="0 0 340 300" role="img" aria-label="بيان دالة المرجع اللوغاريتمية بخط متقطع، وبيان الدالة بعد الانسحاب"></svg>
+  <p class="cap" style="text-align:center"><span style="color:var(--ghost)">متقطّع: دالة المرجع</span> ، <span style="color:var(--curve)">متصل: بعد الانسحاب</span> ، النقطة الخضراء: <span dir="ltr">(1, 0)</span> بعد انتقالها</p>
+  <p class="msg" id="trMsg" aria-live="polite"></p>
+
+  <h3 style="margin:14px 0 6px">مثال (6)</h3>
+  <div class="qbox">ارسم بيان <span dir="ltr">y = log<sub>6</sub>(x + 2) − 3</span> مستخدماً دالة المرجع.</div>
+  <ol class="steps">
+    <li><span>دالة المرجع <span dir="ltr">y = log<sub>6</sub> x</span>، وجدولها: <span dir="ltr">x: 6, 1, <sup>1</sup>⁄<sub>6</sub>, <sup>1</sup>⁄<sub>36</sub></span> ⇐ <span dir="ltr">y: 1, 0, −1, −2</span></span></li>
+    <li><span><span dir="ltr">x + 2 = x − (−2)</span> ⇐ <span class="f">h = −2</span> (سالبة): انسحاب أفقي <b>لليسار</b> وحدتين.</span></li>
+    <li><span><span class="f">k = −3</span> (سالبة): انسحاب رأسي <b>للأسفل</b> 3 وحدات.</span></li>
+    <li><span>كل نقطة <span dir="ltr">(x, y)</span> تصير <span dir="ltr">(x − 2, y − 3)</span>: <span dir="ltr">(1, 0) → (−1, −3)</span> و <span dir="ltr">(6, 1) → (4, −2)</span>.</span></li>
+  </ol>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> <span dir="ltr">(x + 2)</span> داخل اللوغاريتم تعني <b>يسار</b>، و <span dir="ltr">(x − 3)</span> تعني <b>يمين</b>. والرقم اللي برّا اللوغاريتم يحرّك فوق وتحت بنفس إشارته.</p>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">9</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">10</span><h2 id="sd">في حياتنا</h2></div>
+  <div class="life">
+    <div class="card"><h3>السيزموغراف</h3><p>جهاز رصد الزلازل يهتز أثناء الزلزال ويرسم على أسطوانة ورق تموجات الموجات الزلزالية. ومن قوّتها نحسب درجة ريختر.</p></div>
+    <div class="card"><h3>المطبخ</h3><p>الليمون <span dir="ltr">pH 2.3</span> والحليب <span dir="ltr">pH 6.6</span>. فرق 4.3 فقط في pH يعني أن الليمون فيه أيونات هيدروجين أكثر بحوالى 20 000 مرة.</p></div>
+    <div class="card"><h3>الآلة الحاسبة</h3><p>زر <b dir="ltr">log</b> يعطي اللوغاريتم المعتاد (أساس 10)، وزر <b dir="ltr">10<sup>x</sup></b> عكسه. جرّب: <span dir="ltr">log 1000</span> ثم <span dir="ltr">10<sup>3</sup></span>.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">11</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>قيمة <span dir="ltr">log<sub>5</sub> <sup>1</sup>⁄<sub>25</sub></span> تساوي:</p>
+      <div class="opts"><button>2</button><button data-ok>−2</button><button>5</button></div>
+      <p class="why" hidden>الصحيح: −2. لأن <span dir="ltr">5<sup>−2</sup> = <sup>1</sup>⁄<sub>25</sub></span>. المقلوب يعني أساً سالباً.</p></div>
+    <div class="q"><p>مجال الدالة <span dir="ltr">y = 2 + log<sub>5</sub>(x − 2)</span> هو:</p>
+      <div class="opts"><button data-ok>(2, ∞)</button><button>(−∞, 2)</button><button>(0, ∞)</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">x − 2 &gt; 0 ⇒ x &gt; 2</span>. الـ 2 اللي قدّام لا تأثير لها على المجال لأنها برّا اللوغاريتم.</p></div>
+    <div class="q"><p>بيان <span dir="ltr">y = log<sub>3</sub>(x − 3) + 1</span> هو انسحاب لبيان <span dir="ltr">y = log<sub>3</sub> x</span>:</p>
+      <div class="opts"><button>3 وحدات يساراً ووحدة للأعلى</button><button data-ok>3 وحدات يميناً ووحدة للأعلى</button><button>وحدة يميناً و3 وحدات للأعلى</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">x − 3</span> يعني <span dir="ltr">h = 3</span> (يمين)، و <span dir="ltr">k = 1</span> (أعلى). النقطة <span dir="ltr">(1, 0)</span> تصير <span dir="ltr">(4, 1)</span>.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><span dir="ltr">y = b<sup>x</sup> ⟺ log<sub>b</sub> y = x</span> حيث <span dir="ltr">y &gt; 0</span> و <span dir="ltr">b &gt; 0 , b ≠ 1</span>. ولإيجاد قيمة لوغاريتم: صورة أسية ثم نفس الأساس.</li>
+      <li><span dir="ltr">f(x) = log<sub>b</sub> x</span> مجالها <span dir="ltr">x &gt; 0</span>، وبيانها انعكاس بيان <span dir="ltr">y = b<sup>x</sup></span> في المستقيم <span dir="ltr">y = x</span>. و <span dir="ltr">log x</span> أساسه 10.</li>
+      <li><span dir="ltr">y = log<sub>b</sub>(x − h) + k</span> انسحاب لبيان <span dir="ltr">y = log<sub>b</sub> x</span> بمقدار h أفقياً و k رأسياً (<span dir="ltr">x + 2</span> يعني يسار).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الرياضيات، الصف الحادي عشر، الوحدة الرابعة، ص 138 إلى 143</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"math-u4-4-3"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function n3(v){var r=Math.round(v*1000)/1000;if(Object.is(r,-0))r=0;return String(r).replace("-","−");}
+function plane(W,H,X0,X1,Y0,Y1,pad,step,xlab,ylab,tag){
+  var P={px:function(x){return pad+(x-X0)/(X1-X0)*(W-2*pad);},py:function(y){return H-pad-(y-Y0)/(Y1-Y0)*(H-2*pad);}},s="",g;
+  for(g=Math.ceil(X0/step)*step;g<=X1+1e-9;g+=step)s+='<line x1="'+P.px(g).toFixed(1)+'" y1="'+pad+'" x2="'+P.px(g).toFixed(1)+'" y2="'+(H-pad)+'" stroke="var(--grid)" stroke-width="1"/>';
+  for(g=Math.ceil(Y0/step)*step;g<=Y1+1e-9;g+=step)s+='<line x1="'+pad+'" y1="'+P.py(g).toFixed(1)+'" x2="'+(W-pad)+'" y2="'+P.py(g).toFixed(1)+'" stroke="var(--grid)" stroke-width="1"/>';
+  s+='<line x1="'+pad+'" y1="'+P.py(0)+'" x2="'+(W-pad)+'" y2="'+P.py(0)+'" stroke="var(--axis)" stroke-width="1.8"/><line x1="'+P.px(0)+'" y1="'+pad+'" x2="'+P.px(0)+'" y2="'+(H-pad)+'" stroke="var(--axis)" stroke-width="1.8"/>';
+  s+='<g font-size="11" fill="var(--axis)" direction="ltr" text-anchor="middle">';
+  (xlab||[]).forEach(function(v){if(v)s+='<text x="'+P.px(v)+'" y="'+(P.py(0)+13)+'">'+n3(v)+'</text>';});
+  (ylab||[]).forEach(function(v){if(v)s+='<text x="'+(P.px(0)-10)+'" y="'+(P.py(v)+4)+'">'+n3(v)+'</text>';});
+  s+='<text x="'+(W-pad-6)+'" y="'+(P.py(0)-6)+'" font-style="italic">x</text><text x="'+(P.px(0)+9)+'" y="'+(pad+10)+'" font-style="italic">y</text></g>';
+  P.cid="cp"+tag;P.clip='<defs><clipPath id="'+P.cid+'"><rect x="'+pad+'" y="'+pad+'" width="'+(W-2*pad)+'" height="'+(H-2*pad)+'"/></clipPath></defs>';P.svg=s;return P;}
+function curve(P,f,x0,x1,n){var d="",first=true;n=n||400;for(var i=0;i<=n;i++){var x=x0+(x1-x0)*i/n,y=f(x);if(!isFinite(y)){first=true;continue;}if(y>1e3)y=1e3;if(y<-1e3)y=-1e3;d+=(first?"M":"L")+P.px(x).toFixed(1)+" "+P.py(y).toFixed(1);first=false;}return d;}
+function dot(P,x,y,c,r){return '<circle cx="'+P.px(x).toFixed(1)+'" cy="'+P.py(y).toFixed(1)+'" r="'+(r||5)+'" fill="'+c+'" stroke="var(--card)" stroke-width="2"/>';}
+function pressed(sel,el){[].forEach.call(document.querySelectorAll(sel),function(x){x.setAttribute("aria-pressed",x===el?"true":"false");});}
+function L(t){return '<span dir="ltr">'+t+'</span>';}
+function lg(b,x){return Math.log(x)/Math.log(b);}
+function fmt(v){if(Math.abs(v-Math.round(v))<1e-9)return n3(Math.round(v));var fr={"0.5":"½","0.25":"¼","0.125":"⅛"};var s=fr[String(v)];if(s)return s;
+  var inv=1/v;if(Math.abs(inv-Math.round(inv))<1e-9)return "1/"+Math.round(inv);return n3(v);}
+
+/* ---------- mirror lab ---------- */
+var B=2;
+function lab(){
+  var t=+$("tt").value,P=plane(340,340,-3.2,8.2,-3.2,8.2,14,1,[-2,2,4,6,8],[-2,2,4,6,8],"L"),s=P.clip+P.svg,y=Math.pow(B,t);
+  s+='<g clip-path="url(#'+P.cid+')">';
+  s+='<path class="ghost" d="M'+P.px(-3.2)+' '+P.py(-3.2)+'L'+P.px(8.2)+' '+P.py(8.2)+'" stroke="var(--ghost)" stroke-width="2.4" fill="none"/>';
+  s+='<path d="'+curve(P,function(x){return Math.pow(B,x);},-3.2,8.2)+'" fill="none" stroke="var(--curve)" stroke-width="3.4"/>';
+  s+='<path d="'+curve(P,function(x){return x>0?lg(B,x):NaN;},0.0005,8.2,900)+'" fill="none" stroke="var(--dec)" stroke-width="3.4"/>';
+  if(y<=8.2)s+='<line x1="'+P.px(t).toFixed(1)+'" y1="'+P.py(y).toFixed(1)+'" x2="'+P.px(y).toFixed(1)+'" y2="'+P.py(t).toFixed(1)+'" stroke="var(--mir)" stroke-width="2" stroke-dasharray="4 4"/>';
+  s+=dot(P,t,y,"var(--curve)",6)+dot(P,y,t,"var(--dec)",6)+'</g>';
+  $("plot").innerHTML=s;
+  $("tL").textContent="x = "+n3(t);
+  var ys=fmt(y),ts=n3(t);
+  var m="على الأزرق: "+L(B+"<sup>"+ts+"</sup> = "+ys)+" ، وعلى الأحمر نفس النقطة بالمقلوب "+L("("+ys+", "+ts+")")+" ، أي "+L("log<sub>"+B+"</sub> "+ys+" = "+ts)+".";
+  if(t===0)m+=" لاحظ: "+L("log<sub>"+B+"</sub> 1 = 0")+" لكل أساس.";
+  if(t===1)m+=" لاحظ: "+L("log<sub>"+B+"</sub> "+B+" = 1")+".";
+  if(y>8.2)m+=" (النقطة خرجت من الشاشة لأن الناتج كبير.)";
+  $("pMsg").innerHTML=m;
+}
+[].forEach.call(document.querySelectorAll("#bSeg button"),function(b){b.addEventListener("click",function(){B=+b.dataset.b;pressed("#bSeg button",b);lab();});});
+$("tt").addEventListener("input",lab);lab();
+
+/* ---------- Richter ---------- */
+function rich(){
+  var a=+$("m1").value,c=+$("m2").value,hi=Math.max(a,c),lo=Math.min(a,c),d=Math.round((hi-lo)*10)/10,r=Math.pow(30,d),s="";
+  for(var i=0;i<=9;i++){var cls=(Math.floor(hi)===i)?"on":((Math.floor(lo)===i)?"on2":"");s+='<span class="'+cls+'">'+i+'</span>';}
+  $("rich").innerHTML=s;
+  $("m1L").textContent=a.toFixed(1);$("m2L").textContent=c.toFixed(1);
+  var rs=r>=100?Math.round(r).toLocaleString("en-US"):(Math.round(r*10)/10).toString();
+  $("rMsg").innerHTML=d===0?"نفس القوة: نفس الطاقة.":"الفرق "+L(d.toFixed(1))+" درجة، إذن طاقة الأقوى = "+L("30<sup>"+d.toFixed(1)+"</sup> ≈ "+rs)+" ضعف طاقة الأضعف."+(a<c?" (بدّلنا الترتيب: الأقوى هو الثاني.)":"");
+}
+$("m1").addEventListener("input",rich);$("m2").addEventListener("input",rich);rich();
+
+/* ---------- translations ---------- */
+var TR=[{b:6,h:-2,k:-3,f:"y = log<sub>6</sub>(x + 2) − 3"},{b:3,h:3,k:1,f:"y = log<sub>3</sub>(x − 3) + 1"}],TI=0;
+function tr(){
+  var q=TR[TI],P=plane(340,300,-3.4,8.4,-5.4,3.4,14,1,[-2,2,4,6,8],[-4,-2,2],"T"),s=P.clip+P.svg;
+  s+='<g clip-path="url(#'+P.cid+')">';
+  s+='<line x1="'+P.px(q.h).toFixed(1)+'" y1="14" x2="'+P.px(q.h).toFixed(1)+'" y2="286" stroke="var(--mir)" stroke-width="1.8" stroke-dasharray="5 5"/>';
+  s+='<path class="ghost" d="'+curve(P,function(x){return x>0?lg(q.b,x):NaN;},0.0005,8.4,900)+'" fill="none" stroke="var(--ghost)" stroke-width="3"/>';
+  s+='<path d="'+curve(P,function(x){return x>q.h?lg(q.b,x-q.h)+q.k:NaN;},q.h+0.0005,8.4,900)+'" fill="none" stroke="var(--curve)" stroke-width="3.4"/>';
+  s+=dot(P,1,0,"var(--ghost)",4.5)+dot(P,q.b,1,"var(--ghost)",4.5)+dot(P,1+q.h,q.k,"var(--pt)",6.5)+(q.b+q.h<=8.4?dot(P,q.b+q.h,1+q.k,"var(--pt)",5):"")+'</g>';
+  $("trPlot").innerHTML=s;
+  function U(n){n=Math.abs(n);return n===1?"وحدة واحدة":(n===2?"وحدتين":n+" وحدات");}
+  $("trMsg").innerHTML=L(q.f)+": "+L("h = "+n3(q.h))+" انسحاب "+U(q.h)+" "+(q.h>0?"يميناً":"يساراً")+"، و "+L("k = "+n3(q.k))+" انسحاب "+U(q.k)+" "+(q.k>0?"للأعلى":"للأسفل")+". النقطة "+L("(1, 0)")+" صارت "+L("("+n3(1+q.h)+", "+n3(q.k)+")")+"، و "+L("("+q.b+", 1)")+" صارت "+L("("+n3(q.b+q.h)+", "+n3(1+q.k)+")")+". الخط البرتقالي "+L("x = "+n3(q.h))+" يقترب منه المنحنى (مساعدة للرسم).";
+}
+[].forEach.call(document.querySelectorAll("#trSeg button"),function(b){b.addEventListener("click",function(){TI=+b.dataset.i;pressed("#trSeg button",b);tr();});});
+tr();
+})();
+</script>
+</body>
+</html>
