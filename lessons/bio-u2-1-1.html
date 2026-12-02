@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="biology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأنماط الوراثية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+body{--pea:#7cc350;--pea2:#4f9a2a;--yel:#f2c94a;--yel2:#c99a1a;--purp:#a77be0;--wfl:#ffffff;--wfl2:#b9b1c9;--stem:#5fb02a;--leaf:#8fd16a;--soilc:#d8b98f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--pea:#6fb24a;--pea2:#3f7a27;--yel:#d9b23a;--yel2:#a8820f;--purp:#9a74d4;--wfl:#ece9f2;--wfl2:#8f88a0;--stem:#7cc350;--leaf:#4f8a37;--soilc:#5c4834}}
+:root[data-theme="dark"] body{--pea:#6fb24a;--pea2:#3f7a27;--yel:#d9b23a;--yel2:#a8820f;--purp:#9a74d4;--wfl:#ece9f2;--wfl2:#8f88a0;--stem:#7cc350;--leaf:#4f8a37;--soilc:#5c4834}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pick .tg{font-size:14px;padding:7px 12px}
+.cap2{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--muted)}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.gens{display:grid;gap:10px;margin-top:12px}
+.gen{padding:10px 12px;border-radius:22px;background:var(--sky);box-shadow:var(--press)}
+.gen .gl{font-weight:800;font-size:14px;color:var(--ink);margin:0 0 8px}
+.gen .gl small{font-weight:600;color:var(--muted);font-size:12.5px;margin-inline-start:6px}
+.gen .gl bdi{font-family:"Noto Serif",Georgia,serif;font-style:italic}
+.gen .wait{margin:0;text-align:center;color:var(--muted);font-size:14px;padding:10px 0}
+.pair{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.pair .tm{font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--muted)}
+.pl{display:grid;justify-items:center;gap:2px;padding:8px 12px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);min-width:100px}
+.gt{font-family:"Noto Serif",Georgia,serif;font-style:italic;font-weight:700;font-size:1.25rem;direction:ltr;unicode-bidi:isolate;letter-spacing:.04em}
+.gt .D{color:var(--vx)}.gt .r{color:var(--vy)}
+.ph{font-size:13px;color:var(--muted);font-weight:600;text-align:center}
+.gam{display:flex;gap:8px;justify-content:center;align-items:center;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.al{font-family:"Noto Serif",Georgia,serif;font-style:italic;font-weight:700;width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;background:var(--card);box-shadow:var(--clay-sm);font-size:1.1rem;direction:ltr}
+.al.D{color:var(--vx)}.al.r{color:var(--vy)}
+.pun{display:grid;grid-template-columns:40px repeat(2,minmax(0,1fr));gap:6px;max-width:320px;margin:0 auto;direction:ltr;align-items:center;justify-items:center}
+.pun .c{width:100%;display:grid;justify-items:center;gap:0;padding:6px 4px;border-radius:16px;background:var(--card);box-shadow:var(--clay-sm)}
+.pun .c.rc{background:var(--p-pink)}
+.pun .c .ph{font-size:12px}
+.f2s{margin:8px 0 0;text-align:center;font-weight:800;color:var(--ink)}
+.bar{display:flex;height:22px;border-radius:12px;overflow:hidden;box-shadow:var(--press);background:var(--card);margin-top:10px;direction:ltr}
+.bar span{display:block;height:100%;transition:width .4s}
+#bD{background:var(--vx)}#bR{background:var(--vy)}
+.mend{margin:8px 2px 0;font-size:14px;color:var(--muted)}
+.t7{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.t7 .card{padding:10px 12px}
+.t7 .card h3{margin:0 0 4px;font-size:1rem}
+.t7 .ics{display:flex;gap:10px;justify-content:center;margin:2px 0 4px}
+.t7 .ics span{display:grid;justify-items:center;font-size:12px;font-weight:700;color:var(--muted)}
+.t7 .card p{font-size:13.5px;line-height:1.7}
+.t7 .rt{font-family:var(--display);font-weight:800;color:var(--ink)}
+.pct{display:grid;grid-template-columns:3fr 1fr;gap:8px;margin-top:12px}
+.pct div{padding:10px 12px;border-radius:18px;text-align:center;box-shadow:var(--clay-sm)}
+.pct b{display:block;font-family:var(--display);font-size:1.5rem}
+.pct span{font-size:13px}
+.pct .a{background:var(--p-sky)}.pct .b{background:var(--p-pink)}
+.mini{display:grid;grid-template-columns:44px repeat(2,minmax(0,92px));gap:6px;direction:ltr;justify-content:center;align-items:center;justify-items:center;margin:10px 0}
+.mini .c{width:100%;text-align:center;padding:6px 0;border-radius:14px;background:var(--card);box-shadow:var(--clay-sm)}
+.mini .c.rc{background:var(--p-pink)}
+.letters{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.letters span{font-size:13.5px;padding:4px 12px;border-radius:14px;background:var(--card);box-shadow:var(--clay-sm)}
+.srt .bin h4{font-size:13.5px}
+</style>
+</head>
+<body style="--sc:#5fb02a">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الأحياء</span><span class="chip">الدرس 1-1 · ص 94 إلى 100</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثانية: علم الوراثة · الفصل الأول</p>
+  <h1 id="t">الأنماط الوراثية</h1>
+  <p>تشبه أبوك في شي، وأمك في شي، وفيك شي ما عند أحد منهم. <mark>كيف تنتقل الصفة من جيل لجيل؟ وكيف تختفي صفة في الأبناء ثم ترجع في الأحفاد؟</mark> قبل أكثر من 160 سنة، راهب عنده حديقة بازلاء حلّ اللغز بالعدّ والحساب.</p>
+  <svg class="art" viewBox="0 0 520 70" aria-hidden="true">
+    <path d="M30 40 C60 18 150 18 180 36 C150 56 60 56 30 40Z" fill="var(--pea)"/>
+    <circle cx="70" cy="37" r="9" fill="var(--pea2)" opacity=".45"/><circle cx="100" cy="37" r="9" fill="var(--pea2)" opacity=".45"/><circle cx="130" cy="37" r="9" fill="var(--pea2)" opacity=".45"/>
+    <circle cx="250" cy="36" r="16" fill="var(--yel)"/><circle cx="244" cy="30" r="4" fill="#fff" opacity=".5"/>
+    <circle cx="300" cy="36" r="16" fill="var(--yel)"/><circle cx="294" cy="30" r="4" fill="#fff" opacity=".5"/>
+    <circle cx="350" cy="36" r="16" fill="var(--yel)"/><circle cx="344" cy="30" r="4" fill="#fff" opacity=".5"/>
+    <circle cx="400" cy="36" r="16" fill="var(--pea)"><animate attributeName="r" values="16;18;16" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="394" cy="30" r="4" fill="#fff" opacity=".5"/>
+    <g fill="var(--purp)"><circle cx="470" cy="26" r="9"/><circle cx="482" cy="36" r="9"/><circle cx="470" cy="46" r="9"/><circle cx="458" cy="36" r="9"/></g><circle cx="470" cy="36" r="5" fill="var(--yel)"/>
+  </svg>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر مندل: لقّح بنفسك</h2></div>
+  <p class="cap2">اختر صفة من الصفات السبع اللي درسها مندل:</p>
+  <div class="pick" id="tPick" role="group" aria-label="الصفة الوراثية"></div>
+  <div class="gens">
+    <div class="gen" id="gP"></div>
+    <div class="gen" id="gF1"></div>
+    <div class="gen" id="gF2"></div>
+  </div>
+  <div class="row"><button class="go" type="button" id="bStep">لقّح الآباء خلطياً</button><button class="lite" type="button" id="bReset">من البداية</button></div>
+  <div id="cnt" hidden>
+    <p class="cap2">الآن ازرع بذور الجيل الثاني وعُدّ النباتات:</p>
+    <div class="pick" id="nPick" role="group" aria-label="عدد البذور">
+      <button class="tg" type="button" data-n="8">8 بذور</button>
+      <button class="tg" type="button" data-n="100">100 بذرة</button>
+      <button class="tg" type="button" data-n="1000">1000 بذرة</button>
+      <button class="tg" type="button" data-n="m">بعدد مندل</button>
+    </div>
+    <div class="tiles" style="margin-top:10px">
+      <div class="tile"><span id="lD">سائد</span><b id="cD">0</b></div>
+      <div class="tile"><span id="lR">متنحٍّ</span><b id="cR">0</b></div>
+      <div class="tile"><span>النسبة</span><b id="cX" style="font-size:1.3rem">؟</b></div>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="bD" style="width:0"></span><span id="bR" style="width:0"></span></div>
+    <p class="mend" id="mend"></p>
+  </div>
+  <div class="labout" id="lOut" aria-live="polite"></div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">مصطلحات الدرس ورموزه</h2></div>
+  <p class="muted" style="margin-top:-4px">الحرف الكبير دائماً بالأزرق (سائد)، والصغير بالوردي (متنحٍّ).</p>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>🧬</span></span><div><h3>الصفات الوراثية وعلم الوراثة <span class="en">Genetic Traits · Genetics</span></h3><p><b>الصفات الوراثية</b>: صفات يمكن أن تنتقل من الآباء إلى الأبناء من جيل إلى جيل. و<b>علم الوراثة</b>: الدراسة العلمية لهذه الصفات الموروثة.</p><span class="hook">وراثة = "ورث" الصفة من أهله.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>≡</span></span><div><h3>الجينات <span class="en">Genes</span></h3><p>"العوامل" اللي افترضها مندل. اليوم نعرف أنها <b>أجزاء من الكروموسومات</b> مسؤولة عن إظهار الصفات الوراثية، وتوجد في <b>أزواج</b>.</p><span class="hook">الجين = "وصفة" صغيرة مكتوبة على الكروموسوم.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub sm"><span>T t</span></span><div><h3>الأليل <span class="en">Allele</span></h3><p>كل شكل من شكلي الجين. <b>الأليل السائد <span dir="ltr">Dominant Allele</span></b> يظهر تأثيره لمّا يجتمع الأليلان، و<b>الأليل المتنحّي <span dir="ltr">Recessive Allele</span></b> لا يظهر تأثيره مع السائد.</p><span class="hook">جين طول الساق له أليلان: T و t.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky);--bc:var(--vx)"><span class="bub"><span>T</span></span><div><h3>الصفة السائدة <span class="en">Dominant Trait</span></h3><p>صفة يحملها أحد الأبوين، <b>وتظهر</b> في أفراد الجيل الأول. رمزها الحرف الأول <b>الكبير</b> من الكلمة الأجنبية: T من Tall.</p><span class="hook">السائدة "تسود" وتغطّي على الثانية.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink);--bc:var(--vy)"><span class="bub"><span>t</span></span><div><h3>الصفة المتنحّية <span class="en">Recessive Trait</span></h3><p>صفة يحملها أحد الأبوين، <b>ولا تظهر</b> في الجيل الأول. رمزها الحرف <b>الصغير</b> نفسه: t.</p><span class="hook">تتنحّى جانباً، لكنها ما تختفي للأبد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub sm"><span>TT · tt</span></span><div><h3>الصفة النقية <span class="en">Pure Trait</span></h3><p>الأليلان <b>متماثلان</b>، سواء سائدين (TT) أو متنحّيين (tt).</p><span class="hook">نقي = الحرفان توأم.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub sm"><span>Tt</span></span><div><h3>الصفة الهجينة <span class="en">Hybrid Trait</span></h3><p>اجتمع الأليل <b>السائد مع المتنحّي</b> (Tt). يظهر السائد فقط، والمتنحّي مختبئ.</p><span class="hook">هجين = حرف كبير وحرف صغير.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub sm"><span>F<sub>1</sub> F<sub>2</sub></span></span><div><h3>جيل الآباء والجيل الأول والثاني</h3><p><b>جيل الآباء</b>: نباتان نقيّان مختلفان. <b>الجيل الأول (F<sub>1</sub>)</b>: أبناؤهما بالتلقيح الخلطي. <b>الجيل الثاني (F<sub>2</sub>)</b>: من التلاقح الذاتي للجيل الأول.</p><span class="hook">F<sub>1</sub> = الأبناء، F<sub>2</sub> = الأحفاد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>👁</span></span><div><h3>التركيب الظاهري والتركيب الجيني</h3><p><b>الظاهري</b>: الصفة اللي نشوفها (طويل، قصير). <b>الجيني</b>: الأليلات اللي يحملها النبات (TT، Tt، tt).</p><span class="hook">TT و Tt شكلهما واحد: طويل. الفرق في الحروف فقط.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">تشبه أهلك ولا تطابقهم</h2></div>
+  <div class="vs">
+    <div class="box mint"><h3>صفات النوع</h3><p>كل نوع يتكاثر جيلاً بعد جيل وينقل صفاته لنسله: البشر ما ينجبون إلا بشراً، والفئران ما تلد إلا فئراناً، وبذرة البلح ما تعطي إلا نخلة.</p></div>
+    <span class="mid">+</span>
+    <div class="box sky"><h3>صفات الفرد</h3><p>ومع هذا، كل فرد من النوع نفسه له صفاته وملامحه الخاصة. أنت وزملاؤك كلكم بشر، لكن لكل واحد ملامح تميّزه.</p></div>
+  </div>
+  <ul class="pts" style="margin-top:12px">
+    <li style="--b:var(--p-pink)">قديماً ظنّ العلماء أن صفات الآباء <b>تمتزج</b> في الأبناء مثل خلط لونين. لكن هذا ما يفسّر ظهور صفات في بعض الأبناء <b>ما كانت ظاهرة في الآباء</b>.</li>
+    <li style="--b:var(--sc)">ما انحلّ اللغز إلا بعد اكتشاف تركيب الخلية: في التكاثر الجنسي يأخذ الابن، بالانقسام <b>الميوزي (الاختزالي)</b>، <b>نصف</b> كروموسوماته من أحد الوالدين والنصف الآخر من الوالد الآخر.</li>
+    <li style="--b:var(--p-butter)">والتجارب بيّنت أن الصفات الوراثية تنتقل من الآباء إلى الأبناء <b>بواسطة الكروموسومات</b>.</li>
+  </ul>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">مندل وحديقة البازلاء</h2></div>
+  <p><b>جريجور مندل</b> (1822 إلى 1884م)، عالم نمساوي، <b>مؤسّس علم الوراثة الحديث</b>. درس العلوم والرياضيات في جامعة ڤيينا، ثم صار راهباً في دير قرية برن اللي ولد فيها. في <b>1860م</b> بدأ تجاربه على نباتات البازلاء في حديقة الدير.</p>
+  <h3 style="margin:16px 0 8px">بماذا تميّزت تجاربه عمّن سبقه؟</h3>
+  <div class="grid2">
+    <div class="box lav"><h3>1. صفة وحدة كل مرة</h3><p>درس كل صفة على حدة في بداية تجاربه، بدل ما يراقب كل شي مرة وحدة.</p></div>
+    <div class="box peach"><h3>2. أعداد كبيرة</h3><p>استخدم نحو <b>20 000 نبتة</b>. جرّب في المختبر فوق: 8 بذور تعطي نسباً عشوائية، والأعداد الكبيرة تكشف القاعدة.</p></div>
+    <div class="box sky"><h3>3. الاحتمالات والإحصاء</h3><p>فسّر النتائج <b>بالاحتمالات والإحصاء الرياضي</b>، وهنا نفعته دراسة الرياضيات.</p></div>
+  </div>
+  <h3 style="margin:18px 0 8px">ولماذا البازلاء بالذات؟ ثلاثة أسباب</h3>
+  <ul class="pts">
+    <li style="--b:var(--sc)"><b>تركيب الزهرة:</b> أزهار <b>خناث</b> (فيها الأعضاء الذكرية والأنثوية)، وبتلات التويج تحيط بأعضائها التناسلية تماماً مثل <b>زورق</b>، فيحدث <b>التلقيح الذاتي</b>، وتُغطّى بكيس ورق لتضمن ما يجيها لقاح من زهرة ثانية. ويسهل فيها <b>التلقيح الخلطي</b>: ننزع المتك قبل نضجه، نغطّيها بكيس، وننقل لها حبوب اللقاح بأيدينا في الوقت المناسب.</li>
+    <li style="--b:var(--p-butter)"><b>أزواج من الصفات المتضادّة</b> (المتقابلة أو المتعارضة) سهلة التمييز: الساق إمّا طويلة (أكثر من 150 cm) أو قصيرة، ولا يوجد طول متوسط. والبذرة إمّا صفراء أو خضراء، ولا لون بينهما.</li>
+    <li style="--b:var(--p-peach)"><b>دورة حياة قصيرة</b> (3 أشهر)، فيكرّر التجربة من ثلاث إلى أربع مرات على الأقل في السنة.</li>
+  </ul>
+  <p class="tip" style="margin-top:12px"><span class="help">مساعدة للفهم</span>مثل طبّاخ يجرّب وصفة: لو غيّر الملح والسكر والنار مرة وحدة ما يعرف وش اللي غيّر الطعم. مندل غيّر شي واحد فقط، وكرّر آلاف المرات.</p>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">التجربة: ثلاثة أجيال</h2></div>
+  <ol class="tline">
+    <li><span class="yr">نقاء</span><div class="ev"><b>أولاً تأكّد من النقاء</b><span>ترك النباتات تتلاقح ذاتياً جيلاً بعد جيل: الطويل ما يعطي إلا طويلاً، والبنفسجي ما يعطي إلا بنفسجياً. سمّى صفاتها <b>"صفات نقية"</b>.</span></div></li>
+    <li><span class="yr">الآباء</span><div class="ev"><b>جيل الآباء</b><span>مجموعتان نقيّتان، كل وحدة تحمل أحد شكلي الصفة: طويلة الساق نقية وقصيرة الساق نقية. أجرى بينهما <b>تلقيحاً خلطياً</b>.</span></div></li>
+    <li><span class="yr">F<sub>1</sub></span><div class="ev"><b>الجيل الأول</b><span>زرع البذور الناتجة. توقّع طويلاً وقصيراً، لكن فوجئ: <b>كلها طويلة الساق</b>. القِصر اختفى!</span></div></li>
+    <li><span class="yr">F<sub>2</sub></span><div class="ev"><b>الجيل الثاني</b><span>ترك الجيل الأول <b>يتلاقح ذاتياً</b> وزرع بذوره. دُهش: <b>75%</b> طويلة و<b>25%</b> قصيرة. القِصر رجع!</span></div></li>
+  </ol>
+  <div class="pct" aria-label="نسب الجيل الثاني">
+    <div class="a"><b>75%</b><span>طويل (سائد)</span></div>
+    <div class="b"><b>25%</b><span>قصير</span></div>
+  </div>
+  <p style="margin-top:12px">النسبة العددية في الجيل الثاني تقريباً <b>3 : 1 (طويل : قصير)</b>. يعني من كل 4 نباتات: 3 طويلة وواحدة قصيرة.</p>
+
+  <div class="act" data-act="order" data-key="order" data-rtl
+       data-answer='["تلاقح ذاتي للتأكّد من النقاء","تلقيح خلطي بين نقيّين مختلفين","الجيل الأول: صفة واحدة تظهر","تلاقح ذاتي للجيل الأول","الجيل الثاني: الصفتان بنسبة 3 : 1"]'
+       data-extra='["امتزاج صفتي الأبوين في الأبناء"]'
+       data-ok="ممتاز! نقاء، ثم خلطي، ثم F₁ بصفة وحدة، ثم ذاتي، ثم F₂ بنسبة 3 : 1. ولا امتزاج أبداً: الصفة ترجع كاملة."
+       data-no="راجع الخط الزمني فوق: النقاء أولاً، والتلاقح الذاتي يأتي مرتين. والامتزاج فكرة قديمة خاطئة.">
+    <h3>رتّب خطوات مندل <span class="k">نشاط</span></h3>
+    <p>رتّب من البداية للنهاية. في قطعة زائدة.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">الصفات السبع: النتيجة نفسها كل مرة</h2></div>
+  <p>كرّر مندل التجربة على الصفات الست الباقية. وكل مرة: <b>صفة وحدة</b> تظهر في الجيل الأول، ثم <b>الصفتان معاً</b> في الجيل الثاني بنسبة ثابتة <b>3 : 1</b> تقريباً. هذه نتائجه (جدول 1 في الكتاب):</p>
+  <div class="t7">
+    <div class="card"><h3>طول الساق <small class="muted">*</small></h3><div class="ics"><span><i class="ic" data-t="0" data-d="1"></i>طويل</span><span><i class="ic" data-t="0" data-d="0"></i>قصير</span></div><p>الآباء: طويل × قصير<br>F<sub>1</sub>: طويل<br>F<sub>2</sub>: 787 ، 277<br>النسبة: <span class="rt">2.84 : 1</span></p></div>
+    <div class="card"><h3>شكل القرن</h3><div class="ics"><span><i class="ic" data-t="3" data-d="1"></i>منتفخ</span><span><i class="ic" data-t="3" data-d="0"></i>محزّز</span></div><p>الآباء: منتفخ × محزّز<br>F<sub>1</sub>: منتفخ<br>F<sub>2</sub>: 882 ، 299<br>النسبة: <span class="rt">2.95 : 1</span></p></div>
+    <div class="card"><h3>لون القرن</h3><div class="ics"><span><i class="ic" data-t="4" data-d="1"></i>أخضر</span><span><i class="ic" data-t="4" data-d="0"></i>أصفر</span></div><p>الآباء: أخضر × أصفر<br>F<sub>1</sub>: أخضر<br>F<sub>2</sub>: 428 ، 152<br>النسبة: <span class="rt">2.82 : 1</span></p></div>
+    <div class="card"><h3>شكل البذور <small class="muted">*</small></h3><div class="ics"><span><i class="ic" data-t="1" data-d="1"></i>أملس</span><span><i class="ic" data-t="1" data-d="0"></i>مجعّد</span></div><p>الآباء: أملس × مجعّد<br>F<sub>1</sub>: أملس<br>F<sub>2</sub>: 5474 ، 1850<br>النسبة: <span class="rt">2.96 : 1</span></p></div>
+    <div class="card"><h3>لون البذور</h3><div class="ics"><span><i class="ic" data-t="2" data-d="1"></i>أصفر</span><span><i class="ic" data-t="2" data-d="0"></i>أخضر</span></div><p>الآباء: أصفر × أخضر<br>F<sub>1</sub>: أصفر<br>F<sub>2</sub>: 6022 ، 2001<br>النسبة: <span class="rt">3.01 : 1</span></p></div>
+    <div class="card"><h3>موضع الزهرة</h3><div class="ics"><span><i class="ic" data-t="6" data-d="1"></i>إبطي</span><span><i class="ic" data-t="6" data-d="0"></i>طرفي</span></div><p>الآباء: إبطي × طرفي<br>F<sub>1</sub>: إبطي<br>F<sub>2</sub>: 651 ، 207<br>النسبة: <span class="rt">3.14 : 1</span></p></div>
+    <div class="card"><h3>لون الزهرة</h3><div class="ics"><span><i class="ic" data-t="5" data-d="1"></i>بنفسجي</span><span><i class="ic" data-t="5" data-d="0"></i>أبيض</span></div><p>الآباء: بنفسجي × أبيض<br>F<sub>1</sub>: بنفسجي<br>F<sub>2</sub>: 705 ، 224<br>النسبة: <span class="rt">3.15 : 1</span></p></div>
+  </div>
+  <p class="note">* في الكتاب طُبعت أعداد طول الساق 705 ، 224 (نفس أعداد لون الزهرة) وطُبع عدد البذور الملساء 4574. أعداد مندل الأصلية 787 ، 277 و5474، وهي اللي تعطي النسب المكتوبة في الجدول نفسه. المهم للاختبار: النسبة ≈ 3 : 1.</p>
+  <p style="margin-top:12px">سمّى مندل الصفة اللي <b>تظهر</b> في الجيل الأول <b>الصفة السائدة</b>، واللي <b>لا تظهر</b> فيه <b>الصفة المتنحّية</b>. فالساق الطويلة <b>سائدة</b> على الساق القصيرة. وفي الجيل الثاني: <b>75%</b> تحمل الصفة السائدة و<b>25%</b> تحمل المتنحّية.</p>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> في <b>البذور</b> الأصفر سائد، لكن في <b>القرن</b> الأخضر هو السائد. لا تحفظ "الأصفر سائد" على كل شي: كل صفة لحالها.</p>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["سائد","متنحٍّ"]'
+       data-items='[["بذور ملساء",0,"الأملس ظهر في الجيل الأول، فهو سائد."],["بذور مجعّدة",1,"المجعّد اختفى في الجيل الأول، فهو متنحٍّ."],["بذور صفراء",0,"لون البذور: الأصفر ظهر في الجيل الأول، فهو سائد."],["بذور خضراء",1,"لون البذور: الأخضر متنحٍّ. (في القرن العكس!)"],["قرن أخضر",0,"لون القرن: الأخضر هو السائد، عكس لون البذور."],["قرن أصفر",1,"لون القرن: الأصفر متنحٍّ."],["قرن منتفخ",0,"المنتفخ ظهر في الجيل الأول، فهو سائد."],["قرن محزّز",1,"المحزّز متنحٍّ."],["زهرة إبطية",0,"الإبطي سائد على الطرفي."],["زهرة طرفية",1,"الطرفي متنحٍّ."],["زهرة بنفسجية",0,"البنفسجي سائد على الأبيض."],["زهرة بيضاء",1,"الأبيض متنحٍّ."]]'
+       data-ok="ممتاز! وانتبه للفخ: الأصفر سائد في البذور، والأخضر سائد في القرن.">
+    <h3>سائد أم متنحٍّ؟ <span class="k">نشاط</span></h3>
+    <p>ضع كل مظهر في صندوقه حسب نتائج مندل.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">استنتاجات مندل وتفسيراته</h2></div>
+  <p>ما كان أحد يعرف الكروموسومات أو الجينات وقتها! ومع هذا فسّر مندل نتائجه بالتحليل الإحصائي:</p>
+  <div class="grid2" style="margin-top:10px">
+    <div class="box sky"><h3>1. "عوامل" في أزواج</h3><p>كل صفة يتحكّم فيها <b>عامل</b> موجود في <b>أزواج</b> في خلايا الكائن. اليوم نسمّيها <b>الجينات</b>: أجزاء من الكروموسومات مسؤولة عن إظهار الصفات.</p></div>
+    <div class="box lav"><h3>2. شكلان على الأقل</h3><p>كل صفة لها مظهران، فلا بدّ للعامل من <b>شكلين على الأقل</b>، كل واحد اسمه <b>أليل</b>: أليل <b>سائد</b> يظهر تأثيره، وأليل <b>متنحٍّ</b> لا يظهر مع السائد.</p></div>
+    <div class="box butter"><h3>3. نقي أو هجين</h3><p>أليلان <b>متماثلان</b> (TT أو tt) = صفة <b>نقية</b>. سائد مع متنحٍّ (Tt) = صفة <b>هجينة</b>.</p></div>
+  </div>
+
+  <h3 style="margin:18px 0 6px">كيف نكتب الرموز؟</h3>
+  <ul class="pts">
+    <li style="--b:var(--vx)">الأليل <b>السائد</b>: الحرف الأول <b>الكبير</b> من الكلمة الأجنبية للصفة. طول الساق: <span class="gt"><span class="D">T</span></span> من <span dir="ltr">Tall</span>.</li>
+    <li style="--b:var(--vy)">الأليل <b>المتنحّي</b>: <b>الحرف نفسه صغيراً</b>: <span class="gt"><span class="r">t</span></span> لقصر الساق.</li>
+    <li style="--b:var(--sc)">كل صفة تُكتب <b>بحرفين</b> (لأن الأليلات في أزواج). ولو تشابه شكل الحرف الكبير والصغير (مثل <span dir="ltr">S</span> و<span dir="ltr">s</span>)، يجوز تختار حرفاً آخر لسهولة الدراسة.</li>
+  </ul>
+  <div class="letters" aria-label="رموز مقترحة للصفات السبع">
+    <span><b dir="ltr">T / t</b> طول الساق (الكتاب)</span><span><b dir="ltr">R / r</b> شكل البذور</span><span><b dir="ltr">Y / y</b> لون البذور</span><span><b dir="ltr">I / i</b> شكل القرن</span><span><b dir="ltr">G / g</b> لون القرن</span><span><b dir="ltr">P / p</b> لون الزهرة</span><span><b dir="ltr">A / a</b> موضع الزهرة</span>
+  </div>
+  <p class="note">الحروف غير T و t اقتراحات بالقاعدة نفسها، من الكلمات: <span dir="ltr">Round, Yellow, Inflated, Green, Purple, Axial</span>.</p>
+
+  <h3 style="margin:18px 0 6px">لماذا اختفى القِصر ثم رجع؟</h3>
+  <p>كل أب يعطي ابنه <b>أليلاً واحداً</b> في المشيج (الخلية الجنسية). الطويل النقي TT أمشاجه كلها T، والقصير النقي tt أمشاجه كلها t، فالجيل الأول كله <b>Tt</b>: طويل، والأليل t <b>مختبئ</b>. ولمّا يتلاقح Tt مع Tt ذاتياً، كل نبتة تعطي أمشاج T أو t، فتطلع أربعة احتمالات (شكل 74-ب في الكتاب):</p>
+  <div class="mini" aria-label="أمشاج الجيل الأول وتراكيب الجيل الثاني">
+    <span></span><span class="al D">T</span><span class="al r">t</span>
+    <span class="al D">T</span><span class="c"><span class="gt"><span class="D">TT</span></span><br><small>طويل</small></span><span class="c"><span class="gt"><span class="D">T</span><span class="r">t</span></span><br><small>طويل</small></span>
+    <span class="al r">t</span><span class="c"><span class="gt"><span class="r">t</span><span class="D">T</span></span><br><small>طويل</small></span><span class="c rc"><span class="gt"><span class="r">tt</span></span><br><small>قصير</small></span>
+  </div>
+  <p>ثلاثة فيها T على الأقل (طويلة) وواحد tt (قصير): <b>3 : 1</b>. والقصير يظهر فقط لمّا يجتمع <b>أليلان متنحّيان</b>.</p>
+  <p class="tip" style="margin-top:10px"><span class="help">مساعدة للفهم</span>تخيّل T مصباحاً مضيئاً وt مصباحاً مطفأً في غرفة فيها مصباحان. يكفي مصباح واحد مضيء لتكون الغرفة منوّرة (Tt). الغرفة تظلم فقط إذا انطفأ الاثنان (tt).</p>
+
+  <div class="act" data-act="type" data-key="type" data-answer="100" data-tol="0"
+       data-ok="صح! المتنحّي 25% في الجيل الثاني: ربع 400 = 100 نبتة قصيرة (و300 طويلة)."
+       data-hint="في الجيل الثاني النسبة 3 : 1، يعني القصير 1 من كل 4 (25%)."
+       data-no="ليست هذه. القصير هو المتنحّي، ونسبته في الجيل الثاني ربع العدد فقط.">
+    <h3>احسبها <span class="k">نشاط</span></h3>
+    <p>تركت نباتات هجينة Tt تتلاقح ذاتياً، فنتجت 400 نبتة في الجيل الثاني. كم نبتة <b>قصيرة الساق</b> تتوقّع؟</p>
+  </div>
+
+  <p class="qbox" style="margin-top:16px">نشر مندل ملخّص تجاربه في <b>1866</b>، لكنها <b>ما لقيت أي صدى</b>. وما فُهم مغزاها إلا <b>بعد 50 عاماً على وفاته</b>، بعد اكتشاف الكروموسومات وعملية الانقسام الميوزي.</p>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">مثال محلول: مراجعة الدرس</h2></div>
+  <div class="qbox">تلقيح بين نبتتي بازلاء: الأولى بذورها <b>صفراء</b> والثانية بذورها <b>خضراء</b>، أعطى في الجيل الأول نباتات بذورها <b>صفراء</b> كلها. (أ) ماذا تستنتج؟ (ب) أعط رموزاً للأليلات. (ج) ما التركيب الجيني للآباء وللأبناء في الجيل الأول؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>(أ)</b> الأصفر ظهر في الجيل الأول والأخضر اختفى، إذن <b>الأصفر سائد والأخضر متنحٍّ</b>، والأبوان نقيّان مثل تجارب مندل.</span></li>
+    <li><span><b>(ب)</b> الحرف الأول من <span dir="ltr">Yellow</span>: <span class="gt"><span class="D">Y</span></span> للأصفر (سائد)، و<span class="gt"><span class="r">y</span></span> للأخضر (متنحٍّ).</span></li>
+    <li><span><b>(ج)</b> الآباء: <span class="gt"><span class="D">YY</span></span> (أصفر نقي) × <span class="gt"><span class="r">yy</span></span> (أخضر نقي). الأمشاج: Y من الأول، وy من الثاني.</span></li>
+    <li><span><span class="ans">الجيل الأول: <span class="gt"><span class="D">Y</span><span class="r">y</span></span>، كله أصفر هجين.</span></span></li>
+  </ol>
+  <p class="tip" style="margin-top:12px"><b>سؤال التفكير الناقد:</b> لماذا اختفت صفة أحد الأبوين في الجيل الأول؟ لأن كل فرد في الجيل الأول <b>هجين</b>: أخذ أليلاً سائداً من أب وأليلاً متنحّياً من الآخر، والسائد يُخفي تأثير المتنحّي. المتنحّي <b>موجود</b> لكنه ما يظهر، ولهذا يرجع في الجيل الثاني.</p>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">8</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">9</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>"خط الدم" أسطورة</h3><p>تقول أسطورة شعبية إن الصفات تنتقل بالدم، ومربّو الحيوانات يقولون "خط الدم" للنسب. الحقيقة: الصفات تنتقل <b>بالكروموسومات</b>، لا بالدم.</p></div>
+    <div class="card"><h3>الخجل</h3><p>أغلب الأطفال خجولون، والعلماء يستعينون بعلم الوراثة لتوقّع وراثة الخجل؛ فمقداره يتحدّد إلى حدّ ما بالوراثة، ويقلّ عموماً كلما اقترب الإنسان من سن الرشد.</p></div>
+    <div class="card"><h3>صفة "قفزت" جيلاً</h3><p>أحياناً يطلع في الحفيد شي يشبه جدّه وما يظهر في أبيه. هذا مثل القصر عند مندل: الأليل المتنحّي كان مختبئاً في جيل الوسط.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">10</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>الصفة التي يحملها أحد الأبوين وتظهر في أفراد الجيل الأول هي الصفة:</p>
+      <div class="opts"><button>المتنحّية</button><button data-ok>السائدة</button><button>الممتزجة</button></div>
+      <p class="why" hidden>الصحيح: السائدة. المتنحّية يحملها أحد الأبوين ولا تظهر في الجيل الأول، والامتزاج فكرة قديمة خاطئة.</p></div>
+    <div class="q"><p>نبات بازلاء طويل الساق <b>هجين</b>، تركيبه الجيني:</p>
+      <div class="opts"><button>TT</button><button data-ok>Tt</button><button>tt</button></div>
+      <p class="why" hidden>الصحيح: Tt، أليل سائد مع متنحٍّ. TT طويل نقي، وtt قصير نقي.</p></div>
+    <div class="q"><p>لقّحت نبات بازلاء نقياً أزهاره <b>إبطية</b> الموضع مع نبات نقي أزهاره <b>طرفية</b>. نباتات الجيل الأول:</p>
+      <div class="opts"><button data-ok>كلها أزهارها إبطية</button><button>نصفها إبطية ونصفها طرفية</button><button>كلها أزهارها طرفية</button></div>
+      <p class="why" hidden>الصحيح: كلها إبطية، لأن الإبطي سائد (Aa). والطرفية ترجع في الجيل الثاني بنسبة 3 إبطي : 1 طرفي.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>الصفات الوراثية</b> تنتقل من الآباء للأبناء بالكروموسومات، ودراستها <b>علم الوراثة</b>، ومؤسّسه <b>مندل</b> بتجاربه على البازلاء (1860).</li>
+      <li>نقي × نقي: الجيل الأول كله <b>سائد</b>، والمتنحّي يختفي ثم يرجع في الجيل الثاني: <b>75% : 25%</b>، أي <b>3 : 1</b>.</li>
+      <li>الجينات أجزاء من الكروموسومات، ولكل صفة <b>أليلان</b>: متماثلان = <b>نقي</b> (TT أو tt)، سائد مع متنحٍّ = <b>هجين</b> (Tt).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الأحياء، الصف الحادي عشر، الوحدة الثانية، ص 94 إلى 100</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"bio-u2-1-1"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+/* trait: name, letter, dominant short, recessive short, Mendel F2 counts [dom, rec], ratio as in the book */
+var TR=[["طول الساق","T","طويل","قصير",787,277,"2.84"],["شكل البذور","R","أملس","مجعّد",5474,1850,"2.96"],["لون البذور","Y","أصفر","أخضر",6022,2001,"3.01"],
+ ["شكل القرن","I","منتفخ","محزّز",882,299,"2.95"],["لون القرن","G","أخضر","أصفر",428,152,"2.82"],["لون الزهرة","P","بنفسجي","أبيض",705,224,"3.15"],["موضع الزهرة","A","إبطي","طرفي",651,207,"3.14"]];
+function pod(c){return '<path d="M5 31 C14 15 46 15 55 28 C46 43 14 44 5 31Z" fill="'+c+'"/><path d="M55 28 l4 -7" stroke="var(--stem)" stroke-width="2.5" stroke-linecap="round"/><path d="M12 31 C24 26 38 26 50 29" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>';}
+function fl(x,y,r,c){var h="";for(var i=0;i<5;i++){var a=i/5*Math.PI*2-Math.PI/2;h+='<circle cx="'+(x+Math.cos(a)*r).toFixed(1)+'" cy="'+(y+Math.sin(a)*r).toFixed(1)+'" r="'+(r*.95).toFixed(1)+'" fill="'+c+'" stroke="var(--wfl2)" stroke-width=".8"/>';}return h+'<circle cx="'+x+'" cy="'+y+'" r="'+(r*.55).toFixed(1)+'" fill="var(--yel)"/>';}
+function lv(x,y,s){return '<ellipse cx="'+(x+s*7)+'" cy="'+y+'" rx="7.5" ry="3.2" fill="var(--leaf)" transform="rotate('+(s*-25)+' '+(x+s*7)+' '+y+')"/>';}
+function icon(t,d){
+  var h="";
+  if(t===0){var top=d?5:36;h+='<rect x="10" y="54" width="40" height="5" rx="2.5" fill="var(--soilc)"/><line x1="30" y1="55" x2="30" y2="'+top+'" stroke="var(--stem)" stroke-width="3" stroke-linecap="round"/>';
+    for(var y=48;y>top+3;y-=11)h+=lv(30,y,-1)+lv(30,y-5,1);}
+  else if(t===1){if(d)h+='<circle cx="30" cy="31" r="18" fill="var(--pea)"/>';
+    else{var p="";for(var i=0;i<=48;i++){var a=i/48*Math.PI*2,r=16.5+2.6*Math.cos(7*a);p+=(i?"L":"M")+(30+Math.cos(a)*r).toFixed(1)+" "+(31+Math.sin(a)*r).toFixed(1);}h+='<path d="'+p+'Z" fill="var(--pea)"/><path d="M22 26 q5 6 0 12 M36 22 q-4 7 2 13" stroke="var(--pea2)" stroke-width="1.6" fill="none" opacity=".7"/>';}
+    h+='<circle cx="24" cy="24" r="4.5" fill="#fff" opacity=".45"/>';}
+  else if(t===2){h+='<circle cx="30" cy="31" r="18" fill="'+(d?"var(--yel)":"var(--pea)")+'"/><circle cx="24" cy="24" r="4.5" fill="#fff" opacity=".45"/>';}
+  else if(t===3){if(d)h+=pod("var(--pea)");
+    else h+='<g fill="var(--pea)"><circle cx="14" cy="31" r="7.5"/><circle cx="25" cy="30" r="7.5"/><circle cx="36" cy="30" r="7.5"/><circle cx="47" cy="29" r="7"/><rect x="14" y="27" width="33" height="6"/></g><path d="M53 28 l5 -7" stroke="var(--stem)" stroke-width="2.5" stroke-linecap="round"/>';}
+  else if(t===4){h+=pod(d?"var(--pea)":"var(--yel)");}
+  else if(t===5){h+=fl(30,30,10,d?"var(--purp)":"var(--wfl)");}
+  else{h+='<line x1="30" y1="57" x2="30" y2="'+(d?8:14)+'" stroke="var(--stem)" stroke-width="3" stroke-linecap="round"/>'+lv(30,46,-1)+lv(30,40,1)+lv(30,30,-1)+lv(30,24,1);
+    if(d)h+=fl(18,36,3.6,"var(--purp)")+fl(42,27,3.6,"var(--purp)")+fl(18,18,3.6,"var(--purp)");
+    else h+=fl(30,9,4.2,"var(--purp)")+fl(21,13,3.6,"var(--purp)")+fl(39,13,3.6,"var(--purp)");}
+  return h;
+}
+function svg(t,d,s){return '<svg viewBox="0 0 60 60" width="'+s+'" height="'+s+'" aria-hidden="true">'+icon(t,d)+'</svg>';}
+function gt(g){return '<span class="gt">'+g.split("").map(function(c){return '<span class="'+(c===c.toUpperCase()?"D":"r")+'">'+c+'</span>';}).join("")+'</span>';}
+function al(c){return '<span class="al '+(c===c.toUpperCase()?"D":"r")+'">'+c+'</span>';}
+function pressed(box,k){[].forEach.call(box.children,function(x,j){x.setAttribute("aria-pressed",j===k?"true":"false");});}
+/* icons in the seven-traits cards */
+[].forEach.call(document.querySelectorAll(".ic"),function(e){e.outerHTML=svg(+e.dataset.t,e.dataset.d==="1",46);});
+
+var ti=0,stage=0;
+function pl(g,lab){var d=g!==g.toLowerCase();return '<div class="pl">'+svg(ti,d,56)+gt(g)+'<span class="ph">'+lab+'</span></div>';}
+function render(){
+  var t=TR[ti],L=t[1],l=L.toLowerCase();
+  $("gP").innerHTML='<p class="gl">جيل الآباء <small>نقي × نقي</small></p><div class="pair">'+pl(L+L,t[2]+" نقي")+'<span class="tm">×</span>'+pl(l+l,t[3]+" نقي")+'</div><div class="gam">أمشاج الآباء: '+al(L)+' و '+al(l)+'</div>';
+  $("gF1").innerHTML=stage<1?'<p class="gl">الجيل الأول <bdi dir="ltr">F<sub>1</sub></bdi></p><p class="wait">؟ لقّح الآباء لتعرف</p>':
+    '<p class="gl">الجيل الأول <bdi dir="ltr">F<sub>1</sub></bdi> <small>كله هجين</small></p><div class="pair">'+pl(L+l,"الكل "+t[2])+'</div><div class="gam">أمشاج كل نبتة: '+al(L)+' أو '+al(l)+'</div>';
+  if(stage<2)$("gF2").innerHTML='<p class="gl">الجيل الثاني <bdi dir="ltr">F<sub>2</sub></bdi></p><p class="wait">؟</p>';
+  else{
+    var c=function(g){var rec=g===l+l;return '<div class="c'+(rec?" rc":"")+'">'+svg(ti,!rec,38)+gt(g)+'<span class="ph">'+(rec?t[3]:t[2])+'</span></div>';};
+    $("gF2").innerHTML='<p class="gl">الجيل الثاني <bdi dir="ltr">F<sub>2</sub></bdi> <small>تلاقح ذاتي للجيل الأول</small></p><div class="pun"><span></span>'+al(L)+al(l)+al(L)+c(L+L)+c(L+l)+al(l)+c(l+L)+c(l+l)+'</div><p class="f2s">3 '+t[2]+' : 1 '+t[3]+'</p>';
+  }
+  var b=$("bStep");b.hidden=stage>=2;b.textContent=stage===0?"لقّح الآباء خلطياً":"اترك الجيل الأول يتلاقح ذاتياً";
+  $("cnt").hidden=stage<2;
+  $("lD").textContent=t[2]+" (سائد)";$("lR").textContent=t[3]+" (متنحٍّ)";
+  $("mend").textContent="مندل نفسه عدّ "+t[4]+" "+t[2]+" و"+t[5]+" "+t[3]+"، والنسبة "+t[6]+" : 1.";
+  var m;
+  if(stage===0)m='نباتان <b>نقيّان</b>: كل واحد أليلاه متماثلان ('+L+L+' و'+l+l+'). مندل ينزع المتك من أحدهما ويغطّيه بكيس، ثم ينقل له حبوب لقاح الآخر: <b>تلقيح خلطي</b>.';
+  else if(stage===1)m='كل الجيل الأول <b>'+t[2]+'</b>! صفة <b>'+t[3]+'</b> اختفت، لكنها ما ضاعت: كل نبتة <b>هجينة</b> '+L+l+' تحمل الأليل '+l+' مختبئاً. الآن اتركها تتلاقح <b>ذاتياً</b>.';
+  else m='رجعت صفة <b>'+t[3]+'</b>! تظهر فقط لمّا يجتمع أليلان متنحّيان '+l+l+'. ثلاثة مربعات من أربعة '+t[2]+': <b>3 : 1</b>. جرّب تزرع بذوراً كثيرة تحت.';
+  $("lOut").innerHTML=m;
+}
+function reset(){stage=0;$("cD").textContent="0";$("cR").textContent="0";$("cX").textContent="؟";$("bD").style.width="0";$("bR").style.width="0";pressed($("nPick"),-1);render();}
+TR.forEach(function(t,k){var b=document.createElement("button");b.type="button";b.className="tg";b.textContent=t[0];b.addEventListener("click",function(){ti=k;pressed($("tPick"),k);reset();});$("tPick").appendChild(b);});
+pressed($("tPick"),0);
+$("bStep").addEventListener("click",function(){if(stage<2)stage++;render();});
+$("bReset").addEventListener("click",reset);
+[].forEach.call($("nPick").children,function(b,k){b.addEventListener("click",function(){
+  var t=TR[ti],n=b.dataset.n==="m"?t[4]+t[5]:+b.dataset.n,r=0;
+  for(var i=0;i<n;i++)if(Math.random()<.25)r++;
+  var d=n-r;pressed($("nPick"),k);
+  $("cD").textContent=d;$("cR").textContent=r;$("cX").textContent=r?(d/r).toFixed(2)+" : 1":"كله سائد";
+  $("bD").style.width=(100*d/n)+"%";$("bR").style.width=(100*r/n)+"%";
+  var m=n<50?'مع <b>'+n+'</b> بذور فقط النسبة تتقافز (جرّب مرة ثانية وشوف). الصدفة تلعب دوراً كبيراً في الأعداد الصغيرة.':
+    'زرعت <b>'+n+'</b> بذرة: '+d+' '+t[2]+' و'+r+' '+t[3]+'، يعني '+Math.round(100*d/n)+'% : '+Math.round(100*r/n)+'%. كلما زاد العدد اقتربت النسبة من <b>3 : 1</b>، ولهذا استخدم مندل أعداداً كبيرة والإحصاء.';
+  $("lOut").innerHTML=m;
+});});
+reset();
+})();
+</script>
+</body>
+</html>
