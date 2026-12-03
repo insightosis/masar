@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="geology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التراكيب الأولية للصخور الرسوبية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr]{unicode-bidi:isolate}
+body{--plate:#fff4ea;--water:#cfe6f7;--glass:#7d9bb8;--grv:#a8998c;--sand:#efd59a;--mud:#c9a98a;--fine:#e6d3bf;--edge:#7d6a92;--hi:#2f8fd8;--wet:#9c7b62;--dry:#e2c59e;--crack:#6d5240;--sea:#bfdcf3;--land:#e9b98f;--mar:#bcd3f2;--trn:#f6e3a1;--con:#f2b9a0;--lime:#e7e1d6;--xtal:#d9c8f2;--xtal2:#b79be6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plate:#2a2238;--water:#24405c;--glass:#7fa3c6;--grv:#8a7d72;--sand:#a88c52;--mud:#7a604c;--fine:#5c4f45;--edge:#c9b6e6;--hi:#7cc4ff;--wet:#5a4536;--dry:#8f7556;--crack:#20160f;--sea:#2b4866;--land:#7a5640;--mar:#3a5784;--trn:#7d6d35;--con:#82503f;--lime:#5b5650;--xtal:#6e5a96;--xtal2:#9a80cc}}
+:root[data-theme="dark"] body{--plate:#2a2238;--water:#24405c;--glass:#7fa3c6;--grv:#8a7d72;--sand:#a88c52;--mud:#7a604c;--fine:#5c4f45;--edge:#c9b6e6;--hi:#7cc4ff;--wet:#5a4536;--dry:#8f7556;--crack:#20160f;--sea:#2b4866;--land:#7a5640;--mar:#3a5784;--trn:#7d6d35;--con:#82503f;--lime:#5b5650;--xtal:#6e5a96;--xtal2:#9a80cc}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--plate);box-shadow:var(--press)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pick .tg{font-size:14px;padding:7px 12px}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.mini{display:block;width:100%;max-width:220px;margin-inline:auto;height:auto;border-radius:14px;background:var(--plate);margin-bottom:6px}
+.act[data-act=match] .pc,.act[data-act=order] .pc{font-family:var(--body);font-style:normal}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}}
+.cols2 .box p{font-size:14.5px}
+</style>
+</head>
+<body style="--sc:#e2653f">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الجيولوجيا</span><span class="chip">الدرس 2-2 · ص 90 إلى 94</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثالثة: مواد الأرض (2) · الفصل الثاني: الصخور الرسوبية</p>
+  <h1 id="t">التراكيب الأولية للصخور الرسوبية</h1>
+  <p>الصخر الرسوبي مثل <b>دفتر يوميات</b> للأرض: كل طبقة صفحة. وعلى الصفحات <mark>علامات</mark> تحكي: هل كان هنا ماء يجري؟ أمواج؟ شمس جفّفت الطين؟ هذي العلامات اسمها <b>التراكيب الرسوبية</b>. ابدأ بالمختبر: اسكب خليط حصى ورمل وطين في الماء وشوف مين يوصل القاع أوّلاً.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر الحوض: اسكب الخليط</h2><span class="legend"><span><i style="background:var(--grv);width:10px;height:10px"></i>حصى</span><span><i style="background:var(--sand);width:10px;height:10px"></i>رمل</span><span><i style="background:var(--mud);width:10px;height:10px"></i>طين</span></span></div>
+  <svg class="stage" id="tankSvg" viewBox="0 0 400 240" role="img" aria-label="حوض ماء تُسكب فيه حبيبات بأحجام مختلفة فتترسّب الكبيرة أولاً، وتتكوّن طبقات متدرجة يفصل بينها مستوى تطبق" style="margin-top:8px"></svg>
+  <div class="row" style="margin-top:8px"><button class="go" type="button" id="pour">اسكب خليطاً</button><button class="lite" type="button" id="tankReset">أفرغ الحوض</button></div>
+  <div class="labout" id="tankOut" aria-live="polite"></div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">مصطلحات الدرس</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>≡</span></span><div><h3>الطبقة</h3><p><b>سمك صخري متجانس</b> بين <b>سطحين محدّدين ومتوازيين تقريباً</b>. سمكها من مليمترات قليلة إلى مئات الأمتار.</p><span class="hook">طبقة = صفحة في دفتر الأرض.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>▬</span></span><div><h3>مستويات التطبق <span class="en">Bedding Planes</span></h3><p>المستويات <b>الفاصلة بين الطبقات</b>. كل مستوى = نهاية حقبة ترسيب وبداية أخرى.</p><span class="hook">الخط بين صفحتين.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>⫽</span></span><div><h3>التطبق الكاذب (المتقاطع) <span class="en">Cross-Bedding</span></h3><p>رقائق <b>مائلة</b> بالنسبة لمستويات التطبق الرئيسة. شائع في <b>الكثبان الرملية</b>.</p><span class="hook">خطوط مائلة داخل طبقة أفقية.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>▾</span></span><div><h3>التطبق المتدرج <span class="en">Graded Beds</span></h3><p>داخل <b>الطبقة الواحدة</b>: <b>خشن في الأسفل</b> ثم يصغر تدريجياً إلى <b>ناعم في الأعلى</b>.</p><span class="hook">الثقيل ينزل أوّلاً.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>∿</span></span><div><h3>علامات النيم <span class="en">Ripple Marks</span></h3><p><b>تموّجات صغيرة</b> في الرمل على سطح طبقة، بفعل حركة <b>الماء أو الهواء</b>.</p><span class="hook">مثل تموّجات رمل الشاطئ تحت رجلك.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>⌗</span></span><div><h3>التشققات الطينية <span class="en">Mud Cracks</span></h3><p>شقوق في طين <b>ابتلّ ثم جفّ وانكمش</b>.</p><span class="hook">أرض الطين بعد ما يجفّ المطر.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>⇅</span></span><div><h3>الطغيان والانحسار البحريان <span class="en">Transgression / Regression</span></h3><p><b>طغيان</b>: البحر يرتفع ويغطي الشاطئ. <b>انحسار</b>: البحر ينخفض ويكشف قاعه.</p><span class="hook">طغى = زاد وغطّى. انحسر = تراجع.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>◈</span></span><div><h3>الجيودات <span class="en">Geodes</span></h3><p><b>تجاويف صخرية</b> فيها <b>بلّورات</b> من الداخل. الممتلئة كلياً اسمها <b>العقيدات الصخرية <span dir="ltr">Nodules</span></b>.</p><span class="hook">بيضة حجر مليانة كريستال.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">لماذا ندرس التراكيب الرسوبية؟</h2></div>
+  <p>الصخور الرسوبية تختلف في <b>حجم الحبيبات</b> و<b>التركيب المعدني</b> و<b>النسيج</b>، وتختلف أيضاً في <b>التراكيب</b>. والتراكيب تعطينا <b>معلومات إضافية مهمّة لتفسير تاريخ الأرض</b>، لأنها تعكس <b>الظروف</b> اللي ترسّبت فيها كل طبقة.</p>
+  <ul class="pts">
+    <li>الصخور الرسوبية تتكوّن <b>طبقات فوق بعضها</b> من رواسب تراكمت في بيئات ترسيبية متنوّعة، <b>من الأقدم (تحت) إلى الأحدث (فوق)</b>.</li>
+    <li>الطبقات تختلف عن بعضها في <b>التركيب الكيميائي والمعدني</b>، أو في <b>النسيج</b>، أو في <b>درجة الصلادة والتماسك</b>.</li>
+    <li><b>الطبقة:</b> السمك الصخري <b>المتجانس</b> المحدود بـ<b>سطحين محدّدين ومتوازيين تقريباً</b>. سمكها من <b>مليمترات قليلة</b> إلى <b>مئات الأمتار</b>.</li>
+  </ul>
+  <p class="tip" style="margin-top:10px"><b>قاعدة سريعة:</b> التراكيب الأوّلية في هذا الدرس: <b>الطبقات (مستويات التطبق: الكاذب والمتدرج)</b>، <b>علامات النيم</b>، <b>التشققات الطينية</b>، ثم <b>الطغيان والانحسار</b>، و<b>الجيودات</b>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">1. مستويات التطبق</h2></div>
+  <p><b>مستويات التطبق <span dir="ltr">Bedding Planes</span></b> هي المستويات <b>الفاصلة بين الطبقات</b>. كيف تتكوّن؟</p>
+  <ul class="pts">
+    <li><b>تغيّر حجم الحبيبات</b> أو <b>تركيب</b> الصخور المترسّبة يرسم حدّاً جديداً.</li>
+    <li><b>وقف الترسيب المؤقّت</b> أيضاً يسبّب التطبق، لأن فرصة أن تتكوّن <b>نفس المادّة المترسّبة من جديد</b> ضئيلة.</li>
+  </ul>
+  <p class="tip" style="margin-top:10px"><b>احفظها:</b> كل مستوى تطبق يمثّل <b>نهاية حقبة ترسيب وبداية حقبة أخرى</b>. لاحظها في المختبر فوق: الخط المتقطّع بين كل سكبة وسكبة.</p>
+
+  <h3 style="margin-top:16px">أ. التطبق الكاذب (المتقاطع) <span class="muted" dir="ltr" style="font-size:13px">Cross-Bedding</span></h3>
+  <svg class="stage" viewBox="0 0 400 170" role="img" aria-label="رسم: ثلاث طبقات أفقية يفصلها مستويا تطبق، وداخل كل طبقة رقائق مائلة" style="margin-top:6px">
+    <rect x="16" y="16" width="368" height="138" rx="8" fill="var(--sand)"/>
+    <g stroke="var(--crack)" stroke-width="1.2" opacity=".55" fill="none">
+      <path d="M40 60 L80 18 M70 60 L110 18 M100 60 L140 18 M130 60 L170 18 M160 60 L200 18 M190 60 L230 18 M220 60 L260 18 M250 60 L290 18 M280 60 L320 18 M310 60 L350 18 M340 60 L380 18"/>
+      <path d="M370 104 L320 62 M340 104 L290 62 M310 104 L260 62 M280 104 L230 62 M250 104 L200 62 M220 104 L170 62 M190 104 L140 62 M160 104 L110 62 M130 104 L80 62 M100 104 L50 62 M70 104 L20 62"/>
+      <path d="M30 152 L60 106 M60 152 L90 106 M90 152 L120 106 M120 152 L150 106 M150 152 L180 106 M180 152 L210 106 M210 152 L240 106 M240 152 L270 106 M270 152 L300 106 M300 152 L330 106 M330 152 L360 106"/>
+    </g>
+    <g stroke="var(--edge)" stroke-width="3"><path d="M16 61 H384"/><path d="M16 105 H384"/></g>
+  </svg>
+  <p class="note">الخطوط السميكة الأفقية = <b>مستويات التطبق الرئيسة</b>. الخطوط الرفيعة المائلة داخل كل طبقة = <b>رقائق التطبق الكاذب</b>.</p>
+  <p>في بعض حالات التطبق الكاذب تبدو الطبقات على شكل <b>رقائق مائلة</b> بالنسبة إلى <b>مستويات التطبق الرئيسة</b> بين الطبقات. ويكثر في <b>الكثبان الرملية</b>.</p>
+  <p class="note"><span class="help">مساعدة للفهم: علّل وجوده في الكثبان</span>الرياح تدفع الرمل فوق الكثيب فيتدحرج على <b>الجانب المنحدر</b> ويستقرّ <b>مائلاً</b> عليه. ولمّا تغيّر الرياح اتجاهها أو يتحرّك الكثيب، تتكوّن مجموعة رقائق مائلة جديدة <b>تقطع</b> القديمة، فيبدو التطبق <b>متقاطعاً</b>.</p>
+
+  <h3 style="margin-top:16px">ب. التطبق المتدرج <span class="muted" dir="ltr" style="font-size:13px">Graded Beds</span></h3>
+  <div class="cols2">
+    <div class="box"><svg class="mini" viewBox="0 0 160 96" aria-hidden="true">
+      <rect width="160" height="96" fill="var(--fine)"/>
+      <g fill="var(--grv)" stroke="var(--edge)" stroke-width=".8"><circle cx="14" cy="86" r="7"/><circle cx="34" cy="85" r="8"/><circle cx="56" cy="87" r="6.5"/><circle cx="78" cy="85" r="8"/><circle cx="100" cy="87" r="7"/><circle cx="122" cy="85" r="8"/><circle cx="145" cy="86" r="7"/></g>
+      <g fill="var(--sand)" stroke="var(--edge)" stroke-width=".5"><circle cx="10" cy="68" r="3.5"/><circle cx="24" cy="70" r="3.5"/><circle cx="38" cy="67" r="3.5"/><circle cx="52" cy="70" r="3.5"/><circle cx="66" cy="67" r="3.5"/><circle cx="80" cy="70" r="3.5"/><circle cx="94" cy="67" r="3.5"/><circle cx="108" cy="70" r="3.5"/><circle cx="122" cy="67" r="3.5"/><circle cx="136" cy="70" r="3.5"/><circle cx="150" cy="68" r="3.5"/></g>
+      <g fill="var(--mud)"><circle cx="12" cy="52" r="1.6"/><circle cx="30" cy="54" r="1.6"/><circle cx="48" cy="51" r="1.6"/><circle cx="66" cy="54" r="1.6"/><circle cx="84" cy="51" r="1.6"/><circle cx="102" cy="54" r="1.6"/><circle cx="120" cy="51" r="1.6"/><circle cx="138" cy="54" r="1.6"/><circle cx="152" cy="52" r="1.6"/></g>
+    </svg><h3>تحت: خشن ← فوق: ناعم</h3><p>حجم الحبيبات يتغيّر <b>تدريجياً</b> داخل <b>الطبقة الواحدة</b>.</p></div>
+    <div class="box"><h3>كيف يتكوّن؟</h3><p>أكثر ما يميّز <b>الترسيب السريع</b> من ماء يحمل رواسب <b>بأحجام متنوّعة</b>. لمّا يفقد تيار الماء <b>طاقته بسرعة</b>، تترسّب <b>الحبيبات الأكبر أوّلاً</b>، ثم الأصغر، ثم الأكثر صغراً، على التوالي.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> التدرّج في التطبق المتدرج يكون <b>داخل طبقة واحدة</b>، لا بين طبقة وأخرى. وفي التطبق الكاذب الرقائق <b>مائلة</b> لا متدرجة.</p>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">2. علامات النيم</h2></div>
+  <p><b>علامات النيم <span dir="ltr">Ripple Marks</span></b>: تموّجات صغيرة في الرمل تظهر على سطح إحدى الطبقات الرسوبية بفعل حركة <b>المياه أو الهواء</b>. ولها نوعان. جرّب:</p>
+  <div class="panel" style="margin:8px 0 0">
+    <svg class="stage" id="ripSvg" viewBox="0 0 400 160" role="img" aria-label="سطح رمل عليه علامات نيم: غير متماثلة تحت تيار باتجاه واحد، ومتماثلة تحت أمواج تتحرّك ذهاباً وإياباً"></svg>
+    <div class="pick" id="ripPick" role="group" aria-label="نوع الحركة">
+      <button class="tg" type="button" data-m="r">تيار نحو اليمين →</button>
+      <button class="tg" type="button" data-m="l">تيار نحو اليسار ←</button>
+      <button class="tg" type="button" data-m="w">أمواج ذهاباً وإياباً ⇄</button>
+    </div>
+    <div class="labout" id="ripOut" aria-live="polite"></div>
+  </div>
+  <div class="cols2">
+    <div class="box sky"><h3>علامات النيم التيارية</h3><p><span dir="ltr">Current Ripple Marks</span><br>من هواء أو ماء يتحرّك <b>باتجاه واحد</b>. شكلها <b>غير متماثل</b>: جانب <b>شديد الانحدار باتجاه هبوط التيار</b>، وجانب <b>منحدر تدريجياً باتجاه مصدر التيار</b>. تُستخدم لتحديد <b>اتجاه الرياح أو التيارات المائية القديمة</b>.</p></div>
+    <div class="box mint"><h3>علامات النيم التذبذبية</h3><p><span dir="ltr">Oscillation Ripple Marks</span><br>شكلها <b>متماثل</b>. تنتج عن حركة <b>الأمواج السطحية ذهاباً وإياباً</b> في <b>بيئة ضحلة قريبة من الشاطئ</b>.</p></div>
+  </div>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["النيم التيارية","النيم التذبذبية"]'
+       data-items='[["شكل غير متماثل",0,"الحركة باتجاه واحد تصنع جانباً حاداً وجانباً لطيفاً، فالشكل غير متماثل: تيارية."],["شكل متماثل",1,"الذهاب والإياب يصنع جانبين متشابهين: تذبذبية."],["حركة باتجاه واحد",0,"الهواء أو الماء المتحرّك باتجاه واحد يصنع النيم التيارية."],["أمواج سطحية ذهاباً وإياباً",1,"حركة الأمواج ذهاباً وإياباً تصنع النيم التذبذبية."],["تحدّد اتجاه التيارات القديمة",0,"الجانب الحاد يدلّ على اتجاه هبوط التيار، فتستخدم التيارية لتحديد الاتجاه."],["بيئة ضحلة قريبة من الشاطئ",1,"النيم التذبذبية تتكوّن في بيئة ضحلة قريبة من الشاطئ."],["جانب شديد الانحدار باتجاه هبوط التيار",0,"هذا وصف جانبي النيم التيارية."]]'
+       data-ok="ممتاز! تيار باتجاه واحد = غير متماثلة (تيارية)، أمواج ذهاباً وإياباً = متماثلة (تذبذبية).">
+    <h3>تيارية أم تذبذبية؟ <span class="k">نشاط</span></h3>
+    <p>ضع كل وصف في صندوقه.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">3. التشققات الطينية</h2></div>
+  <div class="panel" style="margin:8px 0 0">
+    <svg class="stage" id="mudSvg" viewBox="0 0 400 130" role="img" aria-label="طين مبتل أملس، ثم طين جاف انكمش وتشقّق"></svg>
+    <div class="row" style="margin-top:8px"><button class="go" type="button" id="mudBtn">جفّف الطين</button></div>
+    <div class="labout" id="mudOut" aria-live="polite"></div>
+  </div>
+  <p style="margin-top:10px"><b>التشققات الطينية <span dir="ltr">Mud Cracks</span></b> تدلّ على أن الراسب اللي تكوّنت فيه كان <b>مبتلاً وجافاً بصورة متناوبة</b>. لمّا يتعرّض <b>للهواء</b>، يجفّ الطين المبتل تماماً و<b>ينكمش</b>، فتنتج <b>تشققات</b>.</p>
+  <p class="note">بيئاتها: <b>البحيرات الضحلة</b> و<b>الأحواض الصحراوية</b>.</p>
+
+  <div class="act" data-act="match" data-key="match"
+       data-pairs='[["التطبق المتدرج","ترسيب سريع من ماء فقد طاقته بسرعة"],["التطبق الكاذب","رقائق مائلة، شائع في الكثبان الرملية"],["النيم التيارية","اتجاه الرياح أو التيارات القديمة"],["النيم التذبذبية","أمواج ذهاباً وإياباً قرب الشاطئ"],["التشققات الطينية","راسب ابتلّ وجفّ بالتناوب"]]'
+       data-ok="كل الأزواج صحيحة! كل تركيب يحكي ظرفاً من ظروف الترسيب.">
+    <h3>ماذا يحكي التركيب؟ <span class="k">نشاط</span></h3>
+    <p>صِل كل تركيب رسوبي بما يدلّ عليه. اضغط على تركيب ثم على معناه.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">الطغيان والانحسار (الارتداد) البحريان</h2></div>
+  <div class="cols2">
+    <div class="box sky"><h3>طغيان البحر <span dir="ltr" class="muted" style="font-size:12px">Transgression</span></h3><p><b>ارتفاع</b> مستوى مياه البحر فيُغطّى الشاطئ، وتصبح المنطقة الشاطئية ضمن <b>الحوض الترسيبي البحري</b>. السبب: <b>حركة أرضية هابطة</b>.</p></div>
+    <div class="box peach"><h3>انحسار البحر <span dir="ltr" class="muted" style="font-size:12px">Regression</span></h3><p><b>انخفاض</b> مستوى مياه البحر بسبب <b>حركة أرضية رافعة</b>، فيُكشف جزء من قاع <b>الرف القارّي</b> ويُضاف إلى المساحة الساحلية القارّية.</p></div>
+  </div>
+  <p style="margin-top:10px">بعد الانحسار تتعرّض رواسب القاع <b>للتعرية الكلّية أو الجزئية</b>، وتصبح موقعاً لترسيب <b>رواسب قارّية</b> مثل <b>الكونجلوميرات والرمل ورواسب الأنهار</b> النازلة من الجبال المحيطة.</p>
+  <p>ولمّا يرتفع مستوى البحر تُرسَّب الرواسب البحرية الجديدة <b>فوق التتابع الأقدم</b> وتتخطّاه إلى منطقة كانت شاطئية قارّية. هذي الظاهرة اسمها <b>التخطّي <span dir="ltr">Overlap</span></b>. وعند انخفاض البحر يحدث <b>العكس تماماً</b>: تضيق مساحة البحر وتزيد مساحة اليابسة، فتترسّب رواسب قارّية أحدث <b>فوق الرواسب البحرية القديمة</b>.</p>
+
+  <div class="panel" style="margin:10px 0 0">
+    <svg class="stage" id="seaSvg" viewBox="0 0 400 210" role="img" aria-label="شاطئ منحدر ومستوى بحر يرتفع أو ينخفض، وعمود صخري عند نقطة ثابتة يسجّل البيئات من الأسفل إلى الأعلى"></svg>
+    <div class="pick" id="seaPick" role="group" aria-label="الظاهرة">
+      <button class="tg" type="button" data-m="t">طغيان (البحر يرتفع)</button>
+      <button class="tg" type="button" data-m="r">انحسار (البحر ينخفض)</button>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="go" type="button" id="seaNext">الخطوة التالية</button></div>
+    <div class="labout" id="seaOut" aria-live="polite"></div>
+    <p class="note"><span class="help">تبسيط</span>العمود يسجّل البيئة فوق النقطة المحدّدة في كل خطوة، والأقدم في الأسفل.</p>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>سؤال مكرر:</b> تتابع <b>الطغيان</b> من الأسفل للأعلى: <b>قارّي ← انتقالي ← بحري</b>. وتتابع <b>الانحسار</b> بالعكس: <b>بحري ← انتقالي ← قارّي</b>.</p>
+
+  <div class="act" data-act="order" data-key="order" data-rtl
+       data-answer='["بحري","انتقالي","قارّي"]'
+       data-extra='["بركاني"]'
+       data-ok="صح! في الانحسار ينخفض البحر، فتأتي فوق الرواسب البحرية رواسب انتقالية ثم قارّية."
+       data-no="فكّر: في الانحسار البحر يتراجع، فالنقطة كانت تحت البحر أوّلاً ثم صارت شاطئاً ثم يابسة. وكلمة بركاني لا مكان لها هنا.">
+    <h3>رتّب عمود الانحسار <span class="k">نشاط</span></h3>
+    <p>المختبر بيّن لك الطغيان. الآن رتّب صخور <b>الانحسار</b> من <b>الأسفل (الأقدم)</b> إلى <b>الأعلى (الأحدث)</b>. في قطعة زائدة.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">4. الجيودات</h2></div>
+  <div class="cols2">
+    <div class="box"><svg class="mini" viewBox="0 0 160 110" aria-hidden="true">
+      <ellipse cx="80" cy="55" rx="70" ry="46" fill="var(--lime)" stroke="var(--edge)" stroke-width="2"/>
+      <ellipse cx="80" cy="55" rx="48" ry="28" fill="var(--plate)"/>
+      <g fill="var(--xtal)" stroke="var(--xtal2)" stroke-width="1"><polygon points="34,50 46,46 44,56"/><polygon points="40,36 52,40 46,46"/><polygon points="56,28 66,30 60,40"/><polygon points="76,26 86,26 80,38"/><polygon points="96,28 106,30 100,40"/><polygon points="112,36 122,42 112,46"/><polygon points="126,52 116,50 116,60"/><polygon points="112,72 120,66 110,64"/><polygon points="94,82 102,80 98,70"/><polygon points="74,84 84,84 80,72"/><polygon points="56,80 64,82 62,70"/><polygon points="40,70 48,74 48,64"/></g>
+    </svg><h3>جيود</h3><p><b>تجويف</b> صخري: الخارج غالباً <b>حجر جيري</b>، والداخل <b>بلّورات معدنية</b>.</p></div>
+    <div class="box"><svg class="mini" viewBox="0 0 160 110" aria-hidden="true">
+      <ellipse cx="80" cy="55" rx="70" ry="46" fill="var(--lime)" stroke="var(--edge)" stroke-width="2"/>
+      <ellipse cx="80" cy="55" rx="48" ry="28" fill="var(--xtal)"/>
+      <g fill="var(--xtal2)" opacity=".8"><polygon points="44,50 60,40 58,58"/><polygon points="64,36 82,30 78,50"/><polygon points="86,32 104,38 92,52"/><polygon points="106,44 122,54 104,60"/><polygon points="60,62 80,56 76,76"/><polygon points="84,58 102,64 88,78"/><polygon points="40,62 56,66 48,74"/></g>
+    </svg><h3>عقيدة صخرية <span dir="ltr" class="muted" style="font-size:12px">Nodule</span></h3><p>جيود <b>ممتلئ بالكامل</b> بالبلّورات، فيصير <b>صلباً كلّياً</b>.</p></div>
+  </div>
+  <p style="margin-top:10px"><b>الجيودات <span dir="ltr">Geodes</span></b>: تكوينات صخرية جيولوجية تشكّلت في <b>الصخور الرسوبية وبعض الصخور البركانية</b>. هي بصورة أساسية <b>تجاويف صخرية ذات تكوينات بلّورية داخلية</b>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s8">
+  <div class="sec-head"><span class="num">8</span><h2 id="s8">مثال محلول: مراجعة الدرس</h2></div>
+  <div class="qbox">(1) قارن بين التطبق المتقاطع والتطبق المتدرج. (2) قارن بين أنواع علامات النيم. (3) ما الفرق بين الانحسار البحري والطغيان البحري؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>المتقاطع (الكاذب):</b> رقائق <b>مائلة</b> بالنسبة لمستويات التطبق الرئيسة، شائع في <b>الكثبان الرملية</b>. <b>المتدرج:</b> حجم الحبيبات يتغيّر <b>تدريجياً داخل الطبقة الواحدة</b> من خشن في الأسفل إلى ناعم في الأعلى، ويدلّ على <b>ترسيب سريع</b> من ماء فقد طاقته بسرعة.</span></li>
+    <li><span><b>التيارية:</b> من حركة باتجاه واحد، <b>غير متماثلة</b> (جانب حاد باتجاه هبوط التيار وجانب لطيف باتجاه مصدره)، وتحدّد اتجاه التيارات القديمة. <b>التذبذبية:</b> <b>متماثلة</b>، من أمواج ذهاباً وإياباً في بيئة ضحلة قرب الشاطئ.</span></li>
+    <li><span><b>الطغيان:</b> ارتفاع مستوى البحر بسبب حركة أرضية <b>هابطة</b>، فيغطّي الشاطئ وتترسّب رواسب بحرية فوق الأقدم (التخطّي). <b>الانحسار:</b> انخفاض مستوى البحر بسبب حركة أرضية <b>رافعة</b>، فيُكشف جزء من الرف القارّي وتترسّب فوقه رواسب قارّية.</span></li>
+    <li><span><span class="ans">الفكرة المفتاح: كل تركيب رسوبي يحكي ظرف الترسيب: سرعة الماء، اتجاهه، الجفاف، أو تغيّر مستوى البحر.</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">9</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">10</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>بعد مطر الكويت</h3><p>الماء يتجمّع في المنخفضات الطينية بالصحراء (الخباري)، ولمّا يجفّ تشوف <b>تشققات طينية</b> مثل اللي في الكتاب.</p></div>
+    <div class="card"><h3>على الشاطئ وقت الجزر</h3><p>تموّجات الرمل تحت الماء الضحل من حركة الأمواج ذهاباً وإياباً: <b>نيم تذبذبية</b> متماثلة.</p></div>
+    <div class="card"><h3>كثبان البرّ</h3><p>الرياح تهبّ باتجاه واحد فترسم على الكثيب <b>نيم تيارية</b>، وجانبها الحاد يدلّك على اتجاه الريح.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">11</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>طبقة حبيباتها خشنة في أسفلها وتصغر تدريجياً حتى تصير ناعمة في أعلاها. هذا:</p>
+      <div class="opts"><button>تطبق كاذب</button><button data-ok>تطبق متدرج</button><button>علامات نيم</button></div>
+      <p class="why" hidden>الصحيح: التطبق المتدرج. لمّا يفقد التيار طاقته بسرعة تترسّب الحبيبات الأكبر أوّلاً ثم الأصغر. التطبق الكاذب رقائق مائلة لا تدرّج.</p></div>
+    <div class="q"><p>طغيان البحر ينتج عن:</p>
+      <div class="opts"><button data-ok>حركة أرضية هابطة</button><button>حركة أرضية رافعة</button><button>جفاف الطين وانكماشه</button></div>
+      <p class="why" hidden>الصحيح: حركة أرضية هابطة، فيرتفع مستوى البحر نسبياً ويغطّي الشاطئ. الحركة الرافعة تسبّب الانحسار.</p></div>
+    <div class="q"><p>جيود ممتلئ بالكامل بالبلّورات فصار صلباً كلياً، يُسمّى:</p>
+      <div class="opts"><button>تشقّقاً طينياً</button><button>مستوى تطبق</button><button data-ok>عقيدة صخرية</button></div>
+      <p class="why" hidden>الصحيح: العقيدات الصخرية Nodules. الجيود العادي تجويف بلّوراته على جدرانه من الداخل.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>الصخور الرسوبية <b>طبقات</b> من الأقدم للأحدث، يفصلها <b>مستويات تطبق</b> (نهاية حقبة ترسيب وبداية أخرى). <b>الكاذب</b>: رقائق مائلة (كثبان). <b>المتدرج</b>: خشن تحت وناعم فوق (ترسيب سريع).</li>
+      <li><b>النيم التيارية</b> غير متماثلة (اتجاه واحد، تحدّد اتجاه التيارات القديمة)، و<b>التذبذبية</b> متماثلة (أمواج قرب الشاطئ). <b>التشققات الطينية</b>: ابتلال وجفاف بالتناوب.</li>
+      <li><b>الطغيان</b>: البحر يرتفع (حركة هابطة) والتتابع قارّي ← انتقالي ← بحري. <b>الانحسار</b>: البحر ينخفض (حركة رافعة) والتتابع بالعكس. <b>الجيودات</b>: تجاويف ببلّورات داخلية، والممتلئة عقيدات.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الجيولوجيا، الصف الحادي عشر، الوحدة الثالثة، ص 90 إلى 94</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"geo-u3-2-2"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function T(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.fs||12)+'" font-weight="700" fill="'+(o.c||"var(--text)")+'" text-anchor="'+(o.a||"middle")+'">'+s+'</text>';}
+
+/* ---------- lab 1: pour a mixed load, grains settle by size ---------- */
+var TX=150,TW=230,TOP=24,BASE=222,BH=40,MAXB=4,beds=0,parts=[],busy=false;
+var SZ=[["var(--grv)",6,1],["var(--sand)",3.4,0.62],["var(--mud)",2,0.34]];
+function tankBase(){
+  var h='<rect x="'+TX+'" y="'+TOP+'" width="'+TW+'" height="'+(BASE-TOP)+'" fill="var(--water)" stroke="var(--glass)" stroke-width="3" rx="4"/>';
+  for(var b=0;b<beds;b++){var y1=BASE-(b+1)*BH;
+    h+='<rect x="'+(TX+2)+'" y="'+y1+'" width="'+(TW-4)+'" height="'+BH+'" fill="var(--fine)"/>';
+    h+='<rect x="'+(TX+2)+'" y="'+(BASE-b*BH-27)+'" width="'+(TW-4)+'" height="13" fill="var(--sand)" opacity=".55"/>';
+    h+='<rect x="'+(TX+2)+'" y="'+(BASE-b*BH-40)+'" width="'+(TW-4)+'" height="13" fill="var(--mud)" opacity=".45"/>';
+    for(var k=0;k<3;k++){var s=SZ[k],n=Math.floor((TW-10)/(s[1]*2.3)),yy=BASE-b*BH-[7,20,32][k];
+      for(var g=0;g<n;g++)h+='<circle cx="'+(TX+6+s[1]+g*(TW-12-2*s[1])/(n-1))+'" cy="'+(yy+(g%2?1.2:-1.2))+'" r="'+s[1]+'" fill="'+s[0]+'"/>';}
+    if(b>0)h+='<path d="M'+(TX+2)+' '+(BASE-b*BH)+' H'+(TX+TW-2)+'" stroke="var(--edge)" stroke-width="2.4" stroke-dasharray="7 4"/>';
+  }
+  if(beds>0){var yt=BASE-beds*BH;h+='<path d="M'+(TX+2)+' '+yt+' H'+(TX+TW-2)+'" stroke="var(--edge)" stroke-width="1.6" stroke-dasharray="3 4" opacity=".6"/>';}
+  // side labels (outside the tank)
+  if(beds>1){h+=T(96,BASE-6,"الأقدم ↓",{fs:12})+T(96,BASE-beds*BH+14,"الأحدث ↑",{fs:12})+T(96,BASE-BH+4,"مستوى تطبق",{fs:11,c:"var(--edge)"})+'<path d="M128 '+(BASE-BH)+' H148" stroke="var(--edge)" stroke-width="2" stroke-dasharray="3 3"/>';}
+  else if(beds===1){h+=T(96,BASE-6,"خشن",{fs:12})+T(96,BASE-30,"ناعم",{fs:12});}
+  return h;
+}
+function drawTank(){var h=tankBase();parts.forEach(function(p){h+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+p.r+'" fill="'+p.c+'"/>';});$("tankSvg").innerHTML=h;}
+function tankMsg(){
+  if(!beds){$("tankOut").innerHTML='حوض ماء فارغ. اضغط <b>اسكب خليطاً</b>: حصى ورمل وطين معاً، والماء يفقد سرعته فجأة.';return;}
+  $("tankOut").innerHTML='<b>السكبة '+beds+':</b> الحصى وصل القاع <b>أوّلاً</b>، ثم الرمل، ثم الطين. الطبقة صارت <b>خشنة تحت وناعمة فوق</b>: هذا <b>تطبق متدرج</b>.'+(beds>1?' والخط المتقطّع بين سكبتين = <b>مستوى تطبق</b>: نهاية حقبة ترسيب وبداية أخرى.':' اسكب مرة ثانية.')+(beds>=MAXB?' الحوض امتلأ، أفرغه لتعيد.':'');
+}
+function pour(){
+  if(busy)return; if(beds>=MAXB){tankMsg();return;}
+  var y1=BASE-(beds+1)*BH;parts=[];
+  for(var k=0;k<3;k++)for(var i=0;i<14;i++){var s=SZ[k];parts.push({x:TX+10+Math.random()*(TW-20),y:TOP+4+Math.random()*16,r:s[1],c:s[0],v:2.2*s[2]+Math.random()*.3,ty:BASE-beds*BH-[7,20,32][k]});}
+  if(RM){parts=[];beds++;drawTank();tankMsg();return;}
+  busy=true;$("tankOut").innerHTML='الحبيبات تنزل... راقب مين يوصل أوّلاً.';
+  (function step(){var moving=false;parts.forEach(function(p){if(p.y<p.ty){p.y=Math.min(p.ty,p.y+p.v);moving=true;}});
+    drawTank();if(moving)requestAnimationFrame(step);else{parts=[];beds++;busy=false;drawTank();tankMsg();}})();
+}
+$("pour").addEventListener("click",pour);
+$("tankReset").addEventListener("click",function(){if(busy)return;beds=0;parts=[];drawTank();tankMsg();});
+drawTank();tankMsg();
+
+/* ---------- lab 2: ripple marks ---------- */
+var RIP={r:'<b>تيار نحو اليمين:</b> علامات <b>تيارية غير متماثلة</b>. الجانب <b>الحاد</b> في كل تموّجة يواجه <b>اتجاه هبوط التيار</b> (يمين)، والجانب <b>اللطيف</b> نحو <b>مصدر التيار</b>. لو لقيتها في صخر، تعرف منها اتجاه التيار القديم.',
+ l:'<b>تيار نحو اليسار:</b> انقلب الشكل! الجانب <b>الحاد</b> صار يواجه <b>اليسار</b>، اتجاه هبوط التيار الجديد. لهذا تُستخدم النيم التيارية لتحديد <b>اتجاه</b> الرياح والتيارات القديمة.',
+ w:'<b>أمواج ذهاباً وإياباً:</b> علامات <b>تذبذبية متماثلة</b>: جانبا كل تموّجة متشابهان، لأن الماء يدفع الرمل للجهتين بالتساوي. مكانها: <b>بيئة ضحلة قريبة من الشاطئ</b>.'};
+function ripPath(m){
+  var d="M0 160 L0 104",x=0,L=50,H=16,base=106;
+  for(var i=0;i<8;i++){
+    if(m==="w"){d+=" Q"+(x+12)+" "+(base+4)+" "+(x+25)+" "+(base-H)+" Q"+(x+38)+" "+(base+4)+" "+(x+50)+" "+base;}
+    else if(m==="r"){d+=" L"+(x+38)+" "+(base-H)+" L"+(x+50)+" "+base;}
+    else{d+=" L"+(x+12)+" "+(base-H)+" L"+(x+50)+" "+base;}
+    x+=L;}
+  return d+" L400 160 Z";
+}
+function rip(m){
+  var h='<rect width="400" height="160" fill="var(--water)"/>';
+  h+='<path d="'+ripPath(m)+'" fill="var(--sand)" stroke="var(--edge)" stroke-width="1.6"/>';
+  var ar='<defs><marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--hi)"/></marker></defs>';
+  if(m==="w"){
+    for(var k=0;k<3;k++){var y=28+k*20,an=RM?'':'<animateTransform attributeName="transform" type="translate" values="-22 0;22 0;-22 0" dur="2.4s" repeatCount="indefinite"/>';
+      h+='<g><path d="M'+(150-k*30)+' '+y+' H'+(250-k*30)+'" stroke="var(--hi)" stroke-width="2.6" marker-start="url(#ra)" marker-end="url(#ra)"/>'+an+'</g>';}
+  }else{
+    var dir=m==="r"?1:-1;
+    for(var j=0;j<3;j++){var yy=28+j*20,x0=dir>0?60+j*90:340-j*90,an2=RM?'':'<animateTransform attributeName="transform" type="translate" values="0 0;'+(dir*40)+' 0" dur="1.6s" repeatCount="indefinite"/>';
+      h+='<g><path d="M'+x0+' '+yy+' h'+(dir*50)+'" stroke="var(--hi)" stroke-width="2.6" marker-end="url(#ra)"/>'+an2+'</g>';}
+  }
+  $("ripSvg").innerHTML=ar+h;$("ripOut").innerHTML=RIP[m];
+  [].forEach.call($("ripPick").children,function(b){b.setAttribute("aria-pressed",b.dataset.m===m?"true":"false");});
+}
+[].forEach.call($("ripPick").children,function(b){b.addEventListener("click",function(){rip(b.dataset.m);});});
+rip("r");
+
+/* ---------- lab 3: mud cracks ---------- */
+var dry=false,CR=[[0,40,60,30,120,48,180,26,240,44,300,30,400,46],[0,86,70,96,130,80,200,98,260,84,330,100,400,88],[60,30,70,96],[120,48,130,80],[180,26,200,98],[240,44,260,84],[300,30,330,100],[90,96,84,130],[160,90,170,130],[230,92,226,130],[300,94,310,130],[30,0,40,40],[150,0,140,38],[270,0,262,38],[360,0,350,42]];
+function mud(){
+  var h='<rect width="400" height="130" fill="'+(dry?"var(--dry)":"var(--wet)")+'"/>';
+  if(!dry){[[60,40],[210,70],[330,30],[120,100]].forEach(function(p){h+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="36" ry="7" fill="var(--water)" opacity=".55"/>';});}
+  else{CR.forEach(function(c){var d="M"+c[0]+" "+c[1];for(var i=2;i<c.length;i+=2)d+=" L"+c[i]+" "+c[i+1];h+='<path d="'+d+'" fill="none" stroke="var(--crack)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';});}
+  $("mudSvg").innerHTML=h;
+  $("mudOut").innerHTML=dry?'<b>جاف:</b> الماء تبخّر، فالطين <b>انكمش</b> وانفتحت فيه <b>تشققات</b>. لو امتلأت الشقوق برواسب جديدة ثم تحجّر كل شي، تبقى الشقوق محفوظة في الصخر.':'<b>مبتل:</b> طين مشبع بالماء في قاع بحيرة ضحلة أو حوض صحراوي. اضغط جفّف.';
+  $("mudBtn").textContent=dry?"بلّل الطين من جديد":"جفّف الطين";
+}
+$("mudBtn").addEventListener("click",function(){dry=!dry;mud();});
+mud();
+
+/* ---------- lab 4: transgression / regression ---------- */
+var mode="t",sstep=0,SL={t:[158,126,96],r:[96,126,158]},PX=196,NAMES=["أ","ب","ج"];
+var ENV={mar:["بحري","var(--mar)"],trn:["انتقالي","var(--trn)"],con:["قارّي","var(--con)"]};
+function landY(x){return 196-x*0.36;}
+function envAt(sea){var shore=(196-sea)/0.36;return PX<shore-28?"mar":(PX>shore+28?"con":"trn");}
+function sea(){
+  var lv=SL[mode][sstep],shore=(196-lv)/0.36,h='<rect width="400" height="210" fill="var(--plate)"/>';
+  h+='<polygon points="0,'+lv+' '+shore+','+lv+' 0,196" fill="var(--sea)"/>';
+  h+='<polygon points="0,196 290,'+landY(290)+' 290,206 0,206" fill="var(--land)" stroke="var(--edge)" stroke-width="1.5"/>';
+  h+='<path d="M0 '+lv+' H'+shore+'" stroke="var(--hi)" stroke-width="2.4"/>';
+  h+='<path d="M'+PX+' 30 V'+landY(PX)+'" stroke="var(--edge)" stroke-width="1.6" stroke-dasharray="4 4"/>';
+  h+='<circle cx="'+PX+'" cy="'+landY(PX)+'" r="4.5" fill="var(--edge)"/>'+T(PX,22,"النقطة",{fs:12});
+  h+=T(40,lv-8,"مستوى البحر",{fs:11,c:"var(--hi)"})+T(262,190,"اليابسة",{fs:12});
+  // column record
+  var cx=318,cw=64,cb=190,ch=42;
+  h+='<rect x="'+(cx-4)+'" y="'+(cb-3*ch-6)+'" width="'+(cw+8)+'" height="'+(3*ch+10)+'" rx="8" fill="var(--card)" stroke="var(--edge)" stroke-width="1"/>';
+  h+=T(cx+cw/2,cb-3*ch-14,"عمود النقطة",{fs:12});
+  for(var i=0;i<=sstep;i++){var e=ENV[envAt(SL[mode][i])],y=cb-(i+1)*ch;
+    h+='<rect x="'+cx+'" y="'+y+'" width="'+cw+'" height="'+ch+'" fill="'+e[1]+'" stroke="var(--edge)" stroke-width="1"/>'+T(cx+cw/2,y+ch/2+5,e[0],{fs:13});}
+  $("seaSvg").innerHTML=h;
+  var now=ENV[envAt(lv)][0],txt=mode==="t"?['بداية الطغيان: النقطة على <b>اليابسة</b>، فتترسّب فوقها رواسب <b>قارّية</b>.','البحر ارتفع (حركة أرضية <b>هابطة</b>) ووصل الشاطئ إلى النقطة: رواسب <b>انتقالية</b> فوق القارّية.','البحر غطّى النقطة: رواسب <b>بحرية</b> فوق الأقدم، وتخطّتها إلى ما كان يابسة. هذا هو <b>التخطّي Overlap</b>. التتابع: <b>قارّي ← انتقالي ← بحري</b>.']:['بداية الانحسار: النقطة <b>تحت البحر</b>، فتترسّب فوقها رواسب <b>بحرية</b>.','البحر انخفض (حركة أرضية <b>رافعة</b>) وانكشف جزء من الرف القارّي: رواسب <b>انتقالية</b> فوق البحرية.','النقطة صارت <b>يابسة</b>: رواسب <b>قارّية</b> (كونجلوميرات، رمل، رواسب أنهار) فوق البحرية القديمة. التتابع: <b>بحري ← انتقالي ← قارّي</b>.'];
+  $("seaOut").innerHTML='<b>'+NAMES[sstep]+'</b> · '+txt[sstep];
+  $("seaNext").textContent=sstep===2?"من البداية":"الخطوة التالية";
+  [].forEach.call($("seaPick").children,function(b){b.setAttribute("aria-pressed",b.dataset.m===mode?"true":"false");});
+}
+[].forEach.call($("seaPick").children,function(b){b.addEventListener("click",function(){mode=b.dataset.m;sstep=0;sea();});});
+$("seaNext").addEventListener("click",function(){sstep=(sstep+1)%3;sea();});
+sea();
+})();
+</script>
+</body>
+</html>
