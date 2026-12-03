@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المعادلات الأسية واللوغاريتمية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+span[dir=ltr]{white-space:nowrap}
+body{--plane:#f1edff;--axis:#8b86b3;--mk:#e0485f;--crv:#8a63f2;--hl:#2f8fd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plane:#24203d;--axis:#a7a2cf;--mk:#ff7d8f;--crv:#b79cff;--hl:#7cbcff}}
+:root[data-theme="dark"] body{--plane:#24203d;--axis:#a7a2cf;--mk:#ff7d8f;--crv:#b79cff;--hl:#7cbcff}
+.stage{display:block;width:100%;height:auto;border-radius:20px;background:var(--plane);box-shadow:var(--press);margin-top:10px}
+.stage text{direction:ltr}
+.fbox{overflow-x:auto;text-align:center;padding:6px 0}
+.fbox .f{font-size:1.2rem}
+.act .gap{direction:ltr;unicode-bidi:isolate}
+.act[data-act=gap] .pc{font-family:"Noto Serif",Georgia,serif}
+.srt .it{direction:ltr;unicode-bidi:isolate;font-family:"Noto Serif",Georgia,serif}
+.steps .ans,.steps span[dir=ltr]{white-space:nowrap}
+.steps span.chain{white-space:normal;display:inline-block;max-width:100%;text-align:left}
+.steps span.chain>span{white-space:nowrap;display:inline-block}
+.steps li>span{overflow-x:auto}
+.msg span[dir=ltr]{white-space:nowrap}
+.rule{margin-top:10px;padding:12px 14px;border-radius:20px;background:var(--p-butter);box-shadow:var(--clay-sm);text-align:center;overflow-x:auto}
+.rule h3{margin:0 0 6px;font-size:1.05rem;text-align:start}
+.rule .f{font-size:1.2rem}
+.tbl{overflow-x:auto;margin-top:10px}
+.tbl table{border-collapse:separate;border-spacing:4px;margin:0 auto;direction:ltr}
+.tbl td,.tbl th{padding:4px 9px;border-radius:10px;background:var(--card);box-shadow:var(--clay-sm);text-align:center;font-family:"Noto Serif",Georgia,serif;font-size:14px;white-space:nowrap}
+.tbl th{background:var(--soft);font-style:italic}
+.tbl td.hl{background:var(--p-mint)}
+.cap .f{font-size:1rem}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الرياضيات</span><span class="chip">الدرس 4-5 · ص 150 إلى 157</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الرابعة: الدوال الأسية واللوغاريتمية</p>
+  <h1 id="t">المعادلات الأسية واللوغاريتمية</h1>
+  <p>قبل كنّا نحل <span dir="ltr">7<sup>3x</sup> = 49</span> بتوحيد الأساس. لكن ماذا عن <span dir="ltr">7<sup>3x</sup> = 20</span>؟ ما في أس صحيح يعطي 20! هنا يجي دور اللوغاريتم: هو <b>المفتاح</b> اللي ينزّل المجهول من <b>فوق</b> (الأس) إلى <b>تحت</b>. وبنفس المفتاح نعرف <mark>متى يبقى 5 نمور عربية فقط</mark> إذا استمر تناقصها.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر: النمر العربي</h2></div>
+  <p class="cap" style="margin-top:4px">عدد النمور كان <b>112</b> سنة 1990 وصار <b>65</b> سنة 2006 (تطبيق إثرائي في الكتاب). النموذج: <span dir="ltr">y = 112 (0.96656)<sup>x</sup></span> حيث x عدد السنوات بعد 1990. اختر العدد y:</p>
+  <div class="controls">
+    <div class="ctl"><label for="nY">عدد النمور المتبقّي: <b id="nL" dir="ltr">y = 5</b></label><input type="range" dir="ltr" id="nY" min="5" max="100" step="1" value="5"></div>
+  </div>
+  <svg class="stage" id="leo" viewBox="0 0 340 210" role="img" aria-label="منحنى تناقص عدد النمور مع الزمن وخط أفقي عند العدد المختار، ونقطة تقاطعهما تعطي السنة"></svg>
+  <div class="fbox" id="leoSolve" aria-live="polite"></div>
+  <p class="msg" id="leoMsg" aria-live="polite"></p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span dir="ltr">b<sup>kx</sup></span></span><div><h3>معادلة أسية <span class="en">Exponential Equation</span></h3><p>المتغيّر x في <b>الأس</b>، مثل <span dir="ltr">b<sup>kx</sup> = a</span>.</p><span class="hook">المجهول فوق، في الطابق العلوي.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span dir="ltr">log<sub>b</sub></span></span><div><h3>معادلة لوغاريتمية <span class="en">Logarithmic Equation</span></h3><p>معادلة فيها تعبير لوغاريتمي، صورتها <span dir="ltr">log<sub>b</sub> y = x</span>.</p><span class="hook">المجهول داخل اللوغاريتم.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span dir="ltr">⇔</span></span><div><h3>أخذ لوغاريتم الطرفين</h3><p><span dir="ltr">a = b ⇔ log<sub>m</sub> a = log<sub>m</sub> b</span> لكل <span dir="ltr">a, b ∈ ℝ<sup>+</sup></span> و <span dir="ltr">m ∈ ℝ<sup>+</sup> − {1}</span>.</p><span class="hook">اللي تسوّيه لطرف سوّه للثاني.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span dir="ltr">÷ log</span></span><div><h3>قاعدة تغيير الأساس <span class="en">Change of Base Formula</span></h3><p>نكتب لوغاريتم أي أساس بلوغاريتمين لأساس آخر نختاره.</p><span class="hook">الأساس الجديد في البسط والمقام.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span dir="ltr">ℝ<sup>+</sup></span></span><div><h3>مجال التعريف (شرط الحل)</h3><p>ما داخل اللوغاريتم لازم يكون <b>موجباً</b>. نوجده أولاً، أو نتحقّق من الحلول.</p><span class="hook">لا لوغاريتم لصفر أو سالب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span dir="ltr">∈ ∉</span></span><div><h3>ينتمي ولا ينتمي</h3><p><span dir="ltr">∈</span>: الحل داخل المجال فهو مقبول. <span dir="ltr">∉</span>: خارجه فهو <b>مرفوض</b>.</p><span class="hook">∉ = مشطوبة.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">عمل تعاوني: كم وزن الفيل؟</h2></div>
+  <p>العلاقة <span dir="ltr">F = kw<sup>2/3</sup></span> تعطي كمية الطعام F بالكيلوجرام اللي يأكلها حيوان ثديي يومياً، حيث k ثابت التغيّر (يعتمد على النوع)، و w وزن الحيوان.</p>
+  <ol class="steps">
+    <li><span><b>فيل:</b> <span dir="ltr">F = 145 kg</span> ، <span dir="ltr">k = 0.421</span>: عوّض <span dir="ltr">145 = 0.421 w<sup>2/3</sup></span> فيكون <span dir="ltr">w<sup>2/3</sup> = 145 ÷ 0.421 ≈ 344.42</span></span></li>
+    <li><span>لإيجاد w نرفع الطرفين للقوة <span dir="ltr">3/2</span> (مقلوب الأس): <span dir="ltr">(w<sup>2/3</sup>)<sup>3/2</sup> = w</span>، إذن <span dir="ltr">w ≈ 344.42<sup>3/2</sup> ≈ <b>6392 kg</b></span></span></li>
+    <li><span>بشكل عام: <span dir="ltr">w = (F ÷ k)<sup>3/2</sup></span></span></li>
+    <li><span><b>الحصان العربي:</b> وزنه المثالي <span dir="ltr">400 kg</span> ويأكل <span dir="ltr">15 kg</span> يومياً: <span dir="ltr">k = 15 ÷ 400<sup>2/3</sup> ≈ <b>0.276</b></span></span></li>
+  </ol>
+  <p class="cap">الفكرة: لما المجهول مرفوع لأس، نرفع الطرفين لمقلوب الأس. ولما المجهول نفسه في الأس، نحتاج اللوغاريتم (القسم التالي).</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">حل معادلات أسية</h2></div>
+  <div class="rule"><h3>القاعدة</h3><span class="f">∀ a, b ∈ ℝ<sup>+</sup> , m ∈ ℝ<sup>+</sup> − {1}</span><br><span class="f">a = b ⇔ log<sub>m</sub> a = log<sub>m</sub> b</span></div>
+  <p style="margin-top:10px">لحل معادلة أسية نأخذ <b>لوغاريتم الطرفين</b>، ثم <b>خاصية القوى</b> تنزّل الأس قدّام، فيصير المجهول عادياً.</p>
+  <h3 style="margin:14px 0 6px">مثال (1): حل <span dir="ltr">7<sup>3x</sup> = 20</span> ثم تحقّق</h3>
+  <ol class="steps">
+    <li><span><span dir="ltr">log 7<sup>3x</sup> = log 20</span> (خذ لوغاريتم الطرفين)</span></li>
+    <li><span><span dir="ltr">3x log 7 = log 20</span> (خاصية القوى)</span></li>
+    <li><span><span dir="ltr">x = <span class="frac"><span>log 20</span><span>3 log 7</span></span> ≈ <b>0.5132</b></span> (الآلة الحاسبة)</span></li>
+    <li><span>تحقّق: <span dir="ltr">7<sup>3(0.5132)</sup> ≈ 20.00382 ≈ 20</span>، الإجابة صحيحة.</span></li>
+  </ol>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> <span dir="ltr">log 7<sup>3x</sup></span> تصير <span dir="ltr">3x log 7</span>، وليس <span dir="ltr">log 21x</span>. والقسمة في الآخر على <span dir="ltr">3 log 7</span> كله، لا على 3 وحدها.</p>
+
+  <div class="act" data-act="type" data-key="type" data-answer="0.201" data-tol="0.0015"
+       data-ok="صح! ⁦(x + 4) log 3 = log 101⁩، إذن ⁦x = log 101 ÷ log 3 − 4 ≈ 4.201 − 4 ≈ 0.201⁩."
+       data-hint="خذ log للطرفين: ⁦(x + 4) log 3 = log 101⁩. اقسم على ⁦log 3⁩ ثم اطرح 4."
+       data-no="ليست هذه. انتبه: الأس كله ⁦(x + 4)⁩ ينزل قدّام. بعد القسمة على ⁦log 3⁩ لا تنسَ طرح 4.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>حاول أن تحل 1 (c): حل <span dir="ltr">3<sup>x+4</sup> = 101</span> مقرّباً إلى أقرب جزء من ألف.</p>
+  </div>
+  <p class="cap">وأيضاً: <span dir="ltr" class="chain"><span>3<sup>x</sup> = 4</span> ⇒ <span>x ≈ 1.262</span></span> ، <span dir="ltr" class="chain"><span>6<sup>x</sup> = 21</span> ⇒ <span>x ≈ 1.699</span></span>.</p>
+
+  <h3 style="margin:16px 0 6px">معادلات جذرية باللوغاريتمات (مثال 2)</h3>
+  <p>تعلّمت حلّها بقوانين الأسس والجذور، ويمكن أيضاً باللوغاريتمات:</p>
+  <div class="grid2">
+    <div class="box lav"><h3 dir="ltr" style="text-align:left">x<sup>2/3</sup> = 25 , x &gt; 0</h3><p><span dir="ltr">log x<sup>2/3</sup> = log 5<sup>2</sup></span><br><span dir="ltr">(2/3) log x = 2 log 5</span> (القوى)<br>اضرب في <span dir="ltr">3/2</span>: <span dir="ltr">log x = 3 log 5 = log 5<sup>3</sup></span><br><span dir="ltr">x = 125 ∈ (0, ∞)</span></p></div>
+    <div class="box sky"><h3 dir="ltr" style="text-align:left">√(m<sup>5</sup>) = 32 , m &gt; 0</h3><p><span dir="ltr">m<sup>5/2</sup> = 32 = 2<sup>5</sup></span><br><span dir="ltr">(5/2) log m = 5 log 2</span><br><span dir="ltr">log m = 5 × (2/5) log 2 = log 2<sup>2</sup></span><br><span dir="ltr">m = 4 ∈ (0, ∞)</span></p></div>
+  </div>
+  <p class="cap">حاول أن تحل 2: <span dir="ltr" class="chain"><span>t<sup>7/2</sup> = 128</span> ⇒ <span>t = 4</span></span> ، <span dir="ltr" class="chain"><span>∛(u<sup>4</sup>) − 5 = 11</span> ⇒ <span>u<sup>4/3</sup> = 16</span> ⇒ <span>u = 8</span></span>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">قاعدة تغيير الأساس</h2></div>
+  <p>الآلة الحاسبة تعرف <span dir="ltr">log</span> للأساس 10 فقط (أو ln). لحساب اللوغاريتم لأي أساس موجب لا يساوي الواحد نستخدم:</p>
+  <div class="rule"><h3>قاعدة تغيير الأساس</h3><span class="f">∀ m, b, c ∈ ℝ<sup>+</sup> , b ≠ 1 , c ≠ 1</span><br><span class="f">log<sub>b</sub> m = <span class="frac"><span>log<sub>c</sub> m</span><span>log<sub>c</sub> b</span></span></span></div>
+  <p class="cap" style="text-align:center">مثلاً: <span class="f">log<sub>3</sub> 7 = <span class="frac"><span>log<sub>2</sub> 7</span><span>log<sub>2</sub> 3</span></span> = <span class="frac"><span>log<sub>5</sub> 7</span><span>log<sub>5</sub> 3</span></span> = <span class="frac"><span>log 7</span><span>log 3</span></span></span></p>
+  <p class="note"><span class="help" style="display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);margin-inline-end:6px">مساعدة للحفظ</span>العدد m يروح <b>فوق</b>، والأساس b ينزل <b>تحت</b>، والأساس الجديد c يتكرّر في الاثنين.</p>
+
+  <h3 style="margin:14px 0 6px">مثال (3): أوجد <span dir="ltr">log<sub>3</sub> 15</span> ثم حوّله إلى لوغاريتم للأساس 2</h3>
+  <ol class="steps">
+    <li><span><span dir="ltr">log<sub>3</sub> 15 = <span class="frac"><span>log 15</span><span>log 3</span></span> ≈ <b>2.4650</b></span> (تغيير الأساس، ثم الآلة الحاسبة)</span></li>
+    <li><span>اكتب معادلة: <span dir="ltr">log<sub>3</sub> 15 = log<sub>2</sub> x</span>، أي <span dir="ltr">2.4650 ≈ log<sub>2</sub> x = <span class="frac"><span>log x</span><span>log 2</span></span></span></span></li>
+    <li><span><span dir="ltr">2.4650 (log 2) = log x</span> (الضرب التقاطعي) ⇒ <span dir="ltr">0.7420 ≈ log x</span></span></li>
+    <li><span><span dir="ltr">x = 10<sup>0.7420</sup> ≈ 5.5208</span> (الصيغة الأسية) ⇒ <span class="ans" dir="ltr">log<sub>3</sub> 15 ≈ log<sub>2</sub> 5.5208</span></span></li>
+  </ol>
+  <p class="tip" style="margin-top:10px"><b>التفكير الناقد:</b> <span dir="ltr">log<sub>2</sub> x ≈ 2.4650</span> تُحل أيضاً <b>بدون</b> تغيير الأساس: اكتبها في الصيغة الأسية مباشرة <span dir="ltr">x ≈ 2<sup>2.4650</sup> ≈ 5.52</span>. وحاول أن تحل 3: <span dir="ltr">log<sub>3</sub> 400 ≈ 5.4537 ≈ log<sub>8</sub> 84 169</span> تقريباً.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! الأساس 5 ينزل إلى المقام: ⁦log₅ 12 = log 12 ÷ log 5 ≈ 1.544⁩.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p style="text-align:center"><span class="f">log<sub>5</sub> 12 = <span class="frac"><span>log 12</span><span><span class="gap"></span></span></span></span></p>
+    <div class="opts">
+      <button class="pc" data-no="هذا مقلوب: العدد 12 فوق، والأساس 5 تحت. لو حطّيت log 12 تحت يصير الناتج 1.">log 12</button>
+      <button class="pc" data-ok>log 5</button>
+      <button class="pc" data-no="الأساس الجديد (10) لا يُكتب كعدد في المقام. المقام هو لوغاريتم الأساس القديم 5.">log 10</button>
+      <button class="pc" data-no="ما نقسم على 5 نفسه. المقام لوغاريتم الأساس: log 5.">5</button>
+    </div>
+  </div>
+
+  <h3 style="margin:16px 0 6px">حل معادلات أسية بتغيير الأساس (مثال 4)</h3>
+  <p>نأخذ اللوغاريتم للطرفين <b>بأساس الأس نفسه</b>، ثم نستخدم قاعدة تغيير الأساس:</p>
+  <ol class="steps">
+    <li><span><span dir="ltr" class="chain"><span>2<sup>3x</sup> = 172</span> ⇒ <span>log<sub>2</sub>(2<sup>3x</sup>) = log<sub>2</sub>(172)</span></span> (اللوغاريتم للأساس 2)</span></li>
+    <li><span><span dir="ltr">3x = log<sub>2</sub> 172</span> (بسّط: <span dir="ltr">log<sub>b</sub> b<sup>m</sup> = m</span>)</span></li>
+    <li><span><span dir="ltr">3x = <span class="frac"><span>log 172</span><span>log 2</span></span> ⇒ x ≈ <b>2.4754</b></span></span></li>
+  </ol>
+  <p class="cap">حاول أن تحل 4: <span dir="ltr" class="chain"><span>7<sup>5x</sup> = 3000</span> ⇒ <span>5x = log 3000 ÷ log 7 ≈ 4.1145</span> ⇒ <span>x ≈ 0.823</span></span>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">الحل البياني</h2></div>
+  <p>نقدر نحل المعادلة الأسية بيانياً: نرسم كل طرف كدالة، و<b>الإحداثي السيني لنقطة التقاطع</b> هو الحل. مثال الكتاب: <span dir="ltr">3<sup>2x</sup> = 5</span>، نرسم <span dir="ltr">y = 3<sup>2x</sup></span> و <span dir="ltr">y = 5</span>:</p>
+  <svg class="stage" id="g35" viewBox="0 0 340 200" role="img" aria-label="منحنى y يساوي 3 أس 2x والخط y يساوي 5 يتقاطعان عند x تقريباً 0.732"></svg>
+  <p class="cap">نقطة التقاطع <span dir="ltr">(0.732, 5)</span>، إذن الحل <span dir="ltr">x ≈ 0.732</span>. تحقّق جبرياً: <span dir="ltr">x = log 5 ÷ (2 log 3) ≈ 0.732</span>. وفي مختبر النمر فوق، نفس الفكرة: تقاطع المنحنى مع الخط الأفقي.</p>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">حل معادلات لوغاريتمية</h2></div>
+  <p>كل معادلة تتضمّن تعبيراً لوغاريتمياً تسمى <b>معادلة لوغاريتمية</b>، صورتها <span dir="ltr">log<sub>b</sub> y = x</span> حيث <span dir="ltr">y, b ∈ ℝ<sup>+</sup> , b ≠ 1</span>. والحل لازم يحقّق هذه الشروط، لذلك <b>نوجد مجال التعريف (شرط الحل)</b> أو <b>نتحقّق</b> من القيم الناتجة.</p>
+  <p>الأداة الرئيسية: نكتب المعادلة في <b>الصورة الأسية</b>: <span dir="ltr">log<sub>b</sub> y = x ⇔ y = b<sup>x</sup></span>.</p>
+
+  <h3 style="margin:14px 0 6px">مثال (5): <span dir="ltr">log(3x + 1) = 5</span></h3>
+  <ol class="steps">
+    <li><span>المجال: <span dir="ltr" class="chain"><span>3x + 1 &gt; 0</span> ⇒ <span>x &gt; −1/3</span></span>، أي <span dir="ltr">(−1/3, ∞)</span></span></li>
+    <li><span><span dir="ltr">3x + 1 = 10<sup>5</sup> = 100 000</span> (الصورة الأسية)</span></li>
+    <li><span><span dir="ltr">x = 33 333 ∈ (−1/3, ∞)</span>، إذن: <span class="ans">الحل مقبول</span></span></li>
+  </ol>
+  <p class="cap">حاول أن تحل 5: <span dir="ltr" class="chain"><span>log(7 − 2x) = −1</span> ⇒ <span>7 − 2x = 10<sup>−1</sup> = 0.1</span> ⇒ <span>x = 3.45</span></span>، والمجال <span dir="ltr">x &lt; 3.5</span> فالحل مقبول.</p>
+
+  <h3 style="margin:14px 0 6px">مثال (6): بالخواص أولاً <span dir="ltr">2 log x − log 3 = 2</span></h3>
+  <ol class="steps">
+    <li><span>المجال: <span dir="ltr">x &gt; 0</span>، أي <span dir="ltr">(0, ∞)</span></span></li>
+    <li><span><span dir="ltr">log(x<sup>2</sup> ÷ 3) = 2</span> (اكتب لوغاريتماً واحداً: القوى ثم القسمة)</span></li>
+    <li><span><span dir="ltr" class="chain"><span>x<sup>2</sup> ÷ 3 = 10<sup>2</sup></span> ⇒ <span>x<sup>2</sup> = 300</span> ⇒ <span>x = ±10√3</span></span></span></li>
+    <li><span><span dir="ltr">10√3 ∈ (0, ∞)</span> مقبول، <span dir="ltr">−10√3 ∉ (0, ∞)</span> مرفوض ⇒ <span class="ans" dir="ltr">x = 10√3</span></span></li>
+  </ol>
+  <p class="cap">حاول أن تحل 6: <span dir="ltr" class="chain"><span>log 6 − log 3x = −2</span> ⇒ <span>log(2 ÷ x) = −2</span> ⇒ <span>2 ÷ x = 0.01</span> ⇒ <span>x = 200</span></span>.</p>
+
+  <h3 style="margin:14px 0 6px">مثال (7): مجموعة الحل</h3>
+  <p><b>(a)</b> <span dir="ltr">log x(x + 1) = log 2</span>. المجال: <span dir="ltr">x(x + 1) &gt; 0</span>. المعادلة المناظرة <span dir="ltr">x(x + 1) = 0</span> تعطي <span dir="ltr">x = 0</span> أو <span dir="ltr">x = −1</span>، ونبحث الإشارة:</p>
+  <div class="tbl"><table>
+    <tr><th>x</th><td>−∞</td><td></td><td>−1</td><td></td><td>0</td><td></td><td>+∞</td></tr>
+    <tr><th>x</th><td></td><td>−</td><td>|</td><td>−</td><td>0</td><td>+</td><td></td></tr>
+    <tr><th>x + 1</th><td></td><td>−</td><td>0</td><td>+</td><td>|</td><td>+</td><td></td></tr>
+    <tr><th>x(x + 1)</th><td></td><td class="hl">+</td><td>0</td><td>−</td><td>0</td><td class="hl">+</td><td></td></tr>
+  </table></div>
+  <ol class="steps" style="margin-top:8px">
+    <li><span>المجال <span dir="ltr">ℝ − [−1, 0]</span></span></li>
+    <li><span><span dir="ltr" class="chain"><span>x(x + 1) = 2</span> ⇒ <span>x<sup>2</sup> + x − 2 = 0</span> ⇒ <span>(x − 1)(x + 2) = 0</span></span> (خاصية اللوغاريتم)</span></li>
+    <li><span><span dir="ltr">x = 1</span> أو <span dir="ltr">x = −2</span>، وكلاهما <span dir="ltr">∈ ℝ − [−1, 0]</span>، إذن الحل: <span class="ans" dir="ltr">{1, −2}</span></span></li>
+  </ol>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> <span dir="ltr">x = −2</span> سالب، لكنه <b>مقبول</b> هنا! الشرط على ما داخل اللوغاريتم <span dir="ltr">x(x + 1) = (−2)(−1) = 2 &gt; 0</span>، لا على x نفسها.</p>
+
+  <p style="margin-top:12px"><b>(b)</b> <span dir="ltr">log<sub>2</sub>(x − 1) − log<sub>2</sub>(x + 3) = log<sub>2</sub>(1/x) , x ∈ (1, ∞)</span></p>
+  <ol class="steps">
+    <li><span><span dir="ltr">log<sub>2</sub> <span class="frac"><span>x − 1</span><span>x + 3</span></span> = log<sub>2</sub> <span class="frac"><span>1</span><span>x</span></span></span> (خاصية القسمة)</span></li>
+    <li><span><span dir="ltr" class="chain"><span>x(x − 1) = x + 3</span> ⇒ <span>x<sup>2</sup> − 2x − 3 = 0</span> ⇒ <span>(x − 3)(x + 1) = 0</span></span> (الضرب التقاطعي)</span></li>
+    <li><span><span dir="ltr">−1 ∉ (1, ∞)</span> مرفوضة، <span dir="ltr">3 ∈ (1, ∞)</span>، إذن الحل: <span class="ans" dir="ltr">{3}</span></span></li>
+  </ol>
+  <p style="margin-top:12px"><b>(c)</b> <span dir="ltr">log<sub>x+1</sub> 32 = 5 , x ∈ (0, ∞)</span>: المجهول في <b>الأساس</b>!</p>
+  <ol class="steps">
+    <li><span><span dir="ltr"><span class="frac"><span>log 32</span><span>log(x + 1)</span></span> = 5 ⇒ log 32 = 5 log(x + 1)</span> (تغيير الأساس، ثم الضرب التقاطعي)</span></li>
+    <li><span><span dir="ltr" class="chain"><span>log 32 = log(x + 1)<sup>5</sup></span> ⇒ <span>2<sup>5</sup> = (x + 1)<sup>5</sup></span></span> (رفع القوى)</span></li>
+    <li><span><span dir="ltr" class="chain"><span>x + 1 = 2</span> ⇒ <span>x = 1 ∈ (0, ∞)</span></span>، إذن الحل: <span class="ans" dir="ltr">{1}</span></span></li>
+  </ol>
+
+  <div class="act srt" data-act="sort" data-key="sort" data-bins='["مقبول","مرفوض"]'
+       data-items='[["2log x − log 3 = 2 : x = 10√3",0,"10√3 موجب، والمجال (0, ∞)."],["2log x − log 3 = 2 : x = −10√3",1,"المجال x > 0، و −10√3 سالب فهو خارج المجال."],["log x(x+1) = log 2 : x = −2",0,"داخل اللوغاريتم (−2)(−1) = 2 موجب، فهو في المجال ℝ − [−1, 0]."],["log₂(x−1) − log₂(x+3) = log₂(1/x) : x = −1",1,"المجال (1, ∞)، و −1 خارجه. ثم log₂(−2) غير معرّف."],["log(3x+1) = 5 : x = 33 333",0,"33 333 > −1/3 فهو في المجال."],["log(7 − 2x) = −1 : x = 3.45",0,"7 − 2(3.45) = 0.1 موجب، فهو مقبول."]]'
+       data-ok="ممتاز! الحل يُقبل إذا جعل كل ما داخل اللوغاريتمات موجباً، حتى لو كان x نفسه سالباً.">
+    <h3>مقبول أم مرفوض؟ <span class="k">نشاط</span></h3>
+    <p>كل بطاقة: معادلة وقيمة ناتجة من الحل. هل القيمة في مجال التعريف؟</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">مثال محلول: حاول أن تحل 7</h2></div>
+  <div class="qbox">أوجد مجموعة حل كل من:<div class="fbox">(a) <span dir="ltr">log x<sup>2</sup> − log(x<sup>2</sup> − x) = 1 , x ∈ (1, ∞)</span></div><div class="fbox">(b) <span dir="ltr">log<sub>4</sub>(x + 6) − log<sub>4</sub> 12 = log<sub>4</sub> 2 − log<sub>4</sub>(x − 4)</span><br><span dir="ltr">x ∈ (4, ∞)</span></div></div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>(a)</b> خاصية القسمة: <span dir="ltr">log <span class="frac"><span>x<sup>2</sup></span><span>x<sup>2</sup> − x</span></span> = 1 ⇒ log <span class="frac"><span>x</span><span>x − 1</span></span> = 1</span></span></li>
+    <li><span>الصورة الأسية: <span dir="ltr" class="chain"><span>x ÷ (x − 1) = 10</span> ⇒ <span>x = 10x − 10</span> ⇒ <span>9x = 10</span> ⇒ <span>x = 10/9</span></span></span></li>
+    <li><span><span dir="ltr">10/9 ≈ 1.11 ∈ (1, ∞)</span>، إذن الحل: <span class="ans" dir="ltr">{10/9}</span></span></li>
+    <li><span><b>(b)</b> القسمة في الطرفين: <span dir="ltr">log<sub>4</sub> <span class="frac"><span>x + 6</span><span>12</span></span> = log<sub>4</sub> <span class="frac"><span>2</span><span>x − 4</span></span></span></span></li>
+    <li><span>الضرب التقاطعي: <span dir="ltr" class="chain"><span>(x + 6)(x − 4) = 24</span> ⇒ <span>x<sup>2</sup> + 2x − 48 = 0</span> ⇒ <span>(x + 8)(x − 6) = 0</span></span></span></li>
+    <li><span><span dir="ltr">−8 ∉ (4, ∞)</span> مرفوضة، <span dir="ltr">6 ∈ (4, ∞)</span>، إذن الحل: <span class="ans" dir="ltr">{6}</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">8</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">9</span><h2 id="sd">في حياتنا</h2></div>
+  <div class="life">
+    <div class="card"><h3>حماية الحيوانات</h3><p>نماذج التناقص الأسي، مثل النمر العربي، تساعد على التنبّؤ بموعد الخطر قبل وقوعه، فنتحرّك للحماية مبكراً.</p></div>
+    <div class="card"><h3>كم يأكل الحيوان؟</h3><p>علاقة <span dir="ltr">F = kw<sup>2/3</sup></span> تستعملها حدائق الحيوان لتقدير طعام الفيلة والخيول يومياً.</p></div>
+    <div class="card"><h3>الآلة الحاسبة</h3><p>زر <span dir="ltr">log</span> للأساس 10 فقط. لأي أساس آخر، قاعدة تغيير الأساس هي اللي تشغّل الحساب.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">10</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>حل المعادلة <span dir="ltr">7<sup>5x</sup> = 3000</span> تقريباً:</p>
+      <div class="opts"><button>x ≈ 4.114</button><button data-ok>x ≈ 0.823</button><button>x ≈ 85.7</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr" class="chain"><span>5x log 7 = log 3000</span> ⇒ <span>5x ≈ 4.114</span> ⇒ <span>x ≈ 0.823</span></span>. الخيار 4.114 هو قيمة 5x، نسي القسمة على 5.</p></div>
+    <div class="q"><p>حل المعادلة <span dir="ltr">log(7 − 2x) = −1</span>:</p>
+      <div class="opts"><button data-ok>x = 3.45</button><button>x = 8.5</button><button>x = 4</button></div>
+      <p class="why" hidden>الصحيح: الصورة الأسية <span dir="ltr">7 − 2x = 10<sup>−1</sup> = 0.1</span> فيكون <span dir="ltr">x = 3.45</span>، وهو في المجال <span dir="ltr">x &lt; 3.5</span>. القيمة 8.5 من كتابة <span dir="ltr">7 − 2x = −10</span> خطأ.</p></div>
+    <div class="q"><p>باستخدام قاعدة تغيير الأساس، <span dir="ltr">log<sub>3</sub> 7</span> يساوي:</p>
+      <div class="opts"><button>log 3 ÷ log 7</button><button>log 7 − log 3</button><button data-ok>log 7 ÷ log 3</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">log<sub>b</sub> m = log m ÷ log b</span>: العدد فوق والأساس تحت. وطرح اللوغاريتمين يعطي <span dir="ltr">log(7/3)</span>، شيء مختلف.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>المعادلة الأسية</b> <span dir="ltr">b<sup>kx</sup> = a</span>: خذ لوغاريتم الطرفين <span dir="ltr">(a = b ⇔ log<sub>m</sub> a = log<sub>m</sub> b)</span> ثم خاصية القوى، مثل <span dir="ltr">x = log 20 ÷ (3 log 7)</span>. أو حلّها بيانياً بنقطة التقاطع.</li>
+      <li><b>تغيير الأساس</b>: <span dir="ltr">log<sub>b</sub> m = log<sub>c</sub> m ÷ log<sub>c</sub> b</span> حيث <span dir="ltr">b ≠ 1 , c ≠ 1</span>.</li>
+      <li><b>المعادلة اللوغاريتمية</b>: أوجد المجال أولاً، بسّط بالخواص إلى لوغاريتم واحد، اكتب الصورة الأسية <span dir="ltr">y = b<sup>x</sup></span>، ثم ارفض أي حل خارج المجال.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الرياضيات، الصف الحادي عشر، الوحدة الرابعة، ص 150 إلى 157</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"math-u4-4-5"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function f(n){return (+n).toFixed(1);}
+/* generic plot: box [x0,x1]x[y0,y1] into the 340x(H) stage */
+function plot(svg,opt){
+  var W=340,H=opt.H||200,L=34,R=12,T=12,B=26,X0=opt.x0,X1=opt.x1,Y0=opt.y0,Y1=opt.y1;
+  function sx(x){return L+(x-X0)/(X1-X0)*(W-L-R);} function sy(y){return T+(Y1-y)/(Y1-Y0)*(H-T-B);}
+  var o='';
+  opt.xt.forEach(function(v){o+='<line x1="'+f(sx(v))+'" y1="'+T+'" x2="'+f(sx(v))+'" y2="'+(H-B)+'" stroke="var(--axis)" stroke-width=".6" opacity=".35"/><text x="'+f(sx(v))+'" y="'+(H-B+15)+'" font-size="10" text-anchor="middle" fill="var(--text)">'+v+'</text>';});
+  opt.yt.forEach(function(v){o+='<line x1="'+L+'" y1="'+f(sy(v))+'" x2="'+(W-R)+'" y2="'+f(sy(v))+'" stroke="var(--axis)" stroke-width=".6" opacity=".35"/><text x="'+(L-5)+'" y="'+f(sy(v)+3.5)+'" font-size="10" text-anchor="end" fill="var(--text)">'+v+'</text>';});
+  var ax=Math.max(X0,Math.min(X1,0)),ay=Math.max(Y0,Math.min(Y1,0));
+  o+='<line x1="'+L+'" y1="'+f(sy(ay))+'" x2="'+(W-R)+'" y2="'+f(sy(ay))+'" stroke="var(--axis)" stroke-width="1.6"/>';
+  o+='<line x1="'+f(sx(ax))+'" y1="'+T+'" x2="'+f(sx(ax))+'" y2="'+(H-B)+'" stroke="var(--axis)" stroke-width="1.6"/>';
+  var d='',n=160,first=true;
+  for(var i=0;i<=n;i++){var x=X0+(X1-X0)*i/n,y=opt.fn(x);if(y>Y1+0.5*(Y1-Y0)){first=true;continue;}d+=(first?'M':'L')+f(sx(x))+' '+f(sy(Math.min(y,Y1+0.2*(Y1-Y0))));first=false;}
+  o+='<clipPath id="'+svg.id+'c"><rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'"/></clipPath>';
+  o+='<path d="'+d+'" fill="none" stroke="var(--crv)" stroke-width="2.6" clip-path="url(#'+svg.id+'c)"/>';
+  o+='<line x1="'+L+'" y1="'+f(sy(opt.h))+'" x2="'+(W-R)+'" y2="'+f(sy(opt.h))+'" stroke="var(--hl)" stroke-width="2" stroke-dasharray="6 4"/>';
+  var xs=opt.root;
+  if(xs>=X0&&xs<=X1){o+='<line x1="'+f(sx(xs))+'" y1="'+f(sy(opt.h))+'" x2="'+f(sx(xs))+'" y2="'+f(sy(ay))+'" stroke="var(--mk)" stroke-width="1.6" stroke-dasharray="3 3"/>';
+    o+='<circle cx="'+f(sx(xs))+'" cy="'+f(sy(opt.h))+'" r="5.5" fill="var(--mk)" stroke="var(--card)" stroke-width="2"/>';}
+  (opt.labels||[]).forEach(function(l){o+='<text x="'+l[0]+'" y="'+l[1]+'" font-size="12" font-weight="700" fill="'+l[3]+'" text-anchor="'+(l[4]||"start")+'">'+l[2]+'</text>';});
+  svg.innerHTML=o;
+  return {sx:sx,sy:sy};
+}
+/* ---------- lab: Arabian leopard ---------- */
+var B=0.96656476;
+function leo(){
+  var N=+$("nY").value,x=Math.log(N/112)/Math.log(B),yr=1990+x;
+  var P=plot($("leo"),{H:210,x0:0,x1:120,y0:0,y1:120,xt:[0,20,40,60,80,100,120],yt:[0,20,40,60,80,100,120],fn:function(t){return 112*Math.pow(B,t);},h:N,root:x,
+    labels:[[120,34,"y = 112(0.96656)^x","var(--crv)","start"]]});
+  var ly=P.sy(N)+(N>96?16:-6);
+  $("leo").insertAdjacentHTML("beforeend",'<text x="326" y="'+f(ly)+'" font-size="12" font-weight="700" fill="var(--hl)" text-anchor="end">y = '+N+'</text><text x="326" y="58" font-size="13" font-weight="700" fill="var(--mk)" text-anchor="end">x ≈ '+x.toFixed(1)+'</text>');
+  $("nL").textContent="y = "+N;
+  $("leoSolve").innerHTML='<span class="f">'+N+' = 112 (0.96656)<sup>x</sup></span><br><span class="f">x = <span class="frac"><span>log('+N+' ÷ 112)</span><span>log 0.96656</span></span> ≈ '+x.toFixed(1)+'</span>';
+  var m=$("leoMsg");
+  if(N===5){m.className="msg ok";m.innerHTML='بعد حوالى <b dir="ltr">'+x.toFixed(1)+'</b> سنة من 1990، أي سنة <b dir="ltr">'+Math.floor(yr)+'</b> تقريباً. الكتاب يقرّب <span dir="ltr">x ≈ 92</span> فيكتب <b dir="ltr">1990 + 92 = 2082</b>.';}
+  else{m.className="msg";m.innerHTML='يبقى <b dir="ltr">'+N+'</b> نمراً بعد حوالى <b dir="ltr">'+x.toFixed(1)+'</b> سنة، أي سنة <b dir="ltr">'+Math.floor(yr)+'</b> تقريباً. لاحظ: اللوغاريتم أنزل x من الأس، والرسم يؤكّد بنقطة التقاطع.';}
+}
+$("nY").addEventListener("input",leo);leo();
+/* ---------- graph of 3^(2x) = 5 ---------- */
+function g35(){plot($("g35"),{x0:-1,x1:1.2,y0:-0.5,y1:6,xt:[-1,-0.5,0.5,1],yt:[1,2,3,4,5],fn:function(x){return Math.pow(3,2*x);},h:5,root:Math.log(5)/Math.log(9),
+  labels:[[60,40,"y = 5","var(--hl)","start"],[300,150,"y = 3^(2x)","var(--crv)","end"],[248,22,"(0.732, 5)","var(--mk)","start"]]});}
+g35();
+window.addEventListener("masar-theme",function(){leo();g35();});
+})();
+</script>
+</body>
+</html>

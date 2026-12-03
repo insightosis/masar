@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="physics">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحديد موضع مركز الكتلة أو مركز الثقل · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr]{unicode-bidi:isolate;white-space:nowrap}
+.plab{display:block;width:100%;height:auto;border-radius:22px;background:var(--sky);box-shadow:var(--press)}
+.plab text,.mini text{direction:ltr}
+.mini{display:block;width:100%;max-width:360px;height:auto;margin:8px auto 0;border-radius:16px;background:var(--sky)}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.ctl input[type=range]{direction:ltr;width:100%}
+.btns .tg[aria-pressed=true]{background:var(--p-peach)}
+.shapes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.shapes figure{margin:0;padding:8px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);text-align:center}
+.shapes svg{display:block;width:100%;max-width:140px;height:auto;margin:0 auto}
+.shapes figcaption{font-size:13.5px;line-height:1.5;margin-top:4px}
+.sub{display:block;margin-top:8px;padding:10px 12px;border-radius:16px;background:var(--card);box-shadow:var(--clay-sm);overflow-x:auto;text-align:center}
+.sub .f{font-size:1.05rem}
+.probs{display:grid;gap:10px;margin-top:10px}
+.probs .card{padding:10px 12px}
+.probs .card p{margin:0;font-size:14.5px}
+.probs .ans{display:inline-block;margin-top:4px}
+</style>
+</head>
+<body style="--sc:#f07c2a">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الفيزياء</span><span class="chip">الدرس 3-3 · ص 78 إلى 84</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثانية · الفصل الثالث: مركز الثقل</p>
+  <h1 id="t">تحديد موضع مركز الكتلة أو مركز الثقل</h1>
+  <p>عندك قطعة كرتون <b>شكلها عشوائي</b>. وين نقطة توازنها؟ ما في مسطرة تقيس "وسط" شكل غريب. الحل بسيط: <mark>علّقها مرّتين</mark> وارسم خطّين. وبعدها نتعلّم نحسب مكان مركز الكتلة بالأرقام. في هذا الدرس <b>مركز الكتلة ومركز الثقل نقطة وحدة</b>: إذا عرفت وحدة عرفت الثانية.</p>
+</section>
+
+<section class="panel" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر خيط الفادن</h2><span class="legend"><span><i style="background:var(--vy)"></i>خط عمودي</span><span><i style="background:var(--vx)"></i>مركز الثقل G</span></span></div>
+  <svg class="plab" id="hang" viewBox="0 0 400 300" role="img" aria-label="قطعة كرتون غير منتظمة معلّقة من مسمار، وخيط فادن عمودي، والخطوط المرسومة عليها تتقاطع عند مركز الثقل"></svg>
+  <div class="btns" id="holes">
+    <button class="tg" type="button" data-h="0">علّق من الثقب 1</button>
+    <button class="tg" type="button" data-h="1">علّق من الثقب 2</button>
+    <button class="tg" type="button" data-h="2">علّق من الثقب 3</button>
+    <button class="lite" type="button" id="hReset">امسح الخطوط</button>
+  </div>
+  <p class="msg" id="hMsg" aria-live="polite"></p>
+  <p class="cap">الكرتون يتأرجح ثم يستقرّ، ومركز ثقله دائماً على الخط العمودي تحت نقطة التعليق.</p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس</h2></div>
+  <div class="syms">
+    <div class="sym"><span class="bub"><span>G</span></span><div><h3>مركز الثقل <span class="en">Center of Gravity</span></h3><p>نقطة ارتكاز محصّلة قوى الجاذبية على الجسم، ونقطة <b>توازنه</b>.</p><span class="hook">G من Gravity.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub sm"><span dir="ltr">m<sub>i</sub></span></span><div><h3>كتلة الجسم رقم i <span class="en">mass</span></h3><p><span dir="ltr">m<sub>1</sub>, m<sub>2</sub>, m<sub>3</sub>…</span> كتل نقطية، بوحدة <span dir="ltr">kg</span> أو <span dir="ltr">g</span>.</p><span class="hook">الرقم الصغير = رقم الكتلة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub sm"><span dir="ltr">x<sub>i</sub></span></span><div><h3>إحداثيات الكتلة <span class="en">x<sub>i</sub>, y<sub>i</sub>, z<sub>i</sub></span></h3><p>موضع الكتلة رقم i على المحاور <span dir="ltr">(Ox), (Oy), (Oz)</span>.</p><span class="hook">عنوان الكتلة على الخريطة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub sm"><span dir="ltr">x<sub>c.m.</sub></span></span><div><h3>إحداثيات مركز الكتلة <span class="en">x<sub>c.m.</sub>, y<sub>c.m.</sub>, z<sub>c.m.</sub></span></h3><p>موضع مركز كتلة النظام على كل محور.</p><span class="hook">c.m. = center of mass.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub sm"><span dir="ltr">r⃗<sub>i</sub></span></span><div><h3>متّجه الموقع <span class="en">r⃗<sub>i</sub> , R⃗<sub>c.m.</sub></span></h3><p>سهم من نقطة الأصل O إلى الكتلة، و<span dir="ltr">R⃗<sub>c.m.</sub></span> سهم إلى مركز الكتلة.</p><span class="hook">سهم يقول: "الكتلة هناك".</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub sm"><span dir="ltr">M, Σ</span></span><div><h3>الكتلة الكلّية والمجموع <span class="en">M = m<sub>1</sub>+m<sub>2</sub>+…</span></h3><p><span dir="ltr">M</span> مجموع كل الكتل، و<span dir="ltr">Σ</span> تعني "اجمع" من <span dir="ltr">i = 1</span> إلى <span dir="ltr">N</span> (عدد الكتل).</p><span class="hook">Σ تشبه S من Sum.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">مركز الثقل وتوازن الجسم</h2></div>
+  <p><b>مركز الثقل</b> لجسم هو <b>نقطة ارتكاز محصّلة قوى الجاذبية</b> المؤثّرة على الجسم. الجسم <b>يتوازن</b> إذا ارتكز على هذه النقطة، بشرط أن تكون <b>نقطة مادية على الجسم نفسه</b>.</p>
+  <svg class="mini" viewBox="0 0 360 130" role="img" aria-label="مسطرة عليها أسهم صغيرة لقوى الجاذبية، تجمع في قوة واحدة عند المنتصف، وإصبع يوازنها من تحت المنتصف">
+    <g stroke="var(--muted)" fill="var(--muted)" stroke-width="1.6">
+      <line x1="40" y1="36" x2="40" y2="50"/><line x1="80" y1="36" x2="80" y2="50"/><line x1="120" y1="36" x2="120" y2="50"/><line x1="160" y1="36" x2="160" y2="50"/><line x1="200" y1="36" x2="200" y2="50"/><line x1="240" y1="36" x2="240" y2="50"/><line x1="280" y1="36" x2="280" y2="50"/><line x1="320" y1="36" x2="320" y2="50"/>
+    </g>
+    <rect x="24" y="54" width="312" height="16" rx="4" fill="var(--p-butter)" stroke="var(--path)" stroke-width="2"/>
+    <line x1="180" y1="62" x2="180" y2="112" stroke="var(--vx)" stroke-width="3"/><path d="M180 120 L173 108 L187 108Z" fill="var(--vx)"/>
+    <path d="M168 128 L180 72 L192 128Z" fill="var(--p-peach)" stroke="var(--path)" stroke-width="2"/>
+    <circle cx="180" cy="62" r="4.5" fill="var(--vx)"/>
+    <text x="196" y="100" font-size="12" font-weight="700" fill="var(--vx)">W</text>
+    <text x="180" y="26" font-size="11" text-anchor="middle" fill="var(--text)">small pulls on every part</text>
+  </svg>
+  <p>مثال: <b>المسطرة</b>. الأسهم الصغيرة هي قوى جذب الأرض على أجزائها، ونجمعها كلها في <b>قوّة واحدة محصّلة</b> تؤثّر في مركز الثقل، وهو <b>منتصف المسطرة تماماً</b> (مركزها الهندسي). فنقدر نوازن المسطرة كلها بـ<b>قوّة واحدة لأعلى</b> عند هذه النقطة. كأن ثقل المسطرة كلها مرتكز في نقطة واحدة.</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">الأجسام منتظمة الشكل</h2></div>
+  <p>مثل المسطرة، الكرة، المكعّب، الأسطوانة، متوازي المستطيلات، القرص. مركز ثقلها (أو كتلتها) <b>ينطبق على المركز الهندسي</b>. ويكون <b>نقطة مادية من الجسم</b> إذا كان الجسم <b>ممتلئاً</b>، أو <b>نقطة خارجه</b> إذا كان الجسم <b>مفرغاً</b>.</p>
+  <div class="shapes">
+    <figure><svg viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="40" fill="var(--p-peach)" stroke="var(--path)" stroke-width="2.5"/><path d="M32 22 L88 78 M88 22 L32 78" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="60" cy="50" r="5" fill="var(--vx)"/></svg><figcaption><b>قرص</b>: G في مركزه.</figcaption></figure>
+    <figure><svg viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="40" fill="var(--p-sky)" stroke="var(--path)" stroke-width="2.5"/><ellipse cx="60" cy="50" rx="40" ry="12" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="60" cy="50" r="5" fill="var(--vx)"/></svg><figcaption><b>كرة</b>: G في مركزها.</figcaption></figure>
+    <figure><svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="18" rx="30" ry="8" fill="var(--p-mint)" stroke="var(--path)" stroke-width="2"/><path d="M30 18 V82 A30 8 0 0 0 90 82 V18" fill="var(--p-mint)" stroke="var(--path)" stroke-width="2"/><path d="M30 18 L90 82 M90 18 L30 82" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="60" cy="50" r="5" fill="var(--vx)"/></svg><figcaption><b>أسطوانة</b>: G في منتصف محورها.</figcaption></figure>
+    <figure><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M22 34 L74 34 L74 88 L22 88Z" fill="var(--p-lav)" stroke="var(--path)" stroke-width="2"/><path d="M22 34 L44 14 L96 14 L74 34 M96 14 L96 68 L74 88" fill="var(--p-lav)" stroke="var(--path)" stroke-width="2"/><path d="M22 88 L96 14 M74 88 L44 14" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="59" cy="51" r="5" fill="var(--vx)"/></svg><figcaption><b>مكعّب</b>: G عند تقاطع أقطاره.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">الأجسام غير منتظمة الشكل</h2></div>
+  <p>هنا ما نقدر "نشوف" الوسط. نستخدم <b>التعليق</b> و<b>خيط الفادن</b> (خيط في طرفه ثقل)، مثل المختبر فوق:</p>
+  <ol class="pts" style="padding-inline-start:20px">
+    <li>علّق الجسم من <b>أي نقطة</b> عليه، ودعه <b>يستقرّ</b> بعد أن كان يتأرجح.</li>
+    <li>مركز الثقل يقع على <b>خط عمودي أسفل نقطة التعليق</b> (أو ينطبق على نقطة التعليق). ارسم هذا الخط بمساعدة خيط الفادن.</li>
+    <li>علّق الجسم من <b>نقطة أخرى</b>، وارسم الخط العمودي الثاني بعد أن يستقرّ.</li>
+    <li><b>نقطة تقاطع الخطّين</b> هي مركز ثقل الجسم.</li>
+  </ol>
+  <p class="note">مثال الكتاب: <b>مضرب كرة المضرب</b>. نعلّقه من نقطة ونرسم خطاً، ثم من نقطة ثانية ونرسم خطاً آخر، والتقاطع هو مركز ثقله. ونستخدم الطريقة نفسها <b>للتحقّق عملياً</b> أن المركز الهندسي هو مركز الثقل للأجسام المنتظمة.</p>
+
+  <div class="act" data-act="order" data-key="order" data-rtl
+       data-answer='["علّق الجسم من نقطة ودعه يستقر","ارسم الخط العمودي أسفل نقطة التعليق","علّقه من نقطة أخرى وارسم خطاً عمودياً ثانياً","نقطة تقاطع الخطّين = مركز الثقل"]'
+       data-extra='["مركز الثقل = أثقل نقطة في الجسم"]'
+       data-ok="ممتاز! تعليق، خط، تعليق ثانٍ وخط ثانٍ، ثم التقاطع."
+       data-no="راجع الترتيب: لازم الجسم يستقرّ قبل ما ترسم، والتقاطع يحتاج خطّين. وانتبه للقطعة الزائدة: مركز الثقل ليس أثقل نقطة.">
+    <h3>رتّب خطوات التجربة <span class="k">نشاط</span></h3>
+    <p>رتّب خطوات تعيين مركز ثقل جسم غير منتظم الشكل. في قطعة زائدة.</p>
+  </div>
+
+  <h3 style="margin-top:16px">مركز الثقل قد يكون خارج الجسم</h3>
+  <p>مثل الأجسام المنتظمة المفرغة، الجسم غير المنتظم أيضاً قد يكون مركز ثقله <b>نقطة لا مادة فيها</b>:</p>
+  <div class="shapes">
+    <figure><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M24 28 H96 L88 80 Q86 88 78 88 H42 Q34 88 32 80 Z" fill="var(--p-sky)" stroke="var(--path)" stroke-width="2.5"/><path d="M32 36 H88 L82 78 Q80 82 76 82 H44 Q40 82 38 78 Z" fill="var(--sky)"/><circle cx="60" cy="62" r="5" fill="var(--vx)"/></svg><figcaption><b>الوعاء والفنجان</b>: G في <b>التجويف</b> داخله.</figcaption></figure>
+    <figure><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M34 10 V56 M34 56 H90 M38 56 V92 M86 56 V92" stroke="var(--path)" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="62" cy="68" r="5" fill="var(--vx)"/></svg><figcaption><b>الكرسي</b>: G <b>أسفل</b> المقعد.</figcaption></figure>
+  </div>
+  <p class="tip" style="margin-top:12px"><b>سؤال مكرر:</b> هل يمكن أن يكون للجسم الواحد أكثر من مركز ثقل؟ <b>لا</b>. علّقه من نقطة ثالثة في المختبر: الخط الثالث يمرّ بنفس نقطة التقاطع. للجسم مركز ثقل <b>واحد</b> مهما كانت نقطة التعليق.</p>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">حساب مركز كتلة جسمين نقطيين</h2></div>
+  <p>كتلتان نقطيتان <span dir="ltr">m<sub>1</sub></span> و<span dir="ltr">m<sub>2</sub></span> على محور السينات في الموضعين <span dir="ltr">x<sub>1</sub></span> و<span dir="ltr">x<sub>2</sub></span>، والمسافة بينهما <b>أكبر من أبعاد أيّ منهما</b>:</p>
+  <div class="laws" style="grid-template-columns:1fr">
+    <div class="law"><h3>مركز كتلة جسمين نقطيين</h3><span class="f">x<sub>c.m.</sub> = <span class="frac"><span>m<sub>1</sub>x<sub>1</sub> + m<sub>2</sub>x<sub>2</sub></span><span>m<sub>1</sub> + m<sub>2</sub></span></span></span><p>كل كتلة "تسحب" مركز الكتلة نحوها بقدر كتلتها.</p></div>
+  </div>
+  <div class="panel" style="margin:12px 0 0">
+    <svg class="plab" id="two" viewBox="0 0 400 150" role="img" aria-label="محور سينات عليه كتلتان، وعلامة مركز الكتلة بينهما أقرب إلى الكتلة الأكبر"></svg>
+    <div class="controls">
+      <div class="ctl"><label for="m1"><span>الكتلة <span dir="ltr">m<sub>1</sub></span> عند <span dir="ltr">x<sub>1</sub> = 0</span></span><b id="lm1" dir="ltr"></b></label><input type="range" id="m1" min="1" max="10" step="1" value="2"></div>
+      <div class="ctl"><label for="m2"><span>الكتلة <span dir="ltr">m<sub>2</sub></span></span><b id="lm2" dir="ltr"></b></label><input type="range" id="m2" min="1" max="10" step="1" value="8"></div>
+      <div class="ctl"><label for="x2"><span>الموضع <span dir="ltr">x<sub>2</sub></span></span><b id="lx2" dir="ltr"></b></label><input type="range" id="x2" min="2" max="10" step="1" value="6"></div>
+    </div>
+    <div class="sub" id="twoSub"></div>
+    <p class="msg" id="twoMsg" aria-live="polite"></p>
+  </div>
+  <p class="note">القيم الأولى في المختبر هي <b>مثال (1) في الكتاب</b>: <span dir="ltr">m<sub>1</sub> = (2)kg</span> عند نقطة الأصل، <span dir="ltr">m<sub>2</sub> = (8)kg</span> على بعد <span dir="ltr">(6)cm</span>. النتيجة <span dir="ltr">(4.8)cm</span>، أقرب إلى الكتلة الأكبر، وهذا يؤكّد صحّة الحل.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! كل كتلة تُضرب في موضعها: ⁦m₂x₂⁩.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p style="text-align:center"><span class="f">x<sub>c.m.</sub> = <span class="frac"><span>m<sub>1</sub>x<sub>1</sub> + <span class="gap"></span></span><span>m<sub>1</sub> + m<sub>2</sub></span></span></span></p>
+    <div class="opts">
+      <button class="pc" data-no="هنا ضربنا كتلة الجسم الأول في موضع الجسم الثاني. كل كتلة تُضرب في موضعها هي.">m₁x₂</button>
+      <button class="pc" data-ok>m₂x₂</button>
+      <button class="pc" data-no="ما نقسم الموضع على الكتلة. البسط فيه حاصل ضرب الكتلة في الموضع.">x₂/m₂</button>
+      <button class="pc" data-no="ما نجمع كتلة مع موضع: وحداتهما مختلفة (kg و cm). نضرب.">m₂ + x₂</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">عدّة كتل في مستوى واحد أو في الفراغ</h2></div>
+  <p>مجموعة كتل نقطية <span dir="ltr">m<sub>1</sub>, m<sub>2</sub>, m<sub>3</sub>…</span> مواضعها محدّدة بمتّجهات المواقع <span dir="ltr">r⃗<sub>1</sub>, r⃗<sub>2</sub>, r⃗<sub>3</sub>…</span> نعمّم العلاقة السابقة:</p>
+  <div class="laws">
+    <div class="law"><h3>متّجه مركز الكتلة</h3><span class="f">R⃗<sub>c.m.</sub> = <span class="frac"><span>m<sub>1</sub>r⃗<sub>1</sub> + m<sub>2</sub>r⃗<sub>2</sub> + …</span><span>m<sub>1</sub> + m<sub>2</sub> + …</span></span></span><p>نفس الشكل في المستوى (بعدين) وفي الفراغ (ثلاثة أبعاد).</p></div>
+    <div class="law"><h3>المركّبات على المحاور</h3><span class="f">x<sub>c.m.</sub> = <span class="frac"><span>1</span><span>M</span></span> Σ m<sub>i</sub>x<sub>i</sub></span><br><span class="f">y<sub>c.m.</sub> = <span class="frac"><span>1</span><span>M</span></span> Σ m<sub>i</sub>y<sub>i</sub></span><br><span class="f">z<sub>c.m.</sub> = <span class="frac"><span>1</span><span>M</span></span> Σ m<sub>i</sub>z<sub>i</sub></span><p>المجموع من <span dir="ltr">i = 1</span> إلى <span dir="ltr">N</span>. في المستوى نحتاج <span dir="ltr">x</span> و<span dir="ltr">y</span> فقط، وفي الفراغ نضيف <span dir="ltr">z</span>.</p></div>
+  </div>
+  <p class="tip" style="margin-top:12px"><b>قاعدة سريعة:</b> موقع مركز الكتلة <b>لا يعتمد على طريقة اختيار محاور الإحداثيات</b>، بل على <b>توزيع الجسيمات</b> المؤلّفة للنظام. تغيير المحاور يغيّر الأرقام فقط، لا النقطة نفسها.</p>
+
+  <h3 style="margin-top:16px">مثال (2) من الكتاب: مثلث متساوي الأضلاع</h3>
+  <div class="two">
+    <div>
+      <p><span dir="ltr">m<sub>1</sub> = (1)kg</span> عند <span dir="ltr">(0,0)</span>، <span dir="ltr">m<sub>2</sub> = (2)kg</span> عند <span dir="ltr">(10,0)</span>، <span dir="ltr">m<sub>3</sub> = (3)kg</span> عند <span dir="ltr">(5, 5√3)</span>. طول الضلع <span dir="ltr">L = (10)cm</span>.</p>
+      <div class="sub"><span class="f">x<sub>c.m.</sub> = <span class="frac"><span>1(0) + 2(10) + 3(5)</span><span>1 + 2 + 3</span></span> = (5.8)cm</span></div>
+      <div class="sub"><span class="f">y<sub>c.m.</sub> = <span class="frac"><span>1(0) + 2(0) + 3(5√3)</span><span>1 + 2 + 3</span></span> = (4.3)cm</span></div>
+      <p class="note">قيّم: مركز الكتلة <b>جهة الكتل الأكبر</b> (نحو <span dir="ltr">m<sub>3</sub></span> و<span dir="ltr">m<sub>2</sub></span>).</p>
+    </div>
+    <svg class="mini" viewBox="0 0 260 220" role="img" aria-label="مثلث متساوي الأضلاع على المحورين، ثلاث كتل على رؤوسه، ومركز الكتلة أقرب إلى الكتلتين الأكبر">
+      <line x1="30" y1="190" x2="250" y2="190" stroke="var(--muted)" stroke-width="1.5"/><line x1="40" y1="200" x2="40" y2="10" stroke="var(--muted)" stroke-width="1.5"/>
+      <text x="244" y="206" font-size="12" fill="var(--text)">x</text><text x="46" y="18" font-size="12" fill="var(--text)">y</text>
+      <path d="M40 190 L220 190 L130 34 Z" fill="var(--p-lav)" fill-opacity=".5" stroke="var(--path)" stroke-width="2.5"/>
+      <circle cx="40" cy="190" r="7" fill="var(--p-peach)" stroke="var(--path)" stroke-width="2"/>
+      <circle cx="220" cy="190" r="10" fill="var(--p-peach)" stroke="var(--path)" stroke-width="2"/>
+      <circle cx="130" cy="34" r="13" fill="var(--p-peach)" stroke="var(--path)" stroke-width="2"/>
+      <text x="52" y="178" font-size="12" font-weight="700" fill="var(--text)">m1 (0,0)</text>
+      <text x="150" y="210" font-size="12" font-weight="700" fill="var(--text)">m2 (10,0)</text>
+      <text x="150" y="30" font-size="12" font-weight="700" fill="var(--text)">m3 (5, 5√3)</text>
+      <path d="M138 107 L150 119 M150 107 L138 119" stroke="var(--vy)" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="144" y="140" font-size="11" font-weight="700" text-anchor="middle" fill="var(--vy)">c.m. (5.8, 4.3)</text>
+    </svg>
+  </div>
+  <p class="note"><span class="help">ملاحظة</span>في نص الكتاب كُتب موضع <span dir="ltr">m<sub>2</sub></span> كأنه <span dir="ltr">(0,10)</span>، لكن الشكل (91) والحل يستخدمان <span dir="ltr">(10,0)</span>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">مركز كتلة أجسام متّصلة</h2></div>
+  <p>جسمان متّصلان مثل <b>كرة وعصا منتظمة الشكل</b>. الخطوتان:</p>
+  <ol class="pts" style="padding-inline-start:20px">
+    <li>نحدّد مركز كتلة <b>كل جسم وحده</b>: المركز الهندسي، لأن كل واحد منتظم الشكل.</li>
+    <li>نعامل كل جسم كأنه <b>كتلة نقطية في مركزه</b>، ونحسب كما فعلنا مع جسمين نقطيين. ونعمّم على أكثر من جسم.</li>
+  </ol>
+  <svg class="mini" viewBox="0 0 360 150" role="img" aria-label="كرة نصف قطرها 20 سنتيمتر متصلة بعصا طولها 60 سنتيمتر، ومركز كتلة النظام داخل الكرة قريباً من حافتها">
+    <rect x="130" y="50" width="150" height="24" rx="4" fill="var(--p-butter)" stroke="var(--path)" stroke-width="2.5"/>
+    <circle cx="80" cy="62" r="50" fill="var(--p-sky)" stroke="var(--path)" stroke-width="2.5"/>
+    <circle cx="80" cy="62" r="3.5" fill="var(--text)"/><text x="66" y="56" font-size="12" font-weight="700" fill="var(--text)">G1</text>
+    <circle cx="205" cy="62" r="3.5" fill="var(--text)"/><text x="196" y="42" font-size="12" font-weight="700" fill="var(--text)">G2</text>
+    <path d="M115.6 56 L127.6 68 M127.6 56 L115.6 68" stroke="var(--vy)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="80" y1="124" x2="205" y2="124" stroke="var(--muted)" stroke-width="1.5"/><line x1="80" y1="118" x2="80" y2="130" stroke="var(--muted)" stroke-width="1.5"/><line x1="205" y1="118" x2="205" y2="130" stroke="var(--muted)" stroke-width="1.5"/>
+    <text x="142" y="143" font-size="11" text-anchor="middle" fill="var(--text)">20 + 30 = 50 cm</text>
+    <text x="250" y="94" font-size="11" text-anchor="middle" fill="var(--text)">stick 60 cm</text>
+    <text x="300" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="var(--vy)">c.m. at 16.66 cm</text>
+    <path d="M250 32 Q170 30 128 54" fill="none" stroke="var(--vy)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  </svg>
+  <p><b>مثال (3):</b> كرة <span dir="ltr">m<sub>1</sub> = (2)kg</span> نصف قطرها <span dir="ltr">(20)cm</span>، وعصا <span dir="ltr">m<sub>2</sub> = (1)kg</span> طولها <span dir="ltr">(60)cm</span>. نختار مركز الكرة نقطة الأصل، فيكون مركز العصا عند <span dir="ltr">(50, 0)</span>: نصف قطر الكرة ثم نصف طول العصا.</p>
+  <div class="sub"><span class="f">x<sub>c.m.</sub> = <span class="frac"><span>2(0) + 1(50)</span><span>1 + 2</span></span> = <span class="frac"><span>50</span><span>3</span></span> = (16.66)cm</span></div>
+  <div class="sub"><span class="f">y<sub>c.m.</sub> = (0)cm</span></div>
+  <p class="note">مركز كتلة النظام <span dir="ltr">(16.66, 0)</span>: جهة الكرة، الكتلة الأكبر.</p>
+
+  <div class="act" data-act="type" data-key="type" data-answer="17.14" data-tol="0.15"
+       data-ok="صح! المسافة بين المركزين ⁦40 + 20 = 60 cm⁩، و ⁦x = (500×0 + 200×60) ÷ 700 ≈ 17.1 cm⁩ من مركز قرص الحديد."
+       data-hint="القرصان متلامسان، فالمسافة بين مركزيهما ⁦R + r = 60 cm⁩. اجعل مركز قرص الحديد ⁦O₁⁩ نقطة الأصل."
+       data-no="ليست هذه. ضع ⁦O₁⁩ عند الصفر و ⁦O₂⁩ عند ⁦R + r⁩، ثم طبّق قانون الجسمين النقطيين. الكتل بالجرام لا مشكلة، لأنها في البسط والمقام.">
+    <h3>احسبها: قرصان متّصلان <span class="k">نشاط</span></h3>
+    <p>من مراجعة الدرس: قرص حديد كتلته <span dir="ltr">(500)g</span> ونصف قطره <span dir="ltr">(40)cm</span>، متّصل بقرص نحاس كتلته <span dir="ltr">(200)g</span> ونصف قطره <span dir="ltr">(20)cm</span>. كم يبعد مركز كتلة القرصين عن مركز قرص الحديد <span dir="ltr">O<sub>1</sub></span>، بالسنتيمتر؟</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s8">
+  <div class="sec-head"><span class="num">8</span><h2 id="s8">مثال محلول: أربع كتل على مربّع</h2></div>
+  <div class="qbox">من مراجعة الدرس: احسب موضع مركز الكتلة لنظام من أربع كتل: <span dir="ltr">m<sub>A</sub> = (1)kg</span>، <span dir="ltr">m<sub>B</sub> = (2)kg</span>، <span dir="ltr">m<sub>C</sub> = (3)kg</span>، <span dir="ltr">m<sub>D</sub> = (4)kg</span>، موزّعة على رؤوس مربّع <span dir="ltr">ABCD</span> طول ضلعه <span dir="ltr">(20)cm</span> ومهمل الكتلة (A أسفل اليسار، B أسفل اليمين، C أعلى اليمين، D أعلى اليسار).</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>حلّل:</b> نختار A نقطة الأصل، فتكون المواضع: <span dir="ltr">A(0,0)</span>، <span dir="ltr">B(20,0)</span>، <span dir="ltr">C(20,20)</span>، <span dir="ltr">D(0,20)</span>. والكتلة الكلّية <span dir="ltr">M = 1 + 2 + 3 + 4 = (10)kg</span>.</span></li>
+    <li><span><b>احسب x:</b><span class="sub"><span class="f">x<sub>c.m.</sub> = <span class="frac"><span>1(0) + 2(20) + 3(20) + 4(0)</span><span>10</span></span></span><br><span class="f">= <span class="frac"><span>100</span><span>10</span></span> = (10)cm</span></span></span></li>
+    <li><span><b>احسب y:</b><span class="sub"><span class="f">y<sub>c.m.</sub> = <span class="frac"><span>1(0) + 2(0) + 3(20) + 4(20)</span><span>10</span></span></span><br><span class="f">= <span class="frac"><span>140</span><span>10</span></span> = (14)cm</span></span></span></li>
+    <li><span><b>قيّم:</b> <span class="ans">مركز الكتلة <span dir="ltr">(10, 14) cm</span></span>: في منتصف العرض لأن الجهتين متساويتان (<span dir="ltr">1+4 = 2+3</span>)، وأعلى من المنتصف لأن الكتلتين العلويتين <span dir="ltr">3 + 4 = 7</span> أكبر من السفليتين <span dir="ltr">1 + 2 = 3</span>.</span></li>
+  </ol>
+  <h3 style="margin-top:16px">مسائل مع إجابات (من الكتاب)</h3>
+  <div class="probs">
+    <div class="card"><p>كتلتان متساويتان على طرفي قضيب طوله <span dir="ltr">(50)cm</span> منتظم ومهمل الكتلة: أين مركز الكتلة؟</p><span class="ans">نقطة الوسط على القضيب</span></div>
+    <div class="card"><p><span dir="ltr">m<sub>1</sub> = (100)g</span> عند A و<span dir="ltr">m<sub>2</sub> = (300)g</span> عند B، و<span dir="ltr">AB = (40)cm</span>: مركز الكتلة بالنسبة إلى A؟</p><span class="ans"><span dir="ltr">(30)cm</span> من النقطة A</span></div>
+    <div class="card"><p>قضيبان متشابهان ومتعامدان طول كل منهما L، موصولان من طرفيهما عند نقطة الأصل O: مركز الكتلة؟</p><span class="ans"><span dir="ltr">(L/4 , L/4)</span></span></div>
+    <div class="card"><p>ثلاثة قضبان متساوية متجانسة طول كل منها <span dir="ltr">(10)cm</span> ملتصقة كما في الشكل (94) (قضيب أفقي من O، وقضيبان عموديان على طرفيه): مراكزها <span dir="ltr">(0,5)</span>، <span dir="ltr">(5,0)</span>، <span dir="ltr">(10,5)</span>.</p><span class="ans"><span dir="ltr">(5 , 3.33) cm</span></span></div>
+    <div class="card"><p>في الفراغ: <span dir="ltr">m<sub>1</sub> = (1)kg</span> عند <span dir="ltr">(1,1,0)</span>، <span dir="ltr">m<sub>2</sub> = (0.5)kg</span> عند <span dir="ltr">(0,0,1)</span>، <span dir="ltr">m<sub>3</sub> = (2)kg</span> عند <span dir="ltr">(−1,2,2)</span>.</p><span class="ans"><span dir="ltr">(−0.29 , 1.43 , 1.29)</span></span></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">9</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">10</span><h2 id="sd">في حياتنا</h2></div>
+  <div class="life">
+    <div class="card"><h3>تعليق لوحة</h3><p>لمّا تعلّق لوحة من مسمار واحد، تميل حتى يصير مركز ثقلها تحت المسمار بالضبط. لهذا نعلّقها من المنتصف حتى تبقى مستوية.</p></div>
+    <div class="card"><h3>الشنطة على ظهرك</h3><p>الشنطة "كتلة" متّصلة بجسمك. حط الكتب الثقيلة قريبة من ظهرك، فيبقى مركز كتلتكما المشترك قريباً منك وتتعب أقل.</p></div>
+    <div class="card"><h3>الفنجان والكرسي</h3><p>مركز ثقل الفنجان في الفراغ داخله، ومركز ثقل الكرسي تحت المقعد. نقطة التوازن ما يلزم تكون "على" الشي.</p></div>
+  </div>
+  <p class="cap">أمثلة للفهم، والمطلوب في الاختبار هو قوانين الدرس وطريقة التعليق.</p>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">11</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>كتلتان: <span dir="ltr">m<sub>1</sub> = (100)g</span> عند A و<span dir="ltr">m<sub>2</sub> = (300)g</span> عند B، و<span dir="ltr">AB = (40)cm</span>. مركز كتلة النظام يبعد عن A:</p>
+      <div class="opts"><button>(10)cm</button><button>(20)cm</button><button data-ok>(30)cm</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">(30)cm</span>، لأن <span dir="ltr">x = (100×0 + 300×40) ÷ 400 = 30</span>. أقرب إلى B لأن كتلتها أكبر، و<span dir="ltr">(10)cm</span> هي المسافة من B.</p></div>
+    <div class="q"><p>إذا غيّرنا طريقة اختيار محاور الإحداثيات، فإن موقع مركز الكتلة بالنسبة للنظام:</p>
+      <div class="opts"><button data-ok>لا يتغيّر، لأنه يعتمد على توزيع الجسيمات</button><button>ينتقل دائماً إلى نقطة الأصل</button><button>يتغيّر حسب المحاور الجديدة</button></div>
+      <p class="why" hidden>الصحيح: لا يتغيّر. الأرقام (الإحداثيات) تتغيّر، لكن النقطة نفسها في النظام ثابتة لأنها تعتمد على توزيع الكتل.</p></div>
+    <div class="q"><p>علّقنا قطعة كرتون غير منتظمة من نقطة، ثم من نقطة ثانية، ورسمنا الخط العمودي في كل مرة. مركز ثقلها:</p>
+      <div class="opts"><button>منتصف الخط الأول</button><button data-ok>نقطة تقاطع الخطّين</button><button>نقطة التعليق الثانية</button></div>
+      <p class="why" hidden>الصحيح: نقطة تقاطع الخطّين، لأن مركز الثقل يقع على كل خط عمودي تحت نقطة التعليق.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>مركز الثقل</b> نقطة ارتكاز محصّلة قوى الجاذبية ونقطة توازن الجسم. للمنتظم: <b>المركز الهندسي</b> (على الجسم إذا كان ممتلئاً، خارجه إذا كان مفرغاً).</li>
+      <li>لغير المنتظم: <b>علّقه من نقطتين</b> وارسم الخطّين العموديين بخيط الفادن، و<b>تقاطعهما</b> مركز الثقل. وقد يقع خارج الجسم (الفنجان، الكرسي).</li>
+      <li><span dir="ltr">x<sub>c.m.</sub> = (m<sub>1</sub>x<sub>1</sub> + m<sub>2</sub>x<sub>2</sub>) / (m<sub>1</sub> + m<sub>2</sub>)</span>، ولعدّة كتل <span dir="ltr">x<sub>c.m.</sub> = (1/M) Σ m<sub>i</sub>x<sub>i</sub></span> ومثلها y و z. وللأجسام المتّصلة: مركز كل جسم أولاً.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الفيزياء، الصف الحادي عشر، الفصل الثالث، ص 78 إلى 84</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"phy-u2-3-3"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function f(n){return (+n).toFixed(1);}
+function X(x,y,s,col){return '<path d="M'+f(x-s)+' '+f(y-s)+' L'+f(x+s)+' '+f(y+s)+' M'+f(x+s)+' '+f(y-s)+' L'+f(x-s)+' '+f(y+s)+'" stroke="'+col+'" stroke-width="3.5" stroke-linecap="round"/>';}
+
+/* ---------- lab 1: hang the card from a hole ---------- */
+var P=[[-78,-46],[-28,-60],[18,-44],[70,-58],[86,-14],[52,14],[74,56],[18,50],[-26,70],[-58,32],[-88,4]];
+var HOLES=[[-64,-36],[62,-44],[-22,56]];
+function centroid(p){var A=0,cx=0,cy=0;for(var i=0;i<p.length;i++){var a=p[i],b=p[(i+1)%p.length],c=a[0]*b[1]-b[0]*a[1];A+=c;cx+=(a[0]+b[0])*c;cy+=(a[1]+b[1])*c;}A/=2;return[cx/(6*A),cy/(6*A)];}
+var C=centroid(P),PV=[200,46],hsvg=$("hang"),cur=-1,ang=0,lines=[],anim=null;
+function restAngle(h){var vx=C[0]-h[0],vy=C[1]-h[1];return Math.PI/2-Math.atan2(vy,vx);}
+function drawHang(){
+  var o='<defs><clipPath id="cardClip"><polygon points="'+P.map(function(p){return p.join(",");}).join(" ")+'"/></clipPath></defs>';
+  o+='<rect x="0" y="0" width="400" height="300" fill="var(--sky)"/>';
+  o+='<rect x="150" y="14" width="100" height="12" rx="4" fill="var(--ground)"/>';
+  var h=cur>=0?HOLES[cur]:[0,-60],deg=ang*180/Math.PI,ty=cur>=0?PV[1]:PV[1]+70;
+  o+='<g transform="translate('+PV[0]+','+ty+') rotate('+f(deg)+') translate('+(-h[0])+','+(-h[1])+')">';
+  o+='<polygon points="'+P.map(function(p){return p.join(",");}).join(" ")+'" fill="var(--p-butter)" stroke="var(--path)" stroke-width="2.5" stroke-linejoin="round"/>';
+  o+='<g clip-path="url(#cardClip)">';
+  lines.forEach(function(k){var hh=HOLES[k],dx=C[0]-hh[0],dy=C[1]-hh[1],L=Math.hypot(dx,dy);dx/=L;dy/=L;
+    o+='<line x1="'+f(hh[0]-dx*20)+'" y1="'+f(hh[1]-dy*20)+'" x2="'+f(hh[0]+dx*260)+'" y2="'+f(hh[1]+dy*260)+'" stroke="var(--vy)" stroke-width="2.5" stroke-dasharray="7 4"/>';});
+  o+='</g>';
+  HOLES.forEach(function(hh,k){o+='<circle cx="'+hh[0]+'" cy="'+hh[1]+'" r="6" fill="var(--sky)" stroke="var(--path)" stroke-width="2" data-h="'+k+'" style="cursor:pointer"/>';
+    var ly=hh[1]+(hh[1]<0?19:-11);o+='<text x="'+hh[0]+'" y="'+ly+'" font-size="11" font-weight="700" text-anchor="middle" fill="var(--text)" transform="rotate('+f(-deg)+' '+hh[0]+' '+(ly-4)+')">'+(k+1)+'</text>';});
+  var uniq=lines.filter(function(v,i,a){return a.indexOf(v)===i;});
+  if(uniq.length>=2)o+='<circle cx="'+f(C[0])+'" cy="'+f(C[1])+'" r="6" fill="var(--vx)" stroke="var(--card)" stroke-width="2"/>';
+  o+='</g>';
+  if(cur>=0){o+='<circle cx="'+PV[0]+'" cy="'+PV[1]+'" r="4" fill="var(--text)"/>';
+    o+='<line x1="'+PV[0]+'" y1="'+PV[1]+'" x2="'+PV[0]+'" y2="268" stroke="var(--text)" stroke-width="1.4"/>';
+    o+='<path d="M'+(PV[0]-7)+' 266 L'+(PV[0]+7)+' 266 L'+PV[0]+' 284 Z" fill="var(--muted)"/>';
+    o+='<text x="'+(PV[0]+12)+'" y="282" font-size="11" fill="var(--text)">plumb line</text>';}
+  if(uniq.length>=2){var g=cur>=0?toScreen(C):null;if(g)o+='<text x="'+f(g[0]+10)+'" y="'+f(g[1]-8)+'" font-size="13" font-weight="700" fill="var(--vx)">G</text>';}
+  hsvg.innerHTML=o;
+}
+function toScreen(p){var h=HOLES[cur],dx=p[0]-h[0],dy=p[1]-h[1],c=Math.cos(ang),s=Math.sin(ang);return[PV[0]+dx*c-dy*s,PV[1]+dx*s+dy*c];}
+function hMsg(){
+  var u=lines.filter(function(v,i,a){return a.indexOf(v)===i;}).length,m=$("hMsg");
+  if(cur<0){m.className="msg";m.textContent="اختر ثقباً لتعلّق منه قطعة الكرتون.";return;}
+  if(u===1){m.className="msg";m.textContent="استقرّ الكرتون، ورسمنا الخط العمودي تحت نقطة التعليق. مركز الثقل على هذا الخط، لكن وين بالضبط؟ علّق من ثقب ثانٍ.";}
+  else if(u===2){m.className="msg ok";m.textContent="الخطان تقاطعا: هذي النقطة هي مركز الثقل G. جرّب الثقب الثالث: هل يمرّ خطه بنفس النقطة؟";}
+  else{m.className="msg ok";m.textContent="الخط الثالث مرّ بنفس النقطة G. للجسم مركز ثقل واحد فقط مهما علّقناه.";}
+}
+function hangFrom(k){
+  if(anim)cancelAnimationFrame(anim);
+  var target=restAngle(HOLES[k]),start=cur===k?ang:target+(k%2?-0.9:0.9);cur=k;
+  for(var p=0;p<2;p++){if(start-target>Math.PI)start-=2*Math.PI;if(target-start>Math.PI)start+=2*Math.PI;}
+  var A=start-target,t0=null;
+  [].forEach.call($("holes").querySelectorAll(".tg"),function(b){b.setAttribute("aria-pressed",String(+b.dataset.h===k));});
+  if(reduce){ang=target;lines.push(k);drawHang();hMsg();return;}
+  $("hMsg").className="msg";$("hMsg").textContent="يتأرجح... انتظر حتى يستقرّ.";
+  function step(ts){if(t0===null)t0=ts;var t=(ts-t0)/1000;ang=target+A*Math.exp(-t*1.6)*Math.cos(t*5.2);drawHang();
+    if(t<2.2)anim=requestAnimationFrame(step);else{ang=target;anim=null;lines.push(k);drawHang();hMsg();}}
+  anim=requestAnimationFrame(step);
+}
+[].forEach.call($("holes").querySelectorAll(".tg"),function(b){b.addEventListener("click",function(){hangFrom(+b.dataset.h);});});
+hsvg.addEventListener("click",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-h")!==null)hangFrom(+t.getAttribute("data-h"));});
+$("hReset").addEventListener("click",function(){if(anim)cancelAnimationFrame(anim);anim=null;lines=[];if(cur>=0)ang=restAngle(HOLES[cur]);drawHang();hMsg();
+  if(cur>=0){$("hMsg").className="msg";$("hMsg").textContent="مسحنا الخطوط. علّق من ثقبين لتجد G من جديد.";}});
+drawHang();hMsg();
+
+/* ---------- lab 2: two point masses ---------- */
+var tsvg=$("two");
+function drawTwo(){
+  var m1=+$("m1").value,m2=+$("m2").value,x2=+$("x2").value,xc=(m1*0+m2*x2)/(m1+m2);
+  function px(x){return 40+x*32;}
+  var o='<line x1="20" y1="90" x2="390" y2="90" stroke="var(--muted)" stroke-width="2"/><path d="M392 90 L382 85 L382 95Z" fill="var(--muted)"/>';
+  for(var i=0;i<=10;i++){o+='<line x1="'+px(i)+'" y1="86" x2="'+px(i)+'" y2="94" stroke="var(--muted)" stroke-width="1.5"/><text x="'+px(i)+'" y="110" font-size="11" text-anchor="middle" fill="var(--text)">'+i+'</text>';}
+  o+='<text x="384" y="130" font-size="11" text-anchor="end" fill="var(--text)">x (cm)</text>';
+  var r1=7+m1*1.6,r2=7+m2*1.6;
+  o+='<circle cx="'+px(0)+'" cy="'+(90-r1)+'" r="'+f(r1)+'" fill="var(--p-peach)" stroke="var(--path)" stroke-width="2"/>';
+  o+='<circle cx="'+px(x2)+'" cy="'+(90-r2)+'" r="'+f(r2)+'" fill="var(--p-sky)" stroke="var(--path)" stroke-width="2"/>';
+  o+='<text x="'+px(0)+'" y="22" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">m1 = '+m1+' kg</text>';
+  o+='<text x="'+px(x2)+'" y="38" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">m2 = '+m2+' kg</text>';
+  o+=X(px(xc),90,6,"var(--vy)");
+  o+='<text x="'+f(px(xc))+'" y="144" font-size="12" font-weight="700" text-anchor="middle" fill="var(--vy)">c.m. = '+xc.toFixed(2).replace(/\.?0+$/,"")+' cm</text>';
+  tsvg.innerHTML=o;
+  $("lm1").textContent=m1+" kg";$("lm2").textContent=m2+" kg";$("lx2").textContent=x2+" cm";
+  var v=xc.toFixed(2).replace(/\.?0+$/,"");
+  $("twoSub").innerHTML='<span class="f">x<sub>c.m.</sub> = <span class="frac"><span>'+m1+'(0) + '+m2+'('+x2+')</span><span>'+m1+' + '+m2+'</span></span> = <span class="frac"><span>'+(m2*x2)+'</span><span>'+(m1+m2)+'</span></span> = ('+v+')cm</span>';
+  var m=$("twoMsg");
+  if(m1===m2){m.className="msg";m.textContent="الكتلتان متساويتان: مركز الكتلة في المنتصف بالضبط.";}
+  else{m.className="msg ok";m.textContent="مركز الكتلة أقرب إلى الكتلة الأكبر ("+(m2>m1?"m2":"m1")+"). كبّر الكتلة الثانية وشوفه يقرّب منها.";}
+}
+["m1","m2","x2"].forEach(function(id){$(id).addEventListener("input",drawTwo);});
+drawTwo();
+window.addEventListener("masar-theme",function(){drawHang();drawTwo();});
+})();
+</script>
+</body>
+</html>
