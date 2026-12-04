@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="geology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيئات الصخور الرسوبية واستخداماتها · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr]{unicode-bidi:isolate}
+body{--plate:#fff4ea;--skyc:#e3f0fb;--sea:#bfdcf3;--deep:#8fbbe3;--land:#e9c49a;--rock:#c7a6d9;--sand:#efd59a;--grv:#a8998c;--silt:#b98f6b;--coral:#f4a3a0;--salt:#ffffff;--tree:#7cc08f;--trunk:#9c7b62;--sun:#f7c948;--lime:#ece6d8;--edge:#7d6a92;--hi:#d1557a;--water:#9fd0f0;--oil:#4a3d5c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plate:#2a2238;--skyc:#232c44;--sea:#2b4866;--deep:#1d3350;--land:#7a5a40;--rock:#5e4a78;--sand:#a88c52;--grv:#8a7d72;--silt:#8a6a4f;--coral:#b4605d;--salt:#d9d4e6;--tree:#3f8458;--trunk:#6d5240;--sun:#d9a92e;--lime:#6a6458;--edge:#c9b6e6;--hi:#ff8fb1;--water:#3c6f96;--oil:#d9cdea}}
+:root[data-theme="dark"] body{--plate:#2a2238;--skyc:#232c44;--sea:#2b4866;--deep:#1d3350;--land:#7a5a40;--rock:#5e4a78;--sand:#a88c52;--grv:#8a7d72;--silt:#8a6a4f;--coral:#b4605d;--salt:#d9d4e6;--tree:#3f8458;--trunk:#6d5240;--sun:#d9a92e;--lime:#6a6458;--edge:#c9b6e6;--hi:#ff8fb1;--water:#3c6f96;--oil:#d9cdea}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--plate);box-shadow:var(--press)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick .tg{font-size:14px;padding:7px 12px}
+.pick .tg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px;border:1px solid var(--edge)}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:460px){.cols3{grid-template-columns:1fr}}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}}
+.cols3 .box p,.cols2 .box p{font-size:14.5px}
+.icon{display:block;width:72px;height:56px;margin:0 auto 6px}
+.clue{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);margin-top:8px}
+.clue svg{width:44px;height:44px}
+.clue p{margin:0;font-size:15px}
+.act[data-act=match] .pc{font-family:var(--body);font-style:normal}
+</style>
+</head>
+<body style="--sc:#e2653f">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الجيولوجيا</span><span class="chip">الدرس 2-3 · ص 95 إلى 96</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثالثة: مواد الأرض (2) · الفصل الثاني: الصخور الرسوبية</p>
+  <h1 id="t">بيئات الصخور الرسوبية واستخداماتها</h1>
+  <p>تخيّل أنك <b>محقّق</b>، والصخر الرسوبي هو <mark>مسرح الجريمة</mark>. الحبيبات اللي فيه <b>بصمات</b> تقول لك: من وين جاءت؟ كيف انتقلت؟ ووين نامت؟ في هذا الدرس نقرأ البصمات، ثم نشوف وين نستخدم هذي الصخور في حياتنا. ابدأ بالمختبر: اختر عيّنة واكتشف مكانها.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر المحقّق: من أين جاء هذا الراسب؟</h2></div>
+  <svg class="stage" id="envSvg" viewBox="0 0 400 240" role="img" aria-label="مقطع من اليابسة إلى البحر العميق: مستنقع استوائي، أرض حارة فيها ملح، نهر، شاطئ، ريف مرجاني في ماء ضحل دافئ، وقاع بحر عميق. العيّنة المختارة يتلوّن مكانها" style="margin-top:8px"></svg>
+  <div class="pick" id="envPick" role="group" aria-label="اختر عيّنة">
+    <button class="tg" type="button" data-s="coal"><i style="background:#3d3a40"></i>فحم حجري</button>
+    <button class="tg" type="button" data-s="salt"><i style="background:var(--salt)"></i>ملح</button>
+    <button class="tg" type="button" data-s="carb"><i style="background:var(--lime)"></i>كربونات</button>
+    <button class="tg" type="button" data-s="silt"><i style="background:var(--silt)"></i>طمي</button>
+    <button class="tg" type="button" data-s="beach"><i style="background:var(--sand)"></i>رمل وحصى</button>
+    <button class="tg" type="button" data-s="coral"><i style="background:var(--coral)"></i>مرجان</button>
+  </div>
+  <div class="labout" id="envOut" aria-live="polite"></div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">مصطلحات الدرس</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>⌂</span></span><div><h3>بيئة الترسب (البيئة الرسوبية) <span class="en">Environment of Deposition</span></h3><p><b>المكان حيث تتراكم الرواسب</b>. ويسمّيها الكتاب أيضاً <span dir="ltr">Sedimentary Environment</span>.</p><span class="hook">بيت الراسب: المكان اللي استقرّ فيه.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>▲</span></span><div><h3>بيئة قارّية</h3><p>بيئة ترسيب على <b>اليابسة</b>.</p><span class="hook">قارّة = يابسة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>≋</span></span><div><h3>بيئة انتقالية</h3><p>بيئة <b>الخط الساحلي</b>، بين اليابسة والبحر.</p><span class="hook">انتقالية = في النص بين الاثنين.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>〰</span></span><div><h3>بيئة بحرية</h3><p>بيئة ترسيب <b>في البحر</b>: ضحل أو عميق.</p><span class="hook">بحرية = تحت ماء البحر.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">لماذا الصخور الرسوبية مهمة لتاريخ الأرض؟</h2></div>
+  <p>الصخور الرسوبية <b>مهمة للغاية في تفسير تاريخ الأرض</b>. لمّا يفهم الجيولوجي <b>الظروف</b> اللي تكوّن فيها الصخر، يقدر يستنتج <b>تاريخه</b>، ومنه ثلاث معلومات:</p>
+  <svg class="stage" viewBox="0 0 400 96" aria-hidden="true" style="margin-top:8px">
+    <polygon points="300,78 340,22 380,78" fill="var(--rock)" stroke="var(--edge)" stroke-width="2"/>
+    <polygon points="328,40 340,22 352,40 340,36" fill="var(--salt)"/>
+    <path d="M264 50 h-36" stroke="var(--edge)" stroke-width="3" marker-end="url(#ar1)"/>
+    <path d="M150 62 q18 -16 36 0 t36 0" fill="none" stroke="var(--water)" stroke-width="7" stroke-linecap="round"/>
+    <g fill="var(--sand)" stroke="var(--edge)" stroke-width=".8"><circle cx="160" cy="48" r="4"/><circle cx="186" cy="40" r="3"/><circle cx="208" cy="48" r="3.5"/></g>
+    <path d="M128 50 h-36" stroke="var(--edge)" stroke-width="3" marker-end="url(#ar1)"/>
+    <path d="M20 30 v46 h56 v-46" fill="var(--sea)" stroke="var(--edge)" stroke-width="2"/>
+    <rect x="22" y="58" width="52" height="8" fill="var(--sand)"/><rect x="22" y="66" width="52" height="9" fill="var(--silt)"/>
+    <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--edge)"/></marker></defs>
+  </svg>
+  <div class="cols3">
+    <div class="box peach"><h3>1. أصل الجسيمات</h3><p>من أي صخر جاءت الحبيبات اللي تكوّنه؟</p></div>
+    <div class="box sky"><h3>2. طريقة النقل</h3><p>كيف انتقل الراسب: ماء؟ رياح؟ جليد؟</p></div>
+    <div class="box mint"><h3>3. بيئة الترسب</h3><p>طبيعة <b>المكان اللي استقرّ فيه</b> الراسب.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>السبب في جملة:</b> كل بيئة ترسيب لها <b>ظروف فيزيائية وكيميائية وإحيائية معيّنة</b>، وكل راسب <b>يحتوي على دلالة للبيئة التي ترسّب فيها</b>. لهذا الصخر الرسوبي يحكي تاريخ المكان.</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">ثلاث فئات لبيئات الترسب</h2></div>
+  <p>تُصنَّف بيئة الترسب إلى <b>ثلاث فئات</b>: <b>قارّية</b> أو <b>بحرية</b> أو <b>انتقالية (الخط الساحلي)</b>، ومن ثمّ <b>المتبخّرات</b>. الرسم في كتابك (شكل 99) يبيّن أمثلة على كل فئة:</p>
+  <div class="cols3">
+    <div class="box peach"><h3>قارّية ▲</h3><p>نهر، نهر جليدي، بحيرة، صحراء، بحيرة في الصحراء.</p></div>
+    <div class="box mint"><h3>انتقالية ≋</h3><p>على الخط الساحلي: دلتا، مسطّح المدّ والجزر.</p></div>
+    <div class="box sky"><h3>بحرية 〰</h3><p>ريف مرجاني، رصيف قاري، الحافة القارية، قاع البحر.</p></div>
+  </div>
+  <p class="note"><span class="help">مساعدة للفهم</span>اسأل نفسك: هل المكان <b>يابسة</b>؟ أم <b>حافة الماء</b> حيث يلتقي النهر أو الموج باليابسة؟ أم <b>داخل البحر</b>؟</p>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["قارّية","انتقالية","بحرية"]'
+       data-items='[["نهر",0,"النهر يجري على اليابسة، فبيئته قارّية."],["نهر جليدي",0,"النهر الجليدي على اليابسة بين الجبال: قارّية."],["صحراء",0,"الصحراء يابسة: قارّية."],["بحيرة",0,"البحيرة ماؤها على اليابسة، بعيدة عن البحر: قارّية."],["دلتا",1,"الدلتا عند مصبّ النهر في البحر، على الخط الساحلي: انتقالية."],["مسطّح المدّ والجزر",1,"يغطّيه البحر في المدّ ويكشفه في الجزر، فهو على الخط الساحلي: انتقالية."],["ريف مرجاني",2,"المرجان يعيش داخل البحر: بحرية."],["رصيف قاري",2,"الرصيف القاري جزء من قاع البحر قرب القارّة: بحرية."],["قاع البحر",2,"قاع البحر داخل البحر: بحرية."]]'
+       data-ok="ممتاز! يابسة = قارّية، الخط الساحلي = انتقالية، داخل البحر = بحرية.">
+    <h3>وين مكانها؟ <span class="k">نشاط</span></h3>
+    <p>ضع كل بيئة من شكل 99 في فئتها.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">كل راسب يدلّ على بيئته</h2></div>
+  <p>هذي هي <b>البصمات الست</b> في كتابك. احفظ كل راسب مع بيئته:</p>
+  <div class="clue"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="30" width="36" height="10" rx="3" fill="#3d3a40"/><rect x="12" y="12" width="3" height="18" fill="var(--trunk)"/><circle cx="13.5" cy="11" r="8" fill="var(--tree)"/><rect x="28" y="16" width="3" height="14" fill="var(--trunk)"/><circle cx="29.5" cy="15" r="7" fill="var(--tree)"/></svg><p><b>الرواسب الفحمية (الفحم الحجري)</b> ← بيئة <b>مستنقعات استوائية</b>.</p></div>
+  <div class="clue"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="32" cy="10" r="7" fill="var(--sun)"/><rect x="4" y="28" width="36" height="12" rx="3" fill="var(--land)"/><rect x="8" y="26" width="26" height="5" rx="2" fill="var(--salt)" stroke="var(--edge)" stroke-width=".8"/></svg><p><b>الرواسب الملحية</b> ← بيئات ذات <b>حرارة شديدة وبحار مغلقة ونسبة تبخّر شديد</b>، أو <b>بيئة صحراوية</b>.</p></div>
+  <div class="clue"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="4" width="36" height="28" fill="var(--deep)"/><rect x="4" y="32" width="36" height="8" fill="var(--lime)" stroke="var(--edge)" stroke-width=".8"/></svg><p><b>الرواسب الكربوناتية</b> ← بيئة <b>بحرية عميقة</b>.</p></div>
+  <div class="clue"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 18 q10 -6 18 0 t18 0" fill="none" stroke="var(--water)" stroke-width="6" stroke-linecap="round"/><rect x="4" y="28" width="36" height="12" rx="3" fill="var(--silt)"/></svg><p><b>الرواسب الطمية</b> ← بيئة <b>قارّية نهرية</b>.</p></div>
+  <div class="clue"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="26" width="36" height="14" rx="3" fill="var(--sand)"/><g fill="var(--grv)" stroke="var(--edge)" stroke-width=".7"><circle cx="12" cy="32" r="3.5"/><circle cx="24" cy="34" r="2.6"/><circle cx="33" cy="31" r="3"/></g><path d="M4 22 q6 -5 12 0 t12 0 t12 0" fill="none" stroke="var(--water)" stroke-width="3"/></svg><p><b>الرواسب الشاطئية (رمل وحصى)</b> ← بيئة <b>قارّية شاطئية</b>.</p></div>
+  <div class="clue"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="4" width="36" height="36" rx="4" fill="var(--sea)"/><circle cx="34" cy="10" r="5" fill="var(--sun)"/><g fill="var(--coral)"><rect x="10" y="24" width="4" height="14" rx="2"/><rect x="6" y="26" width="4" height="8" rx="2"/><rect x="14" y="28" width="4" height="8" rx="2"/><circle cx="28" cy="34" r="6"/></g></svg><p><b>الرواسب المرجانية</b> ← بيئة <b>بحرية ذات مياه ضحلة ودافئة</b>.</p></div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> المرجان والكربونات كلاهما <b>بحري</b>، لكن المرجان = ماء <b>ضحل ودافئ</b>، والكربونات = بحر <b>عميق</b>.</p>
+
+  <div class="act" data-act="match" data-key="match"
+       data-pairs='[["الفحم الحجري","مستنقعات استوائية"],["الرواسب الملحية","حرارة شديدة وبحار مغلقة أو صحراء"],["الرواسب الكربوناتية","بيئة بحرية عميقة"],["الرواسب الطمية","بيئة قارّية نهرية"],["الرمل والحصى","بيئة قارّية شاطئية"],["الرواسب المرجانية","بحر ضحل ودافئ"]]'
+       data-ok="كل البصمات صحيحة! أنت الحين تقرأ بيئة الترسب من نوع الراسب.">
+    <h3>صِل البصمة بمكانها <span class="k">نشاط</span></h3>
+    <p>اضغط على الراسب ثم على البيئة اللي يدلّ عليها.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">استخدامات الصخور الرسوبية</h2></div>
+  <p>الصخور الرسوبية <b>تفيد في الكثير من الصناعات</b>:</p>
+  <div class="cols2">
+    <div class="box butter"><svg class="icon" viewBox="0 0 72 56" aria-hidden="true"><rect x="16" y="4" width="40" height="7" rx="2" fill="var(--lime)" stroke="var(--edge)" stroke-width="1.2"/><rect x="22" y="11" width="28" height="36" fill="var(--lime)" stroke="var(--edge)" stroke-width="1.2"/><path d="M29 13 V45 M36 13 V45 M43 13 V45" stroke="var(--edge)" stroke-width="1" opacity=".6"/><rect x="16" y="47" width="40" height="6" rx="2" fill="var(--lime)" stroke="var(--edge)" stroke-width="1.2"/></svg><h3>الصخور الكلسية</h3><p>تُستخدم كثيراً في <b>البناء</b>، وفي صناعة <b>الجص</b> و<b>الإسمنت</b>.</p></div>
+    <div class="box peach"><svg class="icon" viewBox="0 0 72 56" aria-hidden="true"><g fill="#e07a5f" stroke="var(--edge)" stroke-width="1.2"><rect x="10" y="36" width="52" height="14" rx="2"/><rect x="14" y="21" width="48" height="14" rx="2"/><rect x="10" y="6" width="52" height="14" rx="2"/></g></svg><h3>الصخور الطينية</h3><p>تُستثمر في صناعة <b>الفخار</b> و<b>القرميد</b> و<b>أحجار البناء</b> و<b>الطابوق</b> و<b>السيراميك</b>.</p></div>
+    <div class="box lav"><svg class="icon" viewBox="0 0 72 56" aria-hidden="true"><g fill="var(--salt)" stroke="var(--edge)" stroke-width="1.2"><rect x="14" y="26" width="16" height="16" transform="rotate(-8 22 34)"/><rect x="34" y="18" width="20" height="20" transform="rotate(10 44 28)"/><rect x="40" y="38" width="12" height="12"/></g></svg><h3>الصخور الملحية</h3><p>مثل <b>أملاح الصوديوم والبوتاسيوم</b>، تُستخدم في <b>الكيمياء</b> و<b>الزراعة</b>.</p></div>
+    <div class="box sky"><svg class="icon" viewBox="0 0 72 56" aria-hidden="true"><rect x="4" y="14" width="64" height="10" fill="var(--sand)"/><rect x="4" y="24" width="64" height="12" fill="var(--silt)"/><rect x="4" y="36" width="64" height="14" fill="var(--lime)"/><path d="M36 2 V40" stroke="var(--edge)" stroke-width="2.5"/><path d="M36 30 c-6 8 -6 12 0 12 c6 0 6 -4 0 -12z" fill="var(--oil)"/></svg><h3>مكامن في الصخور الرسوبية</h3><p>منها يُستخرج <b>النفط</b> و<b>الغاز الطبيعي</b> و<b>المياه الجوفية</b>.</p></div>
+  </div>
+
+  <div class="act" data-act="sort" data-key="uses" data-bins='["كلسية","طينية","ملحية"]'
+       data-items='[["الإسمنت",0,"الإسمنت والجص من الصخور الكلسية."],["الجص",0,"الجص من الصخور الكلسية."],["الطابوق",1,"الطابوق من الصخور الطينية (شكل 101 في كتابك)."],["الفخار",1,"الفخار من الطين: صخور طينية."],["القرميد",1,"القرميد من الصخور الطينية."],["السيراميك",1,"السيراميك من الصخور الطينية."],["الكيمياء",2,"أملاح الصوديوم والبوتاسيوم تُستخدم في الكيمياء: صخور ملحية."],["الزراعة",2,"أملاح البوتاسيوم والصوديوم تُستخدم في الزراعة: صخور ملحية."]]'
+       data-ok="صح! كلسية: جص وإسمنت وبناء. طينية: فخار وقرميد وطابوق وسيراميك. ملحية: كيمياء وزراعة.">
+    <h3>من أي صخر يُصنع؟ <span class="k">نشاط</span></h3>
+    <p>ضع كل استخدام تحت نوع الصخر الرسوبي اللي يُصنع منه.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">مثال محلول: مراجعة الدرس</h2></div>
+  <div class="qbox">(1) ما هي أنواع البيئة الرسوبية؟ (2) ما أهمية الصخور الرسوبية في دراسة تاريخ الأرض؟ (3) وجد جيولوجي طبقة فيها بقايا مرجان، وتحتها طبقة طمي. ماذا يستنتج عن المكان؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>أنواعها ثلاث فئات:</b> <b>قارّية</b> (مثل الأنهار والبحيرات والصحاري)، و<b>بحرية</b> (مثل الريف المرجاني وقاع البحر)، و<b>انتقالية</b> على <b>الخط الساحلي</b> (مثل الدلتا ومسطّح المدّ والجزر).</span></li>
+    <li><span><b>أهميتها:</b> من فهم <b>الظروف</b> اللي تكوّنت فيها نستنتج تاريخ الصخر: <b>أصل الجسيمات</b> اللي تكوّنه، و<b>طريقة نقل الراسب</b>، و<b>طبيعة المكان اللي استقرّ فيه (بيئة الترسب)</b>، لأن كل راسب يحمل دلالة على بيئته.</span></li>
+    <li><span><b>الطمي تحت</b> = الأقدم: المكان كان <b>بيئة قارّية نهرية</b>. <b>المرجان فوق</b> = الأحدث: صار <b>بحراً ضحلاً ودافئاً</b>.</span></li>
+    <li><span><span class="ans">الاستنتاج: المكان كان نهراً على اليابسة، ثم غطّاه بحر ضحل دافئ.</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">7</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">8</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>جدران بيتك</h3><p>الطابوق مصنوع من <b>صخور طينية</b>، والإسمنت اللي يربطه من <b>صخور كلسية</b>.</p></div>
+    <div class="card"><h3>نفط الكويت</h3><p>النفط والغاز يُستخرجان من <b>مكامن في الصخور الرسوبية</b> تحت الأرض.</p></div>
+    <div class="card"><h3>مزهرية الفخار</h3><p>الفخار والسيراميك في مطبخكم أصلهما <b>طين</b>، يعني صخور رسوبية طينية.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">9</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>المكان حيث تتراكم الرواسب يُسمّى:</p>
+      <div class="opts"><button>مستوى التطبق</button><button data-ok>بيئة الترسب</button><button>مكمن النفط</button></div>
+      <p class="why" hidden>الصحيح: بيئة الترسب (البيئة الرسوبية) Environment of Deposition، وهي المكان حيث تتراكم الرواسب.</p></div>
+    <div class="q"><p>الرواسب الكربوناتية تدلّ على بيئة:</p>
+      <div class="opts"><button>مستنقعات استوائية</button><button>قارّية نهرية</button><button data-ok>بحرية عميقة</button></div>
+      <p class="why" hidden>الصحيح: بحرية عميقة. المستنقعات الاستوائية للفحم، والقارّية النهرية للطمي.</p></div>
+    <div class="q"><p>صناعة الطابوق والقرميد تعتمد على الصخور:</p>
+      <div class="opts"><button data-ok>الطينية</button><button>الملحية</button><button>الكلسية</button></div>
+      <p class="why" hidden>الصحيح: الطينية. الكلسية للبناء والجص والإسمنت، والملحية للكيمياء والزراعة.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>بيئة الترسب</b>: المكان حيث تتراكم الرواسب، وفئاتها <b>قارّية</b> و<b>بحرية</b> و<b>انتقالية (الخط الساحلي)</b>. والصخر الرسوبي يكشف أصل الجسيمات وطريقة النقل وبيئة الترسب.</li>
+      <li>الفحم = مستنقعات استوائية، الملح = حرارة شديدة وبحار مغلقة وتبخّر أو صحراء، الكربونات = بحرية عميقة، الطمي = قارّية نهرية، الرمل والحصى = قارّية شاطئية، المرجان = بحرية ضحلة دافئة.</li>
+      <li><b>كلسية</b>: بناء وجص وإسمنت. <b>طينية</b>: فخار وقرميد وطابوق وسيراميك. <b>ملحية</b>: كيمياء وزراعة. ومن الصخور الرسوبية نستخرج <b>النفط والغاز والمياه الجوفية</b>.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الجيولوجيا، الصف الحادي عشر، الوحدة الثالثة، ص 95 إلى 96</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"geo-u3-2-3"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function T(x,y,s,fs,c){return '<text x="'+x+'" y="'+y+'" font-size="'+(fs||12)+'" font-weight="700" fill="'+(c||"var(--text)")+'" text-anchor="middle">'+s+'</text>';}
+
+/* lab: a cross-section from land (right) to deep sea (left); the chosen sample lights its environment */
+var S={
+ coal:{x:318,y:128,rx:30,ry:24,t:'<b>فحم حجري:</b> نباتات كثيفة ماتت في ماء راكد ودُفنت. البصمة تقول: <b>بيئة مستنقعات استوائية</b>.'},
+ salt:{x:262,y:128,rx:28,ry:22,t:'<b>ملح:</b> ماء حبيس تحت شمس قوية يتبخّر ويترك ملحه. البصمة تقول: بيئة <b>حرارة شديدة وبحار مغلقة ونسبة تبخّر شديد</b>، أو <b>بيئة صحراوية</b>.'},
+ silt:{x:220,y:134,rx:20,ry:16,t:'<b>طمي:</b> حبيبات ناعمة يحملها النهر ويتركها على ضفافه. البصمة تقول: <b>بيئة قارّية نهرية</b>.'},
+ beach:{x:184,y:126,rx:20,ry:13,t:'<b>رمل وحصى:</b> الموج يغسل الشاطئ ويترك الحبيبات الكبيرة. البصمة تقول: <b>بيئة قارّية شاطئية</b>.'},
+ coral:{x:132,y:140,rx:28,ry:16,t:'<b>مرجان:</b> كائنات تعيش حيث الضوء والدفء. البصمة تقول: <b>بيئة بحرية ذات مياه ضحلة ودافئة</b>.'},
+ carb:{x:40,y:214,rx:36,ry:12,t:'<b>كربونات:</b> رواسب تتراكم ببطء في قاع بعيد عن اليابسة. البصمة تقول: <b>بيئة بحرية عميقة</b>.'}
+};
+var cur=null;
+function scene(){
+  var h='<rect width="400" height="240" fill="var(--skyc)"/>';
+  h+=T(300,22,"يابسة",13)+T(100,22,"بحر",13)+'<path d="M200 12 V30" stroke="var(--edge)" stroke-width="1.5" stroke-dasharray="3 3"/>';
+  h+='<circle cx="262" cy="62" r="13" fill="var(--sun)"/>';
+  h+='<polygon points="0,112 194,112 194,118 170,124 150,148 96,156 72,206 0,208" fill="var(--sea)"/>';
+  h+='<polygon points="0,170 80,172 72,206 0,208" fill="var(--deep)" opacity=".6"/>';
+  h+='<path d="M0 240 L0 208 L72 206 L96 156 L150 148 L170 124 L198 116 L208 124 L232 124 L236 132 L250 132 L280 128 L344 128 L372 60 L400 96 L400 240 Z" fill="var(--land)" stroke="var(--edge)" stroke-width="1.5"/>';
+  h+='<polygon points="344,128 372,60 400,96 400,128" fill="var(--rock)" stroke="var(--edge)" stroke-width="1.5"/><polygon points="364,78 372,60 380,72 372,70" fill="var(--salt)"/>';
+  h+='<rect x="0" y="208" width="76" height="10" fill="var(--lime)"/>';
+  h+='<path d="M204 124 Q220 146 236 124 Z" fill="var(--silt)"/><path d="M207 124 Q220 140 233 124 Z" fill="var(--water)"/>';
+  h+='<rect x="242" y="128" width="40" height="5" rx="2" fill="var(--salt)" stroke="var(--edge)" stroke-width=".8"/>';
+  [[302,22],[318,26],[334,20]].forEach(function(p){h+='<rect x="'+(p[0]-1.5)+'" y="'+(128-p[1])+'" width="3" height="'+p[1]+'" fill="var(--trunk)"/><circle cx="'+p[0]+'" cy="'+(128-p[1])+'" r="8" fill="var(--tree)"/>';});
+  h+='<rect x="296" y="126" width="44" height="4" rx="2" fill="var(--water)" opacity=".8"/>';
+  h+='<polygon points="172,124 198,116 206,122 180,128" fill="var(--sand)"/>';
+  h+='<g fill="var(--grv)"><circle cx="182" cy="124" r="2.4"/><circle cx="190" cy="121" r="2"/><circle cx="197" cy="119" r="2.2"/></g>';
+  h+='<g fill="var(--coral)"><rect x="118" y="136" width="4" height="13" rx="2"/><rect x="113" y="140" width="4" height="8" rx="2"/><circle cx="134" cy="144" r="5"/><rect x="142" y="134" width="4" height="15" rx="2"/><rect x="147" y="139" width="4" height="8" rx="2"/></g>';
+  h+='<path d="M0 112 H194" stroke="var(--edge)" stroke-width="1" opacity=".5"/>';
+  if(cur){var s=S[cur];
+    h+='<ellipse cx="'+s.x+'" cy="'+s.y+'" rx="'+s.rx+'" ry="'+s.ry+'" fill="none" stroke="var(--hi)" stroke-width="3" stroke-dasharray="6 4">'+(RM?'':'<animate attributeName="stroke-dashoffset" values="0;20" dur="1.2s" repeatCount="indefinite"/>')+'</ellipse>';
+    h+='<path d="M'+s.x+' '+(s.y-s.ry-2)+' V'+(s.y-s.ry-14)+'" stroke="var(--hi)" stroke-width="2.5"/><circle cx="'+s.x+'" cy="'+(s.y-s.ry-17)+'" r="4" fill="var(--hi)"/>';
+  }
+  $("envSvg").innerHTML=h;
+  $("envOut").innerHTML=cur?S[cur].t:'اختر عيّنة من الأزرار. المكان اللي تكوّنت فيه يتعلّم بدائرة متقطّعة.';
+  [].forEach.call($("envPick").children,function(b){b.setAttribute("aria-pressed",b.dataset.s===cur?"true":"false");});
+}
+[].forEach.call($("envPick").children,function(b){b.addEventListener("click",function(){cur=b.dataset.s;scene();});});
+scene();
+})();
+</script>
+</body>
+</html>
