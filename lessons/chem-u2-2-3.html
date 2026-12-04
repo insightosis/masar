@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="chemistry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تركيب المحاليل · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr]{unicode-bidi:isolate}
+body{--plate:#eefaf5;--beak:#9a93b8;--liq:#d8f1fb;--sol:#4f7fd1;--bar:#17b388;--barBg:#dfe9e6;--wat:#7cc4ff;--mk:#d1557a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plate:#1f2b2a;--beak:#8a83a8;--liq:#21404f;--sol:#8fb4ff;--bar:#3fd6a8;--barBg:#2d3a38;--wat:#5aa8e6;--mk:#ff8fb1}}
+:root[data-theme="dark"] body{--plate:#1f2b2a;--beak:#8a83a8;--liq:#21404f;--sol:#8fb4ff;--bar:#3fd6a8;--barBg:#2d3a38;--wat:#5aa8e6;--mk:#ff8fb1}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--plate);box-shadow:var(--press)}
+.fx{direction:ltr;unicode-bidi:isolate;font-family:"Noto Serif",Georgia,serif;white-space:nowrap}
+.fx sub,.fx sup{font-size:.66em}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.slide{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.slide label{min-width:7.5em;font-weight:700;font-size:14.5px}
+.slide input{flex:1;min-width:140px;accent-color:var(--sc)}
+.slide output{font-weight:800;min-width:4.5em;text-align:center;direction:ltr}
+.law .f.ar{font-family:var(--body);font-size:1.12rem;display:inline-flex;align-items:center;gap:.3em}
+.law .f.ar .frac>span{padding-inline:.35em}
+.law .fbox{overflow-x:auto}
+.steps span.chain{white-space:normal;display:inline-block;max-width:100%;text-align:left;direction:ltr;unicode-bidi:isolate}
+.steps span.chain>span{white-space:nowrap;display:inline-block}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}}
+.cols2 .box p{font-size:14.5px}
+.stp{counter-reset:s;list-style:none;padding:0;margin:10px 0 0}
+.stp li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;margin-top:8px;padding:10px 12px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px}
+.stp li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-weight:800}
+.act[data-act=gap] .opts .pc{font-style:normal;font-family:var(--body)}
+</style>
+</head>
+<body style="--sc:#17b388">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الكيمياء</span><span class="chip">الدرس 2-3 · ص 59 إلى 69</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثانية: المحاليل · الفصل الثاني</p>
+  <h1 id="t">تركيب المحاليل</h1>
+  <p>مين يقرّر إن ماء الشرب صالح؟ جهات مثل <b>وزارة الصحة</b> و<b>الهيئة العامة للبيئة</b> تحدّد <mark>كم بالضبط</mark> مسموح من الأملاح والمبيدات والبكتيريا في الماء. كلمة "شوي" أو "وايد" ما تنفع هنا: نحتاج <b>أرقاماً</b>. في هذا الدرس نتعلّم كيف نقيس كمية المذاب بدقة: <b>النسب المئوية</b>، <b>المولارية</b>، <b>المولالية</b>، <b>الكسر المولي</b>، ثم <b>التخفيف</b>. ابدأ بالدورق.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر الدورق: المولارية والتخفيف</h2><span class="legend"><span><i style="background:var(--sol);width:10px;height:10px"></i>جسيمات المذاب</span></span></div>
+  <svg class="stage" id="mSvg" style="direction:ltr" viewBox="0 0 400 230" role="img" aria-label="كأس فيها محلول، عدد جسيمات المذاب يمثّل عدد المولات، وارتفاع السائل يمثّل حجم المحلول، وعمود جانبي يمثّل التركيز المولاري" style="margin-top:8px"></svg>
+  <div class="slide"><label for="nSl">مولات المذاب <span class="fx">n</span></label><input id="nSl" type="range" min="0.1" max="1" step="0.1" value="0.5" dir="ltr"><output id="nOut" for="nSl">0.5 mol</output></div>
+  <div class="slide"><label for="vSl">حجم المحلول <span class="fx">V</span></label><input id="vSl" type="range" min="0.2" max="1" step="0.1" value="0.5" dir="ltr"><output id="vOut" for="vSl">0.5 L</output></div>
+  <div class="row" style="margin-top:8px"><button class="go" type="button" id="addW">خفّف: أضف ماءً مقطّراً (⁦+0.1 L⁩)</button><button class="lite" type="button" id="mReset">من جديد</button></div>
+  <div class="labout" id="mOut" aria-live="polite"></div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>⚗</span></span><div><h3>تركيز المحلول <span class="en">Solution Concentration</span></h3><p>مقياس لكمية <b>المذاب</b> في كمية معيّنة من <b>المذيب أو المحلول</b>.</p><span class="hook">كم "حلاوة" في الكأس؟</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>↓↑</span></span><div><h3>مخفّف / مركّز <span class="en">Diluted / Concentrated</span></h3><p><b>المخفّف</b> تركيزه من المذاب <b>منخفض</b>، و<b>المركّز</b> تركيزه <b>مرتفع</b>. كلمتان <b>وصفيتان</b> فقط، بالمقارنة مع محلول آخر.</p><span class="hook">عصير خفيف وعصير ثقيل.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span class="fx" style="font-size:.7em">%(m/m)</span></span><div><h3>النسبة المئوية الكتلية <span class="en">Mass Percentage</span></h3><p>كمية المذاب بالجرام <b>في <span dir="ltr">100 g</span> من المحلول</b>.</p><span class="hook">جرام في كل مئة جرام.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span class="fx" style="font-size:.7em">%(V/V)</span></span><div><h3>النسبة المئوية الحجمية <span class="en">Volume Percentage</span></h3><p>حجم المذاب كنسبة مئوية من <b>حجم المحلول</b>. تُستخدم لمّا المذاب والمذيب <b>سائلان</b>.</p><span class="hook">mL في كل مئة mL.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span class="fx">M</span></span><div><h3>المولارية (التركيز المولاري) <span class="en">Molarity / Molar Concentration</span></h3><p>عدد <b>مولات المذاب في <span dir="ltr">1 L</span> من المحلول</b>. رمزها <span class="fx">M</span> أو <span class="fx">C</span>، ووحدتها <span class="fx">mol/L</span>، وتُقرأ "مولار".</p><span class="hook">M = مول لكل لتر محلول.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span class="fx">m</span></span><div><h3>المولالية (التركيز المولالي) <span class="en">Molality</span></h3><p>عدد <b>مولات المذاب في <span dir="ltr">1 kg</span> من المذيب</b>. وحدتها <span class="fx">mol/kg</span>.</p><span class="hook">m صغيرة = كيلو مذيب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span class="fx">X</span></span><div><h3>الكسر المولي <span class="en">Mole Fraction</span></h3><p>نسبة مولات المذاب <span class="fx">(X<sub>A</sub>)</span> أو المذيب <span class="fx">(X<sub>B</sub>)</span> إلى <b>مجموع المولات</b> كلها.</p><span class="hook">حصّتك من الكيكة كلها.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span class="fx" style="font-size:.75em">n, M.wt</span></span><div><h3>عدد المولات والكتلة المولية</h3><p><span class="fx">n</span> عدد المولات <span class="fx">(mol)</span>، <span class="fx">m<sub>s</sub></span> كتلة المذاب <span class="fx">(g)</span>، <span class="fx">M.wt.</span> الكتلة المولية <span class="fx">(g/mol)</span>.</p><span class="hook">s = solute = المذاب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span class="fx" style="font-size:.7em">C₀V₀</span></span><div><h3>التخفيف <span class="en">Dilution</span></h3><p>إضافة <b>مذيب</b> لمحلول فيقلّ تركيزه. <span class="fx">0</span> للحالة القياسية (قبل) و<span class="fx">1</span> للحالة الجديدة (بعد).</p><span class="hook">نفس الملح، ماء أكثر.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>✓</span></span><div><h3>المحلول القياسي</h3><p>محلول <b>معروف تركيزه بدقّة</b>، نحضّر منه في المختبر محاليل بتراكيز مختلفة.</p><span class="hook">"المسطرة" اللي نقيس عليها.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">1. النسب المئوية للمحاليل</h2></div>
+  <p>المحلول ممكن يكون <b>مشبّعاً أو غير مشبّع</b>: في الحالتين <b>لا يتغيّر نوع المذاب بل تتغيّر كمّيته</b>. وكلمات مثل "مركّز" و"مخفّف" <b>غير دقيقة</b> في المسائل الحسابية، فنستخدم <b>قياسات كمّية</b>. أوّلها النسب المئوية:</p>
+  <div class="laws" style="margin-top:10px">
+    <div class="law"><h3>النسبة المئوية الكتلية</h3>
+      <div class="fbox"><span class="f ar"><span class="frac"><span>كتلة المذاب</span><span>كتلة المحلول</span></span> <span class="fx">× 100</span></span></div>
+      <p>و: <b>كتلة المحلول = كتلة المذاب + كتلة المذيب</b>.</p></div>
+    <div class="law"><h3>النسبة المئوية الحجمية</h3>
+      <div class="fbox"><span class="f ar"><span class="frac"><span>حجم المذاب</span><span>حجم المحلول</span></span> <span class="fx">× 100</span></span></div>
+      <p>مثال: <span dir="ltr">20 mL</span> كحول نقي (إيثانول) خُفّف بالماء إلى <span dir="ltr">100 mL</span> ← <span dir="ltr">20%</span> كحول بالحجم.</p></div>
+  </div>
+  <svg class="stage" viewBox="0 0 400 120" aria-hidden="true" style="margin-top:12px">
+    <rect x="20" y="30" width="360" height="34" rx="10" fill="var(--liq)" stroke="var(--beak)" stroke-width="2"/>
+    <rect x="20" y="30" width="72" height="34" rx="10" fill="var(--sol)"/>
+    <rect x="80" y="30" width="12" height="34" fill="var(--sol)"/>
+    <text x="56" y="22" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">مذاب 20</text>
+    <text x="236" y="22" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">مذيب 80</text>
+    <path d="M20 76 H380" stroke="var(--beak)" stroke-width="2"/><path d="M20 70 V82 M380 70 V82" stroke="var(--beak)" stroke-width="2"/>
+    <text x="200" y="100" font-size="13" font-weight="700" fill="var(--text)" text-anchor="middle">المحلول كله = 100 ← النسبة 20%</text>
+  </svg>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> نقسم على <b>المحلول كله</b> (مذاب + مذيب)، لا على المذيب وحده. <span dir="ltr">20 g</span> سكّر في <span dir="ltr">80 g</span> ماء = <span class="fx">20 ÷ 100 × 100 = 20%</span>، وليست <span dir="ltr">25%</span>.</p>
+  <p class="note">لأن عندنا نوعين من النسب، لازم الملصق (مثل ملصقات الأغذية) يوضّح الوحدة: <span class="fx">(m/m)</span> للكتلية أو <span class="fx">(V/V)</span> للحجمية.</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">2. التركيز: المولارية</h2></div>
+  <p>المخفّف والمركّز <b>مصطلحان وصفيان</b>: محلول فيه <span dir="ltr">1 g NaCl</span> في <span dir="ltr">100 g</span> ماء "مخفّف" مقارنة بمحلول فيه <span dir="ltr">30 g</span>، لكنه "مركّز" مقارنة بمحلول فيه <span dir="ltr">0.1 g</span>. للتعبير <b>الكمّي</b> نستخدم <b>المولارية</b>: الوحدة <b>الأكثر تداولاً في الكيمياء</b>.</p>
+  <div class="laws" style="margin-top:10px">
+    <div class="law"><h3>المولارية</h3>
+      <div class="fbox"><span class="f ar"><span class="frac"><span>عدد مولات المذاب</span><span>حجم المحلول</span></span></span></div>
+      <div class="fbox" style="direction:ltr"><span class="f fx">M or C = <span class="frac"><span>n (mol)</span><span>V (L)</span></span></span></div></div>
+    <div class="law"><h3>عدد المولات وكتلة المذاب</h3>
+      <div class="fbox" style="direction:ltr"><span class="f fx">n = <span class="frac"><span>m<sub>s</sub></span><span>M.wt.</span></span></span></div>
+      <div class="fbox" style="direction:ltr"><span class="f fx" style="font-size:1.05rem">m<sub>s</sub>(g) = M(mol/L) × M.wt.(g/mol) × V(L)</span></div></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> <span class="fx">V</span> هو <b>الحجم الكلّي للمحلول الناتج (المذاب + المذيب)</b>، وليس حجم المذيب بمفرده. وحوّل <span class="fx">mL</span> إلى <span class="fx">L</span> (اقسم على 1000) قبل القسمة.</p>
+  <div class="cols2">
+    <div class="box sky"><h3>من المولات إلى المولارية</h3><p><span dir="ltr">2 mol</span> جلوكوز في <span dir="ltr">5 L</span> محلول: <span class="fx">M = 2 ÷ 5 = 0.4 M</span>.</p></div>
+    <div class="box mint"><h3>من المولارية إلى المولات</h3><p><span dir="ltr">2 L</span> كلوريد الليثيوم <span dir="ltr">2.5 M</span>: <span class="fx">n = V × M = 2 × 2.5 = 5 mol</span>.</p></div>
+  </div>
+  <p class="note"><span class="help">انتبه في كتابك</span>في مثال (2) (<span dir="ltr">0.9 g NaCl</span> في <span dir="ltr">100 mL</span>) المعلوم <span dir="ltr">M.wt. = 58.5 g/mol</span>، لكن سطر الحساب كتب <span dir="ltr">85.5</span>. بالقيمة الصحيحة <span dir="ltr">58.5</span> يطلع الجواب <span class="fx">≈ 0.154 M</span>، وطريقة الحل نفسها صحيحة.</p>
+
+  <div class="act" data-act="type" data-key="molar" data-answer="0.2" data-tol="0.005"
+       data-ok="صح! n = 4 ÷ 40 = 0.1 mol، و V = 500 mL = 0.5 L، إذن M = 0.1 ÷ 0.5 = 0.2 M."
+       data-hint="خطوتان: n = m ÷ M.wt.، ثم حوّل 500 mL إلى لتر واقسم: M = n ÷ V."
+       data-no="ليس هذا. تأكّد أنك حوّلت الكتلة إلى مولات (÷ 40) والحجم إلى لتر (500 mL = 0.5 L).">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>أذبنا <span dir="ltr">4 g</span> من <span class="fx">NaOH</span> (<span dir="ltr">M.wt. = 40 g/mol</span>) في ماء حتى صار حجم المحلول <span dir="ltr">500 mL</span>. كم مولارية المحلول بالـ <span class="fx">M</span>؟</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">المولالية والكسر المولي</h2></div>
+  <p>الخواص التجمّعية للمحاليل (الدرس القادم) تعتمد على <b>نسبة عدد جسيمات المذاب إلى عدد جسيمات المذيب</b> فقط. وللتعبير عن هذي النسبة طريقتان: <b>المولالية</b> و<b>الكسر المولي</b>.</p>
+  <div class="laws" style="margin-top:10px">
+    <div class="law"><h3>المولالية</h3>
+      <div class="fbox"><span class="f ar"><span class="frac"><span>عدد مولات المذاب</span><span>كتلة المذيب <span class="fx">(kg)</span></span></span> <span class="fx">(mol/kg)</span></span></div>
+      <div class="fbox" style="direction:ltr"><span class="f fx">m = <span class="frac"><span>n</span><span>kg solvent</span></span></span></div>
+      <div class="fbox" style="direction:ltr"><span class="f fx" style="font-size:1.05rem">m<sub>s</sub> = m × M.wt. × kg solvent</span></div></div>
+    <div class="law"><h3>الكسر المولي</h3>
+      <div class="fbox" style="direction:ltr"><span class="f fx">X<sub>A</sub> = <span class="frac"><span>n<sub>A</sub></span><span>n<sub>A</sub> + n<sub>B</sub></span></span> ; X<sub>B</sub> = <span class="frac"><span>n<sub>B</sub></span><span>n<sub>A</sub> + n<sub>B</sub></span></span></span></div>
+      <p><span class="fx">A</span> = المذاب، <span class="fx">B</span> = المذيب، و<b>مجموعهما دائماً</b> <span class="fx">X<sub>A</sub> + X<sub>B</sub> = 1</span>.</p></div>
+  </div>
+  <svg class="stage" viewBox="0 0 400 110" aria-hidden="true" style="margin-top:12px">
+    <g id="mfDots"></g>
+    <text x="200" y="100" font-size="13" font-weight="700" fill="var(--text)" text-anchor="middle">2 مذاب من 10 جسيمات ← X(A) = 0.2 و X(B) = 0.8</text>
+  </svg>
+  <div class="cols2">
+    <div class="box lav"><h3>المولارية <span class="fx">M</span></h3><p>مولات المذاب في <b><span dir="ltr">1 L</span> من المحلول</b>.</p></div>
+    <div class="box pink"><h3>المولالية <span class="fx">m</span></h3><p>مولات المذاب في <b><span dir="ltr">1 kg</span> من المذيب</b>.</p></div>
+  </div>
+  <p class="note">إذا كان المذيب <b>ماء</b>: <span dir="ltr">1 kg</span> (أو <span dir="ltr">1000 g</span>) من الماء حجمها <span dir="ltr">1000 mL</span> أو <span dir="ltr">1 L</span>. مثال: محلول جلوكوز <span dir="ltr">1 m</span> = مول واحد (<span dir="ltr">180 g</span>) جلوكوز + <span dir="ltr">1000 g</span> ماء.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! المولالية = مولات المذاب ÷ كتلة المذيب بالكيلوجرام. أما القسمة على حجم المحلول باللتر فهي المولارية.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>المولالية <span class="fx">m</span> = عدد مولات المذاب ÷ <span class="gap"></span></p>
+    <div class="opts">
+      <button class="pc" data-no="هذا تعريف المولارية M، لا المولالية.">حجم المحلول باللتر</button>
+      <button class="pc" data-ok>كتلة المذيب بالكيلوجرام</button>
+      <button class="pc" data-no="في المولالية نقسم على كتلة المذيب وحده، وبالكيلوجرام.">كتلة المحلول بالجرام</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">التخفيف</h2></div>
+  <p>في مختبر المدرسة عادة تتوفّر <b>محاليل قياسية</b> معلومة مولاريتها بدقّة. ولمّا نحتاج تركيزاً أقل، <b>نخفّف المحلول القياسي بالمذيب</b>. التخفيف <b>يقلّل عدد مولات المذاب في وحدة الحجم</b>، لكن <b>العدد الكلّي لمولات المذاب يبقى كما هو</b>. جرّب زر "خفّف" في المختبر فوق: الجسيمات نفسها، والماء أكثر.</p>
+  <div class="law wide" style="background:var(--p-butter);margin-top:10px;text-align:center">
+    <h3>قانون التخفيف</h3>
+    <p style="margin-bottom:6px">عدد مولات المذاب <b>قبل</b> التخفيف = عدد مولات المذاب <b>بعد</b> التخفيف، ولأن <span class="fx">n = C × V</span>:</p>
+    <div class="fbox" style="direction:ltr"><span class="f fx">C<sub>0</sub> × V<sub>0</sub> = C<sub>1</sub> × V<sub>1</sub></span></div>
+    <p><span class="fx">0</span> = الحالة القياسية (المركّز)، <span class="fx">1</span> = الحالة الجديدة (المخفّف). وفي مثال الكتاب تجده مكتوباً <span class="fx">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></span>: نفس القانون بأرقام مختلفة.</p>
+  </div>
+  <p style="margin-top:10px"><b>بعد الحساب كيف نحضّره؟</b> نأخذ الحجم المحسوب <span class="fx">V<sub>0</sub></span> من المحلول المركّز، ثم نضيف <b>ماءً مقطّراً</b> حتى يصل الحجم الكلّي إلى <span class="fx">V<sub>1</sub></span>.</p>
+
+  <div class="act" data-act="type" data-key="dilute" data-answer="25" data-tol="0.1"
+       data-ok="صح! V₀ = C₁ × V₁ ÷ C₀ = 0.5 × 250 ÷ 5 = 25 mL. نأخذ 25 mL من المركّز ونضيف ماءً مقطّراً حتى 250 mL."
+       data-hint="القانون: C₀ × V₀ = C₁ × V₁. المجهول V₀ = C₁ × V₁ ÷ C₀. الحجم يبقى بالـ mL هنا."
+       data-no="ليس هذا. الجواب لازم يكون أصغر من 250 mL، لأن المركّز أقوى بعشر مرّات. عوّض في V₀ = C₁ × V₁ ÷ C₀.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>عندك محلول قياسي من <span class="fx">KCl</span> تركيزه <span dir="ltr">5 M</span>. كم <span class="fx">mL</span> تأخذ منه لتحضير <span dir="ltr">250 mL</span> تركيزها <span dir="ltr">0.5 M</span>؟</p>
+  </div>
+
+  <h3 style="margin-top:16px">تحضير محلول قياسي</h3>
+  <ol class="stp">
+    <li><span><b>زِن</b> كمية من المذاب النقي.</span></li>
+    <li><span>انقلها إلى <b>كأس زجاجي فيه ماء</b> وحرّك حتى تذوب.</span></li>
+    <li><span>انقل المحلول إلى <b>الدورق المستدير مسطّح القاعدة</b>.</span></li>
+    <li><span><b>اغسل الكأس</b> فوق الدورق (حتى لا يضيع شيء من المذاب).</span></li>
+    <li><span>أضف المذيب إلى الدورق حتى يصل مستواه إلى <b>العلامة على عنق الدورق</b>.</span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">مثال محلول: حلّل، احسب، قيّم</h2></div>
+  <div class="qbox">(أ) خُفّف <span dir="ltr">45 mL</span> من الإيثانول النقي بالماء حتى صار حجم المحلول <span dir="ltr">300 mL</span>. ما النسبة المئوية الحجمية؟<br>(ب) كم جراماً من الجلوكوز (<span dir="ltr">M.wt. = 180 g/mol</span>) تذيب في <span dir="ltr">250 g</span> ماء لتحضير محلول مولاليته <span dir="ltr">0.5 m</span>؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>(أ) حلّل:</b> حجم المذاب <span dir="ltr">45 mL</span>، حجم المحلول <span dir="ltr">300 mL</span>. <b>احسب:</b> <span class="fx">45 ÷ 300 × 100 = 15% (V/V)</span>. <b>قيّم:</b> المذاب أقل من سُدس المحلول، و15% قريبة من 1/6 ≈ 17%، معقول.</span></li>
+    <li><span><b>(ب) حلّل:</b> <span class="fx">m = 0.5 mol/kg</span>، كتلة المذيب <span dir="ltr">250 g = 0.25 kg</span>. المطلوب <span class="fx">m<sub>s</sub></span>.</span></li>
+    <li><span><b>احسب:</b> <span class="chain"><span class="fx">m<sub>s</sub> = m × M.wt. × kg solvent</span> <span class="fx">= 0.5 × 180 × 0.25</span> <span class="fx">= 22.5 g</span></span>.</span></li>
+    <li><span><b>قيّم:</b> محلول <span dir="ltr">1 m</span> في <span dir="ltr">1 kg</span> يحتاج <span dir="ltr">180 g</span>. نحن نريد نصف التركيز في ربع الكمية: <span class="fx">180 ÷ 8 = 22.5 g</span>. <span class="ans">الجواب: 22.5 g جلوكوز.</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">7</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">8</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>ماء الأكسجين</h3><p>الملصق يقول <span dir="ltr">3% (V/V)</span>: في كل <span dir="ltr">100 mL</span> من المطهّر <span dir="ltr">3 mL</span> من <span class="fx">H<sub>2</sub>O<sub>2</sub></span>.</p></div>
+    <div class="card"><h3>العصير المركّز</h3><p>تخلطه بالماء: السكّر نفسه (المولات ثابتة) لكن في حجم أكبر، فيصير أخفّ. هذا هو <b>التخفيف</b>.</p></div>
+    <div class="card"><h3>ملصقات الأغذية</h3><p>النسب المكتوبة عليها تساعدك تعرف تركيبة المنتج وتختار ما يناسبك.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">9</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>أذبنا <span dir="ltr">10 g</span> ملح في <span dir="ltr">40 g</span> ماء. النسبة المئوية الكتلية للملح:</p>
+      <div class="opts"><button>25%</button><button data-ok>20%</button><button>10%</button></div>
+      <p class="why" hidden>الصحيح: 20%. كتلة المحلول = 10 + 40 = 50 g، و 10 ÷ 50 × 100 = 20%. الـ 25% خطأ القسمة على المذيب وحده.</p></div>
+    <div class="q"><p>في محلول، الكسر المولي للمذاب <span class="fx">X<sub>A</sub> = 0.05</span>. الكسر المولي للمذيب:</p>
+      <div class="opts"><button>0.05</button><button>1.05</button><button data-ok>0.95</button></div>
+      <p class="why" hidden>الصحيح: 0.95، لأن X(A) + X(B) = 1 دائماً، فـ X(B) = 1 − 0.05.</p></div>
+    <div class="q"><p>عند تخفيف محلول بإضافة ماء مقطّر، الذي يبقى <b>ثابتاً</b> هو:</p>
+      <div class="opts"><button>التركيز المولاري</button><button data-ok>العدد الكلّي لمولات المذاب</button><button>حجم المحلول</button></div>
+      <p class="why" hidden>الصحيح: العدد الكلّي لمولات المذاب. التركيز يقلّ والحجم يزيد، ولهذا C₀ × V₀ = C₁ × V₁.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>الكتلية</b> = كتلة المذاب ÷ كتلة المحلول × 100 (المحلول = مذاب + مذيب)، و<b>الحجمية</b> = حجم المذاب ÷ حجم المحلول × 100. اكتب الوحدة <span class="fx">(m/m)</span> أو <span class="fx">(V/V)</span>.</li>
+      <li><b>المولارية</b> <span class="fx">M = n ÷ V(L)</span> لكل لتر <b>محلول</b>، و<span class="fx">n = m<sub>s</sub> ÷ M.wt.</span>. <b>المولالية</b> <span class="fx">m = n ÷ kg</span> مذيب. <b>الكسر المولي</b> <span class="fx">X<sub>A</sub> + X<sub>B</sub> = 1</span>.</li>
+      <li><b>التخفيف</b>: مولات المذاب ثابتة، <span class="fx">C<sub>0</sub>V<sub>0</sub> = C<sub>1</sub>V<sub>1</sub></span>: خذ <span class="fx">V<sub>0</sub></span> من المركّز وأضف ماءً مقطّراً حتى <span class="fx">V<sub>1</sub></span>.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الكيمياء، الصف الحادي عشر، الوحدة الثانية، ص 59 إلى 69</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"chem-u2-2-3"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function T(x,y,s,fs,c,a){return '<text x="'+x+'" y="'+y+'" font-size="'+(fs||12)+'" font-weight="700" fill="'+(c||"var(--text)")+'" text-anchor="'+(a||"middle")+'">'+s+'</text>';}
+function f(x){return String(Math.round(x*1000)/1000);}
+
+/* fixed pseudo-random spots so particles do not jump when sliders move */
+var SP=[],seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+for(var i=0;i<40;i++)SP.push([rnd(),rnd()]);
+
+var n=0.5,V=0.5,dil=null; /* dil = {C0,V0} while diluting */
+var BX=40,BW=170,BOT=212,TOP=22,PX=150; /* beaker; 1 L = 180 px */
+function draw(){
+  var hgt=V*180,ly=BOT-hgt,C=n/V,cnt=Math.round(n*36),h='';
+  h+='<rect x="'+BX+'" y="'+ly+'" width="'+BW+'" height="'+hgt+'" fill="var(--liq)"/>';
+  for(var i=0;i<cnt;i++){var p=SP[i];h+='<circle cx="'+(BX+10+p[0]*(BW-20))+'" cy="'+(ly+8+p[1]*(hgt-16))+'" r="4.2" fill="var(--sol)"/>';}
+  h+='<path d="M'+(BX-6)+' '+TOP+' H'+BX+' V'+BOT+' H'+(BX+BW)+' V'+TOP+' H'+(BX+BW+6)+'" fill="none" stroke="var(--beak)" stroke-width="3" stroke-linejoin="round"/>';
+  for(var k=1;k<=5;k++){var y=BOT-k*36;h+='<path d="M'+(BX+BW-14)+' '+y+' H'+(BX+BW)+'" stroke="var(--beak)" stroke-width="1.6"/>';}
+  h+=T(BX+BW+10,BOT-180+4,"1 L",11,"var(--muted)","start")+T(BX+BW+10,BOT-90+4,"0.5 L",11,"var(--muted)","start");
+  /* concentration meter */
+  var mx=300,mw=40,mh=170,frac=Math.min(1,C/5);
+  h+=T(mx+mw/2,TOP+2,"التركيز",12);
+  h+='<rect x="'+mx+'" y="'+(BOT-mh)+'" width="'+mw+'" height="'+mh+'" rx="10" fill="var(--barBg)" stroke="var(--beak)" stroke-width="1.5"/>';
+  h+='<rect x="'+mx+'" y="'+(BOT-mh*frac)+'" width="'+mw+'" height="'+(mh*frac)+'" rx="10" fill="var(--bar)"/>';
+  h+=T(mx-8,BOT-mh+4,"5 M",11,"var(--muted)","end")+T(mx-8,BOT+2,"0",11,"var(--muted)","end");
+  h+='<text x="'+(mx+mw+6)+'" y="'+(Math.max(BOT-mh*frac,BOT-mh+10)+4)+'" font-size="12.5" font-weight="800" fill="var(--text)" text-anchor="start" direction="ltr">'+f(C)+'</text>';
+  $("mSvg").innerHTML=h;
+  $("nOut").textContent=f(n)+" mol";$("vOut").textContent=f(V)+" L";$("nSl").value=n;$("vSl").value=V;
+  var t='<span class="fx">M = n ÷ V = '+f(n)+' ÷ '+f(V)+' = '+f(C)+' M</span>. ';
+  if(dil){t+='<br><b>تخفيف:</b> قبل <span class="fx">C₀ = '+f(dil.C0)+' M, V₀ = '+f(dil.V0)+' L</span>، بعد <span class="fx">C₁ = '+f(C)+' M, V₁ = '+f(V)+' L</span>. الجسيمات نفسها، و <span class="fx">C₀V₀ = C₁V₁ = '+f(n)+' mol</span>.';}
+  else t+='حرّك <b>n</b>: جسيمات أكثر في نفس الحجم = تركيز أعلى. حرّك <b>V</b>: نفس الجسيمات في حجم أكبر = تركيز أقل.';
+  $("mOut").innerHTML=t;
+  $("addW").disabled=V>=1-1e-9;
+}
+$("nSl").addEventListener("input",function(){n=parseFloat(this.value);dil=null;draw();});
+$("vSl").addEventListener("input",function(){V=parseFloat(this.value);dil=null;draw();});
+$("addW").addEventListener("click",function(){if(V>=1-1e-9)return;if(!dil)dil={C0:n/V,V0:V};V=Math.round((V+0.1)*10)/10;draw();});
+$("mReset").addEventListener("click",function(){n=0.5;V=0.5;dil=null;draw();});
+draw();
+
+/* mole-fraction dots */
+var g='';for(var j=0;j<10;j++){var cx=38+j*36;g+='<circle cx="'+cx+'" cy="44" r="14" fill="'+(j<2?"var(--sol)":"var(--liq)")+'" stroke="var(--beak)" stroke-width="2"/>';}
+g+=T(56,16,"مذاب A",12)+T(236,16,"مذيب B",12);
+$("mfDots").innerHTML=g;
+})();
+</script>
+</body>
+</html>

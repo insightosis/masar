@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتجه في المستوى · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+span[dir=ltr]{white-space:nowrap}
+body{--plane:#f1edff;--axis:#8b86b3;--mk:#e0485f;--crv:#8a63f2;--hl:#2f8fd6;--mir:#2fa36b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plane:#24203d;--axis:#a7a2cf;--mk:#ff7d8f;--crv:#b79cff;--hl:#7cbcff;--mir:#6fd6a0}}
+:root[data-theme="dark"] body{--plane:#24203d;--axis:#a7a2cf;--mk:#ff7d8f;--crv:#b79cff;--hl:#7cbcff;--mir:#6fd6a0}
+.stage{display:block;width:100%;max-width:420px;margin-inline:auto;height:auto;border-radius:20px;background:var(--plane);box-shadow:var(--press);margin-top:10px}
+.stage text{direction:ltr}
+.fbox{overflow-x:auto;text-align:center;padding:6px 0}
+.fbox .f{font-size:1.2rem}
+.vec{display:inline-block;position:relative;padding-top:.32em;line-height:1}
+.vec::before{content:"";position:absolute;top:.08em;left:.05em;right:.2em;border-top:1.6px solid currentColor}
+.vec::after{content:"";position:absolute;top:-.12em;right:.02em;border:.22em solid transparent;border-left:.36em solid currentColor;border-right:0}
+.act .gap{direction:ltr;unicode-bidi:isolate}
+.mt button{direction:ltr;unicode-bidi:isolate;font-family:"Noto Serif",Georgia,serif}
+.steps .ans,.steps span[dir=ltr]{white-space:nowrap}
+.steps li>span{overflow-x:auto}
+.msg span[dir=ltr]{white-space:nowrap}
+.rule{margin-top:10px;padding:12px 14px;border-radius:20px;background:var(--p-butter);box-shadow:var(--clay-sm);text-align:center;overflow-x:auto}
+.rule h3{margin:0 0 6px;font-size:1.05rem;text-align:start}
+.rule .f{font-size:1.15rem}
+.rule p{margin:6px 0 0;font-size:14.5px;text-align:start;color:var(--muted)}
+.props{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.props div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:var(--card);box-shadow:var(--clay-sm);flex-wrap:wrap}
+.props .f{font-size:1.05rem}
+.props small{color:var(--muted);font-weight:700}
+.read{margin-top:10px;padding:10px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;line-height:2}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.quad div{padding:10px;border-radius:16px;box-shadow:var(--clay-sm);text-align:center;font-size:14px}
+.quad b{display:block;font-size:1.05rem;margin-top:2px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}}
+.cols2 .box p{font-size:14.5px}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الرياضيات</span><span class="chip">الدرس 5-1 · ص 168 إلى 179</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الخامسة: المتجهات</p>
+  <h1 id="t">المتجه في المستوى</h1>
+  <p>صديقك يقول: "سيارتي ماشية <span dir="ltr">60 km/h</span>". حلو، بس <mark>وين رايحة</mark>؟ شمال؟ جنوب؟ الرقم وحده ما يكفي. الكمية اللي تحتاج <b>رقماً واتجاهاً</b> نرسمها <b>سهماً</b>، واسمها <b>متجه</b>. اليوم نتعلّم نكتب السهم بالأرقام، نقيس طوله، نحدّد اتجاهه بزاوية، ونكبّره أو نقلبه. ابدأ بالمختبر: حرّك السهم.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر السهم: الطول والاتجاه</h2></div>
+  <div class="controls">
+    <div class="ctl"><label for="xR">المركبة السينية: <b id="xL" dir="ltr">x = 3</b></label><input type="range" dir="ltr" id="xR" min="-5" max="5" step="1" value="3"></div>
+    <div class="ctl"><label for="yR">المركبة الصادية: <b id="yL" dir="ltr">y = 2</b></label><input type="range" dir="ltr" id="yR" min="-5" max="5" step="1" value="2"></div>
+    <div class="ctl"><label for="kR">اضرب في عدد: <b id="kL" dir="ltr">k = 1</b></label><input type="range" dir="ltr" id="kR" min="-2" max="2" step="0.5" value="1"></div>
+  </div>
+  <svg class="stage" id="vlab" viewBox="0 0 320 320" role="img" aria-label="مستوى إحداثي فيه متجه موضع من نقطة الأصل، وزاوية الاتجاه مع محور السينات، وزاوية الإسناد، والمتجه بعد ضربه في k"></svg>
+  <div class="read" id="vRead" aria-live="polite"></div>
+  <p class="msg" id="vMsg" aria-live="polite"></p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span dir="ltr">30</span></span><div><h3>كمية قياسية (عددية) <span class="en">Scalar</span></h3><p>تحتاج <b>مقداراً عددياً ووحدة قياس</b> فقط: الحرارة، المسافة، العمر، الحجم، الزمن، الكتلة.</p><span class="hook">رقم ووحدة، وخلاص.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>➚</span></span><div><h3>كمية متجهة</h3><p>تحتاج <b>مقداراً عددياً واتجاهاً</b>: السرعة، العجلة، الإزاحة، القوة، الوزن.</p><span class="hook">رقم + "وين؟".</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span dir="ltr" class="vec">PQ</span></span><div><h3>القطعة الموجهة <span class="en">Oriented Segment</span></h3><p>لها <b>نقطة بداية P</b> و<b>نقطة نهاية Q</b>، واتجاهها من P إلى Q.</p><span class="hook">سهم له ذيل ورأس.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span dir="ltr" style="font-size:.8em">‖<span class="vec">PQ</span>‖</span></span><div><h3>طول القطعة / معيار المتجه</h3><p>المسافة بين البداية والنهاية. للمتجه <span dir="ltr">U = &lt;x, y&gt;</span>: <span dir="ltr">‖U‖ = √(x² + y²)</span>.</p><span class="hook">كم طول السهم؟</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span dir="ltr" class="vec">OM</span></span><div><h3>متجه الموضع <span class="en">Position Vector</span></h3><p>قطعة موجهة <b>بدايتها نقطة الأصل O</b> ونهايتها <span dir="ltr">M(x, y)</span>، ويمثّلها الزوج المرتب <span dir="ltr">(x, y)</span>.</p><span class="hook">السهم اللي يطلع من الأصل.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span dir="ltr" style="font-size:.7em">&lt;x<sub>M</sub>, y<sub>M</sub>&gt;</span></span><div><h3>المتجه ومركّبتاه <span class="en">Vector</span></h3><p><span dir="ltr">x<sub>M</sub></span> المركّبة <b>الأفقية (السينية)</b>، و<span dir="ltr">y<sub>M</sub></span> المركّبة <b>الرأسية (الصادية)</b>.</p><span class="hook">كم يمين، وكم فوق.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span dir="ltr">θ , α</span></span><div><h3>زاوية الاتجاه وزاوية الإسناد</h3><p><b>θ</b> الزاوية مع <b>الاتجاه الموجب لمحور السينات</b>، <span dir="ltr">0° ≤ θ &lt; 360°</span>. و<b>α</b> زاوية الإسناد: <span dir="ltr">tan α = |y ÷ x|</span>.</p><span class="hook">α الحادة، θ الحقيقية.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span dir="ltr">i , j</span></span><div><h3>متجه الوحدة <span class="en">Unit Vector</span></h3><p>معياره <b>يساوي 1</b>. والأساسيان: <span dir="ltr">i = &lt;1, 0&gt;</span> (محور السينات) و <span dir="ltr">j = &lt;0, 1&gt;</span> (محور الصادات).</p><span class="hook">سهم طوله خطوة واحدة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span dir="ltr">0⃗</span></span><div><h3>المتجه الصفري</h3><p><span dir="ltr">&lt;0, 0&gt;</span>: معياره صفر و<b>ليس له اتجاه معلوم</b>. ولأي نقطة A يكون <span dir="ltr" class="vec">AA</span> صفرياً.</p><span class="hook">سهم ما تحرّك.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span dir="ltr">−u , ku</span></span><div><h3>المعاكس والضرب في عدد <span class="en">Opposite Vector</span></h3><p><span dir="ltr">−&lt;a, b&gt; = &lt;−a, −b&gt;</span>، و <span dir="ltr">k&lt;x, y&gt; = &lt;kx, ky&gt;</span> حيث <span dir="ltr">k ∈ ℝ*</span>.</p><span class="hook">اقلب السهم، أو مدّه.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">من القطعة الموجهة إلى متجه الموضع</h2></div>
+  <p>الكميات نوعان: <b>قياسية</b> (طول مسطرة <span dir="ltr">30 cm</span>) و<b>متجهة</b> (سيارة <span dir="ltr">60 km/h</span> <b>شمالاً</b>). المتجهة نمثّلها <b>بقطعة موجهة</b>: <span dir="ltr" class="vec">PQ</span> بدايتها P ونهايتها Q، وطولها <span dir="ltr">‖<span class="vec">PQ</span>‖</span>. والقطعة <span dir="ltr" class="vec">QP</span> لها <b>الطول نفسه</b> لكن <b>بالاتجاه المعاكس</b> (من Q إلى P).</p>
+  <div class="rule"><h3>متجه الموضع لقطعة موجهة</h3>
+    <span class="f" dir="ltr">A(x<sub>A</sub>, y<sub>A</sub>) , B(x<sub>B</sub>, y<sub>B</sub>) ⇒ <span class="vec">AB</span> ↦ (x<sub>B</sub> − x<sub>A</sub> , y<sub>B</sub> − y<sub>A</sub>)</span>
+    <p>متجه الموضع هو <span dir="ltr" class="vec">OM</span> حيث <span dir="ltr">M(x<sub>B</sub> − x<sub>A</sub> , y<sub>B</sub> − y<sub>A</sub>)</span>: <b>النهاية ناقص البداية</b>. كأنك تسحب السهم كما هو حتى يبدأ من الأصل.</p></div>
+  <p class="tip" style="margin-top:10px"><b>مثال سريع:</b> <span dir="ltr">A(2, −1), B(7, 3)</span> ⇒ <span dir="ltr">(7 − 2 , 3 − (−1)) = (5, 4)</span>. ولو عرفت متجه الموضع وأردت النهاية: <span dir="ltr">(x − 2 , y + 1) = (3, −2)</span> ⇒ <span dir="ltr">x = 5 , y = −3</span>.</p>
+
+  <div class="act" data-act="type" data-key="len" data-answer="5" data-tol="0.01"
+       data-ok="صح! <AB> = <4 − 1 , 2 − (−2)> = <3, 4>، و ‖AB‖ = √(9 + 16) = √25 = 5."
+       data-hint="أوّلاً المركّبتان: النهاية ناقص البداية. ثم الطول = √(x² + y²)."
+       data-no="ليس هذا. احسب المركّبتين: 4 − 1 و 2 − (−2)، ثم ربّعهما واجمعهما وخذ الجذر.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p><span dir="ltr">A(1, −2) , B(4, 2)</span>. أوجد مركّبتي <span dir="ltr">&lt;<span class="vec">AB</span>&gt;</span> في ورقتك، ثم اكتب هنا <b>طوله</b> <span dir="ltr">‖<span class="vec">AB</span>‖</span>.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">القطع المتكافئة وتعريف المتجه</h2></div>
+  <p><b>قطعتان موجهتان متكافئتان</b> إذا كان لهما <b>الطول نفسه والاتجاه نفسه</b>، ولهما <b>متجه الموضع نفسه</b>. تخيّل أسهم مطر نازلة كلها بنفس الميل ونفس الطول: كلها "نفس السهم" في أماكن مختلفة.</p>
+  <svg class="stage" id="eqv" viewBox="0 0 320 220" role="img" aria-label="ثلاث قطع موجهة متساوية الطول والاتجاه، إحداها تبدأ من نقطة الأصل وهي متجه الموضع"></svg>
+  <p class="cap">السهم البنفسجي من O هو <b>متجه الموضع</b>، والأسهم الزرقاء مكافئة له. كلها <span dir="ltr">&lt;2, 3&gt;</span>.</p>
+  <div class="rule" style="background:var(--p-mint)"><h3>تعريف المتجه</h3>
+    <p style="color:var(--text);font-size:15px">المتجه هو <b>مجموعة غير منتهية من القطع الموجهة المتكافئة</b> والتي <b>أحدها متجه الموضع</b>. نكتب المتجه <span dir="ltr" class="vec">PQ</span> بالرمز <span dir="ltr">&lt;<span class="vec">PQ</span>&gt;</span>، وإذا كان <span dir="ltr" class="vec">OM</span> متجه الموضع حيث <span dir="ltr">M(x<sub>M</sub>, y<sub>M</sub>)</span>:</p>
+    <span class="f" dir="ltr" style="display:block;margin-top:6px">M⃗ = &lt;x<sub>M</sub> , y<sub>M</sub>&gt;</span></div>
+  <p class="tip" style="margin-top:10px"><b>خاصية:</b> إذا كانت <span dir="ltr" class="vec">AB</span> و <span dir="ltr" class="vec">CD</span> متكافئتين، فإن الشكل <b dir="ltr">ABDC</b> متوازي أضلاع (والنقاط A, B, C, D ليست على استقامة واحدة). <b>انتبه للترتيب:</b> ABDC لا ABCD.</p>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">طول (معيار) المتجه واتجاهه</h2></div>
+  <div class="rule"><h3>المعيار</h3><span class="f" dir="ltr">U⃗ = &lt;x, y&gt; ⇒ ‖U⃗‖ = √(x² + y²)</span>
+    <p>هو فيثاغورس: المركّبتان ضلعا قائمة، والسهم هو الوتر.</p></div>
+  <div class="rule" style="background:var(--p-sky)"><h3>الاتجاه</h3><span class="f" dir="ltr">tan α = | y ÷ x |</span>
+    <p>θ الزاوية الموجهة مع الاتجاه الموجب لمحور السينات، <span dir="ltr">0° ≤ θ &lt; 360°</span>. الآلة تعطيك <b>α فقط</b>، وأنت تحدّد الربع:</p></div>
+  <div class="quad" dir="ltr">
+    <div style="background:var(--p-mint)">x &lt; 0 , y &gt; 0<b>θ = 180° − α</b></div>
+    <div style="background:var(--p-lav)">x &gt; 0 , y &gt; 0<b>θ = α</b></div>
+    <div style="background:var(--p-peach)">x &lt; 0 , y &lt; 0<b>θ = 180° + α</b></div>
+    <div style="background:var(--p-pink)">x &gt; 0 , y &lt; 0<b>θ = 360° − α</b></div>
+  </div>
+  <p class="note" style="margin-top:10px"><b>بالآلة الحاسبة:</b> إذا <span dir="ltr">tan α = 3/2</span>: اضغط <span dir="ltr">shift</span> ثم <span dir="ltr">tan</span> وأدخل <span dir="ltr">3 ÷ 2</span> = يظهر <span dir="ltr">56.30993247</span>، ثم زر <span dir="ltr">° ′ ″</span> يظهر <span dir="ltr">56°18′35.76″</span>. وللتحويل بين الستيني والدائري: <span dir="ltr">α ÷ 180 = β ÷ π</span> (α بالدرجات، β بالراديان).</p>
+
+  <div class="act" data-act="match" data-key="match"
+       data-pairs='[["x > 0 , y > 0","θ = α"],["x < 0 , y > 0","θ = 180° − α"],["x < 0 , y < 0","θ = 180° + α"],["x > 0 , y < 0","θ = 360° − α"],["x > 0 , y = 0","θ = 0"],["x = 0 , y > 0","θ = π/2"]]'
+       data-ok="ممتاز! الربع الأول α، الثاني 180° − α، الثالث 180° + α، الرابع 360° − α. وعلى المحاور: 0 و π/2 و π و 3π/2.">
+    <h3>صِل الإشارات بالزاوية <span class="k">نشاط</span></h3>
+    <p>اضغط على إشارتي المركّبتين ثم على قياس θ المناسب. جرّبها في المختبر فوق إذا احترت.</p>
+  </div>
+
+  <h3 style="margin-top:16px">حالات خاصة على المحاور</h3>
+  <div class="props">
+    <div><span class="f" dir="ltr">&lt;x, 0&gt; : θ = 0 (x &gt; 0) , θ = π (x &lt; 0)</span><small>على محور السينات، معياره |x|</small></div>
+    <div><span class="f" dir="ltr">&lt;0, y&gt; : θ = π/2 (y &gt; 0) , θ = 3π/2 (y &lt; 0)</span><small>على محور الصادات، معياره |y|</small></div>
+    <div><span class="f" dir="ltr">&lt;0, 0&gt; = 0⃗</span><small>معياره صفر، بلا اتجاه</small></div>
+  </div>
+
+  <h3 style="margin-top:16px">متجه الوحدة</h3>
+  <p>المتجه <span dir="ltr">U⃗ = &lt;x, y&gt;</span> متجه وحدة إذا <span dir="ltr">‖U⃗‖ = √(x² + y²) = 1</span>: رأسه على <b>دائرة نصف قطرها 1</b> حول الأصل. أمثلة: <span dir="ltr">&lt;1, 0&gt; , &lt;0, 1&gt; , &lt;−1, 0&gt; , &lt;4/5, 3/5&gt;</span>.</p>
+  <p class="tip" style="margin-top:8px"><b>سؤال مكرر:</b> أوجد y ليكون <span dir="ltr">&lt;3/5 , y&gt;</span> متجه وحدة: <span dir="ltr">9/25 + y² = 1</span> (بتربيع الطرفين) ⇒ <span dir="ltr">y² = 16/25</span> ⇒ <span dir="ltr">y = 4/5</span> أو <span dir="ltr">y = −4/5</span>. <b>لا تنسَ الحلّين.</b></p>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">تساوي متجهين، والمتجه المعاكس</h2></div>
+  <div class="cols2">
+    <div class="box sky"><h3>متجهان متساويان</h3><p><span dir="ltr">A⃗ = B⃗ ⇔ x<sub>A</sub> = x<sub>B</sub> , y<sub>A</sub> = y<sub>B</sub></span>. المتساويان لهما <b>نفس الطول ونفس الاتجاه</b>.</p></div>
+    <div class="box peach"><h3>المتجه المعاكس</h3><p>إذا <span dir="ltr">w⃗ = &lt;a, b&gt;</span> فمعاكسه <span dir="ltr">&lt;−a, −b&gt;</span>: <b>المعكوس الجمعي للمركّبتين</b>. و <span dir="ltr">&lt;<span class="vec">AB</span>&gt; = −&lt;<span class="vec">BA</span>&gt;</span>.</p></div>
+  </div>
+  <p style="margin-top:10px"><b>استخدام التساوي لإيجاد مجهول:</b> <span dir="ltr">&lt;2x + 1 , 3y − 1&gt; = &lt;3, 2&gt;</span> ⇒ <span dir="ltr">2x + 1 = 3</span> و <span dir="ltr">3y − 1 = 2</span> ⇒ <span dir="ltr">x = 1 , y = 1</span>.</p>
+  <p class="note"><b>لإثبات تساوي متجهين</b> (مثل <span dir="ltr">&lt;<span class="vec">RS</span>&gt; = &lt;<span class="vec">OP</span>&gt;</span>): احسب مركّبات كل واحد (النهاية ناقص البداية)، فإذا تطابقت فهما متساويان. ولإثبات أنهما <b>متعاكسان</b>: مركّبات أحدهما هي المعكوس الجمعي لمركّبات الآخر.</p>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">ضرب متجه في عدد حقيقي</h2></div>
+  <div class="rule"><h3>التعريف</h3><span class="f" dir="ltr">u⃗ = &lt;x, y&gt; ⇒ k u⃗ = &lt;kx , ky&gt; , k ∈ ℝ*</span></div>
+  <div class="props">
+    <div><span class="f" dir="ltr">k &gt; 0</span><small>k u⃗ و u⃗ بالاتجاه نفسه</small></div>
+    <div><span class="f" dir="ltr">k &lt; 0</span><small>k u⃗ بالاتجاه المعاكس لـ u⃗</small></div>
+    <div><span class="f" dir="ltr">‖k u⃗‖ = |k| ‖u⃗‖</span><small>الطول يتضاعف بالقيمة المطلقة</small></div>
+    <div><span class="f" dir="ltr">k = 0 أو u⃗ = 0⃗ ⇔ k u⃗ = 0⃗</span><small>والعكس صحيح</small></div>
+  </div>
+  <p class="cap">جرّب k في المختبر: عند <span dir="ltr">k = −2</span> ينقلب السهم ويصير ضعف الطول.</p>
+
+  <h3 style="margin-top:16px">خواص (للمتجهات غير الصفرية)</h3>
+  <ol class="pts">
+    <li><span dir="ltr">&lt;<span class="vec">AB</span>&gt;</span> و <span dir="ltr">&lt;<span class="vec">CD</span>&gt;</span> لهما <b>الاتجاه نفسه</b> ⇔ يوجد <b>k موجب</b>: <span dir="ltr">&lt;<span class="vec">AB</span>&gt; = k&lt;<span class="vec">CD</span>&gt;</span>.</li>
+    <li>لهما <b>اتجاهان متعاكسان</b> ⇔ يوجد <b>k سالب</b> يحقّق العلاقة نفسها.</li>
+    <li>النقاط <b>A, B, C على استقامة واحدة</b> ⇔ يوجد k غير صفري: <span dir="ltr">&lt;<span class="vec">AB</span>&gt; = k&lt;<span class="vec">AC</span>&gt;</span>.</li>
+  </ol>
+  <p class="note"><b>الرسم:</b> لرسم <span dir="ltr">&lt;<span class="vec">CC<sub>1</sub></span>&gt; = 3&lt;<span class="vec">CA</span>&gt;</span>: k موجب، فـ <span dir="ltr">C<sub>1</sub></span> على نصف المستقيم من C عبر A، و <span dir="ltr">‖<span class="vec">CC<sub>1</sub></span>‖ = 3‖<span class="vec">CA</span>‖</span>. ولو k سالب (مثل <span dir="ltr">−2</span>) ترسم في <b>الجهة المعاكسة</b> بطول <span dir="ltr">|k|</span> مرّة.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! −2 × <−1, 3> = <2, −6>. يوجد k غير صفري، فالنقاط A, B, C على استقامة واحدة، و k سالب فالمتجهان متعاكسان.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p><span dir="ltr">&lt;<span class="vec">AB</span>&gt; = &lt;2, −6&gt;</span> و <span dir="ltr">&lt;<span class="vec">AC</span>&gt; = &lt;−1, 3&gt;</span>. إذن <span dir="ltr">&lt;<span class="vec">AB</span>&gt; = <span class="gap"></span> &lt;<span class="vec">AC</span>&gt;</span>، فالنقاط على استقامة واحدة.</p>
+    <div class="opts">
+      <button class="pc" data-no="2 × <−1, 3> = <−2, 6>، وهذا ليس <2, −6>. انتبه للإشارة.">2</button>
+      <button class="pc" data-ok>−2</button>
+      <button class="pc" data-no="−1/2 تحوّل AB إلى AC، أي <AC> = −½<AB>. المطلوب العكس.">−1/2</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">مثال محلول</h2></div>
+  <div class="qbox"><span dir="ltr">A(−1, 2) , B(3, −1)</span>. أوجد: (a) مركّبات <span dir="ltr">&lt;<span class="vec">AB</span>&gt;</span>، (b) معياره، (c) قياس θ مع الاتجاه الموجب لمحور السينات، (d) <span dir="ltr">&lt;<span class="vec">BA</span>&gt;</span> و <span dir="ltr">2&lt;<span class="vec">AB</span>&gt;</span>.</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>(a)</b> <span dir="ltr">&lt;<span class="vec">AB</span>&gt; = &lt;3 − (−1) , −1 − 2&gt; = &lt;4, −3&gt;</span></span></li>
+    <li><span><b>(b)</b> <span dir="ltr">‖<span class="vec">AB</span>‖ = √(4² + (−3)²) = √25 = 5</span> وحدة طول.</span></li>
+    <li><span><b>(c)</b> <span dir="ltr">tan α = |−3 ÷ 4| = 3/4 ⇒ α ≈ 36°52′11.63″</span>. وبما أن <span dir="ltr">x &gt; 0 , y &lt; 0</span> (الربع الرابع): <span dir="ltr">θ = 360° − α ≈ 323°7′48.37″</span>.</span></li>
+    <li><span><b>(d)</b> <span dir="ltr">&lt;<span class="vec">BA</span>&gt; = −&lt;<span class="vec">AB</span>&gt; = &lt;−4, 3&gt;</span>، و <span dir="ltr">2&lt;<span class="vec">AB</span>&gt; = &lt;8, −6&gt;</span> بمعيار <span dir="ltr">10 = 2 × 5</span>.</span></li>
+    <li><span><span class="ans">تحقّق: ‖2AB‖ = |2| × ‖AB‖ = 10 ✓</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">8</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">9</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>الخريطة</h3><p>"امشِ 3 شوارع شرق و4 شمال": إزاحتك <span dir="ltr">&lt;3, 4&gt;</span>، وطولها <b>5</b> لو طرت مستقيماً.</p></div>
+    <div class="card"><h3>ألعاب الفيديو</h3><p>كل حركة للشخصية متجه: <span dir="ltr">&lt;x, y&gt;</span> كل لحظة. ولو ضربته في 2 صار يركض بضعف السرعة.</p></div>
+    <div class="card"><h3>الطيّار والرياح</h3><p>السرعة وحدها ما تكفي الطيّار، يحتاج <b>الاتجاه</b> بزاوية دقيقة، تماماً مثل θ.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">10</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>أي هذه كمية <b>متجهة</b>؟</p>
+      <div class="opts"><button>الكتلة</button><button data-ok>الإزاحة</button><button>الزمن</button></div>
+      <p class="why" hidden>الصحيح: الإزاحة، تحتاج مقداراً واتجاهاً. الكتلة والزمن كميات قياسية: رقم ووحدة فقط.</p></div>
+    <div class="q"><p>قياس θ للمتجه <span dir="ltr">&lt;−3, 4&gt;</span> مع الاتجاه الموجب لمحور السينات تقريباً:</p>
+      <div class="opts"><button dir="ltr">53°8′</button><button dir="ltr" data-ok>126°52′</button><button dir="ltr">233°8′</button></div>
+      <p class="why" hidden>الصحيح: tan α = 4/3 فـ α ≈ 53°8′، و x &lt; 0 , y &gt; 0 (الربع الثاني) فـ θ = 180° − α ≈ 126°52′. الـ 53°8′ هي α فقط.</p></div>
+    <div class="q"><p>أي متجه من هذه <b>متجه وحدة</b>؟</p>
+      <div class="opts"><button dir="ltr">&lt;1, 1&gt;</button><button dir="ltr">&lt;0.5, 0.5&gt;</button><button dir="ltr" data-ok>&lt;3/5, −4/5&gt;</button></div>
+      <p class="why" hidden>الصحيح: √(9/25 + 16/25) = √1 = 1. أما &lt;1, 1&gt; فمعياره √2، و &lt;0.5, 0.5&gt; معياره √0.5.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>المتجه: مقدار واتجاه. متجه الموضع لـ <span dir="ltr" class="vec">AB</span> هو <span dir="ltr">&lt;x<sub>B</sub> − x<sub>A</sub> , y<sub>B</sub> − y<sub>A</sub>&gt;</span>، والمتكافئة لها الطول والاتجاه ومتجه الموضع نفسه.</li>
+      <li><span dir="ltr">‖U‖ = √(x² + y²)</span>، و <span dir="ltr">tan α = |y ÷ x|</span>، ثم θ حسب الربع: <span dir="ltr">α , 180° − α , 180° + α , 360° − α</span>. متجه الوحدة معياره 1.</li>
+      <li>التساوي: نفس المركّبات. المعاكس: <span dir="ltr">&lt;−a, −b&gt;</span>. <span dir="ltr">k&lt;x, y&gt; = &lt;kx, ky&gt;</span>، k موجب نفس الاتجاه وسالب معاكس، و <span dir="ltr">&lt;AB&gt; = k&lt;AC&gt;</span> ⇔ A, B, C على استقامة واحدة.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الرياضيات، الصف الحادي عشر، الوحدة الخامسة، ص 168 إلى 179</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"math-u5-5-1"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function f(n){return (+n).toFixed(1);}
+function r(n){return String(Math.round(n*1000)/1000);}
+function dms(d){var D=Math.floor(d+1e-9),mf=(d-D)*60,M=Math.floor(mf+1e-9),S=Math.round((mf-M)*60*100)/100;if(S>=60){S=0;M++;}if(M>=60){M=0;D++;}return D+"°"+M+"′"+S.toFixed(2)+"″";}
+function arrow(x1,y1,x2,y2,col,w,dash){var a=Math.atan2(y2-y1,x2-x1),h=10;
+  return '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2-Math.cos(a)*h*.7)+'" y2="'+f(y2-Math.sin(a)*h*.7)+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="6 4"':'')+'/>'+
+  '<path d="M'+f(x2)+' '+f(y2)+' L'+f(x2-h*Math.cos(a-.4))+' '+f(y2-h*Math.sin(a-.4))+' L'+f(x2-h*Math.cos(a+.4))+' '+f(y2-h*Math.sin(a+.4))+' Z" fill="'+col+'"/>';}
+function grid(W,H,U,ox,oy,nx0,nx1,ny0,ny1){var o='';
+  for(var v=nx0;v<=nx1;v++){var X=ox+v*U;o+='<line x1="'+X+'" y1="'+(oy-ny1*U)+'" x2="'+X+'" y2="'+(oy-ny0*U)+'" stroke="var(--axis)" stroke-width=".6" opacity=".35"/>';if(v&&v%2===0)o+='<text x="'+X+'" y="'+(oy+13)+'" font-size="10" text-anchor="middle" fill="var(--text)">'+v+'</text>';}
+  for(var w=ny0;w<=ny1;w++){var Y=oy-w*U;o+='<line x1="'+(ox+nx0*U)+'" y1="'+Y+'" x2="'+(ox+nx1*U)+'" y2="'+Y+'" stroke="var(--axis)" stroke-width=".6" opacity=".35"/>';if(w&&w%2===0)o+='<text x="'+(ox-5)+'" y="'+(Y+3.5)+'" font-size="10" text-anchor="end" fill="var(--text)">'+w+'</text>';}
+  o+='<line x1="'+(ox+nx0*U)+'" y1="'+oy+'" x2="'+(ox+nx1*U)+'" y2="'+oy+'" stroke="var(--axis)" stroke-width="1.6"/><line x1="'+ox+'" y1="'+(oy-ny1*U)+'" x2="'+ox+'" y2="'+(oy-ny0*U)+'" stroke="var(--axis)" stroke-width="1.6"/>';
+  o+='<text x="'+(ox+nx1*U-4)+'" y="'+(oy-6)+'" font-size="12" font-weight="700" text-anchor="end" fill="var(--text)">x</text><text x="'+(ox+8)+'" y="'+(oy-ny1*U+12)+'" font-size="12" font-weight="700" fill="var(--text)">y</text>';
+  return o;}
+function arc(cx,cy,rad,a0,a1,col,w){ /* degrees, counterclockwise on screen from a0 to a1 */
+  var d=a1-a0;if(Math.abs(d)<0.01)return '';var p0=[cx+rad*Math.cos(a0*Math.PI/180),cy-rad*Math.sin(a0*Math.PI/180)],p1=[cx+rad*Math.cos(a1*Math.PI/180),cy-rad*Math.sin(a1*Math.PI/180)];
+  var large=Math.abs(d)>180?1:0,sweep=d>0?0:1;
+  return '<path d="M'+f(p0[0])+' '+f(p0[1])+' A'+rad+' '+rad+' 0 '+large+' '+sweep+' '+f(p1[0])+' '+f(p1[1])+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/>';}
+
+/* ---------- lab ---------- */
+var U=24,OX=160,OY=160;
+function lab(){
+  var x=+$("xR").value,y=+$("yR").value,k=+$("kR").value,o=grid(320,320,U,OX,OY,-6,6,-6,6),R=$("vRead"),M=$("vMsg");
+  $("xL").textContent="x = "+x;$("yL").textContent="y = "+y;$("kL").textContent="k = "+k;
+  if(!x&&!y){$("vlab").innerHTML=o+'<circle cx="'+OX+'" cy="'+OY+'" r="5" fill="var(--crv)"/>';
+    R.innerHTML='<span dir="ltr">u = &lt;0, 0&gt; = 0⃗</span>: <b>المتجه الصفري</b>، معياره صفر وليس له اتجاه معلوم.';M.className="msg";M.textContent="حرّك x أو y ليظهر سهم.";return;}
+  var th=Math.atan2(y,x)*180/Math.PI;if(th<0)th+=360;
+  var kx=k*x,ky=k*y,show=Math.abs(k-1)>1e-9;
+  if(show)o+=arrow(OX,OY,OX+kx*U,OY-ky*U,"var(--mk)",3,true);
+  o+=arc(OX,OY,30,0,th,"var(--hl)",2.4);
+  var axisA=(x>=0?(y>=0?0:360):180),al=0;
+  if(x&&y){al=Math.atan(Math.abs(y/x))*180/Math.PI;o+=arc(OX,OY,18,axisA===360?360:axisA,th,"var(--mir)",3);}
+  o+=arrow(OX,OY,OX+x*U,OY-y*U,"var(--crv)",3.4,false);
+  var tx=OX+x*U+(x>=0?6:-6),ty=OY-y*U+(y>=0?-6:14);
+  o+='<text x="'+f(Math.min(312,Math.max(8,tx)))+'" y="'+f(Math.min(312,Math.max(12,ty)))+'" font-size="12" font-weight="700" fill="var(--crv)" text-anchor="'+(x>=0?"start":"end")+'">('+x+', '+y+')</text>';
+  if(show){var qx=OX+kx*U,qy=OY-ky*U;o+='<text x="'+f(Math.min(312,Math.max(8,qx+(kx>=0?6:-6))))+'" y="'+f(Math.min(312,Math.max(12,qy+(ky>=0?16:-6))))+'" font-size="12" font-weight="700" fill="var(--mk)" text-anchor="'+(kx>=0?"start":"end")+'">ku</text>';}
+  o+='<text x="10" y="18" font-size="12" font-weight="700" fill="var(--hl)">θ</text><text x="22" y="18" font-size="11" fill="var(--text)">= '+r(th)+'°</text>';
+  $("vlab").innerHTML=o;
+  var N=x*x+y*y,len=Math.sqrt(N),lenS=(Math.abs(len-Math.round(len))<1e-9?String(Math.round(len)):'√'+N+' ≈ '+len.toFixed(3));
+  var q,rule;
+  if(!y){q=x>0?'x &gt; 0 , y = 0':'x &lt; 0 , y = 0';rule=x>0?'θ = 0':'θ = π (180°)';}
+  else if(!x){q=y>0?'x = 0 , y &gt; 0':'x = 0 , y &lt; 0';rule=y>0?'θ = π/2 (90°)':'θ = 3π/2 (270°)';}
+  else if(x>0&&y>0){q='x &gt; 0 , y &gt; 0';rule='θ = α';}
+  else if(x<0&&y>0){q='x &lt; 0 , y &gt; 0';rule='θ = 180° − α';}
+  else if(x<0){q='x &lt; 0 , y &lt; 0';rule='θ = 180° + α';}
+  else{q='x &gt; 0 , y &lt; 0';rule='θ = 360° − α';}
+  function P(v){return v<0?'('+v+')':String(v);}
+  var h='<span dir="ltr">u = &lt;'+x+', '+y+'&gt;</span><br><span dir="ltr">‖u‖ = √('+P(x)+'² + '+P(y)+'²) = '+lenS+'</span><br>';
+  if(x&&y)h+='<span dir="ltr">tan α = |'+y+' ÷ '+x+'| ⇒ α ≈ '+dms(al)+'</span><br>';
+  h+='<span dir="ltr">'+q+' ⇒ '+rule+(x&&y?' ≈ '+dms(th):'')+'</span>';
+  if(show){var kl=Math.abs(k)*len;h+='<br><span dir="ltr" style="color:var(--mk)">'+k+'u = &lt;'+r(kx)+', '+r(ky)+'&gt; , ‖'+k+'u‖ = |'+k+'| × ‖u‖ ≈ '+kl.toFixed(3)+'</span>';}
+  R.innerHTML=h;
+  if(show){M.className="msg";M.textContent=k>0?"k موجب: السهم الأحمر بنفس الاتجاه، وطوله "+Math.abs(k)+" مرّة الأصلي.":"k سالب: السهم الأحمر انقلب للاتجاه المعاكس، وطوله "+Math.abs(k)+" مرّة الأصلي.";if(Math.abs(kx)>6||Math.abs(ky)>6)M.textContent+=" (رأسه خارج حدود الرسم، صغّر x أو y لتراه كاملاً.)";}
+  else{M.className="msg"+(x&&y?"":" ok");M.textContent=x&&y?"الزاوية الزرقاء θ تبدأ من الاتجاه الموجب لمحور السينات. الخضراء α هي زاوية الإسناد: الحادة بين السهم ومحور السينات.":"المتجه على أحد المحورين: θ من الحالات الخاصة، ولا نحتاج α.";}
+}
+["xR","yR","kR"].forEach(function(i){$(i).addEventListener("input",lab);});
+lab();
+
+/* ---------- equivalent segments ---------- */
+function eqv(){var U2=22,ox=50,oy=170,o=grid(320,220,U2,ox,oy,-2,12,-2,7);
+  o+=arrow(ox,oy,ox+2*U2,oy-3*U2,"var(--crv)",3.4,false);
+  [[3,1],[6,-1],[8,2]].forEach(function(p){o+=arrow(ox+p[0]*U2,oy-p[1]*U2,ox+(p[0]+2)*U2,oy-(p[1]+3)*U2,"var(--hl)",3,false);});
+  o+='<text x="'+(ox-8)+'" y="'+(oy+14)+'" font-size="12" font-weight="700" fill="var(--text)" text-anchor="end">O</text>';
+  o+='<text x="'+(ox+2*U2+4)+'" y="'+(oy-3*U2-4)+'" font-size="12" font-weight="700" fill="var(--crv)">M(2, 3)</text>';
+  $("eqv").innerHTML=o;}
+eqv();
+window.addEventListener("masar-theme",function(){lab();eqv();});
+})();
+</script>
+</body>
+</html>
