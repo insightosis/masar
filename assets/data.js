@@ -18,6 +18,20 @@ window.LAB = {
   /* Lessons not published yet are looked up in PLAN.catalog (assets/plan.js), so links to them show as "قريباً". */
   lessons: [
     {
+      "id": "weekly-2026-12-05-pm",
+      "date": "2026-12-05",
+      "subject": "mixed",
+      "unit": "تحدّي الأسبوع الثالث · 20 درساً من 29 نوفمبر إلى 4 ديسمبر",
+      "title": "تحدي الأسبوع: اختبارات وتطبيقات تفاعلية على دروس الأسبوع",
+      "url": "lessons/weekly-2026-12-05-pm.html",
+      "minutes": 90,
+      "prereq": [],
+      "related": [],
+      "next": [],
+      "terms": [],
+      "gold": []
+    },
+    {
       "id": "weekly-2026-12-05-am",
       "date": "2026-12-05",
       "subject": "mixed",
