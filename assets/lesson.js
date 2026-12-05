@@ -31,7 +31,7 @@
   function fbEl(act) { var f = $(".fb", act); if (!f) { f = document.createElement("p"); f.className = "fb"; f.setAttribute("aria-live", "polite"); act.appendChild(f); } return f; }
   function say(act, text, cls) { var f = fbEl(act); f.textContent = text || ""; f.className = "fb" + (cls ? " " + cls : ""); }
   function win(act) { act.classList.add("win"); }
-  function norm(s) { return String(s).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace("٫", ".").replace(/\s+/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").toLowerCase(); }
+  function norm(s) { return String(s).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace("٫", ".").replace(/[\u2212\u2013]/g, "-").replace(/\s+/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").toLowerCase(); }
 
   /* ---------- activities ---------- */
   var A = {};
