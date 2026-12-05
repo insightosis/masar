@@ -145,7 +145,7 @@
     h.addEventListener("click", function () { var on = h.getAttribute("aria-pressed") !== "true"; h.setAttribute("aria-pressed", String(on)); st.classList.toggle("hide", on); h.textContent = on ? "أظهِر الحل" : "أخفِ الحل وجرّب أولاً"; });
   }
   /* Latin/math runs inside Arabic text (e.g. "<AB> + <BC> = <AC>") are isolated left-to-right so they read in order. */
-  var RUN = /[<(A-Za-z0-9α-ωΑ-Ω‖√|−-][A-Za-z0-9α-ωΑ-Ω<>=+−\-_,.()⃗√¹²³‖|×÷\/±⇒⇔≤≥≠°′″'·:₀-₉⁰-⁹⁺⁻→⇌ ]*[A-Za-z0-9α-ωΑ-Ω>)⃗¹²³‖|°′″₀-₉⁰-⁹⁺⁻]/g;
+  var RUN = /[<(A-Za-z0-9α-ωΑ-Ω‖√|−-][A-Za-z0-9α-ωΑ-Ω<>=+−\-_,.()⃗√¹²³‖|×÷\/±⇒⇔≤≥≠°′″'·:₀-₉⁰-⁹⁺⁻→⇌\u0304\u1d62▲▼▶ ]*[A-Za-z0-9α-ωΑ-Ω>)⃗¹²³‖|°′″₀-₉⁰-⁹⁺⁻\u0304\u1d62]/g;
   function ltr(t) { t = String(t); var out = "", last = 0, m; RUN.lastIndex = 0;
     while ((m = RUN.exec(t))) { var r = m[0]; out += esc(t.slice(last, m.index)) + (/[A-Za-zα-ωΑ-Ω<>=+⇒⇔→]/.test(r) && /[A-Za-z0-9α-ωΑ-Ω]/.test(r) ? '<bdi dir="ltr">' + esc(r) + "</bdi>" : esc(r)); last = m.index + r.length; }
     return out + esc(t.slice(last)); }
