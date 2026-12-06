@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جمع المتجهات وطرحها · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+span[dir=ltr]{white-space:nowrap}
+body{--plane:#f1edff;--axis:#8b86b3;--mk:#e0485f;--crv:#8a63f2;--hl:#2f8fd6;--mir:#2fa36b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plane:#24203d;--axis:#a7a2cf;--mk:#ff7d8f;--crv:#b79cff;--hl:#7cbcff;--mir:#6fd6a0}}
+:root[data-theme="dark"] body{--plane:#24203d;--axis:#a7a2cf;--mk:#ff7d8f;--crv:#b79cff;--hl:#7cbcff;--mir:#6fd6a0}
+.stage{display:block;width:100%;max-width:420px;margin-inline:auto;height:auto;border-radius:20px;background:var(--plane);box-shadow:var(--press);margin-top:10px}
+.stage text{direction:ltr}
+.fbox{overflow-x:auto;text-align:center;padding:6px 0}
+.fbox .f{font-size:1.2rem}
+.vec{display:inline-block;position:relative;padding-top:.32em;line-height:1}
+.vec::before{content:"";position:absolute;top:.08em;left:.05em;right:.2em;border-top:1.6px solid currentColor}
+.vec::after{content:"";position:absolute;top:-.12em;right:.02em;border:.22em solid transparent;border-left:.36em solid currentColor;border-right:0}
+.act .gap{direction:ltr;unicode-bidi:isolate}
+.mt button{direction:ltr;unicode-bidi:isolate;font-family:"Noto Serif",Georgia,serif}
+.steps .ans,.steps span[dir=ltr]{white-space:nowrap}
+.steps li>span{overflow-x:auto}
+.msg span[dir=ltr]{white-space:nowrap}
+.rule{margin-top:10px;padding:12px 14px;border-radius:20px;background:var(--p-butter);box-shadow:var(--clay-sm);text-align:center;overflow-x:auto}
+.rule h3{margin:0 0 6px;font-size:1.05rem;text-align:start}
+.rule .f{font-size:1.15rem}
+.rule p{margin:6px 0 0;font-size:14.5px;text-align:start;color:var(--muted)}
+.props{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.props div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:var(--card);box-shadow:var(--clay-sm);flex-wrap:wrap}
+.props .f{font-size:1.05rem}
+.props small{color:var(--muted);font-weight:700}
+.read{margin-top:10px;padding:10px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;line-height:2}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.quad div{padding:10px;border-radius:16px;box-shadow:var(--clay-sm);text-align:center;font-size:14px}
+.quad b{display:block;font-size:1.05rem;margin-top:2px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}}
+.cols2 .box p{font-size:14.5px}
+.leg3{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13.5px;margin-top:8px;color:var(--muted)}
+.leg3 i{display:inline-block;width:18px;height:6px;border-radius:6px;margin-inline-end:6px;vertical-align:middle}
+.chain{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:ltr;margin-top:8px}
+.chain span{padding:4px 10px;border-radius:12px;background:var(--card);box-shadow:var(--clay-sm);font-weight:700}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الرياضيات</span><span class="chip">الدرس 5-2 · ص 180 إلى 186</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الخامسة: المتجهات</p>
+  <h1 id="t">جمع المتجهات وطرحها</h1>
+  <p>تطلع من البيت وتمشي <b>3 خطوات شرق</b>، ثم <b>2 شمال</b>. وين صرت؟ لو طار عصفور من البيت لمكانك مباشرة، يرسم <mark>سهماً واحداً</mark> بدل السهمين. هذا السهم هو <b>مجموع المتجهين</b>. اليوم نجمع الأسهم بالرسم (ذيل على رأس، أو متوازي أضلاع) وبالأرقام، ونطرحها، ونكتبها بدلالة <span dir="ltr">i , j</span>. ابدأ بالمختبر.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر جمع الأسهم</h2></div>
+  <div class="btns" role="group" aria-label="طريقة الرسم">
+    <button class="tg" type="button" data-m="chain" aria-pressed="true">ذيل على رأس (شال)</button>
+    <button class="tg" type="button" data-m="par" aria-pressed="false">متوازي الأضلاع</button>
+    <button class="tg" type="button" data-m="sub" aria-pressed="false">الطرح <span dir="ltr">A − B</span></button>
+  </div>
+  <div class="controls">
+    <div class="ctl"><label for="axR">مركّبتا A (فوق x، تحت y): <b id="aL" dir="ltr">&lt;3, 1&gt;</b></label><input type="range" dir="ltr" id="axR" min="-3" max="3" step="1" value="3"><input type="range" dir="ltr" id="ayR" min="-3" max="3" step="1" value="1" aria-label="المركّبة الصادية لـ A"></div>
+    <div class="ctl"><label for="bxR">مركّبتا B (فوق x، تحت y): <b id="bL" dir="ltr">&lt;−1, 3&gt;</b></label><input type="range" dir="ltr" id="bxR" min="-3" max="3" step="1" value="-1"><input type="range" dir="ltr" id="byR" min="-3" max="3" step="1" value="3" aria-label="المركّبة الصادية لـ B"></div>
+  </div>
+  <svg class="stage" id="vlab" viewBox="0 0 320 320" role="img" aria-label="مستوى إحداثي فيه المتجهان A و B ومجموعهما أو الفرق بينهما"></svg>
+  <div class="leg3"><span><i style="background:var(--hl)"></i>A</span><span><i style="background:var(--mir)"></i>B أو −B</span><span><i style="background:var(--mk)"></i>الناتج</span></div>
+  <div class="read" id="vRead" aria-live="polite"></div>
+  <p class="msg" id="vMsg" aria-live="polite"></p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span dir="ltr">A + B</span></span><div><h3>جمع المتجهات <span class="en">Adding Vectors</span></h3><p>متجه واحد يعمل عمل المتجهين معاً، من <b>بداية الأول</b> إلى <b>نهاية الأخير</b>.</p><span class="hook">مشوارين في سهم واحد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span dir="ltr" style="font-size:.62em">AB + BC = AC</span></span><div><h3>علاقة شال <span class="en">Chasle's Relation</span></h3><p>لأي ثلاث نقاط: <span dir="ltr">&lt;<span class="vec">AB</span>&gt; + &lt;<span class="vec">BC</span>&gt; = &lt;<span class="vec">AC</span>&gt;</span>. الحرف الأوسط يتكرّر ويختفي.</p><span class="hook">B في الوسط تطير.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>▱</span></span><div><h3>قانون متوازي الأضلاع <span class="en">Parallelogram Law</span></h3><p>متجهان من <b>نقطة بداية مشتركة</b>: أكمل متوازي الأضلاع، فالمجموع هو <b>القطر</b> الخارج من تلك النقطة.</p><span class="hook">سهمان من نقطة واحدة؟ القطر هو الجواب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span dir="ltr" style="font-size:.75em">A + (−B)</span></span><div><h3>طرح المتجهات <span class="en">Subtracting Vectors</span></h3><p><span dir="ltr">A − B = A + (−B)</span>: نجمع A مع <b>معاكس</b> B.</p><span class="hook">الطرح جمع مع سهم مقلوب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span dir="ltr">i , j</span></span><div><h3>متجها الوحدة الأساسيان</h3><p><span dir="ltr">i = &lt;1, 0&gt;</span> في اتجاه <b>محور السينات</b>، و <span dir="ltr">j = &lt;0, 1&gt;</span> في اتجاه <b>محور الصادات</b>.</p><span class="hook">خطوة يمين، وخطوة فوق.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span dir="ltr" style="font-size:.8em">x i + y j</span></span><div><h3>مركّبات المتجه <span class="en">Vector Components</span></h3><p><span dir="ltr">u = &lt;x, y&gt; = x i + y j</span>: كم خطوة i وكم خطوة j.</p><span class="hook">المتجه وصفة: x من i و y من j.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span dir="ltr">0⃗</span></span><div><h3>العنصر المحايد</h3><p>المتجه الصفري: <span dir="ltr">A + 0⃗ = A</span>، و <span dir="ltr">A + (−A) = 0⃗</span>.</p><span class="hook">تجمعه وما يتغيّر شيء.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">الجمع بالرسم: ذيل على رأس</h2></div>
+  <p>تخيّل لعبة "اتبع الأسهم": ترسم السهم الأول A من أي نقطة L، فينتهي عند M. ثم تضع <b>ذيل</b> السهم الثاني B على <b>رأس</b> الأول، فينتهي عند N. المجموع هو السهم من <b>البداية الأولى</b> L إلى <b>النهاية الأخيرة</b> N.</p>
+  <div class="rule"><h3>علاقة شال (لأي ثلاث نقاط في المستوي)</h3>
+    <span class="f" dir="ltr">&lt;<span class="vec">LM</span>&gt; + &lt;<span class="vec">MN</span>&gt; = &lt;<span class="vec">LN</span>&gt;</span>
+    <p>إذا <span dir="ltr">&lt;<span class="vec">LM</span>&gt; = A</span> و <span dir="ltr">&lt;<span class="vec">MN</span>&gt; = B</span> فإن <span dir="ltr">A + B = &lt;<span class="vec">LN</span>&gt;</span>. الشرط: <b>نهاية الأول هي بداية الثاني</b>.</p></div>
+  <p class="tip" style="margin-top:10px"><b>السلسلة تطول:</b> <span dir="ltr">&lt;AB&gt; + &lt;BC&gt; + &lt;CD&gt; = &lt;AD&gt;</span>. كل حرف في الوسط يتكرّر مرّتين فيطير، ويبقى الأول والأخير. ولو رجعت لنقطة البداية: <span dir="ltr">&lt;AB&gt; + &lt;BA&gt; = &lt;AA&gt; = 0⃗</span>.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! غيّرنا الترتيب (إبدال): <AC> + <CB> = <AB> بعلاقة شال، لأن C نهاية الأول وبداية الثاني.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>في المثلث ABC: <span dir="ltr">&lt;<span class="vec">CB</span>&gt; + &lt;<span class="vec">AC</span>&gt; = <span class="gap"></span></span></p>
+    <div class="opts">
+      <button class="pc" data-no="CA معاكس AC. رتّب أولاً: <AC> + <CB>، ثم احذف الحرف المتكرّر C.">&lt;CA&gt;</button>
+      <button class="pc" data-ok>&lt;AB&gt;</button>
+      <button class="pc" data-no="BA هو العكس. ابدأ من بداية السلسلة بعد الترتيب: A ثم C ثم B، فالناتج من A إلى B.">&lt;BA&gt;</button>
+      <button class="pc" data-no="الصفري يظهر فقط لو رجعنا لنقطة البداية، وهنا نبدأ من A وننتهي عند B.">0⃗</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">الجمع بالرسم: متوازي الأضلاع</h2></div>
+  <p>أحياناً يخرج السهمان من <b>النقطة نفسها</b>، مثل حبلين يسحبان صندوقاً من نقطة واحدة. هنا لا نضع ذيلاً على رأس، بل نرسم من رأس كل سهم خطاً موازياً للآخر، فيكتمل <b>متوازي أضلاع</b>، والمجموع هو <b>القطر</b> من نقطة البداية المشتركة.</p>
+  <div class="rule" style="background:var(--p-mint)"><h3>إكمال متوازي الأضلاع</h3>
+    <span class="f" dir="ltr">&lt;<span class="vec">LM</span>&gt; = A , &lt;<span class="vec">LC</span>&gt; = B ⇒ A + B = &lt;<span class="vec">LN</span>&gt;</span>
+    <p>حيث N النقطة التي تكمل متوازي الأضلاع <b dir="ltr">MLCN</b>. السبب: <span dir="ltr">&lt;<span class="vec">LC</span>&gt; = &lt;<span class="vec">MN</span>&gt;</span> (ضلعان متقابلان)، ثم شال.</p></div>
+  <svg class="stage" id="par" viewBox="0 0 320 200" role="img" aria-label="مثلث ABC والنقطة M التي تكمل متوازي الأضلاع BACM فيكون AM مجموع AB و AC"></svg>
+  <p class="cap">مثلث ABC: <span dir="ltr">&lt;AB&gt;</span> و <span dir="ltr">&lt;AC&gt;</span> يبدآن من A، فالنقطة M تكمل متوازي الأضلاع <b dir="ltr">BACM</b> و <span dir="ltr">&lt;AM&gt; = &lt;AB&gt; + &lt;AC&gt;</span>.</p>
+  <div class="cols2">
+    <div class="box sky"><h3>بداية مشتركة؟</h3><p>مثل <span dir="ltr">&lt;AB&gt; + &lt;AC&gt;</span>: أكمل متوازي الأضلاع، والجواب القطر <span dir="ltr">&lt;AM&gt;</span>.</p></div>
+    <div class="box peach"><h3>نهاية = بداية؟</h3><p>مثل <span dir="ltr">&lt;AB&gt; + &lt;BC&gt;</span>: شال مباشرة، <span dir="ltr">&lt;AL&gt; = &lt;AC&gt;</span> فتكون <b>L = C</b>.</p></div>
+  </div>
+  <p class="note"><b>لا هذا ولا ذاك؟</b> مثل <span dir="ltr">&lt;BL&gt; = &lt;AC&gt; + &lt;BC&gt;</span>: انقل أحدهما. ارسم <span dir="ltr">&lt;BK&gt; = &lt;AC&gt;</span> (يبدأ من B)، فتصير <span dir="ltr">&lt;BL&gt; = &lt;BK&gt; + &lt;BC&gt;</span> ببداية مشتركة B، ثم أكمل متوازي الأضلاع <b dir="ltr">CBKL</b>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">خواص جمع المتجهات في المستوي</h2></div>
+  <p>جمع الأسهم يتصرّف مثل جمع الأعداد تقريباً. لأي ثلاثة متجهات <span dir="ltr">A , B , C</span>:</p>
+  <div class="props">
+    <div><span class="f" dir="ltr">A + B = B + A</span><small>الإبدال</small></div>
+    <div><span class="f" dir="ltr">A + 0⃗ = 0⃗ + A = A</span><small>العنصر المحايد 0⃗</small></div>
+    <div><span class="f" dir="ltr">A + B + C = (A + B) + C = A + (B + C)</span><small>التجميع</small></div>
+    <div><span class="f" dir="ltr">A + (−A) = (−A) + A = 0⃗</span><small>المعكوس الجمعي</small></div>
+    <div><span class="f" dir="ltr">A + C = B + C ⇒ A = B</span><small>الحذف</small></div>
+    <div><span class="f" dir="ltr">K(A + B) = KA + KB</span><small>التوزيع مع عدد حقيقي غير الصفر</small></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>خطة التبسيط:</b> اكتب بجانب كل سطر اسم الخاصية. رتّب الحدود بالإبدال والتجميع حتى تلتقي <b>نهاية</b> سهم مع <b>بداية</b> الذي بعده، ثم شال. مثال:</p>
+  <div class="props">
+    <div><span class="f" dir="ltr">&lt;AC&gt; + &lt;BA&gt; + &lt;CB&gt;</span><small>المطلوب</small></div>
+    <div><span class="f" dir="ltr">= (&lt;BA&gt; + &lt;AC&gt;) + &lt;CB&gt;</span><small>التجميع والإبدال</small></div>
+    <div><span class="f" dir="ltr">= &lt;BC&gt; + &lt;CB&gt;</span><small>علاقة شال</small></div>
+    <div><span class="f" dir="ltr">= &lt;BB&gt; = 0⃗</span><small>شال، والمتجه الصفري</small></div>
+  </div>
+
+  <div class="act" data-act="match" data-key="match"
+       data-pairs='[["A + B = B + A","الإبدال"],["A + 0⃗ = A","العنصر المحايد"],["(A + B) + C = A + (B + C)","التجميع"],["A + (−A) = 0⃗","المعكوس الجمعي"],["A + C = B + C ⇒ A = B","الحذف"],["K(A + B) = KA + KB","التوزيع"]]'
+       data-ok="ممتاز! هذه الست هي اللي تكتبها بجانب خطوات التبسيط في الاختبار.">
+    <h3>صِل الخاصية باسمها <span class="k">نشاط</span></h3>
+    <p>اضغط على القانون ثم على اسمه.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">الطرح بالرسم</h2></div>
+  <p>ما في "طرح أسهم" جديد. نقلب B فيصير <span dir="ltr">−B</span> (نفس الطول، عكس الاتجاه)، ثم <b>نجمع</b>:</p>
+  <div class="rule" style="background:var(--p-pink)"><h3>طرح المتجهات</h3><span class="f" dir="ltr">A − B = A + (−B)</span>
+    <p>وتذكّر من الدرس السابق: <span dir="ltr">−&lt;<span class="vec">AC</span>&gt; = &lt;<span class="vec">CA</span>&gt;</span>. قلب الحرفين = قلب السهم.</p></div>
+  <p class="tip" style="margin-top:10px"><b>مثال:</b> في المثلث ABC أثبت أن <span dir="ltr">&lt;AB&gt; − &lt;AC&gt; = &lt;CB&gt;</span>:</p>
+  <div class="props">
+    <div><span class="f" dir="ltr">&lt;AB&gt; − &lt;AC&gt; = &lt;AB&gt; + &lt;CA&gt;</span><small>طرح المتجهات</small></div>
+    <div><span class="f" dir="ltr">= &lt;CA&gt; + &lt;AB&gt;</span><small>الإبدال</small></div>
+    <div><span class="f" dir="ltr">= &lt;CB&gt;</span><small>علاقة شال</small></div>
+  </div>
+
+  <h3 style="margin-top:16px">تطبيق من الفيزياء: السباحة عبر النهر</h3>
+  <p>سبّاح يريد الوصول إلى صديقه عند النقطة Y على الضفة الثانية. التيار يدفعه بالمتجه K (على طول النهر)، وجهده بالمتجه N (عبر النهر). من أين يبدأ؟ <b>نبدأ الحل من الهدف ونرجع للخلف:</b> من Y نرسم <span dir="ltr">−K</span> و <span dir="ltr">−N</span>، ومجموعهما <span dir="ltr">&lt;YO&gt;</span> (متوازي أضلاع). نمدّ YO حتى يقطع الضفة الأولى في E: من E ينطلق.</p>
+  <svg class="stage" id="river" viewBox="0 0 320 200" role="img" aria-label="ضفتا نهر m1 و m2، من Y نرسم سالب K وسالب N ومجموعهما YO، وامتداده يقطع الضفة الأولى في E"></svg>
+  <p class="cap">نبدأ من Y لأنها <b>النقطة المعروفة</b>، ونقطة الانطلاق E هي المجهول. الرجوع بالأسهم المعاكسة يوصلنا إليها.</p>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">الجمع والطرح بالأرقام</h2></div>
+  <p>بالرسم نفهم، وبالأرقام نحسب بسرعة. كل مركّبة مع أختها: السينية مع السينية، والصادية مع الصادية.</p>
+  <div class="rule"><h3>المجموع والفرق جبرياً</h3>
+    <span class="f" dir="ltr" style="display:block">A = &lt;x<sub>A</sub>, y<sub>A</sub>&gt; , B = &lt;x<sub>B</sub>, y<sub>B</sub>&gt;</span>
+    <span class="f" dir="ltr" style="display:block;margin-top:6px">A + B = &lt;x<sub>A</sub> + x<sub>B</sub> , y<sub>A</sub> + y<sub>B</sub>&gt;</span>
+    <span class="f" dir="ltr" style="display:block;margin-top:6px">A − B = A + (−B) = &lt;x<sub>A</sub> − x<sub>B</sub> , y<sub>A</sub> − y<sub>B</sub>&gt;</span></div>
+  <p class="tip" style="margin-top:10px"><b>مع عدد:</b> اضرب أولاً ثم اجمع. <span dir="ltr">A = &lt;1, 4&gt; , B = &lt;2, −3&gt;</span>: <span dir="ltr">3A − 2B = &lt;3, 12&gt; − &lt;4, −6&gt;</span> <span dir="ltr">= &lt;3 − 4 , 12 + 6&gt; = &lt;−1, 18&gt;</span>. انتبه: <b>ناقص سالب = زائد</b>.</p>
+
+  <div class="act" data-act="type" data-key="type" data-answer="-23" data-tol="0"
+       data-ok="صح! 3A = <12, −6> و 5B = <−35, 25>، فالمجموع <12 − 35 , −6 + 25> = <−23, 19>."
+       data-hint="اضرب أولاً: 3 × 4 = 12 و 5 × (−7) = −35. ثم اجمع المركّبتين السينيتين."
+       data-no="ليس هذا. المركّبة السينية = 3 × 4 + 5 × (−7). انتبه للإشارة السالبة.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p><span dir="ltr">A = &lt;4, −2&gt; , B = &lt;−7, 5&gt;</span>. احسب <span dir="ltr">3A + 5B</span> في ورقتك، ثم اكتب هنا <b>المركّبة السينية</b> للناتج.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">المتجه بدلالة i و j</h2></div>
+  <p>أي متجه نقدر نبنيه من "خطوة يمين" i و"خطوة فوق" j. المتجه <span dir="ltr">&lt;5, 6&gt;</span> يعني 5 خطوات i و6 خطوات j:</p>
+  <div class="rule" style="background:var(--p-sky)"><h3>التعبير عن متجه بدلالة متجهي الوحدة الأساسيين</h3>
+    <span class="f" dir="ltr" style="display:block">i = &lt;1, 0&gt; , j = &lt;0, 1&gt;</span>
+    <span class="f" dir="ltr" style="display:block;margin-top:6px">x<sub>A</sub> i + y<sub>A</sub> j = &lt;x<sub>A</sub>, 0&gt; + &lt;0, y<sub>A</sub>&gt; = &lt;x<sub>A</sub>, y<sub>A</sub>&gt;</span>
+    <span class="f" dir="ltr" style="display:block;margin-top:6px">OA = &lt;x<sub>A</sub>, y<sub>A</sub>&gt; = x<sub>A</sub> i + y<sub>A</sub> j</span>
+    <p>i متجه الوحدة الأساسي في اتجاه المحور السيني (x-axis)، و j في اتجاه المحور الصادي (y-axis).</p></div>
+  <div class="props">
+    <div><span class="f" dir="ltr">A(−5, 1) ⇒ &lt;OA&gt; = −5 i + j</span><small>معامل j هنا 1</small></div>
+    <div><span class="f" dir="ltr">B(2, −3) ⇒ &lt;OB&gt; = 2 i + (−3 j) = 2 i − 3 j</span><small>الإشارة تدخل مع j</small></div>
+    <div><span class="f" dir="ltr">C(−1, 0) ⇒ &lt;OC&gt; = −i + 0 j = −i</span><small>الصفر يختفي: A + 0⃗ = A</small></div>
+  </div>
+  <p class="note"><b>إحداثيات منتصف قطعة مستقيمة</b> (من أهداف الدرس في الكتاب، وفكرتها من الجمع): إذا كانت M منتصف AB فإن <span dir="ltr">&lt;OM&gt; = ½(&lt;OA&gt; + &lt;OB&gt;)</span>، أي <span dir="ltr">M((x<sub>A</sub> + x<sub>B</sub>) ÷ 2 , (y<sub>A</sub> + y<sub>B</sub>) ÷ 2)</span>. مثال: <span dir="ltr">A(2, 1) , B(6, −3) ⇒ M(4, −1)</span>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s8">
+  <div class="sec-head"><span class="num">8</span><h2 id="s8">مثال محلول</h2></div>
+  <div class="qbox"><span dir="ltr">A = &lt;3, −2&gt; , B = &lt;−1, 4&gt;</span>. أوجد: (a) <span dir="ltr">A + B</span>، (b) <span dir="ltr">A − B</span>، (c) <span dir="ltr">2A − 3B</span>، (d) اكتب ناتج (c) بدلالة <span dir="ltr">i , j</span>.</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>(a)</b> <span dir="ltr">A + B = &lt;3 + (−1) , −2 + 4&gt; = &lt;2, 2&gt;</span></span></li>
+    <li><span><b>(b)</b> <span dir="ltr">A − B = &lt;3 − (−1) , −2 − 4&gt;</span><br><span dir="ltr">= &lt;4, −6&gt;</span></span></li>
+    <li><span><b>(c)</b> <span dir="ltr">2A = &lt;6, −4&gt; , 3B = &lt;−3, 12&gt;</span></span></li>
+    <li><span><span dir="ltr">2A − 3B = &lt;6 − (−3) , −4 − 12&gt;</span><br><span dir="ltr">= &lt;9, −16&gt;</span></span></li>
+    <li><span><b>(d)</b> <span dir="ltr">&lt;9, −16&gt; = 9 i − 16 j</span></span></li>
+    <li><span><span class="ans">تحقّق:</span> <span dir="ltr">(A + B) + (A − B) = 2A = &lt;6, −4&gt; ✓</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">9</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">10</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>الطائرة والريح</h3><p>سرعة الطائرة متجه، والريح متجه ثانٍ. الأرض تشوف <b>المجموع</b>، ولهذا يميل الطيّار مقدّمة الطائرة قليلاً.</p></div>
+    <div class="card"><h3>شدّ الحبل</h3><p>شخصان يسحبان صندوقاً بحبلين من نقطة واحدة: يتحرّك الصندوق على <b>قطر متوازي الأضلاع</b>.</p></div>
+    <div class="card"><h3>خرائط الجوال</h3><p>"امشِ 200 متر شرق ثم 100 شمال": التطبيق يجمع المتجهات ليعطيك المسافة المستقيمة إلى هدفك.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">11</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>في المثلث ABC، <span dir="ltr">&lt;AB&gt; − &lt;AC&gt;</span> يساوي:</p>
+      <div class="opts"><button dir="ltr">&lt;BC&gt;</button><button dir="ltr" data-ok>&lt;CB&gt;</button><button dir="ltr">&lt;AC&gt;</button></div>
+      <p class="why" hidden>الصحيح: &lt;CB&gt;. الطرح = جمع المعاكس: &lt;AB&gt; + &lt;CA&gt; = &lt;CA&gt; + &lt;AB&gt; = &lt;CB&gt; بعلاقة شال. &lt;BC&gt; هو المعاكس، فخ مشهور.</p></div>
+    <div class="q"><p>إذا <span dir="ltr">A = &lt;1, −4&gt; , B = &lt;3, 2&gt;</span> فإن <span dir="ltr">A − B</span> =</p>
+      <div class="opts"><button dir="ltr">&lt;2, 6&gt;</button><button dir="ltr">&lt;4, −2&gt;</button><button dir="ltr" data-ok>&lt;−2, −6&gt;</button></div>
+      <p class="why" hidden>الصحيح: &lt;1 − 3 , −4 − 2&gt; = &lt;−2, −6&gt;. الخيار &lt;2, 6&gt; هو B − A، و &lt;4, −2&gt; هو A + B.</p></div>
+    <div class="q"><p>المتجه <span dir="ltr">&lt;OM&gt; = &lt;−2, 5&gt;</span> بدلالة <span dir="ltr">i , j</span> هو:</p>
+      <div class="opts"><button dir="ltr">5 i − 2 j</button><button dir="ltr" data-ok>−2 i + 5 j</button><button dir="ltr">−2 i − 5 j</button></div>
+      <p class="why" hidden>الصحيح: −2 i + 5 j. المركّبة الأولى (السينية) مع i، والثانية (الصادية) مع j، وكل واحدة بإشارتها.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>بالرسم: ذيل على رأس (شال) <span dir="ltr">&lt;AB&gt; + &lt;BC&gt; = &lt;AC&gt;</span>، أو من بداية مشتركة نكمل متوازي الأضلاع والمجموع هو القطر.</li>
+      <li>الطرح: <span dir="ltr">A − B = A + (−B)</span>. والخواص: الإبدال، المحايد 0⃗، التجميع، المعكوس الجمعي، الحذف، التوزيع.</li>
+      <li>بالأرقام: <span dir="ltr">A ± B = &lt;x<sub>A</sub> ± x<sub>B</sub> , y<sub>A</sub> ± y<sub>B</sub>&gt;</span>، و <span dir="ltr">&lt;x, y&gt; = x i + y j</span> حيث <span dir="ltr">i = &lt;1, 0&gt; , j = &lt;0, 1&gt;</span>.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الرياضيات، الصف الحادي عشر، الوحدة الخامسة، ص 180 إلى 186</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"math-u5-5-2"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function f(n){return (+n).toFixed(1);}
+function arrow(x1,y1,x2,y2,col,w,dash){var a=Math.atan2(y2-y1,x2-x1),h=10;if(Math.hypot(x2-x1,y2-y1)<1)return '';
+  return '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2-Math.cos(a)*h*.7)+'" y2="'+f(y2-Math.sin(a)*h*.7)+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="6 4"':'')+'/>'+
+  '<path d="M'+f(x2)+' '+f(y2)+' L'+f(x2-h*Math.cos(a-.4))+' '+f(y2-h*Math.sin(a-.4))+' L'+f(x2-h*Math.cos(a+.4))+' '+f(y2-h*Math.sin(a+.4))+' Z" fill="'+col+'"/>';}
+function seg(x1,y1,x2,y2,col){return '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" stroke="'+col+'" stroke-width="1.6" stroke-dasharray="5 4"/>';}
+function lbl(x,y,t,col,anc){return '<text x="'+f(x)+'" y="'+f(y)+'" font-size="13" font-weight="700" fill="'+col+'" text-anchor="'+(anc||"middle")+'">'+t+'</text>';}
+function grid(U,ox,oy,n){var o='';
+  for(var v=-n;v<=n;v++){var X=ox+v*U,Y=oy-v*U;o+='<line x1="'+X+'" y1="'+(oy-n*U)+'" x2="'+X+'" y2="'+(oy+n*U)+'" stroke="var(--axis)" stroke-width=".6" opacity=".35"/><line x1="'+(ox-n*U)+'" y1="'+Y+'" x2="'+(ox+n*U)+'" y2="'+Y+'" stroke="var(--axis)" stroke-width=".6" opacity=".35"/>';
+    if(v&&v%2===0)o+='<text x="'+X+'" y="'+(oy+13)+'" font-size="10" text-anchor="middle" fill="var(--text)">'+v+'</text><text x="'+(ox-5)+'" y="'+(Y+3.5)+'" font-size="10" text-anchor="end" fill="var(--text)">'+v+'</text>';}
+  o+='<line x1="'+(ox-n*U)+'" y1="'+oy+'" x2="'+(ox+n*U)+'" y2="'+oy+'" stroke="var(--axis)" stroke-width="1.6"/><line x1="'+ox+'" y1="'+(oy-n*U)+'" x2="'+ox+'" y2="'+(oy+n*U)+'" stroke="var(--axis)" stroke-width="1.6"/>';
+  return o;}
+function N(v){return v<0?"−"+(-v):String(v);}
+function P(v){return v<0?"("+N(v)+")":String(v);}
+
+/* ---------- lab ---------- */
+var mode="chain",U=24,OX=160,OY=160;
+function lab(){
+  var ax=+$("axR").value,ay=+$("ayR").value,bx=+$("bxR").value,by=+$("byR").value,o=grid(U,OX,OY,6),R=$("vRead"),M=$("vMsg");
+  $("aL").textContent="<"+N(ax)+", "+N(ay)+">";$("bL").textContent="<"+N(bx)+", "+N(by)+">";
+  function X(v){return OX+v*U;}function Y(v){return OY-v*U;}
+  var h='<span dir="ltr">A = &lt;'+N(ax)+', '+N(ay)+'&gt; , B = &lt;'+N(bx)+', '+N(by)+'&gt;</span><br>',msg;
+  if(mode==="sub"){var rx=ax-bx,ry=ay-by;
+    o+=arrow(X(0),Y(0),X(bx),Y(by),"var(--mir)",2,true);
+    o+=arrow(X(0),Y(0),X(ax),Y(ay),"var(--hl)",3.4);
+    o+=arrow(X(ax),Y(ay),X(rx),Y(ry),"var(--mir)",3.4);
+    o+=arrow(X(0),Y(0),X(rx),Y(ry),"var(--mk)",3.4);
+    o+=lbl(X(ax/2)+8,Y(ay/2)-6,"A","var(--hl)")+lbl(X(ax-bx/2)+10,Y(ay-by/2)-6,"−B","var(--mir)")+lbl(X(bx/2)-10,Y(by/2)-6,"B","var(--mir)");
+    h+='<span dir="ltr">A − B = A + (−B) = &lt;'+ax+' − '+P(bx)+' , '+ay+' − '+P(by)+'&gt; = &lt;'+N(rx)+', '+N(ry)+'&gt;</span><br><span dir="ltr" style="color:var(--mk)">= '+ij(rx,ry)+'</span>';
+    msg="الطرح: B المتقطّع انقلب إلى −B (نفس الطول، عكس الاتجاه)، ووضعنا ذيله على رأس A. السهم الأحمر من البداية إلى النهاية هو A − B.";}
+  else{var sx=ax+bx,sy=ay+by;
+    if(mode==="chain"){
+      o+=arrow(X(0),Y(0),X(ax),Y(ay),"var(--hl)",3.4);
+      o+=arrow(X(ax),Y(ay),X(sx),Y(sy),"var(--mir)",3.4);
+      o+=lbl(X(ax/2)+8,Y(ay/2)-6,"A","var(--hl)")+lbl(X(ax+bx/2)+10,Y(ay+by/2)-6,"B","var(--mir)");
+      o+=lbl(X(0)-8,Y(0)+14,"L","var(--text)")+lbl(X(ax)+8,Y(ay)-8,"M","var(--text)")+lbl(X(sx)+8,Y(sy)-8,"N","var(--text)");
+      msg="ذيل B على رأس A. المجموع (الأحمر) من البداية L إلى النهاية الأخيرة N: <LM> + <MN> = <LN>.";}
+    else{
+      o+=seg(X(ax),Y(ay),X(sx),Y(sy),"var(--mir)")+seg(X(bx),Y(by),X(sx),Y(sy),"var(--hl)");
+      o+=arrow(X(0),Y(0),X(ax),Y(ay),"var(--hl)",3.4);
+      o+=arrow(X(0),Y(0),X(bx),Y(by),"var(--mir)",3.4);
+      o+=lbl(X(ax/2)+8,Y(ay/2)-6,"A","var(--hl)")+lbl(X(bx/2)-10,Y(by/2)-6,"B","var(--mir)");
+      msg="A و B من النقطة نفسها. الخطان المتقطّعان يكملان متوازي الأضلاع، والمجموع هو القطر الأحمر. قارنه بطريقة ذيل على رأس: نفس السهم.";}
+    o+=arrow(X(0),Y(0),X(sx),Y(sy),"var(--mk)",3.4);
+    h+='<span dir="ltr">A + B = &lt;'+ax+' + '+P(bx)+' , '+ay+' + '+P(by)+'&gt; = &lt;'+N(sx)+', '+N(sy)+'&gt;</span><br><span dir="ltr" style="color:var(--mk)">= '+ij(sx,sy)+'</span>';
+    if(!sx&&!sy)msg="B هو معاكس A، فالمجموع هو المتجه الصفري: A + (−A) = 0⃗.";}
+  $("vlab").innerHTML=o+'<circle cx="'+OX+'" cy="'+OY+'" r="3.5" fill="var(--text)"/>';
+  R.innerHTML=h;M.className="msg";M.textContent=msg;
+}
+function ij(x,y){if(!x&&!y)return "0⃗";var s="";
+  if(x)s+=(x===1?"":x===-1?"−":N(x)+" ")+"i";
+  if(y){if(s)s+=y>0?" + ":" − ";else if(y<0)s+="−";var a=Math.abs(y);s+=(a===1?"":a+" ")+"j";}
+  return s;}
+["axR","ayR","bxR","byR"].forEach(function(i){$(i).addEventListener("input",lab);});
+[].forEach.call(document.querySelectorAll("#lab-sec .tg"),function(b){b.addEventListener("click",function(){
+  mode=b.dataset.m;[].forEach.call(document.querySelectorAll("#lab-sec .tg"),function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});lab();});});
+lab();
+
+/* ---------- parallelogram BACM ---------- */
+function par(){var A=[230,160],B=[70,150],C=[200,50],Mx=[B[0]+C[0]-A[0],B[1]+C[1]-A[1]],o='';
+  o+='<path d="M'+A+' L'+B+' L'+C+' Z" fill="var(--p-sky)" opacity=".7" stroke="var(--axis)" stroke-width="1.2"/>';
+  o+=seg(B[0],B[1],Mx[0],Mx[1],"var(--axis)")+seg(C[0],C[1],Mx[0],Mx[1],"var(--axis)");
+  o+=arrow(A[0],A[1],B[0],B[1],"var(--hl)",3)+arrow(A[0],A[1],C[0],C[1],"var(--mir)",3)+arrow(A[0],A[1],Mx[0],Mx[1],"var(--mk)",3);
+  o+=lbl(A[0]+10,A[1]+12,"A","var(--text)")+lbl(B[0]-6,B[1]+16,"B","var(--text)")+lbl(C[0]+8,C[1]-6,"C","var(--text)")+lbl(Mx[0]-8,Mx[1]-6,"M","var(--mk)");
+  $("par").innerHTML=o;}
+par();
+
+/* ---------- river ---------- */
+function river(){var o='',m1=50,m2=170,Y=[230,m1],K=90,Nn=50,Ox=Y[0]-K,Oy=Y[1]+Nn;
+  o+='<rect x="10" y="'+m1+'" width="300" height="'+(m2-m1)+'" fill="var(--p-sky)" opacity=".55"/>';
+  o+='<line x1="10" y1="'+m1+'" x2="310" y2="'+m1+'" stroke="var(--axis)" stroke-width="2"/><line x1="10" y1="'+m2+'" x2="310" y2="'+m2+'" stroke="var(--axis)" stroke-width="2"/>';
+  o+=lbl(296,m1-8,"m₁","var(--text)")+lbl(296,m2+18,"m₂","var(--text)");
+  var t=(m2-Y[1])/(Oy-Y[1]),Ex=Y[0]+(Ox-Y[0])*t;
+  o+=seg(Ox,Oy,Ex,m2,"var(--mk)")+seg(Ox,Oy,Y[0],Oy,"var(--mir)")+seg(Ox,Oy,Ox,Y[1],"var(--hl)");
+  o+=arrow(Y[0],Y[1],Ox,Y[1],"var(--hl)",3)+arrow(Y[0],Y[1],Y[0],Oy,"var(--mir)",3)+arrow(Y[0],Y[1],Ox,Oy,"var(--mk)",3);
+  o+=lbl((Y[0]+Ox)/2,Y[1]-8,"−K","var(--hl)")+lbl(Y[0]+16,(Y[1]+Oy)/2+4,"−N","var(--mir)")+lbl(Y[0]+4,Y[1]-8,"Y","var(--text)","start")+lbl(Ox-6,Oy+16,"O","var(--text)");
+  o+='<circle cx="'+f(Ex)+'" cy="'+m2+'" r="4" fill="var(--mk)"/>'+lbl(Ex,m2+18,"E","var(--mk)");
+  $("river").innerHTML=o;}
+river();
+window.addEventListener("masar-theme",function(){lab();par();river();});
+})();
+</script>
+</body>
+</html>
