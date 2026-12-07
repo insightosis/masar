@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="chemistry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحسابات المتعلقة بالخواص المجمّعة للمحاليل · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr]{unicode-bidi:isolate}
+body{--plate:#eefaf5;--beak:#9a93b8;--liq:#d8f1fb;--sol:#4f7fd1;--wat:#7cc4ff;--hot:#e8825f;--cold:#4f9fd9;--line:#b9c4cf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plate:#1f2b2a;--beak:#8a83a8;--liq:#21404f;--sol:#e0a8ff;--wat:#5aa8e6;--hot:#ff9f7a;--cold:#7cc0ff;--line:#4a5866}}
+:root[data-theme="dark"] body{--plate:#1f2b2a;--beak:#8a83a8;--liq:#21404f;--sol:#e0a8ff;--wat:#5aa8e6;--hot:#ff9f7a;--cold:#7cc0ff;--line:#4a5866}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--plate);box-shadow:var(--press)}
+.fx{direction:ltr;unicode-bidi:isolate;font-family:"Noto Serif",Georgia,serif;white-space:nowrap}
+.fx sub,.fx sup{font-size:.66em}
+.gp bdi{white-space:nowrap}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.slide{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.slide label{min-width:7.5em;font-weight:700;font-size:14.5px}
+.slide input{flex:1;min-width:140px;accent-color:var(--sc)}
+.slide output{font-weight:800;min-width:4.5em;text-align:center;direction:ltr}
+.law .fbox{overflow-x:auto}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}}
+.cols2 .box p{font-size:14.5px}
+.ktbl{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14.5px}
+.ktbl th{font-size:13px;color:var(--muted);font-weight:700;text-align:start;padding:0 10px}
+.ktbl td{background:var(--card);padding:8px 10px;box-shadow:var(--clay-sm)}
+.ktbl td:first-child{border-radius:0 14px 14px 0}
+.ktbl td:last-child{border-radius:14px 0 0 14px}
+.ktbl td.n{direction:ltr;text-align:center;font-family:"Noto Serif",Georgia,serif;font-weight:700}
+.ktbl tr.w td{background:var(--soft)}
+.stp{counter-reset:s;list-style:none;padding:0;margin:10px 0 0}
+.stp li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;margin-top:8px;padding:10px 12px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px}
+.stp li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-weight:800}
+</style>
+</head>
+<body style="--sc:#17b388">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الكيمياء</span><span class="chip">الدرس 2-4 · ص 70 إلى 74</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثانية: المحاليل · الفصل الثاني</p>
+  <h1 id="t">الحسابات المتعلقة بالخواص المجمّعة للمحاليل</h1>
+  <p>في البلاد الباردة يرشّون <b>الملح</b> على الطرق حتى ما يتكوّن الجليد، والسائق يحطّ <b>مادة مضادة للتجمّد</b> في مبرّد السيارة. الماء النقي يتجمّد عند <span dir="ltr">0 °C</span> ويغلي عند <span dir="ltr">100 °C</span>، لكن لمّا نذيب فيه شيئاً <mark>تتحرّك هذي الأرقام</mark>. في هذا الدرس نحسب كم تتحرّك، ومنها نعرف <b>الكتلة المولية</b> لمادة مجهولة. ابدأ بالمختبر.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر: أذب وشوف وين يغلي ويتجمّد</h2><span class="legend"><span><i style="background:var(--wat);width:10px;height:10px"></i>ماء</span><span><i style="background:var(--sol);width:10px;height:10px"></i>مذاب</span></span></div>
+  <svg class="stage" id="cSvg" style="direction:ltr" viewBox="0 0 400 270" role="img" aria-label="سطح محلول مائي فيه جسيمات ماء وجسيمات مذاب، وأسهم البخار الخارج، ومقياسان لدرجة الغليان ودرجة التجمّد"></svg>
+  <div class="slide"><label for="mSl">المولالية <span class="fx">m</span></label><input id="mSl" type="range" min="0" max="3" step="0.25" value="0" dir="ltr"><output id="mOut" for="mSl">0 m</output></div>
+  <div class="labout" id="cOut" aria-live="polite"></div>
+  <p class="note">الصورة <b>مكبّرة للتوضيح</b>: عدد جسيمات المذاب على السطح مبالغ فيه حتى يبان الفرق. الأرقام على المقياسين محسوبة بقوانين الدرس للماء.</p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>∑</span></span><div><h3>الخواص المجمّعة (التجمّعية) <span class="en">Colligative Properties</span></h3><p>تغيّرات في المذيب سببها إضافة مذاب: <b>انخفاض الضغط البخاري</b>، <b>ارتفاع درجة الغليان</b>، <b>انخفاض درجة التجمّد</b>. تعتمد على <b>عدد</b> جسيمات المذاب بالنسبة لعدد جسيمات المذيب.</p><span class="hook">العدد يهمّ، النوع لا.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>☁</span></span><div><h3>الضغط البخاري <span class="en">Vapour Pressure</span></h3><p>ضغط البخار على السائل لمّا يصير <b>اتزان</b> بين السائل وبخاره عند درجة حرارة معيّنة.</p><span class="hook">كم يدفع البخار فوق الكأس.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span class="fx" style="font-size:.75em">ΔT<sub>bp</sub></span></span><div><h3>الارتفاع في درجة الغليان <span class="en">Boiling-Point Elevation</span></h3><p>الفرق بين درجة غليان <b>المحلول</b> ودرجة غليان <b>المذيب النقي</b>.</p><span class="hook">bp = boiling point.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span class="fx" style="font-size:.75em">ΔT<sub>fp</sub></span></span><div><h3>الانخفاض في درجة التجمّد <span class="en">Freezing-Point Depression</span></h3><p>الفرق بين درجة تجمّد <b>المذيب النقي</b> ودرجة تجمّد <b>المحلول</b>.</p><span class="hook">fp = freezing point.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span class="fx" style="font-size:.8em">K<sub>bp</sub></span></span><div><h3>ثابت الغليان المولالي (الجزيئي) <span class="en">Molal Boiling-Point Elevation Constant</span></h3><p>التغيّر في درجة غليان محلول تركيزه <b>المولالي واحد</b> لمذاب جزيئي غير متطاير. يعتمد على <b>نوع المذيب</b>، ووحدته <span class="fx">°C/m</span>. للماء <span class="fx">0.512</span>.</p><span class="hook">بطاقة هوية المذيب للغليان.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span class="fx" style="font-size:.8em">K<sub>fp</sub></span></span><div><h3>ثابت التجمّد المولالي (الجزيئي) <span class="en">Molal Freezing-Point Depression Constant</span></h3><p>التغيّر في درجة تجمّد محلول تركيزه <b>المولالي واحد</b> لمذاب جزيئي غير متطاير. وحدته <span class="fx">°C/m</span>. للماء <span class="fx">1.86</span>.</p><span class="hook">بطاقة هوية المذيب للتجمّد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span class="fx">m</span></span><div><h3>المولالية <span class="en">Molality</span></h3><p>مولات المذاب في <span dir="ltr">1 kg</span> من <b>المذيب</b> (من الدرس السابق). هي التركيز المستخدم في قوانين هذا الدرس.</p><span class="hook">m صغيرة = كيلو مذيب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span class="fx" style="font-size:.75em">n, M.wt</span></span><div><h3>عدد المولات والكتلة المولية</h3><p><span class="fx">n</span> عدد مولات المذاب <span class="fx">(mol)</span>، و<span class="fx">M.wt.</span> الكتلة المولية <span class="fx">(g/mol)</span> = كتلة المذاب ÷ عدد مولاته.</p><span class="hook">كم يزن المول الواحد.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">1. ليش تتغيّر خواص الماء؟</h2></div>
+  <p>الكلام هنا عن مذاب <b>غير متطاير</b> (ما يتبخّر) و<b>غير إلكتروليتي</b> (مركّب تساهمي جزيئي، ما يتفكّك لأيونات)، مثل السكّر والجلوكوز. لمّا نذيب قليلاً منه في الماء تصير ثلاثة أشياء:</p>
+  <div class="cols2">
+    <div class="box sky"><h3>الضغط البخاري يقلّ</h3><p>بعض جسيمات المذاب <b>تاخذ مكان</b> جزيئات ماء على السطح، فيقلّ عدد الجزيئات اللي تقدر تطلع بخاراً.</p></div>
+    <div class="box peach"><h3>درجة الغليان ترتفع</h3><p>تصير <b>أعلى من</b> <span dir="ltr">100 °C</span>.</p></div>
+    <div class="box lav"><h3>درجة التجمّد تنخفض</h3><p>تصير <b>أقل من</b> <span dir="ltr">0 °C</span>.</p></div>
+    <div class="box mint"><h3>والتغيّر صغير</h3><p>غالباً الارتفاع والانخفاض <b>قيم صغيرة جداً</b>: أجزاء من الدرجة.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>قاعدة سريعة:</b> كلما زاد الانخفاض في الضغط البخاري، زاد الارتفاع في درجة الغليان وزاد الانخفاض في درجة التجمّد. وكلها تعتمد على <b>عدد</b> جسيمات المذاب بالنسبة لعدد جزيئات المذيب.</p>
+
+  <h3 style="margin-top:14px">صورة المنحنى</h3>
+  <svg class="stage" viewBox="0 0 400 230" role="img" aria-label="منحنى الضغط البخاري للمذيب النقي ومنحنى المحلول تحته، فتنزاح درجة الغليان يميناً ودرجة التجمّد يساراً" style="direction:ltr;margin-top:8px">
+    <line x1="40" y1="200" x2="385" y2="200" stroke="var(--line)" stroke-width="2"/>
+    <line x1="40" y1="20" x2="40" y2="200" stroke="var(--line)" stroke-width="2"/>
+    <line x1="40" y1="50" x2="385" y2="50" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="44" y="44" font-size="11" font-weight="700" fill="var(--muted)">1 atm</text>
+    <path d="M100 160 Q220 150 312 50" fill="none" stroke="var(--wat)" stroke-width="3.5"/>
+    <path d="M76 178 Q240 168 348 50" fill="none" stroke="var(--sol)" stroke-width="3.5"/>
+    <path d="M52 196 L100 160" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <text x="44" y="172" font-size="11" font-weight="700" fill="var(--muted)" text-anchor="start">صلب</text>
+    <line x1="312" y1="50" x2="312" y2="200" stroke="var(--hot)" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <line x1="348" y1="50" x2="348" y2="200" stroke="var(--hot)" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <line x1="100" y1="160" x2="100" y2="200" stroke="var(--cold)" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <line x1="76" y1="178" x2="76" y2="200" stroke="var(--cold)" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="330" y="216" font-size="12" font-weight="800" fill="var(--hot)" text-anchor="middle">ΔTbp</text>
+    <text x="88" y="216" font-size="12" font-weight="800" fill="var(--cold)" text-anchor="middle">ΔTfp</text>
+    <text x="230" y="98" font-size="12" font-weight="700" fill="var(--wat)" text-anchor="end">مذيب نقي</text>
+    <text x="300" y="150" font-size="12" font-weight="700" fill="var(--sol)" text-anchor="start">محلول</text>
+    <text x="210" y="226" font-size="11" font-weight="700" fill="var(--muted)" text-anchor="middle">درجة الحرارة (°C)</text>
+  </svg>
+  <p class="note"><span class="help">للفهم</span>السائل يغلي لمّا ضغطه البخاري يوصل للضغط الجوي <span dir="ltr">(1 atm)</span>. منحنى المحلول <b>تحت</b> منحنى المذيب، فيحتاج حرارة أعلى حتى يوصل للخط: هذا هو <span class="fx">ΔT<sub>bp</sub></span>. وعند الطرف البارد يتقاطع مع منحنى الصلب عند حرارة أقل: هذا <span class="fx">ΔT<sub>fp</sub></span>.</p>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["يرتفع / يزيد","ينخفض / يقلّ"]'
+       data-items='[["درجة غليان الماء بعد إذابة سكّر",0,"المذاب غير المتطاير يرفع درجة الغليان فوق 100 °C."],["درجة تجمّد الماء بعد إذابة سكّر",1,"المذاب يخفض درجة التجمّد تحت 0 °C."],["الضغط البخاري للمحلول مقارنة بالماء النقي",1,"جسيمات المذاب تاخذ مكان بعض جزيئات الماء على السطح، فيقلّ البخار."],["ΔTbp لمّا نضاعف المولالية",0,"ΔTbp = Kbp × m: تناسب طردي، فيتضاعف."],["عدد جزيئات الماء على السطح القادرة على التبخّر",1,"جزء من السطح صار مشغولاً بالمذاب."],["ΔTfp لمّا نستخدم مذيباً Kfp له أكبر بنفس المولالية",0,"ΔTfp = Kfp × m: ثابت أكبر يعني انخفاضاً أكبر."]]'
+       data-ok="ممتاز! المذاب يقلّل الضغط البخاري، فيرفع درجة الغليان ويخفض درجة التجمّد، وكل ΔT يكبر مع m ومع ثابت المذيب.">
+    <h3>صنّف <span class="k">نشاط</span></h3>
+    <p>لمّا نذيب مذاباً جزيئياً غير متطاير: كل شيء يرتفع أو ينخفض؟</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">2. الارتفاع في درجة الغليان</h2></div>
+  <p>الارتفاع في درجة الغليان <span class="fx">ΔT<sub>bp</sub></span> يتناسب <b>طردياً</b> مع <b>التركيز المولالي</b> <span class="fx">(ΔT<sub>bp</sub> ∝ m)</span>، باعتبار المذاب مركّباً جزيئياً غير أيوني. نحذف علامة التناسب ونضع ثابتاً:</p>
+  <div class="law wide" style="background:var(--p-peach);margin-top:10px;text-align:center">
+    <h3>قانون الارتفاع في درجة الغليان</h3>
+    <div class="fbox" style="direction:ltr"><span class="f fx">ΔT<sub>bp</sub> = K<sub>bp</sub> × m</span></div>
+    <p><span class="fx">ΔT<sub>bp</sub></span> = درجة غليان المحلول − درجة غليان المذيب النقي. وللماء: <b>درجة غليان المحلول = <span dir="ltr">100 °C + ΔT<sub>bp</sub></span></b>.</p>
+  </div>
+  <h3 style="margin-top:14px">قيم <span class="fx">K<sub>bp</sub> (°C/m)</span> لبعض المذيبات</h3>
+  <table class="ktbl">
+    <thead><tr><th>المذيب</th><th style="text-align:center">K<sub>bp</sub></th></tr></thead>
+    <tbody>
+      <tr class="w"><td>الماء</td><td class="n">0.512</td></tr>
+      <tr><td>الإيثانول</td><td class="n">1.19</td></tr>
+      <tr><td>البنزين</td><td class="n">2.53</td></tr>
+      <tr><td>الهكسان الحلقي</td><td class="n">2.79</td></tr>
+      <tr><td>حمض الأستيك</td><td class="n">3.07</td></tr>
+      <tr><td>الفينول</td><td class="n">3.56</td></tr>
+      <tr><td>نيتروبنزين</td><td class="n">5.24</td></tr>
+      <tr><td>الكافور</td><td class="n">5.95</td></tr>
+    </tbody>
+  </table>
+  <p class="note">معنى <span class="fx">K<sub>bp</sub> = 0.512</span> للماء: كل <span dir="ltr">1 m</span> من مذاب جزيئي يرفع غليان الماء نحو <b>نصف درجة</b>. هذا يساعدك تقيّم جوابك: <span dir="ltr">1.5 m</span> لازم يعطي أقل من درجة واحدة.</p>
+
+  <div class="act" data-act="order" data-key="order" data-answer='["ΔTbp","=","Kbp","×","m"]' data-extra='["M"]'
+       data-ok="ممتاز! ΔTbp = Kbp × m. والـ M الكبيرة (المولارية) فخ: قوانين الخواص المجمّعة تستخدم المولالية m."
+       data-no="القطع الحمراء في غير مكانها. التغيّر في درجة الغليان = ثابت الغليان × المولالية، وانتبه: m صغيرة لا M كبيرة.">
+    <h3>رتّب القانون <span class="k">نشاط</span></h3>
+    <p>اضغط القطع بالترتيب لتكوّن قانون الارتفاع في درجة الغليان. فيه قطعة زائدة.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">3. الانخفاض في درجة التجمّد</h2></div>
+  <p>نفس الفكرة بالضبط، لكن عند الطرف البارد:</p>
+  <div class="law wide" style="background:var(--p-lav);margin-top:10px;text-align:center">
+    <h3>قانون الانخفاض في درجة التجمّد</h3>
+    <div class="fbox" style="direction:ltr"><span class="f fx">ΔT<sub>fp</sub> = K<sub>fp</sub> × m</span></div>
+    <p><span class="fx">ΔT<sub>fp</sub></span> = درجة تجمّد المذيب − درجة تجمّد المحلول. وللماء: <b>درجة تجمّد المحلول = <span dir="ltr">0 °C − ΔT<sub>fp</sub></span></b>، يعني رقم سالب.</p>
+  </div>
+  <h3 style="margin-top:14px">قيم <span class="fx">K<sub>fp</sub> (°C/m)</span> لبعض المذيبات</h3>
+  <table class="ktbl">
+    <thead><tr><th>المذيب</th><th style="text-align:center">K<sub>fp</sub></th></tr></thead>
+    <tbody>
+      <tr class="w"><td>الماء</td><td class="n">1.86</td></tr>
+      <tr><td>حمض الأستيك</td><td class="n">3.90</td></tr>
+      <tr><td>البنزين</td><td class="n">5.12</td></tr>
+      <tr><td>نيتروبنزين</td><td class="n">7.00</td></tr>
+      <tr><td>الفينول</td><td class="n">7.40</td></tr>
+      <tr><td>الهكسان الحلقي</td><td class="n">20.20</td></tr>
+      <tr><td>الكافور</td><td class="n">37.70</td></tr>
+    </tbody>
+  </table>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> لا تخلط الجدولين. للماء <span class="fx">K<sub>bp</sub> = 0.512</span> و<span class="fx">K<sub>fp</sub> = 1.86</span>. المسألة تقول "غليان" أو "تجمّد": اختر الثابت على هذا الأساس. وإذا المذيب مو ماء (بنزين مثلاً) استخدم درجة تجمّده هو، مو صفر.</p>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">4. من الحرارة إلى الكتلة المولية</h2></div>
+  <p>هذا هدف الدرس: عندك مادة <b>جزيئية مجهولة</b>، تذيب كتلة معروفة منها في كتلة معروفة من مذيب، وتقيس درجة التجمّد (أو الغليان). من التغيّر تعرف <b>كتلتها المولية</b>. القانون نفسه، لكن نمشي بالعكس:</p>
+  <ol class="stp">
+    <li><span>احسب <span class="fx">ΔT</span>: الفرق بين درجة المذيب النقي ودرجة المحلول.</span></li>
+    <li><span>احسب المولالية: <span class="fx">m = ΔT ÷ K</span>.</span></li>
+    <li><span>احسب مولات المذاب: <span class="fx">n = m × kg solvent</span> (حوّل الجرامات إلى kg).</span></li>
+    <li><span>احسب الكتلة المولية: <span class="fx">M.wt. = <span dir="ltr">mass (g) ÷ n</span></span>.</span></li>
+  </ol>
+
+  <div class="act" data-act="type" data-key="molarmass" data-answer="180" data-tol="1"
+       data-ok="صح! m = 0.372 ÷ 1.86 = 0.2 m، و n = 0.2 × 0.25 = 0.05 mol، و M.wt. = 9 ÷ 0.05 = 180 g/mol (كتلة الجلوكوز المولية)."
+       data-hint="ΔTfp = 0 − (−0.372) = 0.372 °C. ثم m = ΔTfp ÷ 1.86، ثم n = m × 0.25 kg، ثم M.wt. = 9 ÷ n."
+       data-no="ليس هذا. تأكّد أنك استخدمت Kfp = 1.86 (مو 0.512) وحوّلت 250 g إلى 0.25 kg.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>أذبنا <span dir="ltr">9 g</span> من مركّب جزيئي غير متطاير في <span dir="ltr">250 g</span> ماء، فصارت درجة التجمّد <span dir="ltr">−0.372 °C</span>. كم الكتلة المولية للمركّب بالـ <span class="fx">g/mol</span>؟ <span class="fx">(K<sub>fp</sub> = 1.86 °C/m)</span></p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">مثال محلول: حلّل، احسب، قيّم</h2></div>
+  <div class="qbox">(أ) أذبنا <span dir="ltr">0.25 mol</span> من اليوريا (مركّب جزيئي غير متطاير) في <span dir="ltr">500 g</span> ماء. ما درجة غليان المحلول ودرجة تجمّده؟<br>(ب) <span dir="ltr">6 g</span> من مادة جزيئية مجهولة في <span dir="ltr">100 g</span> ماء، والمحلول يغلي عند <span dir="ltr">100.256 °C</span>. ما كتلتها المولية؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>(أ) حلّل:</b> المولالية <span class="fx">m = 0.25 ÷ 0.5 = 0.5 m</span>، و<span class="fx">K<sub>bp</sub> = 0.512</span>، <span class="fx">K<sub>fp</sub> = 1.86</span>.</span></li>
+    <li><span><b>احسب:</b> <span class="fx">ΔT<sub>bp</sub> = 0.512 × 0.5 = 0.256 °C</span> ← الغليان <span class="fx">100 + 0.256 = 100.256 °C</span>. و<span class="fx">ΔT<sub>fp</sub> = 1.86 × 0.5 = 0.93 °C</span> ← التجمّد <span class="fx">0 − 0.93 = −0.93 °C</span>.</span></li>
+    <li><span><b>قيّم:</b> نصف مولال يرفع الغليان ربع درجة تقريباً (لأن المولال الواحد ≈ نصف درجة)، معقول.</span></li>
+    <li><span><b>(ب) حلّل واحسب:</b> <span class="fx">ΔT<sub>bp</sub> = 100.256 − 100 = 0.256 °C</span>، <span class="fx">m = 0.256 ÷ 0.512 = 0.5 m</span>، <span class="fx">n = 0.5 × 0.1 = 0.05 mol</span>، <span class="fx">M.wt. = 6 ÷ 0.05 = 120 g/mol</span>.</span></li>
+    <li><span><b>قيّم:</b> رجّع الحساب: <span class="fx">6 ÷ 120 = 0.05 mol</span> في <span dir="ltr">0.1 kg</span> = <span dir="ltr">0.5 m</span> ✓. <span class="ans">الجواب: 120 g/mol.</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">7</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">8</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>ملح على الطرق</h3><p>الملح يذوب في الطبقة الرقيقة من الماء فيخفض درجة تجمّدها، فما يتكوّن جليد زلق عند الصفر.</p></div>
+    <div class="card"><h3>مضاد التجمّد في السيارة</h3><p>يخلط مع ماء المبرّد فيمنع تجمّده في البرد، وإلا يصير تشغيل المحرّك مستحيلاً.</p></div>
+    <div class="card"><h3>ملح في ماء الطبخ</h3><p>غير الطعم، يرفع درجة غليان الماء رفعاً بسيطاً جداً (أجزاء من الدرجة).</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">9</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>وحدة ثابت الغليان المولالي <span class="fx">K<sub>bp</sub></span> هي:</p>
+      <div class="opts"><button>mol/kg</button><button data-ok>°C/m</button><button>°C</button></div>
+      <p class="why" hidden>الصحيح: °C/m. لأن K = ΔT ÷ m، يعني درجات لكل مولال. mol/kg وحدة المولالية نفسها، و °C وحدة ΔT.</p></div>
+    <div class="q"><p>محلولان لهما نفس المولالية من مذاب جزيئي: الأول في الماء والثاني في الكافور. أيّهما تنخفض درجة تجمّده <b>أكثر</b>؟</p>
+      <div class="opts"><button>محلول الماء</button><button data-ok>محلول الكافور</button><button>متساويان لأن m نفسها</button></div>
+      <p class="why" hidden>الصحيح: الكافور. ΔTfp = Kfp × m، و Kfp للكافور 37.70 مقابل 1.86 للماء. الثابت يعتمد على نوع المذيب.</p></div>
+    <div class="q"><p>سبب انخفاض الضغط البخاري للمحلول عن المذيب النقي:</p>
+      <div class="opts"><button>المذاب يتبخّر قبل المذيب</button><button>المذاب يرفع حرارة المحلول</button><button data-ok>جسيمات المذاب تحلّ محل بعض جزيئات المذيب على السطح</button></div>
+      <p class="why" hidden>الصحيح: جسيمات المذاب تشغل جزءاً من السطح، فيقلّ عدد جزيئات المذيب اللي تقدر تطلع للحالة الغازية. والمذاب هنا غير متطاير أصلاً.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>إذابة مذاب جزيئي غير متطاير <b>تخفض الضغط البخاري</b> و<b>ترفع درجة الغليان</b> و<b>تخفض درجة التجمّد</b>: الخواص المجمّعة، وتعتمد على عدد جسيمات المذاب.</li>
+      <li><span class="fx">ΔT<sub>bp</sub> = K<sub>bp</sub> × m</span> و<span class="fx">ΔT<sub>fp</sub> = K<sub>fp</sub> × m</span>. للماء <span class="fx">K<sub>bp</sub> = 0.512</span> و<span class="fx">K<sub>fp</sub> = 1.86 °C/m</span>.</li>
+      <li>الكتلة المولية: <span class="fx">ΔT</span> ← <span class="fx">m = ΔT ÷ K</span> ← <span class="fx">n = m × kg</span> ← <span class="fx">M.wt. = g ÷ n</span>.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الكيمياء، الصف الحادي عشر، الوحدة الثانية، ص 70 إلى 74</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"chem-u2-2-4"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function T(x,y,s,fs,c,a){return '<text x="'+x+'" y="'+y+'" font-size="'+(fs||12)+'" font-weight="700" fill="'+(c||"var(--text)")+'" text-anchor="'+(a||"middle")+'">'+s+'</text>';}
+function f(x,d){var p=Math.pow(10,d||3);return String(Math.round(x*p)/p);}
+/* fixed surface sites: which ones hold solute, chosen once so particles do not jump */
+var N=24,ORD=[5,17,10,21,2,14,8,19,0,12,23,6,15,3,20,9];
+var m=0;
+function draw(){
+  var h='',ns=Math.round(m*4),sol={};
+  for(var k=0;k<ns&&k<ORD.length;k++)sol[ORD[k]]=1;
+  /* liquid */
+  h+='<rect x="20" y="70" width="360" height="62" rx="14" fill="var(--liq)" stroke="var(--beak)" stroke-width="2"/>';
+  var esc=0;
+  for(var i=0;i<N;i++){
+    var cx=36+i*14.6,isS=!!sol[i];
+    h+='<circle cx="'+cx+'" cy="80" r="6" fill="'+(isS?"var(--sol)":"var(--wat)")+'"/>';
+    h+='<circle cx="'+(cx+7)+'" cy="97" r="5" fill="var(--wat)" opacity=".7"/><circle cx="'+cx+'" cy="114" r="5" fill="var(--wat)" opacity=".55"/>';
+    if(!isS&&i%2===0){esc++;h+='<path d="M'+cx+' 66 V'+(46+(i%4)*3)+'" stroke="var(--wat)" stroke-width="2" stroke-linecap="round"/><path d="M'+(cx-4)+' '+(52+(i%4)*3)+' L'+cx+' '+(45+(i%4)*3)+' L'+(cx+4)+' '+(52+(i%4)*3)+'" fill="none" stroke="var(--wat)" stroke-width="2" stroke-linecap="round"/>';}
+  }
+  h+=T(200,24,"بخار يطلع من السطح: "+esc+" سهم",12);
+  /* boiling scale 100..102 */
+  var bp=100+0.512*m,fp=-1.86*m;
+  function scale(y,lo,hi,val,base,col,lab,unit){
+    var X=function(v){return 40+(v-lo)/(hi-lo)*320;},s='';
+    s+='<line x1="40" y1="'+y+'" x2="360" y2="'+y+'" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>';
+    for(var t=lo;t<=hi+1e-9;t+=(hi-lo)/4){s+='<line x1="'+X(t)+'" y1="'+(y-5)+'" x2="'+X(t)+'" y2="'+(y+5)+'" stroke="var(--line)" stroke-width="2"/>'+T(X(t),y+20,f(t,1),10.5,"var(--muted)");}
+    s+='<line x1="'+X(base)+'" y1="'+y+'" x2="'+X(val)+'" y2="'+y+'" stroke="'+col+'" stroke-width="6" stroke-linecap="round"/>';
+    s+='<circle cx="'+X(base)+'" cy="'+y+'" r="5" fill="var(--wat)" stroke="var(--card)" stroke-width="2"/>';
+    s+='<circle cx="'+X(val)+'" cy="'+y+'" r="7" fill="'+col+'" stroke="var(--card)" stroke-width="2"/>';
+    s+=T(40,y-13,lab,11.5,"var(--text)","start")+T(360,y-13,f(val,3)+" °C",12,col,"end");
+    return s;
+  }
+  h+=scale(176,100,102,bp,100,"var(--hot)","الغليان");
+  h+=scale(236,-6,0,fp,0,"var(--cold)","التجمّد");
+  $("cSvg").innerHTML=h;
+  $("mOut").textContent=f(m,2)+" m";
+  var t;
+  if(m===0)t='ماء نقي: يغلي عند <span class="fx">100 °C</span> ويتجمّد عند <span class="fx">0 °C</span>. حرّك المولالية وشوف السطح والمقياسين.';
+  else t='<span class="fx">ΔT<sub>bp</sub> = 0.512 × '+f(m,2)+' = '+f(0.512*m,3)+' °C</span> ← يغلي عند <b><span class="fx">'+f(bp,3)+' °C</span></b><br><span class="fx">ΔT<sub>fp</sub> = 1.86 × '+f(m,2)+' = '+f(1.86*m,3)+' °C</span> ← يتجمّد عند <b><span class="fx">'+f(fp,3)+' °C</span></b><br>لاحظ: الانخفاض في التجمّد أكبر من الارتفاع في الغليان، لأن <span class="fx">K<sub>fp</sub></span> للماء أكبر.';
+  $("cOut").innerHTML=t;
+}
+$("mSl").addEventListener("input",function(){m=parseFloat(this.value);draw();});
+draw();
+})();
+</script>
+</body>
+</html>
