@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الضرب الداخلي · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+span[dir=ltr]{white-space:nowrap}
+body{--plane:#f1edff;--axis:#8b86b3;--mk:#e0485f;--hl:#2f8fd6;--mir:#2fa36b;--arc:#e8a23a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plane:#24203d;--axis:#a7a2cf;--mk:#ff7d8f;--hl:#7cbcff;--mir:#6fd6a0;--arc:#ffc76b}}
+:root[data-theme="dark"] body{--plane:#24203d;--axis:#a7a2cf;--mk:#ff7d8f;--hl:#7cbcff;--mir:#6fd6a0;--arc:#ffc76b}
+.stage{display:block;width:100%;max-width:420px;margin-inline:auto;height:auto;border-radius:20px;background:var(--plane);box-shadow:var(--press);margin-top:10px}
+.stage text{direction:ltr}
+.vec{display:inline-block;position:relative;padding-top:.32em;line-height:1}
+.vec::before{content:"";position:absolute;top:.08em;left:.05em;right:.2em;border-top:1.6px solid currentColor}
+.vec::after{content:"";position:absolute;top:-.12em;right:.02em;border:.22em solid transparent;border-left:.36em solid currentColor;border-right:0}
+.act .gap{direction:ltr;unicode-bidi:isolate}
+.steps .ans,.steps span[dir=ltr]{white-space:nowrap}
+.steps li>span{overflow-x:auto}
+.rule{margin-top:10px;padding:12px 14px;border-radius:20px;background:var(--p-butter);box-shadow:var(--clay-sm);text-align:center;overflow-x:auto}
+.rule h3{margin:0 0 6px;font-size:1.05rem;text-align:start}
+.rule .f{font-size:1.12rem}
+.rule p{margin:6px 0 0;font-size:14.5px;text-align:start;color:var(--muted)}
+.props{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.props div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:var(--card);box-shadow:var(--clay-sm);flex-wrap:wrap}
+.props .f{font-size:1.02rem;white-space:normal}
+.props small{color:var(--muted);font-weight:700}
+.read{margin-top:10px;padding:10px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;line-height:2;overflow-x:auto}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.cols3 div{padding:10px 8px;border-radius:16px;box-shadow:var(--clay-sm);text-align:center;font-size:14px}
+.cols3 b{display:block;font-size:1rem;margin-top:2px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}}
+.cols2 .box p{font-size:14.5px}
+.leg3{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13.5px;margin-top:8px;color:var(--muted)}
+.leg3 i{display:inline-block;width:18px;height:6px;border-radius:6px;margin-inline-end:6px;vertical-align:middle}
+.ctl input[type=range]{width:100%}
+.gp bdi{white-space:nowrap}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الرياضيات</span><span class="chip">الدرس 5-3 · ص 187 إلى 195</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الخامسة: المتجهات</p>
+  <h1 id="t">الضرب الداخلي</h1>
+  <p>تسحب عربة تسوّق بحبل مائل. لو الحبل <b>على اتجاه</b> الحركة، كل شدّك يفيد. لو الحبل <b>عمودي</b> عليها، ما يفيد شيئاً. الضرب الداخلي يقيس هذا بالضبط: <mark>كم يمشي سهم مع سهم آخر</mark>، والناتج <b>عدد</b> وليس متجهاً. ومنه نعرف الزاوية بين متجهين، ونعرف متى يكونان <b>متعامدين</b> أو <b>متوازيين</b>.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر السهمين: موجب، صفر، سالب</h2></div>
+  <div class="controls">
+    <div class="ctl"><label for="axR">مركّبتا A (فوق x، تحت y): <b id="aL" dir="ltr">&lt;3, 1&gt;</b></label><input type="range" dir="ltr" id="axR" min="-3" max="3" step="1" value="3"><input type="range" dir="ltr" id="ayR" min="-3" max="3" step="1" value="1" aria-label="المركّبة الصادية لـ A"></div>
+    <div class="ctl"><label for="bxR">مركّبتا B (فوق x، تحت y): <b id="bL" dir="ltr">&lt;1, 3&gt;</b></label><input type="range" dir="ltr" id="bxR" min="-3" max="3" step="1" value="1"><input type="range" dir="ltr" id="byR" min="-3" max="3" step="1" value="3" aria-label="المركّبة الصادية لـ B"></div>
+  </div>
+  <svg class="stage" id="vlab" viewBox="0 0 320 320" role="img" aria-label="مستوى إحداثي فيه المتجهان A و B من نقطة الأصل والزاوية بينهما ومسقط B على A"></svg>
+  <div class="leg3"><span><i style="background:var(--hl)"></i>A</span><span><i style="background:var(--mir)"></i>B</span><span><i style="background:var(--arc)"></i>الزاوية</span><span><i style="background:var(--mk)"></i>مسقط B على A</span></div>
+  <div class="read" id="vRead" aria-live="polite"></div>
+  <p class="msg" id="vMsg" aria-live="polite"></p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span dir="ltr">A · B</span></span><div><h3>الضرب الداخلي <span class="en">Scalar Product</span></h3><p>ناتج ضرب طولي المتجهين في جيب تمام الزاوية بينهما. الناتج <b>عدد حقيقي</b>.</p><span class="hook">نقطة في الوسط = عدد في الجواب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span dir="ltr" style="font-size:.7em">m(A, B)</span></span><div><h3>قياس الزاوية بين متجهين <span class="en">Measure of Angle Between Two Vectors</span></h3><p><span dir="ltr">(A, B)</span> الزاوية المحدّدة بالمتجهين، و <span dir="ltr">m(A, B)</span> قياسها، دائماً <span dir="ltr">0° ≤ m(A, B) ≤ 180°</span>.</p><span class="hook">الذيلان معاً، ثم قِس.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span dir="ltr">‖A‖</span></span><div><h3>طول (معيار) المتجه</h3><p><span dir="ltr">‖A‖ = √(x<sub>A</sub>² + y<sub>A</sub>²)</span> من الدرس الأول.</p><span class="hook">طول السهم بفيثاغورث.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span dir="ltr">i , j</span></span><div><h3>متجه الوحدة <span class="en">Unit Vector</span></h3><p>متجه طوله 1. الأساسيان: <span dir="ltr">i = &lt;1, 0&gt;</span> و <span dir="ltr">j = &lt;0, 1&gt;</span>، و <span dir="ltr">&lt;x, y&gt; = x i + y j</span>.</p><span class="hook">خطوة واحدة بالضبط.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span dir="ltr">⊥</span></span><div><h3>التعامد</h3><p><span dir="ltr">A ⊥ B</span>: الزاوية بينهما <span dir="ltr">90°</span>.</p><span class="hook">زاوية الكتاب على الطاولة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span dir="ltr">∥ , k</span></span><div><h3>المتجهات المتوازية</h3><p><span dir="ltr">A ∥ B</span> إذا وُجد عدد حقيقي <span dir="ltr">k</span> بحيث <span dir="ltr">A = k B</span>.</p><span class="hook">نفس الخط، مكبّر أو مقلوب.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">تعريف الضرب الداخلي (بالزاوية)</h2></div>
+  <p>الفكرة من "دعنا نفكر" في كتابك: أسقط عموداً من رأس B على A، فتحصل على <b>مسقط</b> B على A. طول A × طول المسقط = طول A × طول B × <span dir="ltr">cos θ</span>. هذا العدد هو الضرب الداخلي (جرّب المسقط الأحمر في المختبر).</p>
+  <div class="rule"><h3>الضرب الداخلي لمتجهين غير صفريين</h3>
+    <span class="f" dir="ltr" style="display:block">A · B = ‖A‖ × ‖B‖ × cos(A, B)</span><span class="f" dir="ltr" style="display:block;margin-top:4px">0° ≤ m(A, B) ≤ 180°</span></div>
+  <div class="cols3">
+    <div style="background:var(--p-mint)">زاوية حادّة<b dir="ltr">A · B &gt; 0</b></div>
+    <div style="background:var(--p-butter)">زاوية قائمة<b dir="ltr">A · B = 0</b></div>
+    <div style="background:var(--p-pink)">زاوية منفرجة<b dir="ltr">A · B &lt; 0</b></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> الزاوية بين متجهين تُقاس وهما خارجان من <b>نقطة واحدة</b> (ذيل مع ذيل). في مثلث متطابق الأضلاع: <span dir="ltr">(<span class="vec">AB</span>, <span class="vec">AC</span>) = 60°</span>، لكن <span dir="ltr">(<span class="vec">AB</span>, <span class="vec">BC</span>) = 120°</span> لأن <span class="vec">AB</span> ينتهي عند B و <span class="vec">BC</span> يبدأ منها: نمدّ AB بعد B فتصير الزاوية المكمّلة.</p>
+  <p>مثال (مربّع ABCD طول ضلعه 3، وقطره <span dir="ltr">3√2</span>):</p>
+  <div class="props">
+    <div><span class="f" dir="ltr">&lt;<span class="vec">AB</span>&gt; · &lt;<span class="vec">AD</span>&gt; = 3 × 3 × cos 90° = 0</span><small>متعامدان</small></div>
+    <div><span class="f" dir="ltr">&lt;<span class="vec">AB</span>&gt; · &lt;<span class="vec">AC</span>&gt; = 3 × 3√2 × cos 45° = 9</span><small>حادّة</small></div>
+    <div><span class="f" dir="ltr">&lt;<span class="vec">AB</span>&gt; · &lt;<span class="vec">CD</span>&gt; = 3 × 3 × cos 180° = −9</span><small>متعاكسان</small></div>
+  </div>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! AB ينتهي عند B و BC يبدأ منها، فنمدّ AB بعد B: الزاوية 180° − 60° = 120°، و AB · BC = 2 × 2 × cos 120° = −2.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>ABC مثلث متطابق الأضلاع طول ضلعه 2. قياس الزاوية <span dir="ltr">(<span class="vec">AB</span>, <span class="vec">BC</span>)</span> اللي نستخدمها في <span dir="ltr">&lt;<span class="vec">AB</span>&gt; · &lt;<span class="vec">BC</span>&gt;</span> = <span class="gap"></span></p>
+    <div class="opts">
+      <button class="pc" data-no="60° زاوية المثلث بين ضلعين خارجين من نقطة واحدة. هنا AB ينتهي عند B، فلازم نمدّه أولاً.">60°</button>
+      <button class="pc" data-ok>120°</button>
+      <button class="pc" data-no="180° تكون لو المتجهان على خط واحد ومتعاكسان، مثل MB و MC.">180°</button>
+      <button class="pc" data-no="الزاوية قائمة فقط لو كانا متعامدين، والمثلث المتطابق الأضلاع زواياه 60°.">90°</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">الضرب الداخلي بالإحداثيات</h2></div>
+  <p>لو عندك المركّبات، أسهل بكثير: اضرب السينيتين، واضرب الصاديتين، واجمع.</p>
+  <div class="rule" style="background:var(--p-sky)"><h3>قانون</h3>
+    <span class="f" dir="ltr" style="display:block">A = &lt;x<sub>A</sub>, y<sub>A</sub>&gt; , B = &lt;x<sub>B</sub>, y<sub>B</sub>&gt;</span><span class="f" dir="ltr" style="display:block;margin-top:6px">A · B = x<sub>A</sub> · x<sub>B</sub> + y<sub>A</sub> · y<sub>B</sub></span>
+    <span class="f" dir="ltr" style="display:block;margin-top:6px">A · A = x<sub>A</sub>² + y<sub>A</sub>² = ‖A‖²</span></div>
+  <p class="tip" style="margin-top:10px"><b>مثال:</b> <span dir="ltr">A = &lt;2, −1&gt; , B = &lt;3, 4&gt;</span>: <span dir="ltr">A · B = 2 × 3 + (−1) × 4 = 6 − 4 = 2</span>. وبمتجهي الوحدة: <span dir="ltr">A = 2 i − j</span> و <span dir="ltr">B = 3 i + 4 j</span>، نفس الحساب.</p>
+
+  <div class="rule" style="background:var(--p-mint)"><h3>نتيجة (1): التعامد</h3>
+    <span class="f" dir="ltr">A ⊥ B ⇔ A · B = 0 , A ≠ 0⃗ , B ≠ 0⃗</span>
+    <p>لأن <span dir="ltr">cos 90° = 0</span>. وهذي أسرع طريقة لإثبات أن مثلثاً <b>قائم الزاوية</b>: اكتب المتجهين الخارجين من الرأس، واضربهما داخلياً، فإذا الناتج صفر فالزاوية قائمة.</p></div>
+
+  <div class="act" data-act="type" data-key="perp" data-answer="6" data-tol="0"
+       data-ok="صح! A · B = 4 × 3 + (−2) × y = 12 − 2y = 0، إذن y = 6."
+       data-hint="التعامد يعني A · B = 0. اكتب x_A x_B + y_A y_B = 0 وعوّض: 4(3) + (−2)(y) = 0."
+       data-no="ليس هذا. عوّض في 4 × 3 + (−2) × y = 0 وحلّ المعادلة. انتبه لإشارة −2.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p><span dir="ltr">A = &lt;4, −2&gt; , B = &lt;3, y&gt;</span> و <span dir="ltr">A ⊥ B</span>. أوجد قيمة <span dir="ltr">y</span>.</p>
+  </div>
+
+  <div class="rule" style="background:var(--p-pink)"><h3>نتيجة (2): التوازي</h3>
+    <span class="f" dir="ltr" style="display:block">A ∥ B ⇔ A = k B , A ≠ 0⃗ , B ≠ 0⃗</span>
+    <span class="f" dir="ltr" style="display:block;margin-top:6px">A ∥ B ⇔ x<sub>A</sub> · y<sub>B</sub> − x<sub>B</sub> · y<sub>A</sub> = 0</span>
+    <p>طريقتان: (1) أوجد <span dir="ltr">k</span> من المركّبة الأولى وتحقّق منها في الثانية، أو (2) "الضرب المتقاطع" يساوي صفراً.</p></div>
+  <div class="props">
+    <div><span class="f" dir="ltr">A = &lt;−4, 6&gt; , B = &lt;2, −3&gt; ⇒ A = −2 B</span><small>طريقة أولى</small></div>
+    <div><span class="f" dir="ltr">(−4)(−3) − (2)(6) = 12 − 12 = 0</span><small>طريقة ثانية</small></div>
+  </div>
+  <p class="note"><b>لا تخلط:</b> التعامد نضرب <b>المتناظرين ونجمع</b> <span dir="ltr">(x<sub>A</sub>x<sub>B</sub> + y<sub>A</sub>y<sub>B</sub>)</span>، والتوازي نضرب <b>بالتقاطع ونطرح</b> <span dir="ltr">(x<sub>A</sub>y<sub>B</sub> − x<sub>B</sub>y<sub>A</sub>)</span>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">خواص الضرب الداخلي</h2></div>
+  <p>لأي ثلاثة متجهات غير صفرية <span dir="ltr">A , B , C</span> في المستوي، و <span dir="ltr">k</span> عدد حقيقي:</p>
+  <div class="props">
+    <div><span class="f" dir="ltr">A · B = B · A</span><small>الإبدال</small></div>
+    <div><span class="f" dir="ltr">A · (k B) = (k A) · B = k (A · B)</span><small>التجميع مع عدد حقيقي غير صفري</small></div>
+    <div><span class="f" dir="ltr">A · (B ± C) = A · B ± A · C</span><small>التوزيع على الجمع أو الطرح</small></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>مثل فكّ الأقواس في الجبر:</b> <span dir="ltr">‖A‖ = 2 , ‖B‖ = 1 , A · B = 1</span>. أوجد <span dir="ltr">(2A + B) · (A − 3B)</span>:</p>
+  <div class="props">
+    <div><span class="f" dir="ltr">= 2A · A − 6A · B + B · A − 3B · B</span><small>التوزيع والتجميع</small></div>
+    <div><span class="f" dir="ltr">= 2‖A‖² − 5A · B − 3‖B‖²</span><small>الإبدال، و A · A = ‖A‖²</small></div>
+    <div><span class="f" dir="ltr">= 2(4) − 5(1) − 3(1) = 0</span><small>عوّض</small></div>
+  </div>
+  <p class="note">الناتج صفر، يعني <span dir="ltr">(2A + B) ⊥ (A − 3B)</span>. انتبه: <span dir="ltr">A · A</span> هو <span dir="ltr">‖A‖²</span> وليس <span dir="ltr">‖A‖</span>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">قياس الزاوية بين متجهين</h2></div>
+  <p>عندنا صيغتان للضرب الداخلي نفسه: بالإحداثيات وبالزاوية. نساويهما ونقسم على الطولين، فتطلع الزاوية:</p>
+  <div class="rule"><h3>قانون</h3>
+    <span class="f" dir="ltr" style="display:block">cos(A, B) = <span style="display:inline-block;vertical-align:middle;text-align:center"><span style="display:block;border-bottom:1.6px solid currentColor;padding:0 4px">A · B</span><span style="display:block;padding:0 4px">‖A‖ · ‖B‖</span></span></span><span class="f" dir="ltr" style="display:block;margin-top:4px">0° ≤ m(A, B) ≤ 180°</span>
+    <span class="f" dir="ltr" style="display:block;margin-top:8px;font-size:1rem">cos(A, B) = (x<sub>A</sub>x<sub>B</sub> + y<sub>A</sub>y<sub>B</sub>) ÷</span><span class="f" dir="ltr" style="display:block;font-size:1rem">(√(x<sub>A</sub>² + y<sub>A</sub>²) · √(x<sub>B</sub>² + y<sub>B</sub>²))</span>
+    <p>ثم <span dir="ltr">m(A, B) = cos⁻¹(...)</span> بالآلة الحاسبة. لو جيب التمام سالب فالزاوية منفرجة.</p></div>
+  <div class="props">
+    <div><span class="f" dir="ltr">‖A‖ = 4 , ‖B‖ = 5 , A · B = 10 ⇒ cos = 10 ÷ 20 = ½ ⇒ 60°</span><small>بالأطوال</small></div>
+    <div><span class="f" dir="ltr">A = &lt;−2, 2&gt; , B = &lt;3, 0&gt; ⇒ cos = −6 ÷ (2√2 × 3) = −1 ÷ √2 ⇒ 135°</span><small>بالإحداثيات</small></div>
+  </div>
+
+  <div class="act" data-act="order" data-key="order" data-answer='["cos(A, B)","=","A · B","÷","(‖A‖ × ‖B‖)"]' data-extra='["(‖A‖ + ‖B‖)"]'
+       data-ok="ممتاز! cos(A, B) = A · B ÷ (‖A‖ × ‖B‖). والمجموع ‖A‖ + ‖B‖ فخ: نقسم على حاصل ضرب الطولين."
+       data-no="القطع الحمراء في غير مكانها. جيب التمام = الضرب الداخلي مقسوماً على حاصل ضرب الطولين.">
+    <h3>رتّب القانون <span class="k">نشاط</span></h3>
+    <p>كوّن قانون جيب تمام الزاوية بين متجهين. فيه قطعة زائدة.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">مثال محلول</h2></div>
+  <div class="qbox">النقاط <span dir="ltr">P(1, 1) , Q(4, 2) , R(0, 4)</span> رؤوس المثلث PQR.<br>(a) اكتب <span dir="ltr">&lt;<span class="vec">PQ</span>&gt; , &lt;<span class="vec">PR</span>&gt;</span> بدلالة <span dir="ltr">i , j</span>. (b) أوجد <span dir="ltr">&lt;<span class="vec">PQ</span>&gt; · &lt;<span class="vec">PR</span>&gt;</span>. (c) أثبت أن المثلث قائم في P. (d) أوجد قياس الزاوية Q.</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>(a)</b> <span dir="ltr">&lt;PQ&gt; = &lt;4 − 1 , 2 − 1&gt;</span><br><span dir="ltr">= &lt;3, 1&gt; = 3 i + j</span><br><span dir="ltr">&lt;PR&gt; = &lt;0 − 1 , 4 − 1&gt;</span><br><span dir="ltr">= &lt;−1, 3&gt; = −i + 3 j</span></span></li>
+    <li><span><b>(b)</b> <span dir="ltr">&lt;PQ&gt; · &lt;PR&gt; = 3 × (−1) + 1 × 3</span><br><span dir="ltr">= −3 + 3 = 0</span></span></li>
+    <li><span><b>(c)</b> الناتج صفر ⇐ <span dir="ltr">&lt;PQ&gt; ⊥ &lt;PR&gt;</span>، إذن <span dir="ltr">m(P̂) = 90°</span> والمثلث قائم في P.</span></li>
+    <li><span><b>(d)</b> من Q: <span dir="ltr">&lt;QP&gt; = &lt;−3, −1&gt;</span><br><span dir="ltr">&lt;QR&gt; = &lt;−4, 2&gt;</span><br><span dir="ltr">&lt;QP&gt; · &lt;QR&gt; = 12 − 2 = 10</span></span></li>
+    <li><span><span dir="ltr">‖QP‖ = √10 , ‖QR‖ = √20</span><br><span dir="ltr">cos Q = 10 ÷ √200</span><br><span dir="ltr">= 10 ÷ (10√2) = 1 ÷ √2</span></span></li>
+    <li><span><span class="ans">m(Q̂) = 45°</span>. <b>تحقّق:</b> قائم في P و <span dir="ltr">PQ = PR = √10</span>، فهو متطابق الضلعين وزاويتاه الباقيتان <span dir="ltr">45°</span> ✓</span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">7</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">8</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>زاوية التسديد</h3><p>في "المرشد لحل المسائل" في كتابك، لاعب يحسب زاوية رؤية المرمى من مكانه: يكتب متجهين من الكرة إلى القائمين، ويستخدم الضرب الداخلي بطريقتين ثم <span dir="ltr">cos⁻¹</span>.</p></div>
+    <div class="card"><h3>سحب العربة</h3><p>الشغل اللي تبذله = القوّة · الإزاحة (ضرب داخلي). حبل عمودي على الطريق = شغل صفر.</p></div>
+    <div class="card"><h3>الألعاب والرسوم</h3><p>برامج الألعاب تعرف إذا الشخصية "تشوف" عدوّها من إشارة ضرب داخلي: موجب = قدّامها، سالب = وراها.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">9</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p><span dir="ltr">‖A‖ = 4 , ‖B‖ = 3</span> وقياس الزاوية بينهما <span dir="ltr">60°</span>. <span dir="ltr">A · B</span> =</p>
+      <div class="opts"><button dir="ltr">12</button><button dir="ltr" data-ok>6</button><button dir="ltr">6√3</button></div>
+      <p class="why" hidden>الصحيح: 6، لأن 4 × 3 × cos 60° = 12 × ½ = 6. الخيار 6√3 يستخدم sin بدل cos، و 12 نسي جيب التمام.</p></div>
+    <div class="q"><p><span dir="ltr">A = &lt;2, −3&gt; , B = &lt;6, 4&gt;</span>. المتجهان:</p>
+      <div class="opts"><button data-ok>متعامدان</button><button>متوازيان</button><button>الزاوية بينهما حادّة</button></div>
+      <p class="why" hidden>الصحيح: متعامدان، لأن A · B = 2 × 6 + (−3) × 4 = 12 − 12 = 0.</p></div>
+    <div class="q"><p><span dir="ltr">A = &lt;2, −1&gt; , B = &lt;−6, 3&gt;</span>. المتجهان:</p>
+      <div class="opts"><button>متعامدان</button><button data-ok>متوازيان</button><button>لا متوازيان ولا متعامدان</button></div>
+      <p class="why" hidden>الصحيح: متوازيان، لأن x_A y_B − x_B y_A = 2 × 3 − (−6)(−1) = 6 − 6 = 0، أو B = −3 A. و A · B = −12 − 3 = −15 ≠ 0 فليسا متعامدين.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><span dir="ltr">A · B = ‖A‖ ‖B‖ cos(A, B) = x<sub>A</sub>x<sub>B</sub> + y<sub>A</sub>y<sub>B</sub></span>، والناتج عدد. والزاوية بين متجهين من نقطة بداية مشتركة، <span dir="ltr">0° ≤ m ≤ 180°</span>.</li>
+      <li><span dir="ltr">A ⊥ B ⇔ A · B = 0</span> و <span dir="ltr">A ∥ B ⇔ A = k B ⇔ x<sub>A</sub>y<sub>B</sub> − x<sub>B</sub>y<sub>A</sub> = 0</span>، و <span dir="ltr">A · A = ‖A‖²</span>.</li>
+      <li>الخواص: الإبدال، التجميع مع عدد، التوزيع. والزاوية: <span dir="ltr">cos(A, B) = A · B ÷ (‖A‖ ‖B‖)</span>.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الرياضيات، الصف الحادي عشر، الوحدة الخامسة، ص 187 إلى 195</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"math-u5-5-3"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function f(n){return (+n).toFixed(1);}
+function arrow(x1,y1,x2,y2,col,w,dash){var a=Math.atan2(y2-y1,x2-x1),h=10;if(Math.hypot(x2-x1,y2-y1)<1)return '';
+  return '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2-Math.cos(a)*h*.7)+'" y2="'+f(y2-Math.sin(a)*h*.7)+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="6 4"':'')+'/>'+
+  '<path d="M'+f(x2)+' '+f(y2)+' L'+f(x2-h*Math.cos(a-.4))+' '+f(y2-h*Math.sin(a-.4))+' L'+f(x2-h*Math.cos(a+.4))+' '+f(y2-h*Math.sin(a+.4))+' Z" fill="'+col+'"/>';}
+function seg(x1,y1,x2,y2,col,w){return '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" stroke="'+col+'" stroke-width="'+(w||1.6)+'" stroke-dasharray="5 4"/>';}
+function lbl(x,y,t,col,anc){return '<text x="'+f(x)+'" y="'+f(y)+'" font-size="13" font-weight="700" fill="'+col+'" text-anchor="'+(anc||"middle")+'">'+t+'</text>';}
+function grid(U,ox,oy,n){var o='';
+  for(var v=-n;v<=n;v++){var X=ox+v*U,Y=oy-v*U;o+='<line x1="'+X+'" y1="'+(oy-n*U)+'" x2="'+X+'" y2="'+(oy+n*U)+'" stroke="var(--axis)" stroke-width=".6" opacity=".35"/><line x1="'+(ox-n*U)+'" y1="'+Y+'" x2="'+(ox+n*U)+'" y2="'+Y+'" stroke="var(--axis)" stroke-width=".6" opacity=".35"/>';
+    if(v)o+='<text x="'+X+'" y="'+(oy+13)+'" font-size="10" text-anchor="middle" fill="var(--text)">'+v+'</text><text x="'+(ox-5)+'" y="'+(Y+3.5)+'" font-size="10" text-anchor="end" fill="var(--text)">'+v+'</text>';}
+  o+='<line x1="'+(ox-n*U)+'" y1="'+oy+'" x2="'+(ox+n*U)+'" y2="'+oy+'" stroke="var(--axis)" stroke-width="1.6"/><line x1="'+ox+'" y1="'+(oy-n*U)+'" x2="'+ox+'" y2="'+(oy+n*U)+'" stroke="var(--axis)" stroke-width="1.6"/>';
+  return o;}
+function N(v){return v<0?"−"+(-v):String(v);}
+function P(v){return v<0?"("+N(v)+")":String(v);}
+function rt(n){var r=Math.round(Math.sqrt(n));return r*r===n?String(r):"√"+n;}
+var U=44,OX=160,OY=160;
+function lab(){
+  var ax=+$("axR").value,ay=+$("ayR").value,bx=+$("bxR").value,by=+$("byR").value,o=grid(U,OX,OY,3);
+  $("aL").textContent="<"+N(ax)+", "+N(ay)+">";$("bL").textContent="<"+N(bx)+", "+N(by)+">";
+  function X(v){return OX+v*U;}function Y(v){return OY-v*U;}
+  var na=ax*ax+ay*ay,nb=bx*bx+by*by,dot=ax*bx+ay*by,cross=ax*by-bx*ay,R=$("vRead"),M=$("vMsg");
+  var h='<span dir="ltr">A · B = '+P(ax)+' × '+P(bx)+' + '+P(ay)+' × '+P(by)+' = <b>'+N(dot)+'</b></span>';
+  if(!na||!nb){
+    o+=arrow(X(0),Y(0),X(ax),Y(ay),"var(--hl)",3.4)+arrow(X(0),Y(0),X(bx),Y(by),"var(--mir)",3.4);
+    $("vlab").innerHTML=o;R.innerHTML=h;M.className="msg";M.textContent="أحد المتجهين صفري: الزاوية غير معرّفة، والقوانين تشترط متجهين غير صفريين.";return;}
+  var c=dot/Math.sqrt(na*nb);c=Math.max(-1,Math.min(1,c));var ang=Math.acos(c)*180/Math.PI;
+  /* projection of B on A */
+  var t=dot/na,px=ax*t,py=ay*t;
+  o+=seg(X(bx),Y(by),X(px),Y(py),"var(--axis)");
+  if(Math.abs(t)>1e-9)o+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+f(X(px))+'" y2="'+f(Y(py))+'" stroke="var(--mk)" stroke-width="6" stroke-linecap="round" opacity=".75"/>';
+  /* angle arc */
+  var a1=Math.atan2(ay,ax),a2=Math.atan2(by,bx),d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+  var r=26,steps=24,pts=[];for(var k=0;k<=steps;k++){var q=a1+d*k/steps;pts.push(f(X(0)+r*Math.cos(q))+' '+f(Y(0)-r*Math.sin(q)));}
+  if(Math.abs(cross)>0||dot<0)o+='<path d="M'+pts.join(' L')+'" fill="none" stroke="var(--arc)" stroke-width="3"/>';
+  o+=arrow(X(0),Y(0),X(ax),Y(ay),"var(--hl)",3.4)+arrow(X(0),Y(0),X(bx),Y(by),"var(--mir)",3.4);
+  o+=lbl(X(ax)+(ax>=0?10:-10),Y(ay)-6,"A","var(--hl)")+lbl(X(bx)+(bx>=0?10:-10),Y(by)+(cross===0?14:-6),"B","var(--mir)");
+  $("vlab").innerHTML=o+'<circle cx="'+OX+'" cy="'+OY+'" r="3.5" fill="var(--text)"/>';
+  h+='<br><span dir="ltr">‖A‖ = '+rt(na)+' , ‖B‖ = '+rt(nb)+'</span>';
+  h+='<br><span dir="ltr">cos(A, B) = '+N(dot)+' ÷ ('+rt(na)+' × '+rt(nb)+') ≈ '+N(Math.round(c*1000)/1000)+'</span>';
+  h+='<br><span dir="ltr">m(A, B) ≈ <b>'+(Math.round(ang*10)/10)+'°</b></span>';
+  R.innerHTML=h;
+  var msg,cls="msg";
+  if(dot===0){msg="الضرب الداخلي صفر: المتجهان متعامدان <bdi dir=ltr>(90°)</bdi>، والمسقط نقطة. <bdi dir=ltr>A ⊥ B ⇔ A · B = 0</bdi>";cls="msg ok";}
+  else if(cross===0){msg=(dot>0?"متوازيان وفي نفس الاتجاه <bdi dir=ltr>(0°)</bdi>":"متوازيان ومتعاكسان <bdi dir=ltr>(180°)</bdi>")+": <bdi dir=ltr>x<sub>A</sub>y<sub>B</sub> − x<sub>B</sub>y<sub>A</sub> = 0</bdi>، أي <bdi dir=ltr>A ∥ B</bdi>";cls="msg ok";}
+  else if(dot>0)msg="موجب: الزاوية حادّة، ومسقط B يقع على A نفسه.";
+  else msg="سالب: الزاوية منفرجة، ومسقط B يقع على امتداد A للخلف.";
+  M.className=cls;M.innerHTML=msg;
+}
+["axR","ayR","bxR","byR"].forEach(function(i){$(i).addEventListener("input",lab);});
+lab();
+window.addEventListener("masar-theme",lab);
+})();
+</script>
+</body>
+</html>

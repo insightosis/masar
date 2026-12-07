@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="geology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنسجة الصخور المتحوّلة · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr]{unicode-bidi:isolate}
+body{--plate:#fff4ea;--rock:#e4dccf;--edge:#7d6a92;--fine:#6f6a7a;--mica:#9c8bb8;--dark:#4d4659;--pale:#f3e6cf;--calc:#f7f3ee;--qtz:#ecd9b4;--prs:#d1557a;--flame:#f28c5b;--flame2:#f7c948;--magma:#e8664f;--host:#d9cbb6;--fluid:#5aa9e6;--hi:#d1557a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plate:#2a2238;--rock:#4a4256;--edge:#c9b6e6;--fine:#cfc6dd;--mica:#b9a6e0;--dark:#1f1a28;--pale:#d9c9ad;--calc:#cfc9c2;--qtz:#bfa97f;--prs:#ff8fb1;--flame:#d9764a;--flame2:#d9a92e;--magma:#c4503c;--host:#5c5248;--fluid:#6fb8f0;--hi:#ff8fb1}}
+:root[data-theme="dark"] body{--plate:#2a2238;--rock:#4a4256;--edge:#c9b6e6;--fine:#cfc6dd;--mica:#b9a6e0;--dark:#1f1a28;--pale:#d9c9ad;--calc:#cfc9c2;--qtz:#bfa97f;--prs:#ff8fb1;--flame:#d9764a;--flame2:#d9a92e;--magma:#c4503c;--host:#5c5248;--fluid:#6fb8f0;--hi:#ff8fb1}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--plate);box-shadow:var(--press)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick .tg{font-size:14px;padding:7px 12px}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}}
+.cols2 .box p{font-size:14.5px}
+.env{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.env .box h3{display:flex;align-items:center;gap:8px}
+.env .box .tagx{font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--card);color:var(--text)}
+.env .box ul{margin:6px 0 0;padding-inline-start:18px;font-size:14.5px}
+.gp bdi{white-space:nowrap}
+</style>
+</head>
+<body style="--sc:#e2653f">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الجيولوجيا</span><span class="chip">الدرس 3-2 · ص 102 إلى 108</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثالثة: مواد الأرض (2) · الفصل الثالث</p>
+  <h1 id="t">أنسجة الصخور المتحوّلة</h1>
+  <p>ليش أرضية الحرم المكي من <b>رخام أبيض</b> يبقى باردًا تحت الشمس؟ وليش أسطح <b>طاولات البلياردو</b> الممتازة من صخر اسمه <b>الأردواز</b>؟ الجواب في <mark>نسيج الصخر</mark>: حجم حبيباته وشكلها وترتيبها. في هذا الدرس نتعرّف على <b>نوعي نسيج</b> الصخور المتحوّلة، ثم على <b>البيئات</b> اللي يصير فيها التحوّل.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر العدسة: شوف الحبيبات من قريب</h2></div>
+  <p class="muted" style="margin:4px 0 0">اختر صخرًا وشوف شكل حبيباته وترتيبها تحت العدسة.</p>
+  <div class="pick" id="rk" role="group" aria-label="اختر الصخر">
+    <button class="tg" type="button" data-r="0" aria-pressed="true">طفل (قبل التحوّل)</button>
+    <button class="tg" type="button" data-r="1" aria-pressed="false">أردواز</button>
+    <button class="tg" type="button" data-r="2" aria-pressed="false">شيست</button>
+    <button class="tg" type="button" data-r="3" aria-pressed="false">نيس</button>
+    <button class="tg" type="button" data-r="4" aria-pressed="false">رخام</button>
+    <button class="tg" type="button" data-r="5" aria-pressed="false">كوارتزيت</button>
+  </div>
+  <svg class="stage" id="rSvg" viewBox="0 0 400 230" role="img" aria-label="عيّنة الصخر المختار مكبّرة، وأسهم الضغط على جانبيها في الصخور المتورّقة" style="margin-top:10px"></svg>
+  <div class="labout" id="rOut" aria-live="polite"></div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>▦</span></span><div><h3>النسيج <span class="en">Texture</span></h3><p>وصف <b>حجم</b> الحبيبات و<b>شكلها</b> و<b>ترتيبها</b> داخل الصخر.</p><span class="hook">بصمة الصخر من قريب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>≡</span></span><div><h3>التورّق <span class="en">Foliation</span></h3><p>أي ترتيب للحبيبات المعدنية أو للمظاهر التركيبية في الصخر <b>وفق مسطّحات</b> (مستوية تقريبًا).</p><span class="hook">مثل أوراق الكتاب فوق بعض.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>⫼</span></span><div><h3>الانشقاق الصخري أو الأردوازي <span class="en">Rock or Slaty Cleavage</span></h3><p>أسطح مستوية <b>متقاربة جدًا</b> ينشقّ الصخر على طولها عند طرقه بمطرقة. يظهر جيدًا في <b>الأردواز</b>.</p><span class="hook">ينفلق صفائح مثل البسكويت الرقيق.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>✧</span></span><div><h3>الشيستوزية (الصفائحية) <span class="en">Schistosity</span></h3><p>تورّق تكبر فيه حبيبات <b>الميكا والكلوريت</b> حتى <b>تُرى بالعين المجرّدة</b>، والصخر اسمه <b>شيست</b> <span dir="ltr">(Schist)</span>.</p><span class="hook">الميكا تلمع وتبان.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>▥</span></span><div><h3>النسيج النيسوزي <span class="en">Gneissic Texture</span></h3><p>المعادن <b>تنفرز</b>: داكنة (بيوتيت) وفاتحة (كوارتز وفلسبار) في <b>أحزمة</b>. الصخر اسمه <b>نيس</b> <span dir="ltr">(Gneiss)</span>.</p><span class="hook">مخطّط مثل الحمار الوحشي.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>⬡</span></span><div><h3>الأنسجة غير المتورّقة (الحبيبية) <span class="en">Nonfoliated Textures</span></h3><p>بلّورات <b>متساوية الأبعاد</b> متراصّة، مثل الكوارتز والكالسيت، بفعل <b>التحوّل الحراري</b>: <b>الرخام</b> و<b>الكوارتزيت</b>.</p><span class="hook">حبّات سكّر متلاصقة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>◎</span></span><div><h3>الهالة المتحوّلة <span class="en">Metamorphic Aureole</span></h3><p>النطاق من الصخر المحيط بجسم ناري منصهر اللي تعرّض للتغيّر.</p><span class="hook">حلقة "الحرق" حول الماجما.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">1. أنواع أنسجة الصخور المتحوّلة</h2></div>
+  <p>تنقسم إلى نوعين: <b>متورّقة</b> (الحبيبات مرتّبة في مسطّحات) و<b>غير متورّقة</b> (حبيبات متساوية بلا اتجاه). أنواع التورّق تعتمد غالبًا على <b>مستوى التحوّل</b> و<b>التكوين المعدني للصخر الأم</b>.</p>
+  <h3 style="margin-top:12px">الأنسجة المتورّقة: ثلاثة أنواع</h3>
+  <div class="cols2">
+    <div class="box sky"><h3>(أ) الانشقاق الأردوازي</h3><p>حبيبات <b>دقيقة جدًا</b> مرتّبة، وأسطح انشقاق متقاربة. صخره <b>الأردواز</b>، ويتكوّن بتحوّل <b>الطين الصفحي</b> (الطفل).</p></div>
+    <div class="box pink"><h3>(ب) الشيستوزية</h3><p>بضغط وحرارة أعلى تكبر حبيبات الميكا والكلوريت في الأردواز <b>عدّة مرّات</b> حتى تُرى بالعين، فيبدو الصخر <b>متطبّقًا</b>. صخره <b>الشيست</b>، وقد يحوي كوارتز وفلسبار <b>مسطّحة أو عدسية</b> بين الميكا.</p></div>
+    <div class="box peach"><h3>(ج) النيسوزي</h3><p>في التحوّل <b>عالي المستوى</b> تنفرز المعادن: بيوتيت داكن، وكوارتز وفلسبار فاتح، فيصير الصخر <b>ذا أحزمة</b>. صخره <b>النيس</b>.</p></div>
+    <div class="box mint"><h3>غير المتورّقة (الحبيبية)</h3><p>حبيبات <b>متساوية الأبعاد</b> مثل الكوارتز والكالسيت، متبلّرة متراصّة، بفعل <b>التحوّل الحراري</b>: <b>الرخام</b> و<b>الكوارتزيت</b>.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>قاعدة سريعة:</b> مع زيادة درجة التحوّل يمشي الطفل هكذا: <b>طفل ← أردواز ← شيست ← نيس</b>. الحبيبات تكبر، ثم تنفصل في أحزمة.</p>
+  <p class="note"><span class="help">هل تعلم؟</span>صخور <b>نيس أكاستا</b> في كندا عمرها نحو <span dir="ltr">4.03</span> مليار سنة بالقياس الإشعاعي، ومن أقدم الصخور المعروفة في العالم.</p>
+
+  <div class="act" data-act="order" data-key="order" data-rtl
+       data-answer='["طفل","أردواز","شيست","نيس"]' data-extra='["رخام"]'
+       data-ok="ممتاز! طفل ثم أردواز (انشقاق أردوازي) ثم شيست (شيستوزية) ثم نيس (أحزمة). والرخام فخ: يأتي من الحجر الجيري ونسيجه غير متورّق."
+       data-no="القطع الحمراء في غير مكانها. ابدأ بالصخر الرسوبي قبل التحوّل، ثم الأدق حبيبات، ثم الأكبر، ثم صاحب الأحزمة.">
+    <h3>رتّب <span class="k">نشاط</span></h3>
+    <p>رتّب الصخور من <b>قبل التحوّل</b> إلى <b>أشدّ تحوّل</b>. فيه قطعة زائدة.</p>
+  </div>
+
+  <div class="act" data-act="match" data-key="match"
+       data-pairs='[["الأردواز","انشقاق أردوازي: صفائح رقيقة"],["الشيست","ميكا كبيرة تلمع بالعين المجرّدة"],["النيس","أحزمة داكنة وفاتحة"],["الرخام","حبيبات كالسيت متساوية بلا تورّق"],["الكوارتزيت","حبيبات كوارتز متساوية متراصّة"]]'
+       data-ok="كلها صحيحة! ثلاثة متورّقة (أردواز، شيست، نيس) واثنان غير متورّقين (رخام، كوارتزيت).">
+    <h3>صِل الصخر بنسيجه <span class="k">نشاط</span></h3>
+    <p>اضغط على الصخر ثم على وصف نسيجه.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">2. بيئات التحوّل</h2></div>
+  <p>وين يصير التحوّل؟ أربع بيئات، كل وحدة لها "وصفة" مختلفة من الحرارة والضغط والمحاليل:</p>
+
+  <svg class="stage" viewBox="0 0 400 200" role="img" aria-label="رسم مبسّط: جسم ناري منصهر في صخور طبقية تحيط به هالة متحوّلة، والمعادن عالية الحرارة قريبة منه والمنخفضة بعيدة" style="margin-top:10px">
+    <rect x="12" y="12" width="376" height="176" rx="16" fill="var(--host)"/>
+    <g stroke="var(--edge)" stroke-width="1" opacity=".45"><path d="M12 40 H388 M12 64 H388 M12 88 H388 M12 112 H388 M12 136 H388 M12 160 H388"/></g>
+    <ellipse cx="200" cy="140" rx="118" ry="78" fill="var(--flame2)" opacity=".55"/>
+    <ellipse cx="200" cy="146" rx="78" ry="54" fill="var(--flame)"/>
+    <path d="M150 188 Q160 150 200 132 Q240 150 250 188 Z" fill="var(--magma)"/>
+    <text x="200" y="176" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">ماجما</text>
+    <text x="200" y="118" font-size="12" font-weight="800" fill="var(--text)" text-anchor="middle">جارنت (حرارة عالية)</text>
+    <text x="200" y="74" font-size="12" font-weight="800" fill="var(--text)" text-anchor="middle">كلوريت (حرارة أقل)</text>
+    <text x="60" y="34" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">صخر مضيف</text>
+    <path d="M322 120 L300 128" stroke="var(--text)" stroke-width="1.5"/>
+    <text x="352" y="108" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">الهالة</text>
+    <text x="352" y="123" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">المتحوّلة</text>
+  </svg>
+
+  <div class="env">
+    <div class="box peach"><h3>(1) التحوّل الحراري أو التلامسي <span class="tagx">حرارة</span></h3>
+      <p>الصخر <b>محاط أو ملاصق لجسم ناري منصهر</b>. الجزء المتغيّر يسمّى <b>الهالة المتحوّلة</b>، وحجمها يتوقّف على:</p>
+      <ul><li><b>كتلة الجسم الناري وحرارته</b>: التداخلات الصغيرة هالاتها بالسنتيمترات، والكبيرة مثل <b>الباثوليث</b> <span dir="ltr">(Batholith)</span> تمتدّ كيلومترات.</li>
+      <li><b>التركيب المعدني للصخر المضيف</b>: في الحجر الجيري قد تصل السماكة إلى <span dir="ltr">10 km</span>، وغالبًا تكوّن <b>نطاق تحوّل متمايز</b>.</li></ul>
+      <p style="margin-top:6px">قريب من الصهير: معادن الحرارة العالية مثل <b>الجارنت</b>. بعيد عنه: معادن الحرارة المنخفضة مثل <b>الكلوريت</b>. ونتائجه: <b>طفل ← هورنفلس</b>، <b>حجر رملي كوارتزي ← كوارتزيت</b>، <b>حجر جيري ← رخام</b>.</p></div>
+    <div class="box sky"><h3>(2) التحوّل بالمحاليل الحارّة <span class="tagx">محاليل</span></h3>
+      <p><b>محاليل حارّة غنية بالأيونات</b> تمرّ عبر <b>شقوق الصخور</b> فيحدث <b>تغيّر كيميائي</b>، وتقدر تغيّر التركيب الكيميائي للصخر المضيف. مرتبط بالأنشطة النارية (تعطي الحرارة لدورة المحاليل)، فغالبًا يصير <b>مع التحوّل التلامسي</b> في المناطق اللي اخترقتها كتل نارية كبيرة.</p></div>
+    <div class="box lav"><h3>(3) التحوّل بالدفن <span class="tagx">دفن</span></h3>
+      <p><b>تراكم كثيف جدًا</b> لطبقات صخور رسوبية في <b>حوض ترسيب هابط</b>. الطبقات العميقة تتعرّض لـ <b>مستوى تحوّل ضعيف</b>: الضغط المحيط والحرارة الجوفية المتزايدة تعيد تبلور المعادن، فيتغيّر النسيج و/أو التركيب المعدني <b>من دون تشوّه ملحوظ</b>.</p></div>
+    <div class="box pink"><h3>(4) التحوّل الإقليمي <span class="tagx">جبال</span></h3>
+      <p>في <b>مناطق شاسعة</b>، تحت <b>ضغط مرتفع يصحبه ارتفاع في الحرارة</b>، بسبب حركات القشرة البانية <b>للجبال والقارّات</b> (لوحان صخريان متصادمان). النتيجة: المعادن تترتّب في <b>رقائق أو شرائط متوازية ومتعامدة على اتجاه الضغط</b>.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> "متعامدة على اتجاه الضغط" لا "موازية له". لو الضغط جاي من اليمين واليسار، الصفائح تقف رأسيًا. جرّب الأردواز في المختبر فوق: الأسهم أفقية والخطوط رأسية.</p>
+  <p class="note"><span class="help">هل تعلم؟</span>في قاع المحيط تتصاعد محاليل غنية بالفلزّات عبر الشقوق بحرارة نحو <span dir="ltr">350 °C</span>، فتكوّن <b>المداخن السوداء</b> <span dir="ltr">(Black Smokers)</span>، وتترسّب منها خامات مثل النحاس.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! تصادم لوحين وبناء جبال في مناطق شاسعة تحت ضغط مرتفع وحرارة: هذا هو التحوّل الإقليمي.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>صخور في منطقة شاسعة تنضغط بين <b>لوحين صخريين متصادمين</b> أثناء بناء الجبال، فتترتّب معادنها في شرائط متعامدة على الضغط. هذا تحوّل <span class="gap"></span></p>
+    <div class="opts">
+      <button class="pc" data-no="التلامسي يكون حول جسم ناري منصهر، والهالة محدودة الحجم.">تلامسي</button>
+      <button class="pc" data-ok>إقليمي</button>
+      <button class="pc" data-no="الدفن يصير في حوض ترسيب هابط بمستوى تحوّل ضعيف ومن دون تشوّه ملحوظ.">بالدفن</button>
+      <button class="pc" data-no="المحاليل الحارّة تمرّ في الشقوق وتسبّب تغيّرًا كيميائيًا، مو ضغط تصادم.">بالمحاليل الحارّة</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">مثال محلول: مراجعة الدرس</h2></div>
+  <div class="qbox">(1) عرّف التورّق. (2) ما الأنواع الثلاثة للنسيج المتورّق؟ (3) كيف تكوّن صخر النيس؟ (4) اذكر أنواع بيئة التحوّل. (5) ما نتيجة التحوّل الإقليمي؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>التورّق:</b> أي ترتيب وفق مسطّحات (مستوية تقريبًا) للحبيبات المعدنية أو للمظاهر التركيبية في الصخر.</span></li>
+    <li><span><b>الأنواع الثلاثة:</b> الانشقاق الصخري أو الأردوازي، والشيستوزية (الصفائحية)، والنسيج النيسوزي.</span></li>
+    <li><span><b>النيس:</b> في تحوّل عالي المستوى تنفرز المعادن: بلّورات البيوتيت الداكنة تنفصل عن المعادن السيليكاتية الفاتحة (كوارتز وفلسبار)، فيصير للصخر مظهر ذو أحزمة.</span></li>
+    <li><span><b>البيئات:</b> التحوّل الحراري أو التلامسي، والتحوّل بالمحاليل الحارّة، والتحوّل بالدفن، والتحوّل الإقليمي.</span></li>
+    <li><span><span class="ans">الإقليمي: ترتيب المعادن المكوّنة للصخور الأصلية على شكل رقائق أو شرائط متوازية ومتعامدة على اتجاه الضغط.</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">5</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">6</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>رخام الحرم المكي</h3><p>رخام أبيض من نوع <b>تاسوس</b> من اليونان: يمتصّ الرطوبة في الليل عبر مسام دقيقة ويخرجها في النهار، فيبقى باردًا.</p></div>
+    <div class="card"><h3>طاولة البلياردو والأسقف</h3><p>الأردواز ينشقّ بسهولة إلى <b>صفائح</b> مستوية سميكة، فيُستخدم لأسطح طاولات البلياردو وأسقف البيوت وفرش الأرضيات.</p></div>
+    <div class="card"><h3>مركز الطب الإسلامي في الكويت</h3><p>من المباني اللي استُخدم فيها <b>الرخام</b> لأرضيات منقوشة بنقشات إسلامية.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">7</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>لصخر الأردواز خاصية مميّزة تُدعى:</p>
+      <div class="opts"><button>النسيج الشيستوزي</button><button data-ok>الانشقاق الأردوازي</button><button>النسيج النيسوزي</button></div>
+      <p class="why" hidden>الصحيح: الانشقاق الأردوازي، أسطح مستوية متقاربة جدًا ينشقّ عليها. الشيستوزية للشيست، والنيسوزي للنيس.</p></div>
+    <div class="q"><p>يتميّز الرخام بنسيج:</p>
+      <div class="opts"><button data-ok>غير متورّق</button><button>شيستوزي</button><button>أردوازي</button></div>
+      <p class="why" hidden>الصحيح: غير متورّق (حبيبي)، حبيبات كالسيت متساوية الأبعاد بفعل التحوّل الحراري.</p></div>
+    <div class="q"><p>يُعرف التحوّل الحراري أيضًا بـ:</p>
+      <div class="opts"><button>التحوّل بالدفن</button><button>التحوّل الإقليمي</button><button data-ok>التحوّل التلامسي</button></div>
+      <p class="why" hidden>الصحيح: التلامسي، لأن الصخر يكون محاطًا أو ملاصقًا لجسم ناري منصهر يسخّنه.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>نسيج الصخور المتحوّلة نوعان: <b>متورّق</b> (ترتيب وفق مسطّحات) و<b>غير متورّق</b> (حبيبات متساوية مثل الرخام والكوارتزيت).</li>
+      <li>المتورّق ثلاثة: <b>انشقاق أردوازي</b> (أردواز) ← <b>شيستوزية</b> (شيست، ميكا تُرى بالعين) ← <b>نيسوزي</b> (نيس، أحزمة داكنة وفاتحة).</li>
+      <li>البيئات أربع: <b>تلامسي</b> (هالة حول الصهير)، <b>بالمحاليل الحارّة</b> (تغيّر كيميائي في الشقوق)، <b>بالدفن</b> (ضعيف بلا تشوّه)، <b>إقليمي</b> (شرائط متعامدة على الضغط).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الجيولوجيا، الصف الحادي عشر، الوحدة الثالثة، ص 102 إلى 108</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"geo-u3-3-2"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function T(x,y,s,fs,c){return '<text x="'+x+'" y="'+y+'" font-size="'+(fs||12)+'" font-weight="700" fill="'+(c||"var(--text)")+'" text-anchor="middle">'+s+'</text>';}
+var seed=11;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+var X0=90,Y0=20,W=220,H=170; /* sample box; pressure arrows live in the side margins */
+var R=[
+ {n:"طفل (طين صفحي)",tx:"صخر رسوبي قبل التحوّل",d:"حبيبات <b>ميكروسكوبية</b> مبعثرة بلا اتجاه، وأسطح طبقات.",p:0},
+ {n:"أردواز",tx:"متورّق: انشقاق أردوازي",d:"تحوّل <b>ضعيف</b> للطفل: صفائح ميكا ميكروسكوبية تقف <b>متعامدة على الضغط</b>، فينشقّ الصخر صفائح رقيقة.",p:1},
+ {n:"شيست",tx:"متورّق: شيستوزية",d:"حرارة وضغط <b>أعلى</b>: الميكا تكبر عدّة مرّات وتُرى <b>بالعين المجرّدة</b>، وبينها كوارتز عدسي الشكل.",p:1},
+ {n:"نيس",tx:"متورّق: نسيج نيسوزي",d:"تحوّل <b>شديد</b>: المعادن تنفرز إلى <b>أحزمة</b> داكنة (بيوتيت) وفاتحة (كوارتز وفلسبار).",p:1},
+ {n:"رخام",tx:"غير متورّق (حبيبي)",d:"من <b>الحجر الجيري</b> بالتحوّل الحراري: حبيبات <b>كالسيت</b> متساوية الأبعاد متراصّة، بلا اتجاه.",p:0},
+ {n:"كوارتزيت",tx:"غير متورّق (حبيبي)",d:"من <b>الحجر الرملي الكوارتزي</b> بالتحوّل الحراري: حبيبات <b>كوارتز</b> متساوية متراصّة.",p:0}
+];
+function arrows(){
+  var h='',y=Y0+H/2;
+  h+='<path d="M14 '+(y-22)+' L62 '+y+' L14 '+(y+22)+' Z" fill="var(--prs)"/>';
+  h+='<path d="M386 '+(y-22)+' L338 '+y+' L386 '+(y+22)+' Z" fill="var(--prs)"/>';
+  h+=T(38,y+42,"ضغط",11.5)+T(362,y+42,"ضغط",11.5);
+  return h;
+}
+function draw(k){
+  seed=11;var h='<defs><clipPath id="cp"><rect x="'+X0+'" y="'+Y0+'" width="'+W+'" height="'+H+'" rx="14"/></clipPath></defs>';
+  var bg=k===4?"var(--calc)":k===5?"var(--qtz)":"var(--rock)";
+  h+='<rect x="'+X0+'" y="'+Y0+'" width="'+W+'" height="'+H+'" rx="14" fill="'+bg+'"/>';
+  var g='';
+  if(k===0){for(var i=0;i<230;i++){var x=X0+rnd()*W,y=Y0+rnd()*H,a=rnd()*Math.PI;g+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+' l'+(4*Math.cos(a)).toFixed(1)+' '+(4*Math.sin(a)).toFixed(1)+'" stroke="var(--fine)" stroke-width="1.4" stroke-linecap="round"/>';}
+    for(var j=1;j<5;j++)g+='<path d="M'+X0+' '+(Y0+j*34)+' H'+(X0+W)+'" stroke="var(--edge)" stroke-width="1" stroke-dasharray="6 5" opacity=".6"/>';}
+  if(k===1){for(var c=1;c<11;c++)g+='<path d="M'+(X0+c*20)+' '+Y0+' V'+(Y0+H)+'" stroke="var(--edge)" stroke-width="1.6" opacity=".7"/>';
+    for(var i2=0;i2<320;i2++){var x2=X0+rnd()*W,y2=Y0+rnd()*H;g+='<path d="M'+x2.toFixed(1)+' '+y2.toFixed(1)+' v4" stroke="var(--fine)" stroke-width="1.2" stroke-linecap="round"/>';}}
+  if(k===2){for(var i3=0;i3<16;i3++){var x3=X0+12+rnd()*(W-24),y3=Y0+16+rnd()*(H-32);g+='<ellipse cx="'+x3.toFixed(1)+'" cy="'+y3.toFixed(1)+'" rx="5" ry="13" fill="var(--pale)" stroke="var(--edge)" stroke-width="1"/>';}
+    for(var i4=0;i4<70;i4++){var x4=X0+rnd()*W,y4=Y0+rnd()*H,t=(rnd()-.5)*0.3;g+='<path d="M'+x4.toFixed(1)+' '+y4.toFixed(1)+' l'+(16*Math.sin(t)).toFixed(1)+' '+(16*Math.cos(t)).toFixed(1)+'" stroke="var(--mica)" stroke-width="3.2" stroke-linecap="round"/>';}}
+  if(k===3){var bx=X0;var bands=[16,22,12,26,14,20,18,24,16,26,14,12];var dk=true;
+    for(var b=0;b<bands.length&&bx<X0+W;b++){var w=bands[b];g+='<rect x="'+bx+'" y="'+Y0+'" width="'+w+'" height="'+H+'" fill="'+(dk?"var(--dark)":"var(--pale)")+'"/>';
+      for(var q=0;q<10;q++){g+='<circle cx="'+(bx+2+rnd()*(w-4)).toFixed(1)+'" cy="'+(Y0+rnd()*H).toFixed(1)+'" r="1.8" fill="'+(dk?"var(--mica)":"var(--qtz)")+'"/>';}
+      bx+=w;dk=!dk;}}
+  if(k===4||k===5){var s=22;for(var yy=0;yy<H/s+1;yy++)for(var xx=0;xx<W/s+1;xx++){var ox=(yy%2)*s/2,px=X0+xx*s+ox+(rnd()-.5)*4,py=Y0+yy*s+(rnd()-.5)*4;
+      g+='<rect x="'+(px-s/2+1).toFixed(1)+'" y="'+(py-s/2+1).toFixed(1)+'" width="'+(s-2)+'" height="'+(s-2)+'" rx="5" fill="'+(k===4?"var(--calc)":"var(--qtz)")+'" stroke="var(--edge)" stroke-width="1.2"/>';}}
+  h+='<g clip-path="url(#cp)">'+g+'</g>';
+  h+='<rect x="'+X0+'" y="'+Y0+'" width="'+W+'" height="'+H+'" rx="14" fill="none" stroke="var(--edge)" stroke-width="2"/>';
+  if(R[k].p)h+=arrows();
+  h+=T(200,Y0+H+22,R[k].n+" · "+R[k].tx,13);
+  $("rSvg").innerHTML=h;
+  $("rOut").innerHTML='<b>'+R[k].n+'</b>: '+R[k].d+(R[k].p?' الأسهم = اتجاه الضغط.':(k===0?' بعد التحوّل جرّب الأردواز.':' بلا ضغط موجّه، فلا تورّق.'));
+}
+[].slice.call(document.querySelectorAll("#rk .tg")).forEach(function(b){b.addEventListener("click",function(){
+  [].slice.call(document.querySelectorAll("#rk .tg")).forEach(function(o){o.setAttribute("aria-pressed","false");o.classList.remove("on");});
+  b.setAttribute("aria-pressed","true");b.classList.add("on");draw(parseInt(b.dataset.r,10));});});
+document.querySelector('#rk .tg[data-r="0"]').classList.add("on");
+draw(0);
+})();
+</script>
+</body>
+</html>
