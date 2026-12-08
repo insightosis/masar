@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="physics">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاتزان (الثبات) · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr]{unicode-bidi:isolate;white-space:nowrap}
+.plab{display:block;width:100%;height:auto;border-radius:22px;background:var(--sky);box-shadow:var(--press)}
+.plab text,.mini text{direction:ltr}
+.mini{display:block;width:100%;max-width:360px;height:auto;margin:8px auto 0;border-radius:16px;background:var(--sky)}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.ctl input[type=range]{direction:ltr;width:100%}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.pick .tg{font-size:14px;padding:7px 12px}
+.meter{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.meter>div{padding:10px 12px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);text-align:center;font-size:13.5px}
+.meter b{display:block;font-family:var(--display);font-size:1.25rem}
+.cases{display:grid;gap:10px;margin-top:10px}
+.case{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:12px;border-radius:20px;box-shadow:var(--clay-sm)}
+.case svg{width:96px;height:auto;border-radius:14px;background:var(--sky)}
+.case h3{margin:0 0 2px;font-size:1.02rem}
+.case .en{display:block;font-size:12px;color:var(--muted);font-weight:700;direction:ltr;unicode-bidi:isolate}
+.case p{margin:4px 0 0;font-size:14.5px;line-height:1.7}
+.shapes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.shapes figure{margin:0;padding:8px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);text-align:center}
+.shapes svg{display:block;width:100%;max-width:160px;height:auto;margin:0 auto;border-radius:12px}
+.shapes figcaption{font-size:13.5px;line-height:1.5;margin-top:4px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.two2{grid-template-columns:1fr}.case{grid-template-columns:80px 1fr}.case svg{width:80px}}
+</style>
+</head>
+<body style="--sc:#f07c2a">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الفيزياء</span><span class="chip">الدرس 3-5 · ص 90 إلى 94</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثانية · الفصل الثالث: مركز الثقل</p>
+  <h1 id="t">الاتزان (الثبات)</h1>
+  <p>جرّب توقّف قلم رصاص على رأسه المدبّب: مستحيل، حتى لو كان مركز ثقله فوق الرأس تماماً. واقلبه على قاعدته: يقف بسهولة. صغر القاعدة سبب، لكن <b>مو السبب الوحيد</b>. السرّ الثاني سؤال بسيط: <mark>لمّا ندفع الجسم شوي، مركز ثقله يطلع أو ينزل؟</mark></p>
+</section>
+
+<section class="panel" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر المخروط</h2><span class="legend"><span><i style="background:var(--vx)"></i>مركز الثقل CG</span><span><i style="background:var(--vy)"></i>مستواه قبل الدفع</span></span></div>
+  <div class="pick" id="mPick" role="group" aria-label="وضع المخروط">
+    <button class="tg" type="button" data-m="tip" aria-pressed="true">على رأسه</button>
+    <button class="tg" type="button" data-m="base" aria-pressed="false">على قاعدته</button>
+    <button class="tg" type="button" data-m="side" aria-pressed="false">على جانبه</button>
+  </div>
+  <svg class="plab" id="cone" viewBox="0 0 400 250" role="img" aria-label="مخروط خشبي على طاولة، ونقطة مركز ثقله، وخط متقطّع يبيّن مستوى مركز الثقل قبل الدفع"></svg>
+  <div class="controls">
+    <div class="ctl"><label for="th"><span>ادفعه قليلاً <span dir="ltr">θ</span></span><b id="lth" dir="ltr"></b></label><input type="range" id="th" min="0" max="30" step="1" value="0"></div>
+  </div>
+  <div class="btns"><button class="tg" type="button" id="drop">اتركه</button><button class="lite" type="button" id="again">أرجعه</button></div>
+  <div class="meter"><div>مركز الثقل بعد الدفع<b id="mDir"></b></div><div>نوع التوازن<b id="mKind"></b></div></div>
+  <p class="msg" id="coneMsg" aria-live="polite"></p>
+  <p class="cap">ادفع المخروط بالشريط ثم اتركه. راقب النقطة: هل صعدت فوق الخط المتقطّع أم نزلت تحته؟</p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym"><span class="bub sm"><span dir="ltr">CG</span></span><div><h3>مركز الثقل <span class="en">Center of Gravity</span></h3><p>النقطة التي نعتبر وزن الجسم كله مؤثّراً فيها. اليوم نراقب <b>ارتفاعها</b> عن الطاولة.</p><span class="hook">النقطة اللي "تحب تنزل".</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>📘</span></span><div><h3>الاتزان السكوني (الاستاتيكي) <span class="en">Static Stability</span></h3><p>الجسم <b>ساكن</b>: لا يتحرّك من موضعه ولا يدور حول أيّ محور، مثل كتاب على سطح أفقي.</p><span class="hook">سكوني = ساكن.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>🚗</span></span><div><h3>الاتزان الديناميكي <span class="en">Dynamic Stability</span></h3><p>الجسم يتحرّك <b>بسرعة منتظمة على خط مستقيم</b> ومحصّلة القوى عليه صفر، أو <b>يدور بسرعة دورانية ثابتة</b>.</p><span class="hook">سيارة على مثبّت السرعة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>⬆</span></span><div><h3>توازن مستقرّ <span class="en">Stable Equilibrium</span></h3><p>أيّ إزاحة <b>ترفع</b> مركز الثقل، والجسم <b>يعود</b> إلى وضعه إذا دُفع.</p><span class="hook">يرجع مكانه مثل الكرة في قاع وعاء.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>⬇</span></span><div><h3>توازن غير مستقرّ (قلق) <span class="en">Unstable Equilibrium</span></h3><p>أيّ إزاحة <b>تخفض</b> مركز الثقل، والجسم <b>يبتعد نهائياً</b> عن وضعه إذا دُفع.</p><span class="hook">قلق = أيّ نفس يطيّحه.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>↔</span></span><div><h3>توازن محايد (متعادل) <span class="en">Neutral Equilibrium</span></h3><p>أيّ إزاحة <b>لا ترفع ولا تخفض</b> مركز الثقل، والجسم <b>ينتقل إلى اتزان جديد</b>.</p><span class="hook">مثل كرة على أرض مستوية.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>☝</span></span><div><h3>نقطة الارتكاز <span class="en">Pivot Point</span></h3><p>النقطة التي يرتكز عليها الجسم ويميل حولها، مثل رأس الإصبع تحت القلم.</p><span class="hook">المكان اللي "يشيل" الجسم.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">ما هو الاتزان؟</h2></div>
+  <p>في الدرس الماضي عرفنا أن الجسم يقاوم الانقلاب أكثر كلما <b>اتّسعت قاعدته الحاملة</b> وكان <b>مركز ثقله فوقها</b> و<b>قريباً منها</b>. لهذا القلم القصير أسهل في الوقوف من الطويل. اليوم نرى أن للاتزان حالات مختلفة.</p>
+  <div class="two2">
+    <div class="box butter"><h3>اتزان سكوني</h3><p>الجسم الصلب <b>ساكن</b>: لا ينتقل ولا يدور. مثال: كتاب على طاولة.</p></div>
+    <div class="box sky"><h3>اتزان ديناميكي</h3><p>يتحرّك <b>بسرعة منتظمة في خط مستقيم</b> (محصّلة القوى صفر)، أو <b>يدور بسرعة دورانية ثابتة</b>.</p></div>
+  </div>
+  <p class="note">في هذا الدرس ندرس <b>الاتزان السكوني فقط</b> وحالاته الثلاث.</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">حالات الاتزان السكوني الثلاث</h2></div>
+  <p>نضع <b>مخروطاً مصمتاً من الخشب</b> على طاولة أفقية بثلاث طرق، وندفعه دفعة صغيرة، ونسأل: مركز ثقله يرتفع أم ينخفض أم يبقى؟</p>
+  <div class="cases" id="cases">
+    <div class="case" style="background:var(--p-pink)"><svg viewBox="0 0 100 100" aria-hidden="true" data-c="tip"></svg><div><h3>غير مستقرّ (قلق) <span class="en">Unstable</span></h3><p>المخروط على <b>رأسه</b>: أيّ إزاحة <b>تخفض</b> مركز الثقل، والجسم <b>يبتعد نهائياً</b> عن حالة اتزانه إذا دُفع عنها. أيّ اهتزاز مهما كان ضعيفاً يقلبه.</p></div></div>
+    <div class="case" style="background:var(--p-mint)"><svg viewBox="0 0 100 100" aria-hidden="true" data-c="base"></svg><div><h3>مستقرّ <span class="en">Stable</span></h3><p>المخروط على <b>قاعدته</b>: لقلبه نبذل <b>شغلاً</b> لنرفع مركز ثقله. أيّ إزاحة <b>ترفع</b> مركز الثقل، والجسم <b>يعود</b> إلى حالة اتزانه الأولى إذا دُفع عنها.</p></div></div>
+    <div class="case" style="background:var(--p-lav)"><svg viewBox="0 0 100 100" aria-hidden="true" data-c="side"></svg><div><h3>محايد (متعادل) <span class="en">Neutral</span></h3><p>المخروط على <b>جانبه</b>: أيّ إزاحة <b>لا ترفع ولا تخفض</b> مركز الثقل، والجسم <b>ينتقل من حالة اتزان إلى حالة اتزان جديدة</b> إذا دُفع عنها.</p></div></div>
+  </div>
+  <div class="tip" style="margin-top:12px"><b>رجعنا للقلم:</b> على رأسه المدبّب توازنه <b>غير مستقرّ</b> لسببين: صغر القاعدة الحاملة، و<b>انخفاض مركز ثقله عند أيّ إزاحة</b>. وعلى قاعدته المستوية توازنه <b>مستقرّ</b>، لأن انقلابه يتطلّب <b>ارتفاعاً صغيراً</b> في مستوى مركز ثقله أولاً.</div>
+
+  <div class="act" data-act="gap" data-key="gap"
+       data-ok="صح! في التوازن المستقرّ الإزاحة ترفع مركز الثقل، فالوزن يرجّع الجسم إلى وضعه الأوّل.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>يكون توازن الجسم <b>مستقرّاً</b> عندما تسبّب أيّ إزاحة <span class="gap"></span> في مركز ثقله.</p>
+    <div class="opts">
+      <button class="pc" data-ok>ارتفاعاً</button>
+      <button class="pc" data-no="انخفاض مركز الثقل عند الإزاحة هو علامة التوازن غير المستقرّ (القلق).">انخفاضاً</button>
+      <button class="pc" data-no="لا ارتفاع ولا انخفاض: هذا التوازن المحايد (المتعادل).">لا ارتفاع ولا انخفاض</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">مركز الثقل المنخفض = استقرار أكبر</h2></div>
+  <p>الانقلاب عكس الثبات. ورأينا أن الجسم أقلّ ثباتاً كلما <b>ارتفع</b> مركز ثقله عن قاعدته. إذن:</p>
+  <div class="tip"><b>الجسم الذي له مركز ثقل منخفض يكون أكثر استقراراً من الذي له مركز ثقل أعلى.</b></div>
+  <div class="shapes">
+    <figure><svg viewBox="0 0 160 110" aria-hidden="true" id="bk1"></svg><figcaption>كتاب <b>على حافته</b>: مستقرّ، ويكفي رفع مركز ثقله <b>قليلاً</b> ليقلب.</figcaption></figure>
+    <figure><svg viewBox="0 0 160 110" aria-hidden="true" id="bk2"></svg><figcaption>كتاب <b>مسطّح</b>: مستقرّ <b>أكثر</b>، يحتاج <b>شغلاً أكبر</b> لرفع مركز ثقله إلى زاوية الانقلاب.</figcaption></figure>
+  </div>
+
+  <h3 style="margin-top:16px">أنزل مركز الثقل تحت نقطة الارتكاز</h3>
+  <p>قلم على رأس إصبعك: توازنه <b>غير مستقرّ</b>، لأن مركز ثقله فوق الإصبع وينخفض عند إمالته. ثبّت <b>ثمرتي بطاطا</b> في طرفيه بحيث تتدلّيان إلى أسفل: صار مركز ثقل المجموعة (القلم والبطاطا) <b>أسفل نقطة الارتكاز</b>، فإذا أملته <b>يرتفع</b> مركز الثقل، فالتوازن الآن <b>مستقرّ</b>.</p>
+  <svg class="mini" id="pen" viewBox="0 0 360 150" aria-hidden="true"></svg>
+  <p class="cap">يسار: قلم وحده، مركز ثقله فوق الإصبع. يمين: مع ثقلين متدلّيين، مركز الثقل تحت الإصبع.</p>
+  <p>على هذا المبدأ تعتمد <b>ألعاب الاتزان</b> المشهورة للأطفال: الثقل موزّع بحيث يقع مركز ثقل اللعبة <b>أسفل نقطة الارتكاز تماماً</b>، فتبدو "على وشك السقوط" وهي في الحقيقة في توازن مستقرّ.</p>
+  <div class="note"><b>المباني:</b> ينخفض مركز ثقل المبنى إذا كان جزء كبير منه <b>في باطن الأرض</b>، وهذا مهمّ للمنشآت <b>المرتفعة والضيّقة</b>. ومثال الكتاب: مبنى <b>سياتل سبيس نيدل</b> في الولايات المتحدة، يمتدّ في باطن الأرض حتى يقع مركز ثقله <b>أسفل سطح الأرض</b>. فلا يمكن أن يسقط كاملاً، لأن سقوطه <b>لن يخفض</b> موضع مركز ثقله مطلقاً (مثل جبل جليد عائم).</div>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["مستقرّ","غير مستقرّ (قلق)","محايد (متعادل)"]'
+       data-items='[["مخروط على قاعدته",0,"لقلبه يجب رفع مركز ثقله، فهو يعود إذا تُرك."],["قلم رصاص على رأسه المدبّب",1,"أيّ إمالة تخفض مركز ثقله، فيسقط."],["مخروط على جانبه",2,"يتدحرج ومركز ثقله لا يرتفع ولا ينخفض."],["قلم على إصبع مع ثمرتي بطاطا متدلّيتين",0,"مركز الثقل أسفل نقطة الارتكاز، ويرتفع عند الإمالة."],["كرة على أرض مستوية",2,"أينما دحرجتها يبقى مركز ثقلها على الارتفاع نفسه."],["قلم وحده على رأس الإصبع",1,"مركز ثقله فوق الإصبع، فينخفض عند الإمالة."]]'
+       data-ok="ممتاز! السؤال دائماً واحد: الإزاحة ترفع مركز الثقل (مستقرّ)، تخفضه (قلق)، أو لا تغيّره (محايد).">
+    <h3>صنّف حالة التوازن <span class="k">نشاط</span></h3>
+    <p>اضغط على البطاقة ثم على الصندوق المناسب.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">مركز الثقل يحبّ أخفض مكان</h2></div>
+  <p>المجموعات أيضاً تميل إلى أن يأخذ مركز ثقلها <b>أكثر المواضع انخفاضاً</b>:</p>
+  <div class="two2">
+    <div class="box peach"><h3>كرة في صندوق حبوب</h3><p>ضع كرة تنس طاولة في <b>قاع</b> صندوق حبوب جافّة أو حصى صغيرة، وهزّه يميناً ويساراً: الحصى تنزل وتدفع الكرة <b>لأعلى</b>. هكذا يبقى مركز ثقل الصندوق ومحتوياته عند <b>أدنى مستوى ممكن</b>.</p></div>
+    <div class="box sky"><h3>كرة في كوب ماء</h3><p>الكرة الخفيفة تطفو لأعلى لأن ارتفاعها يرافقه <b>انخفاض حجم مساوٍ من الماء</b> الأكبر كثافة، فينخفض مركز ثقل المجموعة. ومركز ثقل الكوب يكون <b>مرتفعاً</b> والكرة في القاع، و<b>ينخفض</b> عندما تطفو.</p></div>
+  </div>
+  <div class="two2">
+    <div class="box lav"><h3>جسم أكثف من الماء</h3><p><b>يغوص</b> لأسفل، وهذا أيضاً يخفض مركز ثقل المجموعة.</p></div>
+    <div class="box mint"><h3>كثافة مساوية للماء: الأسماك</h3><p>مركز ثقل المجموعة لا يتحرّك لأعلى ولا لأسفل. لذلك وزن السمكة يساوي وزن الماء الذي له حجمها نفسه، وإلا لدُفعت <b>إلى السطح</b> كقطع الثلج أو <b>إلى القاع</b> كالحجارة.</p></div>
+  </div>
+  <p style="margin-top:10px"><b>حجارة بأحجام مختلفة في صندوق:</b> بعد الهزّ تتخلّل الصغيرة المسافات وتتركّز في <b>القاع</b>، وتُدفع الكبيرة إلى <b>السطح</b>. وبنفس المبدأ يفصل تجّار <b>الزيتون والتوت</b> الثمار الكبيرة: يهزّون الصناديق فترتفع الكبيرة لأعلى.</p>
+
+  <div class="act" data-act="gap" data-key="gap2"
+       data-ok="صح! الحبوب الأثقل تنزل وتملأ الفراغات، فترتفع الكرة وينخفض مركز ثقل المجموعة.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>عند هزّ صندوق حبوب جافّة في قاعه كرة تنس طاولة، فإن الكرة <span class="gap"></span>.</p>
+    <div class="opts">
+      <button class="pc" data-no="لو بقيت الكرة في القاع لبقي مركز ثقل المجموعة مرتفعاً، والهزّ يسمح له بأن ينخفض.">تبقى في القاع</button>
+      <button class="pc" data-ok>ترتفع وينخفض مركز ثقل المجموعة</button>
+      <button class="pc" data-no="الكرة ترتفع فعلاً، لكن مركز ثقل المجموعة ينخفض لأن الحبوب الأثقل نزلت.">ترتفع ويرتفع مركز ثقل المجموعة</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">مثال محلول</h2></div>
+  <div class="qbox">لعبة "طائر الاتزان" تقف على رأس منقارها فوق إصبعك، وجناحاها طويلان ينحنيان إلى أسفل وفي طرفيهما قطعتا معدن. إذا أملتها قليلاً ترجع وحدها. فسّر.</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>نقطة الارتكاز:</b> رأس المنقار فوق الإصبع.</span></li>
+    <li><span><b>مركز الثقل:</b> قطعتا المعدن في طرفي الجناحين المنخفضين تسحبان مركز ثقل اللعبة إلى <b>أسفل نقطة الارتكاز</b>.</span></li>
+    <li><span><b>عند الإمالة:</b> يتحرّك مركز الثقل على قوس حول نقطة الارتكاز، فيرتفع.</span></li>
+    <li><span><b>الحكم:</b> إزاحة ترفع مركز الثقل = <b>توازن مستقرّ</b>، فيعود الطائر إلى وضعه الأوّل (مثل القلم مع ثمرتي البطاطا).</span></li>
+    <li><span><span class="ans">مركز الثقل أسفل نقطة الارتكاز، فالإمالة ترفعه، فالتوازن مستقرّ ولا تنقلب اللعبة.</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">7</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">8</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>دمية الهزّاز</h3><p>الدمية اللي قاعدتها نصف كرة ثقيلة: تدفعها فتتمايل وترجع واقفة. ثقلها في الأسفل، فكل ميل يرفع مركز ثقلها.</p></div>
+    <div class="card"><h3>كيس الأرز في الشنطة</h3><p>حطّ الأغراض الثقيلة في أسفل الشنطة أو صندوق السيارة: مركز ثقل منخفض = ثبات أكثر.</p></div>
+    <div class="card"><h3>علبة المكسّرات</h3><p>بعد هزّ العلبة تطلع حبّات الكاجو الكبيرة فوق، والصغيرة والفتات تنزل تحت. نفس فكرة تجّار الزيتون.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">9</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>مخروط موضوع على أحد جوانبه، دفعناه فتدحرج ولم يرتفع مركز ثقله ولم ينخفض. نوع توازنه:</p>
+      <div class="opts"><button>مستقرّ</button><button>غير مستقرّ</button><button data-ok>محايد (متعادل)</button></div>
+      <p class="why" hidden>الصحيح: محايد. لا ارتفاع ولا انخفاض في مركز الثقل، والجسم ينتقل إلى حالة اتزان جديدة.</p></div>
+    <div class="q"><p>كتابان متماثلان: أحدهما مسطّح والآخر على حافته. أيّهما أكثر استقراراً؟</p>
+      <div class="opts"><button data-ok>المسطّح، لأن مركز ثقله أخفض</button><button>الذي على حافته، لأن مركز ثقله أعلى</button><button>متساويان، لأن وزنهما واحد</button></div>
+      <p class="why" hidden>الصحيح: المسطّح. كلاهما مستقرّ، لكن المسطّح مركز ثقله أخفض، فقلبه يحتاج شغلاً أكبر لرفع مركز ثقله إلى زاوية الانقلاب.</p></div>
+    <div class="q"><p>لماذا لا يمكن أن يسقط مبنى سياتل سبيس نيدل كاملاً؟</p>
+      <div class="opts"><button>لأن قاعدته عريضة جداً</button><button data-ok>لأن مركز ثقله أسفل سطح الأرض، فسقوطه لن يخفضه</button><button>لأنه مصنوع من مادة خفيفة</button></div>
+      <p class="why" hidden>الصحيح: جزء كبير منه في باطن الأرض، فمركز ثقله تحت سطحها، وأيّ سقوط لن يخفض موضع مركز ثقله مطلقاً.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>الاتزان <b>السكوني</b>: الجسم ساكن لا ينتقل ولا يدور. و<b>الديناميكي</b>: سرعة منتظمة في خط مستقيم (محصّلة القوى صفر) أو دوران بسرعة ثابتة.</li>
+      <li>ادفع الجسم قليلاً: مركز الثقل <b>يرتفع ويعود</b> = مستقرّ، <b>ينخفض ويبتعد</b> = غير مستقرّ (قلق)، <b>لا يتغيّر وينتقل لاتزان جديد</b> = محايد (متعادل).</li>
+      <li>مركز الثقل الأخفض = استقرار أكبر (الكتاب المسطّح). ومركز الثقل <b>أسفل نقطة الارتكاز</b> يعطي توازناً مستقرّاً (القلم والبطاطا، ألعاب الاتزان، سبيس نيدل).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الفيزياء، الصف الحادي عشر، الوحدة الثانية، الفصل الثالث، ص 90 إلى 94</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"phy-u2-3-5"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+var R=50,H=120,TY=222,PX=200,AL=Math.atan(R/H);
+function rot(p,c,a){var s=Math.sin(a),k=Math.cos(a),x=p[0]-c[0],y=p[1]-c[1];return [c[0]+x*k-y*s,c[1]+x*s+y*k];}
+function pts(a){return a.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");}
+/* the cone in each mode, before any push: triangle, base ellipse, CG, pivot */
+function geom(mode){
+  if(mode==="tip")return {tri:[[PX,TY],[PX-R,TY-H],[PX+R,TY-H]],el:[PX,TY-H,R,9,0],cg:[PX,TY-3*H/4],pv:[PX,TY]};
+  if(mode==="base")return {tri:[[PX-R,TY],[PX+R,TY],[PX,TY-H]],el:[PX,TY,R,9,0],cg:[PX,TY-H/4],pv:[PX+R,TY]};
+  var ax=[150,TY],c=[ax[0]+H*Math.cos(AL),TY-H*Math.sin(AL)],lo=[c[0]+R*Math.sin(AL),c[1]+R*Math.cos(AL)],up=[c[0]-R*Math.sin(AL),c[1]-R*Math.cos(AL)];
+  return {tri:[ax,lo,up],el:[c[0],c[1],10,R,-AL*180/Math.PI],cg:[ax[0]+0.75*H*Math.cos(AL),TY-0.75*H*Math.sin(AL)],pv:ax};
+}
+function coneSVG(g,a,extra){
+  var t=g.tri.map(function(p){return rot(p,g.pv,a);}),e=rot([g.el[0],g.el[1]],g.pv,a),cg=rot(g.cg,g.pv,a);
+  var ang=g.el[4]+a*180/Math.PI;
+  var o='<polygon points="'+pts(t)+'" fill="var(--p-peach)" stroke="var(--path)" stroke-width="2" stroke-linejoin="round"/>';
+  o+='<ellipse cx="'+e[0].toFixed(1)+'" cy="'+e[1].toFixed(1)+'" rx="'+g.el[2]+'" ry="'+g.el[3]+'" transform="rotate('+ang.toFixed(1)+' '+e[0].toFixed(1)+' '+e[1].toFixed(1)+')" fill="var(--p-butter)" stroke="var(--path)" stroke-width="2"/>';
+  if(extra)o+=extra(e,ang);
+  return {svg:o,cg:cg};
+}
+/* ---------- main lab ---------- */
+var mode="tip",th=0,anim=null,roll=0,fallen=false;
+var KIND={tip:["غير مستقرّ","var(--bad)"],base:["مستقرّ","var(--ok)"],side:["محايد","var(--vy)"]};
+function draw(){
+  var g=geom(mode),a=0,extra=null;
+  if(mode==="tip")a=th*Math.PI/180;
+  else if(mode==="base")a=-th*Math.PI/180;
+  else extra=function(e,ang){var k=(roll+th)*6*Math.PI/180,m=rot([e[0]+10*Math.cos(k),e[1]+R*Math.sin(k)],e,ang*Math.PI/180);
+    return '<line x1="'+e[0].toFixed(1)+'" y1="'+e[1].toFixed(1)+'" x2="'+m[0].toFixed(1)+'" y2="'+m[1].toFixed(1)+'" stroke="var(--path)" stroke-width="2.5" stroke-linecap="round"/>';};
+  if(mode==="base")g.pv=[PX-R,TY];
+  var c=coneSVG(g,a,extra),cg0=geom(mode).cg;
+  var o='<rect x="0" y="'+TY+'" width="400" height="'+(250-TY)+'" fill="var(--ground)"/><line x1="0" y1="'+TY+'" x2="400" y2="'+TY+'" stroke="var(--ground-line)" stroke-width="3"/>';
+  o+='<line x1="20" y1="'+cg0[1].toFixed(1)+'" x2="380" y2="'+cg0[1].toFixed(1)+'" stroke="var(--vy)" stroke-width="2" stroke-dasharray="6 5"/>';
+  o+=c.svg;
+  var dy=cg0[1]-c.cg[1];
+  if(Math.abs(dy)>0.6)o+='<line x1="'+c.cg[0].toFixed(1)+'" y1="'+cg0[1].toFixed(1)+'" x2="'+c.cg[0].toFixed(1)+'" y2="'+c.cg[1].toFixed(1)+'" stroke="var(--vx)" stroke-width="2"/>';
+  o+='<circle cx="'+c.cg[0].toFixed(1)+'" cy="'+c.cg[1].toFixed(1)+'" r="6" fill="var(--vx)" stroke="var(--card)" stroke-width="2"/>';
+  o+='<text x="'+(c.cg[0]+10).toFixed(1)+'" y="'+(c.cg[1]-8).toFixed(1)+'" font-size="13" font-weight="800" fill="var(--text)">CG</text>';
+  if(mode==="side"){ /* top view inset: the cone turns round its apex */
+    var k=(roll+th)*Math.PI/180*1.2,ax=[340,52],L=40,w=16,tip=ax,b1=[ax[0]-L*Math.cos(k)-w*Math.sin(k)/2,ax[1]+L*Math.sin(k)-w*Math.cos(k)/2],b2=[ax[0]-L*Math.cos(k)+w*Math.sin(k)/2,ax[1]+L*Math.sin(k)+w*Math.cos(k)/2];
+    o+='<rect x="282" y="8" width="110" height="88" rx="12" fill="var(--card)" opacity=".85"/><text x="337" y="24" font-size="11" font-weight="700" text-anchor="middle" fill="var(--muted)">منظر من فوق</text>';
+    o+='<circle cx="'+ax[0]+'" cy="'+ax[1]+'" r="'+L+'" fill="none" stroke="var(--muted)" stroke-dasharray="3 4" opacity=".6"/>';
+    o+='<polygon points="'+pts([tip,b1,b2])+'" fill="var(--p-peach)" stroke="var(--path)" stroke-width="1.5"/>';
+  }
+  $("cone").innerHTML=o;
+  $("lth").textContent=th+"°";
+  var up=dy>0.6,down=dy<-0.6;
+  $("mDir").textContent=th===0&&!fallen?"لم يُدفع بعد":up?"ارتفع ⬆":down?"انخفض ⬇":"لم يتغيّر ↔";
+  $("mDir").style.color=up?"var(--ok)":down?"var(--bad)":"var(--text)";
+  $("mKind").textContent=KIND[mode][0];$("mKind").style.color=KIND[mode][1];
+}
+function msg(t){$("coneMsg").textContent=t;}
+function stop(){if(anim){cancelAnimationFrame(anim);anim=null;}}
+$("th").addEventListener("input",function(){stop();fallen=false;th=+this.value;draw();msg("");});
+$("again").addEventListener("click",function(){stop();fallen=false;th=0;roll=0;$("th").value=0;$("th").disabled=false;draw();msg("");});
+$("drop").addEventListener("click",function(){
+  stop();
+  if(th===0&&mode!=="side"){msg("ادفعه أولاً بالشريط، ثم اتركه.");return;}
+  if(mode==="base"){var go=function(){th=Math.max(0,th-1.2);$("th").value=Math.round(th);draw();if(th>0)anim=requestAnimationFrame(go);else{th=0;msg("رجع إلى وضعه! الدفع رفع مركز ثقله، فسحبه وزنه للأسفل إلى الوضع الأوّل: توازن مستقرّ.");}};go();}
+  else if(mode==="tip"){var v=0.4,f=function(){v+=0.25;th=Math.min(90-AL*180/Math.PI,th+v);draw();if(th<90-AL*180/Math.PI)anim=requestAnimationFrame(f);else{fallen=true;$("th").disabled=true;msg("انقلب! كل ميل خفض مركز ثقله أكثر، فابتعد نهائياً عن وضعه: توازن غير مستقرّ (قلق). اضغط أرجعه.");}};f();}
+  else{roll+=th;th=0;$("th").value=0;draw();msg("بقي حيث تركته، في وضع جديد. مركز ثقله على الارتفاع نفسه دائماً: توازن محايد (متعادل).");}
+});
+[].forEach.call(document.querySelectorAll("#mPick .tg"),function(b){b.addEventListener("click",function(){stop();mode=b.dataset.m;th=0;roll=0;fallen=false;$("th").value=0;$("th").disabled=false;
+  [].forEach.call(document.querySelectorAll("#mPick .tg"),function(c){c.setAttribute("aria-pressed",String(c===b));});draw();msg("");});});
+
+/* ---------- small pictures ---------- */
+function cases(){
+  [].forEach.call(document.querySelectorAll("#cases svg"),function(s){
+    var m=s.dataset.c,sc=0.62,g=geom(m),c=coneSVG(g,0);
+    s.innerHTML='<g transform="translate('+(50-PX*sc+(m==="side"?-4:0))+','+(92-TY*sc)+') scale('+sc+')"><line x1="110" y1="'+TY+'" x2="300" y2="'+TY+'" stroke="var(--ground-line)" stroke-width="5"/>'+c.svg+'<circle cx="'+c.cg[0]+'" cy="'+c.cg[1]+'" r="8" fill="var(--vx)"/></g>';});
+}
+function book(id,flat){
+  var w=flat?110:22,h=flat?22:80,x=80-w/2,y=92-h,cy=92-h/2,o='<rect width="160" height="110" fill="var(--sky)"/><line x1="8" y1="92" x2="152" y2="92" stroke="var(--ground-line)" stroke-width="3"/>';
+  o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="var(--p-lav)" stroke="var(--path)" stroke-width="2"/>';
+  var r=Math.sqrt(w*w/4+h*h/4),top=92-r;
+  o+='<line x1="'+(x+w)+'" y1="'+top+'" x2="'+(x+w+22)+'" y2="'+top+'" stroke="var(--vy)" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="'+(x+w)+'" y1="'+cy+'" x2="'+(x+w+22)+'" y2="'+cy+'" stroke="var(--vy)" stroke-width="1.5" stroke-dasharray="3 3"/>';
+  o+='<line x1="'+(x+w+16)+'" y1="'+cy+'" x2="'+(x+w+16)+'" y2="'+top+'" stroke="var(--vx)" stroke-width="2.5"/>';
+  o+='<circle cx="80" cy="'+cy+'" r="4.5" fill="var(--vx)"/>';
+  $(id).innerHTML=o;
+}
+function pen(){
+  var o='<rect width="360" height="150" fill="var(--sky)"/>';
+  function finger(x){return '<path d="M'+(x-11)+' 150 L'+(x-11)+' 92 Q'+x+' 78 '+(x+11)+' 92 L'+(x+11)+' 150Z" fill="var(--p-peach)" stroke="var(--path)" stroke-width="2"/>';}
+  /* left: pencil alone, tilted, CG above the finger */
+  var a=-12*Math.PI/180,c=[90,82],p1=rot([20,74],c,a),p2=rot([160,74],c,a),g=rot([90,74],c,a);
+  o+=finger(90)+'<line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="var(--yel,#f2c94a)" stroke-width="9" stroke-linecap="round"/><line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="var(--path)" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>';
+  o+='<circle cx="'+g[0]+'" cy="'+(g[1]-8)+'" r="5.5" fill="var(--vx)"/><text x="90" y="30" font-size="13" font-weight="800" text-anchor="middle" fill="var(--bad)">CG ↓</text>';
+  /* right: with two hanging weights, CG below the finger */
+  var c2=[270,82],q1=rot([200,74],c2,a),q2=rot([340,74],c2,a);
+  o+=finger(270);
+  [q1,q2].forEach(function(q){o+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+q[0]+'" y2="'+(q[1]+44)+'" stroke="var(--path)" stroke-width="2"/><ellipse cx="'+q[0]+'" cy="'+(q[1]+56)+'" rx="15" ry="13" fill="var(--p-butter)" stroke="var(--path)" stroke-width="2"/>';});
+  o+='<line x1="'+q1[0]+'" y1="'+q1[1]+'" x2="'+q2[0]+'" y2="'+q2[1]+'" stroke="var(--yel,#f2c94a)" stroke-width="9" stroke-linecap="round"/><line x1="'+q1[0]+'" y1="'+q1[1]+'" x2="'+q2[0]+'" y2="'+q2[1]+'" stroke="var(--path)" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>';
+  o+='<circle cx="270" cy="118" r="5.5" fill="var(--vx)"/><text x="270" y="30" font-size="13" font-weight="800" text-anchor="middle" fill="var(--ok)">CG ↑</text>';
+  $("pen").innerHTML=o;
+}
+function all(){draw();cases();book("bk1",false);book("bk2",true);pen();}
+all();
+window.addEventListener("masar-theme",all);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المجتمع الإحصائي والمعاينة · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+span[dir=ltr]{white-space:nowrap}
+body{--plane:#f1edff;--c1:#e0485f;--c2:#2f8fd6;--c3:#2fa36b;--un:#cfc8ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plane:#24203d;--c1:#ff7d8f;--c2:#7cbcff;--c3:#6fd6a0;--un:#4a4370}}
+:root[data-theme="dark"] body{--plane:#24203d;--c1:#ff7d8f;--c2:#7cbcff;--c3:#6fd6a0;--un:#4a4370}
+.stage{display:block;width:100%;max-width:420px;margin-inline:auto;height:auto;border-radius:20px;background:var(--plane);box-shadow:var(--press);margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stats>div{padding:8px 6px;border-radius:16px;background:var(--card);box-shadow:var(--clay-sm);text-align:center;font-size:12.5px;line-height:1.5}
+.stats b{display:block;font-family:var(--display);font-size:1.15rem;direction:ltr}
+.leg3{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13.5px;margin-top:8px;color:var(--muted)}
+.leg3 i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.stages div{padding:10px 6px;border-radius:16px;box-shadow:var(--clay-sm);text-align:center;font-size:13.5px;line-height:1.5}
+.stages b{display:block;font-family:var(--display);font-size:1.3rem}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols2 .box p{font-size:14.5px}
+.dt{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:8px;font-size:14px}
+.dt th{font-size:13px;color:var(--muted);text-align:start;padding:0 8px}
+.dt td{padding:8px;background:var(--card)}
+.dt tr td:first-child{border-radius:0 14px 14px 0;font-weight:800}
+.dt tr td:last-child{border-radius:14px 0 0 14px}
+.ways{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ways span{padding:6px 12px;border-radius:14px;background:var(--card);box-shadow:var(--clay-sm);font-size:14px}
+.srt .bin h4{font-size:13.5px}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الرياضيات</span><span class="chip">الدرس 6-1 · ص 198 إلى 201</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة السادسة: الإحصاء</p>
+  <h1 id="t">المجتمع الإحصائي والمعاينة</h1>
+  <p>تبي تعرف أيّ عصير يفضّله طلاب مدرستك. تسأل الكل واحداً واحداً؟ ولو كانوا ألف طالب؟ ولو كان السؤال عن <b>كل الطيور على الأرض</b>؟ اليوم نبدأ وحدة الإحصاء بأول أسئلتها: <mark>مَن ندرس، وكم واحداً نسأل، وما نوع الجواب اللي نجمعه</mark>.</p>
+</section>
+
+<section class="panel" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر الاستطلاع</h2></div>
+  <p class="cap" style="margin-top:0">مدرسة فيها <b>120 طالباً</b>، كل نقطة طالب. سؤالنا: ما العصير المفضّل؟ الألوان مخفية حتى نسأل.</p>
+  <svg class="stage" id="grid" viewBox="0 0 360 300" role="img" aria-label="شبكة من 120 نقطة تمثل طلاب المدرسة، تتلوّن النقطة عندما نسأل الطالب"></svg>
+  <div class="leg3"><span><i style="background:var(--c1)"></i>فراولة</span><span><i style="background:var(--c2)"></i>توت</span><span><i style="background:var(--c3)"></i>كيوي</span><span><i style="background:var(--un)"></i>لم نسأله</span></div>
+  <div class="btns"><button class="tg" type="button" id="bAll">اسأل الجميع (حصر شامل)</button><button class="tg" type="button" id="bSmp">اسأل 15 بالقرعة (معاينة)</button><button class="lite" type="button" id="bNew">مدرسة جديدة</button></div>
+  <div class="stats"><div>عدد المقابلات<b id="sN">0</b></div><div>نسبة الفراولة عندنا<b id="sP">?</b></div><div>الوقت بالدقائق<b id="sT">0</b></div></div>
+  <div class="labout" id="lOut" aria-live="polite">جرّب الطريقتين وقارن: الدقّة مقابل الوقت والجهد.</div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">مصطلحات الدرس</h2></div>
+  <div class="syms">
+    <div class="sym"><span class="bub"><span>📊</span></span><div><h3>الإحصاء <span class="en">Statistic</span></h3><p>علم يجمع البيانات ويفرزها وينظّمها ويعرضها ويحلّلها، ليستخلص نتائج تساعد في <b>اتخاذ قرارات</b>.</p><span class="hook">من الأرقام إلى القرار.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>👥</span></span><div><h3>المجتمع الإحصائي <span class="en">Statistical Population</span></h3><p>مجموعة <b>كل المفردات (الوحدات)</b> قيد الدراسة، ولها خصائص مشتركة. قد يكون <b>منتهياً</b> أو <b>غير منتهٍ</b>.</p><span class="hook">"الكل" اللي نبي نعرف عنه.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub sm"><span>1</span></span><div><h3>وحدة الدراسة (المفردة)</h3><p>العنصر الواحد في المجتمع: طالب، طير، سيارة...</p><span class="hook">حبّة واحدة من العنقود.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub sm"><span dir="ltr">x</span></span><div><h3>المتغيّر <span class="en">Variable</span></h3><p>الصفة محور الدراسة، و<b>تتغيّر من وحدة إلى أخرى</b>: الطول، الوزن، لون العينين.</p><span class="hook">يتغيّر من شخص لشخص، فاسمه متغيّر.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>💯</span></span><div><h3>الحصر الشامل <span class="en">Comprehensive Inventory</span></h3><p>جمع بيانات <b>جميع</b> مفردات المجتمع محل الدراسة.</p><span class="hook">شامل = ما يفوتنا أحد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>🥄</span></span><div><h3>المعاينة <span class="en">Sampling</span></h3><p>اختيار <b>جزء</b> من مفردات المجتمع بطريقة مدروسة، بحيث <b>يمثّل المجتمع</b> ويحقّق أهداف الدراسة.</p><span class="hook">ملعقة تذوق من القدر كله.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>🎨</span></span><div><h3>بيانات كيفية <span class="en">Qualitative Data</span></h3><p>صفات لا تُقاس بالأرقام: <b>اسمية</b> (لون العيون) أو <b>مرتّبة</b> (المستوى العلمي).</p><span class="hook">كيفية = "كيف شكله؟"</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>🔢</span></span><div><h3>بيانات كمية <span class="en">Quantitative Data</span></h3><p>أعداد: <b>متقطّعة</b> (عدد طلاب الفصل) أو <b>مستمرة</b> (الأطوال، الأوزان، الحرارة).</p><span class="hook">كمية = "كم؟"</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">علم الإحصاء ومراحل البحث</h2></div>
+  <p>الإحصاء علم أساسي في <b>الرياضيات التطبيقية</b>: يهتم بجمع البيانات وفرزها وتنظيمها وتصنيفها وعرضها <b>جدولياً أو بيانياً</b> وتحليلها واستقراء النتائج، بهدف <b>اتخاذ قرارات مناسبة مبنية على استنتاجات</b>. ومراحل البحث الإحصائي أربع:</p>
+  <div class="stages">
+    <div style="background:var(--p-sky)"><b>1</b>جمع البيانات</div>
+    <div style="background:var(--p-mint)"><b>2</b>عرض البيانات (جدولياً وبيانياً)</div>
+    <div style="background:var(--p-butter)"><b>3</b>وصف البيانات وتحليلها</div>
+    <div style="background:var(--p-peach)"><b>4</b>تفسير النتائج واتخاذ قرارات</div>
+  </div>
+  <div class="act" data-act="order" data-key="order" data-rtl
+       data-answer='["جمع البيانات","عرض البيانات","وصف البيانات وتحليلها","تفسير النتائج واتخاذ قرارات"]'
+       data-extra='["اتخاذ القرار قبل جمع البيانات"]'
+       data-ok="ممتاز! نجمع، ثم نعرض، ثم نحلّل، ثم نفسّر ونقرّر."
+       data-no="فكّر مثل الطبّاخ: تجيب المكوّنات أولاً (جمع)، ترتّبها على الطاولة (عرض)، تطبخ (تحليل)، ثم تذوق وتقرّر. والقرار لا يسبق البيانات.">
+    <h3>رتّب مراحل البحث الإحصائي <span class="k">نشاط</span></h3>
+    <p>اضغط المراحل بالترتيب. فيها قطعة دخيلة.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">المجتمع الإحصائي والمتغيّر</h2></div>
+  <p>المجتمع الإحصائي هو <b>كل</b> المفردات اللي ندرسها، ومفرداته قد تكون <b>بشرية</b> (طلاب) أو <b>غير بشرية</b> (طيور، سيارات). ويُشترط أن يُعرَّف <b>تعريفاً محدّداً وواضحاً لا يحمل أيّ تأويل</b>.</p>
+  <div class="cols2">
+    <div class="box sky"><h3>مجتمع منتهٍ</h3><p>عدد وحداته <b>محدود</b>. مثال: سيارات الأجرة المسجّلة في الكويت. وحدة الدراسة: <b>سيارة</b>.</p></div>
+    <div class="box lav"><h3>مجتمع غير منتهٍ</h3><p>عدد وحداته <b>غير محدود</b>. مثال: قطرات المطر في عاصفة. وحدة الدراسة: <b>قطرة</b>.</p></div>
+  </div>
+  <p style="margin-top:12px"><b>المتغيّر</b> هو الصفة محور الدراسة، ويتغيّر من وحدة إلى أخرى. في دراسة عن طلاب الصف الحادي عشر في الكويت، المتغيّر قد يكون: الطول، الوزن، لون العينين... وفي مختبرنا فوق المتغيّر هو <b>العصير المفضّل</b>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">كيف نجمع البيانات: حصر شامل أم معاينة؟</h2></div>
+  <p>بعد تحديد المجتمع يبدأ الباحث بجمع البيانات، والأسلوب يعتمد على نوع الدراسة وخصائص المجتمع.</p>
+  <div class="cols2">
+    <div class="box peach"><h3>1. الحصر الشامل</h3><p>جمع بيانات <b>جميع</b> مفردات المجتمع. <b>مزاياه:</b> دقّة نتائجه وخلوّه من الأخطاء (مثل نتائج كل طلاب الحادي عشر علمي آخر السنة). <b>عيوبه:</b> يتطلّب وقتاً وجهداً كبيرين وفرق عمل ونفقات مرتفعة.</p></div>
+    <div class="box mint"><h3>2. المعاينة</h3><p>اختيار <b>جزء</b> من مفردات المجتمع بطريقة <b>مدروسة</b> تجعله <b>يمثّل المجتمع</b> ويحقّق أهداف الدراسة. (أنواع العيّنات في الدرس القادم.)</p></div>
+  </div>
+  <div class="tip" style="margin-top:10px"><b>متى يستحيل الحصر الشامل؟</b> (1) في <b>المجتمعات غير المنتهية</b> مثل الطيور. (2) إذا كانت الدراسة <b>تُتلف جميع وحدات الدراسة</b>، مثل سحب الدم لمعرفة كمية السكر: لا يمكن سحب كل دم الشخص.</div>
+
+  <div class="act" data-act="gap" data-key="gap"
+       data-ok="صح! دراسة كمية الدهون في الدم لا تكون بحصر شامل: لا يمكن سحب كل دم الشخص، فنأخذ عيّنة صغيرة.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>لدراسة كمية الدهون في دم شخص نستخدم <span class="gap"></span>.</p>
+    <div class="opts">
+      <button class="pc" data-no="الحصر الشامل هنا يعني سحب كل دم الجسم، وهذا يُتلف جميع وحدات الدراسة.">الحصر الشامل، لأنه أدقّ</button>
+      <button class="pc" data-ok>المعاينة، لأن الحصر الشامل يُتلف الوحدات</button>
+      <button class="pc" data-no="المجتمع هنا (دم شخص واحد) ليس غير منتهٍ. السبب الحقيقي أن الفحص يُتلف ما نأخذه.">المعاينة، لأن الدم مجتمع غير منتهٍ</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">أنواع البيانات</h2></div>
+  <p>البيانات نوعان كبيران، ولكل نوع صنفان:</p>
+  <table class="dt">
+    <thead><tr><th>النوع</th><th>الصنف</th><th>أمثلة</th></tr></thead>
+    <tbody>
+      <tr><td style="background:var(--p-pink)">كيفية</td><td>اسمية</td><td>لون العيون، لون الشعر، الجنسية</td></tr>
+      <tr><td style="background:var(--p-pink)">كيفية</td><td>مرتّبة</td><td>المستوى العلمي، الدرجات التقديرية (ممتاز، جيد جداً...)</td></tr>
+      <tr><td style="background:var(--p-sky)">كمية</td><td>متقطّعة</td><td>عدد طلاب الفصل، نقاط مباراة كرة سلّة</td></tr>
+      <tr><td style="background:var(--p-sky)">كمية</td><td>مستمرة</td><td>أطوال القامات، الأوزان، درجات الحرارة</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>حيلة سريعة:</b> لو الجواب <b>كلمة</b> فهي كيفية: ولها ترتيب طبيعي (أوّل، ثاني، ممتاز، جيد)؟ إذن <b>مرتّبة</b>، وإلا <b>اسمية</b>. لو الجواب <b>رقم</b> فهي كمية: نعدّه عدّاً (1، 2، 3 فقط)؟ إذن <b>متقطّعة</b>. نقيسه بأداة ويقبل الكسور (1.72 م)؟ إذن <b>مستمرة</b>.</p>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["كيفية اسمية","كيفية مرتّبة","كمية متقطّعة","كمية مستمرة"]'
+       data-items='[["فصيلة الدم",0,"فصيلة الدم كلمة بلا ترتيب طبيعي: اسمية."],["ترتيب الفرق في الدوري",1,"أوّل، ثاني، ثالث: كلمات لها ترتيب، فهي مرتّبة."],["عدد الأهداف في مباراة",2,"نعدّها عدّاً ولا يوجد نصف هدف: متقطّعة."],["زمن الجري 100 متر",3,"الزمن يُقاس ويقبل الكسور (12.4 ث): مستمرة."],["المهنة: مهندس، طبيب، معلّم",0,"لا يوجد ترتيب طبيعي بين المهن: اسمية."],["تقدير الطالب: ممتاز، جيد جداً، جيد",1,"التقديرات لها ترتيب طبيعي: مرتّبة."],["عدد أفراد الأسرة",2,"نعدّهم 1، 2، 3...: متقطّعة."],["وزن حقيبة السفر",3,"الوزن يُقاس ويقبل الكسور: مستمرة."]]'
+       data-ok="ممتاز! كلمة بلا ترتيب = اسمية، كلمة بترتيب = مرتّبة، عدّ = متقطّعة، قياس = مستمرة.">
+    <h3>صنّف البيانات <span class="k">نشاط</span></h3>
+    <p>اضغط على البطاقة ثم على الصندوق المناسب.</p>
+  </div>
+
+  <h3 style="margin-top:16px">طرق جمع البيانات</h3>
+  <p>نختار الطريقة بحسب ما هو متوفّر وما هو أسهل:</p>
+  <div class="ways"><span>👀 المشاهدة والملاحظة</span><span>📝 الاستبانة</span><span>✉️ البريد العادي أو الإلكتروني</span><span>📞 الهاتف المنزلي أو النقّال</span><span>🗣️ المقابلة الشخصية</span><span>📁 الوثائق والسجلات</span><span>🏛️ الأبحاث التاريخية والأرشيف</span><span>🗄️ قواعد البيانات</span><span>📱 مواقع التواصل الاجتماعي</span></div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">مثال محلول</h2></div>
+  <div class="qbox">تريد وزارة الصحة دراسة <b>أوزان المواليد</b> في مستشفيات الكويت خلال سنة 2026. حدّد: نوع المجتمع، ووحدة الدراسة، والمتغيّر ونوع بياناته، وهل يمكن استخدام الحصر الشامل؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>المجتمع:</b> مواليد مستشفيات الكويت في سنة 2026، عددهم محدود، فهو <b>مجتمع منتهٍ</b>.</span></li>
+    <li><span><b>وحدة الدراسة:</b> <b>مولود</b> واحد.</span></li>
+    <li><span><b>المتغيّر:</b> الوزن، ويُقاس بالميزان ويقبل الكسور (3.25 كجم)، فبياناته <b>كمية مستمرة</b>.</span></li>
+    <li><span><b>الحصر الشامل:</b> <b>ممكن</b>، لأن المجتمع منتهٍ، ووزن المولود لا يُتلفه، والأوزان مسجّلة في سجلات المستشفيات.</span></li>
+    <li><span><span class="ans">منتهٍ · مولود · الوزن (كمية مستمرة) · الحصر الشامل ممكن</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">7</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">8</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>ملعقة الشوربة</h3><p>الطبّاخ ما يشرب القدر كله ليعرف الملح: ملعقة بعد التحريك تكفي. هذه هي المعاينة، والتحريك يجعل الملعقة تمثّل القدر.</p></div>
+    <div class="card"><h3>التعداد العام للسكان</h3><p>الدولة تعدّ كل السكان: حصر شامل دقيق، لكنه يحتاج فرق عمل ووقتاً وتكاليف كبيرة، لذلك لا يُجرى كل شهر.</p></div>
+    <div class="card"><h3>استبانات التطبيقات</h3><p>"قيّم تجربتك من 1 إلى 5": بيانات كيفية مرتّبة تجمعها التطبيقات من عيّنة من المستخدمين.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">9</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>مجتمع "الأسماك في مياه الخليج العربي" مجتمع:</p>
+      <div class="opts"><button>منتهٍ، ووحدة الدراسة: الخليج</button><button data-ok>غير منتهٍ، ووحدة الدراسة: سمكة</button><button>منتهٍ، ووحدة الدراسة: سمكة</button></div>
+      <p class="why" hidden>الصحيح: غير منتهٍ، والوحدة سمكة. عدد الأسماك غير محدود عملياً (مثل الطيور على الأرض)، ووحدة الدراسة هي المفردة الواحدة لا المكان.</p></div>
+    <div class="q"><p>ترتيب الدول بحسب الميداليات في الألعاب الأولمبية بيانات:</p>
+      <div class="opts"><button>كمية متقطّعة</button><button>كيفية اسمية</button><button data-ok>كيفية مرتّبة</button></div>
+      <p class="why" hidden>الصحيح: كيفية مرتّبة. الترتيب (الأولى، الثانية...) صفة لها ترتيب طبيعي. أما عدد الميداليات نفسه فكمية متقطّعة.</p></div>
+    <div class="q"><p>أيّ مما يلي <b>ليس</b> من عيوب الحصر الشامل؟</p>
+      <div class="opts"><button>يتطلّب وقتاً وجهداً كبيرين</button><button data-ok>نتائجه فيها أخطاء كثيرة</button><button>لا يمكن إجراؤه في المجتمعات غير المنتهية</button></div>
+      <p class="why" hidden>الصحيح: الحصر الشامل يتميّز بدقّة نتائجه وخلوّه من الأخطاء. عيوبه: الوقت والجهد والتكاليف، واستحالته في المجتمعات غير المنتهية وعند إتلاف الوحدات.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>المجتمع الإحصائي</b> كل المفردات قيد الدراسة (منتهٍ أو غير منتهٍ، بشري أو غير بشري)، و<b>المتغيّر</b> الصفة المدروسة التي تتغيّر من وحدة إلى أخرى. ومراحل البحث: جمع، عرض، وصف وتحليل، تفسير وقرار.</li>
+      <li><b>الحصر الشامل</b> دقيق لكنه مكلف، ومستحيل في المجتمع غير المنتهي وعند إتلاف الوحدات. <b>المعاينة</b> اختيار جزء مدروس يمثّل المجتمع.</li>
+      <li>البيانات <b>كيفية</b> (اسمية أو مرتّبة) أو <b>كمية</b> (متقطّعة تُعدّ، أو مستمرة تُقاس).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الرياضيات، الصف الحادي عشر، الوحدة السادسة، ص 198 إلى 201</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"math-u6-6-1"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+var N=120,COLS=12,pop=[],asked=[],timer=null,used=0;
+function newSchool(){
+  var p1=0.25+Math.random()*0.3,p2=0.2+Math.random()*0.25;pop=[];
+  for(var i=0;i<N;i++){var r=Math.random();pop.push(r<p1?0:r<p1+p2?1:2);}
+  asked=pop.map(function(){return false;});used=0;stop();draw();
+  $("lOut").textContent="مدرسة جديدة بتفضيلات جديدة. جرّب الطريقتين وقارن.";
+}
+function stop(){if(timer){clearInterval(timer);timer=null;}btns(false);}
+function btns(dis){$("bAll").disabled=dis;$("bSmp").disabled=dis;}
+function draw(){
+  var o='',C=["var(--c1)","var(--c2)","var(--c3)"];
+  for(var i=0;i<N;i++){var x=30+(i%COLS)*27,y=26+Math.floor(i/COLS)*27;
+    o+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="'+(asked[i]?C[pop[i]]:"var(--un)")+'"'+(asked[i]?' stroke="var(--card)" stroke-width="2"':'')+'/>';}
+  $("grid").innerHTML=o;
+  var n=asked.filter(Boolean).length,f=pop.filter(function(v,i){return asked[i]&&v===0;}).length;
+  $("sN").textContent=used;
+  $("sP").textContent=n?Math.round(100*f/n)+"%":"?";
+  $("sT").textContent=used*3;
+}
+function truth(){return Math.round(100*pop.filter(function(v){return v===0;}).length/N);}
+$("bAll").addEventListener("click",function(){
+  asked=pop.map(function(){return false;});used=0;btns(true);var i=0;
+  timer=setInterval(function(){for(var k=0;k<4&&i<N;k++,i++){asked[i]=true;used++;}draw();
+    if(i>=N){stop();$("lOut").innerHTML='<b>حصر شامل:</b> سألنا الـ 120 كلهم. النسبة <b>'+truth()+'%</b> دقيقة تماماً، لكنها كلّفت 120 مقابلة (حوالي 6 ساعات لو المقابلة 3 دقائق). تخيّل لو كانت المدرسة 100 ألف طالب!';}},40);
+});
+$("bSmp").addEventListener("click",function(){
+  asked=pop.map(function(){return false;});used=0;
+  var idx=[];for(var i=0;i<N;i++)idx.push(i);
+  for(var j=N-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=idx[j];idx[j]=idx[r];idx[r]=t;}
+  idx.slice(0,15).forEach(function(k){asked[k]=true;});used=15;draw();
+  var f=pop.filter(function(v,i){return asked[i]&&v===0;}).length,est=Math.round(100*f/15),tr=truth();
+  $("lOut").innerHTML='<b>معاينة:</b> سألنا 15 فقط بالقرعة، فقدّرنا النسبة <b>'+est+'%</b>، والنسبة الحقيقية في المدرسة <b>'+tr+'%</b>. الفرق بينهما '+Math.abs(est-tr)+' من 100 فقط، بوقت <b>45 دقيقة</b> بدل 6 ساعات. اضغطها مرة ثانية: كل عيّنة تعطي تقديراً مختلفاً قليلاً.';
+});
+$("bNew").addEventListener("click",newSchool);
+newSchool();
+window.addEventListener("masar-theme",draw);
+})();
+</script>
+</body>
+</html>
