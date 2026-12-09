@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العينات · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+span[dir=ltr]{white-space:nowrap}
+body{--plane:#f1edff;--s1:#ffd9c2;--s2:#c9e6ff;--s3:#cdeedd;--k1:#e06a2c;--k2:#2f7fd0;--k3:#25935f;--ok:#25935f;--no:#d8455e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plane:#24203d;--s1:#5a3b2a;--s2:#24425e;--s3:#234a39;--k1:#ffa06b;--k2:#7cbcff;--k3:#6fd6a0;--ok:#6fd6a0;--no:#ff7d8f}}
+:root[data-theme="dark"] body{--plane:#24203d;--s1:#5a3b2a;--s2:#24425e;--s3:#234a39;--k1:#ffa06b;--k2:#7cbcff;--k3:#6fd6a0;--ok:#6fd6a0;--no:#ff7d8f}
+.stage{display:block;width:100%;max-width:420px;margin-inline:auto;height:auto;border-radius:20px;background:var(--plane);box-shadow:var(--press);margin-top:10px}
+.stage text{font-family:var(--body);font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stats>div{padding:8px 6px;border-radius:16px;box-shadow:var(--clay-sm);text-align:center;font-size:12.5px;line-height:1.5}
+.stats b{display:block;font-family:var(--display);font-size:1.15rem}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media (max-width:520px){.cols3{grid-template-columns:1fr}}
+.cols3 .box p{font-size:14.5px}
+.wf{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:1.05rem}
+.wf .frac{font-size:.95rem}
+.lawbox{margin-top:12px;padding:14px 16px;border-radius:22px;background:var(--p-butter);box-shadow:var(--clay-sm);text-align:center;line-height:2}
+.lawbox small{display:block;color:var(--muted);font-weight:500;font-size:13.5px}
+.rtw{overflow-x:auto;margin-top:10px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);padding:8px}
+.rt{border-collapse:separate;border-spacing:4px;margin-inline:auto;direction:ltr;font-variant-numeric:tabular-nums;font-size:14px}
+.rt th{font-size:11.5px;color:var(--muted);font-weight:700;padding:0 4px}
+.rt td{padding:4px 7px;border-radius:9px;background:var(--plane);letter-spacing:.06em;text-align:center}
+.rt td.col{outline:2px dashed var(--sc);outline-offset:-2px}
+.rt td.yes{background:var(--s3);font-weight:800}
+.rt td.skip{background:var(--p-pink);text-decoration:line-through;opacity:.85}
+.rt td.st{outline:3px solid var(--k2);outline-offset:-3px;font-weight:800}
+.rt td b{color:var(--sc)}
+.walklog{margin-top:8px;font-size:14.5px;min-height:1.6em}
+.chosen{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;direction:ltr;justify-content:center}
+.chosen span{padding:3px 10px;border-radius:12px;background:var(--s3);box-shadow:var(--clay-sm);font-weight:800;font-size:14px}
+.dt{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:8px;font-size:14px}
+.dt th{font-size:13px;color:var(--muted);text-align:start;padding:0 8px}
+.dt td{padding:8px;background:var(--card)}
+.dt tr td:first-child{border-radius:0 14px 14px 0;font-weight:800}
+.dt tr td:last-child{border-radius:14px 0 0 14px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;direction:ltr;margin-top:10px}
+.ladder span{padding:4px 9px;border-radius:12px;background:var(--p-sky);box-shadow:var(--clay-sm);font-weight:800;font-size:14px}
+.ladder i{font-style:normal;color:var(--muted);font-size:12px}
+.srt .bin h4{font-size:13.5px}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الرياضيات</span><span class="chip">الدرس 6-2 · ص 202 إلى 207</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة السادسة: الإحصاء</p>
+  <h1 id="t">العينات</h1>
+  <p>نادي المدرسة فيه <b>60 عضواً</b>، والمدير يبي <b>10 منهم</b> لرحلة. لو اختار أصحابه فقط، صار فيه <b>تحيّز</b>. لو أخذ أول 10 في القائمة، ممكن كلهم من صف واحد. أمس عرفنا أن <b>المعاينة</b> تأخذ جزءاً يمثّل المجتمع. اليوم نتعلّم <mark>ثلاث طرق عادلة لاختيار هذا الجزء</mark>.</p>
+</section>
+
+<section class="panel" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر الاختيار: 10 من 60</h2></div>
+  <p class="cap" style="margin-top:0">كل دائرة عضو برقمه. الأعضاء <b>1 إلى 12</b> من العاشر، و<b>13 إلى 30</b> من الحادي عشر، و<b>31 إلى 60</b> من الثاني عشر. اختر طريقة وشوف مَن يطلع.</p>
+  <svg class="stage" id="grid" viewBox="0 0 360 222" role="img" aria-label="60 دائرة مرقمة من 1 إلى 60 ملوّنة بحسب الصف، تبرز الدوائر التي تقع في العينة"></svg>
+  <div class="btns"><button class="tg" type="button" id="bS">عشوائية بسيطة</button><button class="tg" type="button" id="bT">عشوائية طبقية</button><button class="tg" type="button" id="bR">عشوائية منتظمة</button></div>
+  <div class="stats"><div style="background:var(--s1)">من العاشر<b id="c1">0</b></div><div style="background:var(--s2)">من الحادي عشر<b id="c2">0</b></div><div style="background:var(--s3)">من الثاني عشر<b id="c3">0</b></div></div>
+  <div class="labout" id="lOut" aria-live="polite">اضغط "عشوائية بسيطة" أكثر من مرة: أحياناً يطلع العاشر بعضو واحد أو بلا أحد. ثم جرّب الطبقية والمنتظمة.</div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub sm"><span dir="ltr">n</span></span><div><h3>حجم المجتمع الإحصائي</h3><p>عدد <b>كل</b> مفردات المجتمع. في المختبر <span dir="ltr">n = 60</span>.</p><span class="hook">n كبير: الكل.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub sm"><span dir="ltr">m</span></span><div><h3>حجم العينة</h3><p>عدد المفردات اللي نختارها، ودائماً <span dir="ltr">m ≤ n</span>. في المختبر <span dir="ltr">m = 10</span>.</p><span class="hook">m أصغر: الجزء.</span></div></div>
+    <div class="sym"><span class="bub"><span>🥄</span></span><div><h3>العينة <span class="en">Sample</span></h3><p>جزء من المجتمع الإحصائي نختاره لندرسه بدل الكل.</p><span class="hook">ملعقة من القدر.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>🎲</span></span><div><h3>العينة العشوائية <span class="en">Random Sample</span></h3><p>جزء يُختار <b>عشوائياً بطريقة علمية دون تحيّز</b> ليمثّل المجتمع أفضل تمثيل بأقلّ تكلفة.</p><span class="hook">القرعة ما تجامل أحد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>🎟️</span></span><div><h3>عينة عشوائية بسيطة <span class="en">Simple Random Sample</span></h3><p>لمجتمع <b>متجانس</b>: لكل مفردة <b>الفرصة نفسها</b> لتكون في العينة.</p><span class="hook">كل الأسماء في كيس واحد.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>🍰</span></span><div><h3>عينة عشوائية طبقية <span class="en">Stratified Random Sample</span></h3><p>لمجتمع من <b>مجموعات لا تتقاطع</b> (طبقات): نأخذ عينة بسيطة من كل طبقة.</p><span class="hook">قطعة من كل طبقة في الكيكة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>📏</span></span><div><h3>عينة عشوائية منتظمة <span class="en">Systematic Random Sample</span></h3><p>نسحب المفردات <b>بنظام ثابت</b>: أول واحدة عشوائياً، ثم نقفز بالمسافة نفسها كل مرة.</p><span class="hook">مثل أعمدة الإنارة على الطريق.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub sm"><span dir="ltr">m/n</span></span><div><h3>كسر المعاينة <span class="en">Sampling Fraction</span></h3><p>حجم العينة على حجم المجتمع. يقول: كم نأخذ من كل واحد.</p><span class="hook">10 من 60 = واحد من كل 6.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>↔️</span></span><div><h3>فترة المعاينة (طول الفترة)</h3><p>المسافة الثابتة بين مفردة وأخرى في العينة المنتظمة.</p><span class="hook">طول القفزة.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">العينة العشوائية البسيطة</h2></div>
+  <p>تنفع لما يكون المجتمع <b>متجانساً</b> (مفرداته متشابهة) وفيه <span dir="ltr">n</span> مفردة، ونبي عينة حجمها <span dir="ltr">m</span>. الشرط الأساسي: <b>لكل مفردة الفرصة نفسها</b> لتكون ضمن العينة.</p>
+  <p>كيف نختار؟ بـ<b>جدول الأعداد العشوائية</b>، أو <b>آلات حاسبة متخصّصة</b>، أو <b>برامج حاسوب</b> مثل <span dir="ltr">IRT, SPSS, Microsoft Excel</span>.</p>
+
+  <h3 style="margin-top:14px">كيف نقرأ جدول الأعداد العشوائية؟</h3>
+  <div class="cols3">
+    <div class="box sky"><h3>1. كم رقماً نأخذ؟</h3><p>بعدد أرقام حجم المجتمع: <b>80</b> رقمان، <b>900</b> ثلاثة أرقام. نأخذها من <b>جهة اليسار</b> في الخانة.</p></div>
+    <div class="box mint"><h3>2. من أين نبدأ؟</h3><p>من الصف والعمود المطلوبين، ثم نتحرّك <b>رأسياً إلى الأسفل</b>. إذا لم يُحدَّد: <b>الصف الأول والعمود الأول</b>.</p></div>
+    <div class="box peach"><h3>3. ماذا نترك؟</h3><p>العدد <b>الأكبر من حجم المجتمع</b> (ما له صاحب)، والعدد <b>المكرّر</b>. ونكمل حتى يكتمل حجم العينة.</p></div>
+  </div>
+
+  <p style="margin-top:12px">جرّب على جدولنا الصغير (جدول تدريب من عندنا، وجدول الكتاب أكبر لكن طريقة القراءة نفسها): صف فيه <b>80 طالباً</b> مرقّمين من 1 إلى 80، ونبي عينة حجمها <b>6</b>، نبدأ من <b>الصف الأول والعمود الثاني</b>.</p>
+  <div class="rtw"><table class="rt" id="rt" aria-label="جدول أعداد عشوائية للتدريب، 9 صفوف و4 أعمدة"></table></div>
+  <div class="row"><button class="tg" type="button" id="bWalk">امشِ في العمود خطوة خطوة</button><button class="lite" type="button" id="bWr">من جديد</button></div>
+  <p class="walklog" id="wLog" aria-live="polite">الرقمان الأوّلان من اليسار في كل خانة هما رقم الطالب.</p>
+  <div class="chosen" id="wSel"></div>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["نقبله في العينة","نتركه ونكمل"]'
+       data-items='[["138",0,"138 أصغر من 250 وأول مرة يطلع: نقبله."],["274",1,"274 أكبر من 250: ما في موظف بهذا الرقم."],["009",0,"009 يعني الموظف رقم 9، وهو ضمن 1 إلى 250: نقبله."],["138 (مرة ثانية)",1,"مكرّر: الموظف 138 صار في العينة من قبل."],["250",0,"250 هو آخر رقم في المجتمع، فهو مقبول."],["731",1,"731 أكبر من 250: نتركه."]]'
+       data-ok="ممتاز! نقبل كل عدد من 1 إلى 250 لأول مرة، ونترك الأكبر والمكرّر.">
+    <h3>نقبله أم نتركه؟ <span class="k">نشاط</span></h3>
+    <p>شركة فيها <b>250 موظفاً</b> مرقّمين من 1 إلى 250، فنأخذ <b>ثلاثة أرقام</b> من الجدول. هذه أعداد طلعت لنا بالترتيب. صنّفها.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">العينة العشوائية الطبقية</h2></div>
+  <p>بعض المجتمعات مكوّنة من <b>مجموعات لا تتقاطع</b> مع بعضها: إداريون وفنيون وعمال، أو طلاب عاشر وحادي عشر وثاني عشر. هنا نأخذ <b>عينة عشوائية بسيطة من كل مجموعة</b>، بحجم <b>يتناسب</b> مع حجم المجموعة، فنحصل على عينة طبقية تمثّل المجتمع. هذا اللي سوّاه زر "طبقية" في المختبر: دائماً 2 و3 و5.</p>
+  <div class="lawbox">
+    <span class="wf">كسر المعاينة = <span class="frac"><span>حجم العينة</span><span>حجم المجتمع الإحصائي</span></span> = <span class="frac" dir="ltr"><span>m</span><span>n</span></span></span>
+    <br><span class="wf">حجم العينة من كل طبقة = كسر المعاينة × حجم الطبقة المناظرة</span>
+    <small>في المختبر: كسر المعاينة = <span dir="ltr">10 ÷ 60 = 1/6</span>، فالعاشر <span dir="ltr">12 × 1/6 = 2</span>، والحادي عشر <span dir="ltr">18 × 1/6 = 3</span>، والثاني عشر <span dir="ltr">30 × 1/6 = 5</span>.</small>
+  </div>
+  <div class="tip" style="margin-top:10px"><b>تحقّق دائماً:</b> مجموع أحجام عينات الطبقات = حجم العينة كله: <span dir="ltr">2 + 3 + 5 = 10</span>.</div>
+  <p style="margin-top:12px"><b>ولو الطبقات مرقّمة بمديات</b> (الإداريون من 100 إلى 199، والفنيون من 200 إلى 399...)؟ نحسب حجم كل عينة أولاً، ثم نستخدم الجدول <b>لكل طبقة على حدة</b>: نبدأ من الخانة المطلوبة وننزل، ونقبل فقط الأعداد اللي <b>داخل مدى هذه الطبقة</b> حتى يكتمل عددها.</p>
+
+  <div class="act" data-act="type" data-key="type" data-answer="8" data-tol="0"
+       data-ok="صح! كسر المعاينة = ⁦20 ÷ 400 = 0.05⁩، وعينة الحادي عشر = ⁦0.05 × 160 = 8⁩."
+       data-no="ليست هذه. احسب كسر المعاينة أولاً (حجم العينة ÷ حجم المجتمع)، ثم اضربه في حجم طبقة الحادي عشر."
+       data-hint="كسر المعاينة = ⁦20 ÷ 400⁩. اضرب الناتج في 160.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>مدرسة فيها <b>400 طالب</b>: 120 في العاشر، و160 في الحادي عشر، و120 في الثاني عشر. نبي عينة طبقية حجمها <b>20</b>. كم طالباً نأخذ من <b>الحادي عشر</b>؟</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">العينة العشوائية المنتظمة</h2></div>
+  <p>من أكثر العينات استخداماً. نستخدمها لما تكون <b>كل المفردات متجانسة</b>. نرقّم المفردات <b>ترقيماً متسلسلاً</b>، ثم نقسم المجتمع إلى <b>فترات متساوية الطول</b> بعدد مفردات العينة، وطول الواحدة اسمه <b>فترة المعاينة</b>.</p>
+  <div class="lawbox">
+    <span class="wf">طول الفترة = <span class="frac"><span>حجم المجتمع الإحصائي</span><span>حجم العينة</span></span></span>
+    <small>في المختبر: <span dir="ltr">60 ÷ 10 = 6</span>.</small>
+  </div>
+  <p style="margin-top:12px"><b>الخطوات:</b> نسحب <b>المفردة الأولى عشوائياً</b> (من الجدول أو المختبر الإحصائي) بشرط <b>ألّا تزيد عن طول الفترة</b>. ثم نضيف طول الفترة على الأولى فنحصل على الثانية، ونضيفه على الثانية فنحصل على الثالثة، وهكذا حتى يكتمل حجم العينة.</p>
+  <div class="ladder" aria-label="مثال: البداية 4 وطول الفترة 6"><span>4</span><i>+6</i><span>10</span><i>+6</i><span>16</span><i>+6</i><span>22</span><i>+6</i><span>28</span><i>…</i><span>58</span></div>
+  <p class="note">لو طلعت البداية 4 في المختبر، العينة: 4، 10، 16، ...، 58 (عشرة أعضاء).</p>
+
+  <div class="act" data-act="order" data-key="order" data-rtl
+       data-answer='["طول الفترة","=","حجم المجتمع الإحصائي","÷","حجم العينة"]'
+       data-extra='["×"]'
+       data-ok="ممتاز! طول الفترة = حجم المجتمع ÷ حجم العينة: الكبير على الصغير."
+       data-no="فكّر: 60 عضواً و10 في العينة، فالقفزة ⁦6 = 60 ÷ 10⁩. المجتمع يُقسم على العينة، ولا نضرب.">
+    <h3>رتّب القانون <span class="k">نشاط</span></h3>
+    <p>اضغط القطع بالترتيب لتبني قانون طول الفترة. فيها قطعة دخيلة.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">مثال محلول</h2></div>
+  <div class="qbox">مصنع فيه <b>840 عاملاً</b> مرقّمين من 1 إلى 840. نبي عينة عشوائية <b>منتظمة</b> حجمها <b>12</b>، والمفردة الأولى من جدول التدريب فوق ابتداءً من <b>الصف الثالث والعمود الرابع</b>.</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>طول الفترة</b> = حجم المجتمع ÷ حجم العينة = <span dir="ltr">840 ÷ 12 = 70</span>.</span></li>
+    <li><span>المفردة الأولى: عدد من <b>رقمين</b> من جهة اليسار لا يزيد عن 70. في الصف الثالث والعمود الرابع الخانة <span dir="ltr">23604</span>، فنأخذ <b>23</b> (أقل من 70، مقبول).</span></li>
+    <li><span>نضيف 70 كل مرة: <span dir="ltr">23 + 70 = 93</span>، <span dir="ltr">93 + 70 = 163</span>، <span dir="ltr">163 + 70 = 233</span>، وهكذا.</span></li>
+    <li><span>آخر مفردة (الثانية عشرة): <span dir="ltr">23 + 11 × 70 = 793</span>، وهي أقل من 840.</span></li>
+    <li><span><span class="ans" dir="ltr">23, 93, 163, 233, 303, 373, 443, 513, 583, 653, 723, 793</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">6</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">7</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>خط تعبئة المياه</h3><p>المصنع يفحص كل قارورة رقم 50 تمرّ على الخط: هذه عينة منتظمة، وطول الفترة 50.</p></div>
+    <div class="card"><h3>استطلاع رأي في الكويت</h3><p>لو أخذنا الناس من محافظة واحدة ما تمثّل الكل. نأخذ من كل محافظة بنسبة سكانها: عينة طبقية.</p></div>
+    <div class="card"><h3>القرعة في الفصل</h3><p>أسماء الطلاب في كيس وكل واحد له الفرصة نفسها: عينة عشوائية بسيطة. والبرامج مثل Excel تسوّي القرعة نفسها بالأرقام.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">8</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>مجتمع حجمه 500 ونريد عينة منتظمة حجمها 20. طول الفترة:</p>
+      <div class="opts"><button>20</button><button data-ok>25</button><button>10000</button></div>
+      <p class="why" hidden>الصحيح 25: طول الفترة = حجم المجتمع ÷ حجم العينة = <span dir="ltr">500 ÷ 20 = 25</span>. الضرب (10000) خطأ شائع.</p></div>
+    <div class="q"><p>نستخدم العينة العشوائية الطبقية عندما يكون المجتمع:</p>
+      <div class="opts"><button>متجانساً ومرقّماً ترقيماً متسلسلاً</button><button data-ok>مكوّناً من مجموعات لا تتقاطع مع بعضها</button><button>غير منتهٍ</button></div>
+      <p class="why" hidden>الصحيح: مجموعات لا تتقاطع (طبقات)، فنأخذ عينة بسيطة من كل طبقة بحسب حجمها. المجتمع المتجانس المرقّم يناسب المنتظمة أو البسيطة.</p></div>
+    <div class="q"><p>عينة منتظمة أوّل مفردة فيها 14 وطول الفترة 25. المفردة <b>الثالثة</b> هي:</p>
+      <div class="opts"><button>39</button><button data-ok>64</button><button>75</button></div>
+      <p class="why" hidden>الصحيح 64: الأولى 14، الثانية <span dir="ltr">14 + 25 = 39</span>، الثالثة <span dir="ltr">39 + 25 = 64</span>.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>العينة العشوائية</b> جزء من المجتمع يُختار عشوائياً دون تحيّز. <b>البسيطة</b> لمجتمع متجانس ولكل مفردة الفرصة نفسها، ونختارها بجدول الأعداد العشوائية (نترك الأكبر من حجم المجتمع والمكرّر).</li>
+      <li><b>الطبقية</b> لمجتمع من مجموعات لا تتقاطع: كسر المعاينة = <span dir="ltr">m/n</span>، وحجم عينة كل طبقة = كسر المعاينة × حجم الطبقة.</li>
+      <li><b>المنتظمة</b>: طول الفترة = حجم المجتمع ÷ حجم العينة، الأولى عشوائية لا تزيد عن طول الفترة، ثم نضيف طول الفترة كل مرة.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الرياضيات، الصف الحادي عشر، الوحدة السادسة، ص 202 إلى 207</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"math-u6-6-2"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+/* ---- lab: 10 of 60 ---- */
+var N=60,M=10,sel=[];
+function stratum(k){return k<=12?0:k<=30?1:2;}
+function pick(a,c){a=a.slice();for(var j=a.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=a[j];a[j]=a[r];a[r]=t;}return a.slice(0,c);}
+function range(a,b){var o=[];for(var i=a;i<=b;i++)o.push(i);return o;}
+function draw(){
+  var o='',S=["var(--s1)","var(--s2)","var(--s3)"],K=["var(--k1)","var(--k2)","var(--k3)"];
+  for(var k=1;k<=N;k++){var i=k-1,x=27+(i%10)*34,y=24+Math.floor(i/10)*35,s=stratum(k),on=sel.indexOf(k)>=0;
+    o+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="'+(on?K[s]:S[s])+'"'+(on?' stroke="var(--text)" stroke-width="2.5"':'')+'/>'+
+       '<text x="'+x+'" y="'+y+'" fill="'+(on?'var(--card)':'var(--text)')+'">'+k+'</text>';}
+  $("grid").innerHTML=o;
+  var c=[0,0,0];sel.forEach(function(k){c[stratum(k)]++;});
+  $("c1").textContent=c[0];$("c2").textContent=c[1];$("c3").textContent=c[2];
+  return c;
+}
+function list(){return sel.slice().sort(function(a,b){return a-b;}).join("، ");}
+$("bS").addEventListener("click",function(){
+  sel=pick(range(1,N),M);var c=draw();
+  $("lOut").innerHTML='<b>بسيطة:</b> كل عضو له الفرصة نفسها، فطلع: '+list()+'. من العاشر طلع <b>'+c[0]+'</b> بدل 2 المتوقّعة.'+(c[0]!==2||c[1]!==3?' القرعة عادلة، لكن الصفوف ما تمثّلت بنسبها هذه المرة.':' هذه المرة جت النسب مضبوطة بالصدفة. اضغطها مرة ثانية.');
+});
+$("bT").addEventListener("click",function(){
+  sel=pick(range(1,12),2).concat(pick(range(13,30),3),pick(range(31,60),5));draw();
+  $("lOut").innerHTML='<b>طبقية:</b> كسر المعاينة <span dir="ltr">10 ÷ 60 = 1/6</span>. من العاشر <span dir="ltr">12 × 1/6 = 2</span>، ومن الحادي عشر <span dir="ltr">18 × 1/6 = 3</span>، ومن الثاني عشر <span dir="ltr">30 × 1/6 = 5</span>، وكل طبقة بالقرعة: '+list()+'.';
+});
+$("bR").addEventListener("click",function(){
+  var s=1+Math.floor(Math.random()*6);sel=[];for(var k=s;k<=N;k+=6)sel.push(k);draw();
+  $("lOut").innerHTML='<b>منتظمة:</b> طول الفترة <span dir="ltr">60 ÷ 10 = 6</span>. البداية بالقرعة من 1 إلى 6 فطلعت <b>'+s+'</b>، ثم نضيف 6 كل مرة: '+list()+'.';
+});
+draw();
+window.addEventListener("masar-theme",draw);
+
+/* ---- random-number table walk (our own practice table) ---- */
+var T=[["30814","52671","90345","18263"],["66092","07438","41570","85117"],["12957","91206","58839","23604"],["48310","33582","70294","61948"],["95073","52019","26761","09335"],["21486","88347","63105","47720"],["74629","19853","05412","36091"],["50738","64170","82956","14583"],["83215","75904","39687","70246"]];
+var tb=$("rt"),h='<thead><tr><th></th><th>عمود 1</th><th>عمود 2</th><th>عمود 3</th><th>عمود 4</th></tr></thead><tbody>';
+T.forEach(function(r,i){h+='<tr><th>صف '+(i+1)+'</th>'+r.map(function(v,j){return '<td id="t'+i+'_'+j+'"'+(j===1?' class="col"':'')+'>'+v+'</td>';}).join("")+'</tr>';});
+tb.innerHTML=h+'</tbody>';
+var step=0,got=[];
+function wreset(){step=0;got=[];T.forEach(function(r,i){var td=$("t"+i+"_1");td.className="col";td.textContent=r[1];});$("wSel").innerHTML="";$("wLog").textContent="الرقمان الأوّلان من اليسار في كل خانة هما رقم الطالب.";$("bWalk").disabled=false;}
+$("bWalk").addEventListener("click",function(){
+  if(got.length>=6||step>=T.length)return;
+  var v=T[step][1],n=parseInt(v.slice(0,2),10),td=$("t"+step+"_1"),why;
+  td.innerHTML='<b>'+v.slice(0,2)+'</b>'+v.slice(2);
+  if(n<1||n>80){td.className="col skip";why=v.slice(0,2)+' أكبر من 80: ما في طالب بهذا الرقم، نتركه.';}
+  else if(got.indexOf(n)>=0){td.className="col skip";why=v.slice(0,2)+' مكرّر: الطالب '+n+' أخذناه من قبل، نتركه.';}
+  else{td.className="col yes";got.push(n);why=v.slice(0,2)+' مقبول: الطالب رقم '+n+'.';}
+  step++;
+  $("wSel").innerHTML=got.map(function(k){return '<span>'+k+'</span>';}).join("");
+  if(got.length>=6){why+=' اكتملت العينة: 6 طلاب.';$("bWalk").disabled=true;}
+  $("wLog").textContent='صف '+step+': '+why;
+});
+$("bWr").addEventListener("click",wreset);
+})();
+</script>
+</body>
+</html>
