@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="geology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دور التحرّك الكتلي · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr]{unicode-bidi:isolate;white-space:nowrap}
+body{--plate:#fff4ea;--sky2:#e6f2fb;--rock:#d9c3a5;--rock2:#c4a47f;--edge:#7d6a92;--boulder:#8d7b6a;--water:#5aa9e6;--risk:#d1557a;--calm:#4fa37a;--track:#efe6f7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plate:#2a2238;--sky2:#2c3046;--rock:#6a5844;--rock2:#836b50;--edge:#c9b6e6;--boulder:#cbb8a3;--water:#6fb8f0;--risk:#ff8fb1;--calm:#7fd1a8;--track:#3a3150}}
+:root[data-theme="dark"] body{--plate:#2a2238;--sky2:#2c3046;--rock:#6a5844;--rock2:#836b50;--edge:#c9b6e6;--boulder:#cbb8a3;--water:#6fb8f0;--risk:#ff8fb1;--calm:#7fd1a8;--track:#3a3150}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--plate);box-shadow:var(--press)}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.meter{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;font-weight:700}
+.meter .bar{flex:1;height:14px;border-radius:9px;background:var(--track);box-shadow:var(--press);overflow:hidden}
+.meter .fill{display:block;height:100%;width:50%;border-radius:9px;background:var(--risk);transition:width .2s}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}}
+.cols2 .box p{font-size:14.5px}
+.mini{display:block;width:100%;height:auto;border-radius:16px;background:var(--plate);margin-top:8px}
+.facts{margin:6px 0 0;padding-inline-start:18px;font-size:14.5px}
+.facts li{margin:3px 0}
+</style>
+</head>
+<body style="--sc:#e2653f">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الجيولوجيا</span><span class="chip">الدرس 1-1 · ص 113 إلى 115</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الرابعة: العمليات التي تغيّر تضاريس الأرض · الفصل الأول: التحرّك الكتلي</p>
+  <h1 id="t">دور التحرّك الكتلي</h1>
+  <p>لو حطّيت كورة على سطح مائل، تتدحرج لتحت بدون ما أحد يدفعها. الصخور والتربة على سفح الجبل تسوّي نفس الشي، بس أحيانًا ببطء ما تلاحظه، وأحيانًا بانهيار هادر. هذا اسمه <mark>التحرّك الكتلي</mark>. في هذا الدرس نعرف <b>شنو هو</b>، و<b>كيف يشارك في تشكيل التضاريس</b>، و<b>ليش يكون أخطر في الجبال الشابّة</b>.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر الزمن: كبّر عمر الجبل</h2></div>
+  <p class="muted" style="margin:4px 0 0">حرّك المؤشّر من جبل <b>حديث التكوين</b> إلى أرض <b>قديمة</b>، وراقب سرعة الصخور على المنحدر.</p>
+  <svg class="stage" id="mSvg" viewBox="0 0 400 230" role="img" aria-label="مقطع جبل ونهر عند قدمه، وصخور تنزل على المنحدر بسرعة تعتمد على شدّة الانحدار" style="margin-top:10px"></svg>
+  <div class="controls">
+    <div class="ctl"><label for="age">عمر الأرض: <b id="ageL">حديثة التكوين</b></label><input type="range" id="age" min="0" max="100" value="0" aria-describedby="ageL"></div>
+  </div>
+  <div class="meter"><span>قوّة التحرّك الكتلي السريع</span><span class="bar"><span class="fill" id="rk"></span></span></div>
+  <div class="labout" id="mOut" aria-live="polite"></div>
+  <p class="cap">رسم مبسّط من عندنا للفهم، الأشكال والسرعات مو أرقام من الكتاب.</p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>⇘</span></span><div><h3>التحرّك الكتلي <span class="en">Mass Wasting</span></h3><p>تحرّك <b>الصخور والركام والتربة</b> نحو <b>أسفل المنحدر</b> تحت تأثير <b>الجاذبية الأرضية</b>، بدون وسيط ينقلها.</p><span class="hook">الجاذبية وحدها هي السائق.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>✱</span></span><div><h3>التجوية <span class="en">Weathering</span></h3><p>تفتّت الصخور في مكانها. التحرّك الكتلي هو <b>الخطوة الثانية</b> بعدها.</p><span class="hook">أوّل شي نكسّر، بعدين ننقل.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>⛰</span></span><div><h3>التضاريس الأرضية <span class="en">Landform</span></h3><p>المظاهر الطبيعية على سطح الأرض مثل المنحدرات والوديان والجبال.</p><span class="hook">"وجه" الأرض وملامحه.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>∨</span></span><div><h3>وديان الجداول <span class="en">Stream Valleys</span></h3><p>وديان تتكوّن من <b>التأثير المشترك</b> للتحرّك الكتلي والمياه الجارية، ومن أهم معالم التضاريس الواضحة.</p><span class="hook">النهر يحفر، والمنحدر يوسّع.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">1. التحرّك الكتلي وتشكّل التضاريس</h2></div>
+  <p>الانزلاقات الأرضية مثال على عملية جيولوجية شائعة اسمها <b>التحرّك الكتلي</b>: الصخور والركام والتربة تنزل <b>نحو أسفل المنحدر</b> لأن <b>الجاذبية الأرضية</b> تسحبها. ما تحتاج <b>وسيط</b> يشيلها مثل <b>الماء أو الرياح أو الثلوج</b>.</p>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> نهر يحمل رمل، أو ريح تنقل غبار: هذا نقل بوسيط، مو تحرّك كتلي. التحرّك الكتلي = حركة نحو أسفل المنحدر بالجاذبية وحدها.</p>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["تحرّك كتلي","ليس تحرّكًا كتليًا"]'
+       data-items='[["صخور تتساقط من جرف حاد",0],["تربة تنزلق على سفح تلّ بعد زلزال",0],["ركام ينهار على منحدر جبلي",0],["الرياح تنقل الرمل عبر الصحراء",1,"الرياح وسيط ينقل المواد، والتحرّك الكتلي لا يحتاج وسيطًا."],["نهر يحمل الطمي إلى البحر",1,"هذا نقل بالمياه الجارية، والتحرّك الكتلي يكون بالجاذبية نحو أسفل المنحدر."],["صخر يتفتّت في مكانه",1,"هذا تجوية: تفتّت بلا حركة نحو أسفل المنحدر."]]'
+       data-ok="ممتاز! التحرّك الكتلي = صخور أو ركام أو تربة تنزل على منحدر بالجاذبية. الرياح والأنهار وسائط نقل، والتفتّت في المكان تجوية.">
+    <h3>صنّف <span class="k">نشاط</span></h3>
+    <p>أيّها تحرّك كتلي، وأيّها لا؟</p>
+  </div>
+
+  <p class="note" style="margin-top:12px"><span class="help">هل تعلم؟</span>الانزلاقات الأرضية <b>نادرة نسبيًا</b> حتى في المناطق ذات المنحدرات الحادّة، لكن وسائل الإعلام تذكّرنا بكوارثها حول العالم:</p>
+  <ul class="facts">
+    <li><b>جدّة <span dir="ltr">2009</span>:</b> السيول طمرت عددًا كبيرًا من الممتلكات والأراضي.</li>
+    <li><b>جواتيمالا، <span dir="ltr">5</span> أكتوبر <span dir="ltr">2005</span>:</b> أمطار إعصار ستان سبّبت سيولًا طميية، خليط طمي بطول <span dir="ltr">1 km</span> وعمق <span dir="ltr">12 m</span> غطّى قرية بانباج ومات <span dir="ltr">1400</span> شخص. مثل هذه السيول قد تجري بسرعة <span dir="ltr">50 km/h</span>.</li>
+    <li><b>كشمير، <span dir="ltr">8</span> أكتوبر <span dir="ltr">2005</span>:</b> زلزال بقوّة <span dir="ltr">7.6</span>، وهزّاته الارتدادية سبّبت مئات الانزلاقات.</li>
+    <li><b>الفلبين، <span dir="ltr">17</span> فبراير <span dir="ltr">2006</span>:</b> انسياب طيني بعد أمطار غزيرة طمر بلدة بعمق نحو <span dir="ltr">10</span> أمتار، وفُقد <span dir="ltr">1800</span> شخص على الأقل.</li>
+  </ul>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">1.1 دور التحرّك الكتلي</h2></div>
+  <p>سطح الأرض <b>ما كان يومًا مسطّحًا بالكامل</b>. فيه منحدرات حادّة ومتوسطة، طويلة متدرّجة وقصيرة حادّة، بعضها مغطّى بالتربة والنبات وبعضها عارٍ عليه ركام صخري فقط. وكل المنحدرات من <b>عناصر التضاريس الطبيعية</b>.</p>
+  <p>التجوية <b>وحدها ما تصنع تضاريس</b>. التضاريس تنشأ لما <b>تتحرّك نواتج التجوية وتُزال</b> من مكانها. لذلك التحرّك الكتلي هو <b>الخطوة الثانية المهمّة بعد التجوية</b>:</p>
+
+  <div class="act" data-act="order" data-key="order" data-rtl
+       data-answer='["تجوية تفتّت الصخور","تحرّك كتلي ينزّل الركام أسفل المنحدر","الجداول تنقله بعيدًا","يصل في النهاية إلى البحر"]' data-extra='["الركام يصعد إلى القمّة"]'
+       data-ok="صح! تفتيت، ثم نزول الركام بالجاذبية، ثم الجداول تشيله، وآخر محطّة البحر. والقطعة الزائدة فخ: الجاذبية تنزّل، ما تطلّع."
+       data-no="القطع الحمراء في غير مكانها. تذكّر: أوّل شي يتكسّر الصخر، بعدين ينزل، بعدين الماء يشيله.">
+    <h3>رتّب رحلة الركام <span class="k">نشاط</span></h3>
+    <p>رتّب الخطوات من أوّلها إلى آخرها. فيه قطعة زائدة.</p>
+  </div>
+
+  <h3 style="margin-top:14px">ليش الوديان عريضة؟</h3>
+  <p>التأثير المشترك للتحرّك الكتلي والمياه الجارية يكوّن <b>وديان الجداول</b>. لو الجدول <b>وحده</b> كان يحفر، كان الوادي <b>شقًّا ضيّقًا</b>. لكن أغلب الوديان <b>أوسع من عمقها</b>، وهذا <b>دليل على قوّة تأثير التحرّك الكتلي في إمداد المجاري المائية</b> بالركام.</p>
+  <div class="cols2">
+    <div class="box sky"><h3>الجدول وحده</h3>
+      <svg class="mini" viewBox="0 0 180 100" role="img" aria-label="وادٍ ضيّق عميق يحفره الجدول وحده">
+        <path d="M0 22 H78 L86 88 H94 L102 22 H180 V100 H0 Z" fill="var(--rock)"/>
+        <path d="M0 22 H78 L86 88 H94 L102 22 H180" fill="none" stroke="var(--edge)" stroke-width="2"/>
+        <rect x="86" y="80" width="8" height="8" fill="var(--water)"/>
+      </svg>
+      <p>شقّ أرضي ضيّق.</p></div>
+    <div class="box peach"><h3>الجدول + التحرّك الكتلي</h3>
+      <svg class="mini" viewBox="0 0 180 100" role="img" aria-label="وادٍ عريض جدرانه تراجعت لأن الركام انزلق نحو النهر">
+        <path d="M0 22 H14 L80 84 H100 L166 22 H180 V100 H0 Z" fill="var(--rock)"/>
+        <path d="M0 22 H14 L80 84 H100 L166 22 H180" fill="none" stroke="var(--edge)" stroke-width="2"/>
+        <path d="M78 22 L86 88 H94 L102 22" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/>
+        <rect x="82" y="78" width="16" height="6" rx="2" fill="var(--water)"/>
+        <path d="M36 44 l14 13 M144 44 l-14 13" stroke="var(--risk)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M44 57 h7 v-7 M136 57 h-7 v-7" fill="none" stroke="var(--risk)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <p>الجدران تتراجع والوادي أوسع من عمقه.</p></div>
+  </div>
+  <p class="note" style="margin-top:10px"><span class="help">مثال الكتاب</span>جدران <b>الأخدود العظيم (الجراند كانيون)</b> في ولاية أريزونا تمتدّ بعيدًا عن مجرى <b>نهر كولورادو</b>، والسبب أساسًا: ركام التجوية ينتقل فيهبط المنحدر نحو النهر وروافده.</p>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">2.1 تغيّر المنحدرات مع الوقت</h2></div>
+  <p>حتى يصير تحرّك كتلي لازم يكون فيه <b>منحدرات</b>. ومن وين جت المنحدرات؟ من <b>نشوء الجبال وأنشطة البراكين</b>: رفعت الكتل الأرضية وقاع المحيط <b>على دفعات</b>.</p>
+  <div class="cols2">
+    <div class="box pink"><h3>جبال وعرة حديثة التكوين</h3><p>الأنهار والأنهر الجليدية تعرّيها بسرعة، فتظهر <b>منحدرات شديدة وغير مستقرّة</b>. هنا تحدث <b>معظم التحرّكات الكتلية السريعة والمفاجئة</b>.</p></div>
+    <div class="box mint"><h3>أرض قديمة</h3><p>التعرية والتحرّك الكتلي <b>خفّضا ارتفاعها</b> مع الوقت، فصارت <b>منخفضة قليلة الانحدار</b>، والتحرّك الكتلي فيها <b>تحرّكات صغيرة غير خطيرة</b>.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>قاعدة سريعة:</b> كل ما <b>زاد عمر الأرض</b>، <b>تراجعت قوّة</b> التحرّك الكتلي السريع الشامل. جرّبها بالمؤشّر في المختبر فوق.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! الجبال الوعرة حديثة التكوين تتعرّى بسرعة بالأنهار والأنهر الجليدية، فمنحدراتها شديدة وغير مستقرّة.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>أغلب الانزلاقات الأرضية السريعة والمدمّرة تحدث في <span class="gap"></span></p>
+    <div class="opts">
+      <button class="pc" data-no="الأرض القديمة انخفضت وقلّ انحدارها، فتحرّكاتها صغيرة غير خطيرة.">أراضٍ قديمة منخفضة</button>
+      <button class="pc" data-ok>جبال وعرة حديثة التكوين</button>
+      <button class="pc" data-no="بدون منحدرات ما يصير تحرّك كتلي أصلًا.">سهول مستوية تمامًا</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">مثال محلول: مراجعة الدرس</h2></div>
+  <div class="qbox">(1) ما هو التحرّك الكتلي؟ (2) كيف تتكوّن التضاريس الأرضية؟ (3) أين تحدث الانزلاقات الأرضية الكتلية المدمّرة؟ لماذا؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>التحرّك الكتلي:</b> تحرّك الصخور والركام والتربة نحو أسفل المنحدر تحت تأثير الجاذبية الأرضية، ولا يحتاج إلى وسيط ينقله كالماء أو الرياح أو الثلوج.</span></li>
+    <li><span><b>التضاريس:</b> لا تنتج عن التجوية بحدّ ذاتها، بل تنشأ وتتطوّر عندما تتحرّك نواتج التجوية وتُزال من مكانها: تتفتّت الصخور، فينقل التحرّك الكتلي الركام إلى أسفل المنحدر، ثم تنقله الجداول بعيدًا وفي النهاية إلى البحر.</span></li>
+    <li><span><span class="ans">في الجبال الوعرة حديثة التكوين، لأنها تتعرّض للتعرية السريعة بواسطة الأنهار والأنهر الجليدية، فتظهر فيها منحدرات شديدة وغير مستقرّة.</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">6</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">7</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>شبك على طرق الجبال</h3><p>في الطرق الجبلية تشوف <b>شبكًا معدنيًا</b> وجدرانًا على المنحدرات المقطوعة: تمسك الصخور اللي تسحبها الجاذبية قبل ما توصل للسيارات.</p></div>
+    <div class="card"><h3>تلّ الرمل على البحر</h3><p>كوّم رملًا عاليًا وحادًّا: أطرافه تنهار لتحت حتى يصير أقلّ انحدارًا. نفس فكرة الجبل الشاب اللي ينخفض مع الوقت، بس بسرعة.</p></div>
+    <div class="card"><h3>البناء تحت المنحدرات</h3><p>البيوت عند قدم منحدر حادّ تحتاج دراسة قبل البناء، خاصّة في مناطق الأمطار الغزيرة والزلازل.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">8</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>التحرّك الكتلي هو تحرّك الصخور والركام والتربة نحو أسفل المنحدر تحت تأثير:</p>
+      <div class="opts"><button>الرياح</button><button data-ok>الجاذبية الأرضية</button><button>المياه الجارية</button></div>
+      <p class="why" hidden>الصحيح: الجاذبية الأرضية. التحرّك الكتلي لا يحتاج وسيطًا كالماء أو الرياح أو الثلوج.</p></div>
+    <div class="q"><p>يُعدّ التحرّك الكتلي الخطوة الثانية المهمّة في تكوين معظم التضاريس الأرضية، وتسبقه:</p>
+      <div class="opts"><button data-ok>التجوية</button><button>التحوّل</button><button>البراكين</button></div>
+      <p class="why" hidden>الصحيح: التجوية. تتفتّت الصخور أوّلًا، ثم ينقل التحرّك الكتلي الركام إلى أسفل المنحدر.</p></div>
+    <div class="q"><p>عندما تكون وديان الأنهار أكثر اتساعًا من عمقها، فهذا دليل على:</p>
+      <div class="opts"><button>أن الجدول وحده حفر الوادي</button><button>أن المنطقة بلا منحدرات</button><button data-ok>قوّة تأثير التحرّك الكتلي على إمداد المجاري المائية</button></div>
+      <p class="why" hidden>الصحيح: قوّة تأثير التحرّك الكتلي. لو كانت الجداول وحدها مسؤولة لكانت الوديان شقوقًا أرضية ضيّقة.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>التحرّك الكتلي:</b> تحرّك الصخور والركام والتربة نحو أسفل المنحدر بالجاذبية الأرضية، بلا وسيط.</li>
+      <li>هو <b>الخطوة الثانية بعد التجوية</b> في تكوين التضاريس، ومع المياه الجارية يكوّن <b>وديان الجداول</b> الأوسع من عمقها.</li>
+      <li>الانزلاقات السريعة المدمّرة في <b>الجبال الوعرة حديثة التكوين</b>، ومع <b>زيادة عمر الأرض</b> تتراجع قوّة التحرّك الكتلي.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الجيولوجيا، الصف الحادي عشر، الوحدة الرابعة، ص 113 إلى 115</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"geo-u4-1-1"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+var svg=$("mSvg"),age=$("age"),BASE=200,PX=150,RIVER=345,A=0;
+var reduce=false;try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+function prm(a){return {h:150*(1-0.75*a),w:60+120*a,p:1.15+0.85*a};}
+function gy(x,P){var u=Math.abs(x-PX)/P.w;return BASE-P.h*Math.exp(-Math.pow(u,P.p));}
+function slope(x,P){return Math.abs(gy(x+1,P)-gy(x-1,P))/2;}
+var rocks=[];for(var i=0;i<6;i++)rocks.push({x:PX+8+i*28,r:5+(i%3)*1.5});
+function land(P){
+  var d="M0 230 L0 "+gy(0,P).toFixed(1);
+  for(var x=4;x<=400;x+=4){var y=gy(x,P);if(x>RIVER-18&&x<RIVER+18)y=Math.max(y,BASE+6-6*Math.cos((x-RIVER)/18*Math.PI/2));d+=" L"+x+" "+y.toFixed(1);}
+  return d+" L400 230 Z";
+}
+var P=prm(0),bg="";
+function base(){
+  P=prm(A);
+  bg='<rect x="0" y="0" width="400" height="230" fill="var(--sky2)"/>'+
+     '<path d="'+land(P)+'" fill="var(--rock)" stroke="var(--edge)" stroke-width="2"/>'+
+     '<path d="M0 214 H400" stroke="var(--rock2)" stroke-width="1" opacity=".6"/>'+
+     '<ellipse cx="'+RIVER+'" cy="'+(BASE+3)+'" rx="15" ry="4" fill="var(--water)"/>'+
+     '<text x="'+RIVER+'" y="224" font-size="11.5" font-weight="700" fill="var(--text)" text-anchor="middle">نهر</text>';
+}
+function frame(){
+  var h=bg,maxS=0;
+  for(var x=PX+4;x<RIVER-20;x+=4)maxS=Math.max(maxS,slope(x,P));
+  rocks.forEach(function(k){
+    var s=slope(k.x,P);
+    if(!reduce){k.x+=Math.min(3.2,0.04+1.6*s*s);if(k.x>RIVER-14){k.x=PX+6+Math.random()*30;}}
+    var y=gy(k.x,P)-k.r+1;
+    h+='<circle cx="'+k.x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+k.r+'" fill="var(--boulder)" stroke="var(--edge)" stroke-width="1"/>';
+  });
+  var risk=Math.min(1,maxS/2.2);
+  h+='<text x="200" y="24" font-size="13" font-weight="800" fill="var(--text)" text-anchor="middle">'+(A<0.34?"جبل حديث: منحدر شديد":A<0.67?"التعرية تخفض الارتفاع":"أرض قديمة: انحدار قليل")+'</text>';
+  svg.innerHTML=h;
+  $("rk").style.width=Math.round(8+92*risk)+"%";
+  $("rk").style.background=risk>0.45?"var(--risk)":"var(--calm)";
+}
+function text(){
+  var t;
+  if(A<0.34)t='<b>جبال وعرة حديثة التكوين:</b> الأنهار والأنهر الجليدية تعرّيها بسرعة، فالمنحدرات <b>شديدة وغير مستقرّة</b>. الصخور تنزل بسرعة: هنا تحدث معظم التحرّكات الكتلية <b>السريعة والمفاجئة</b>.';
+  else if(A<0.67)t='<b>مع الوقت:</b> التعرية والتحرّك الكتلي <b>يخفضان ارتفاع الأرض</b>، والمنحدر يصير أهدأ، والصخور أبطأ.';
+  else t='<b>أرض قديمة منخفضة قليلة الانحدار:</b> قوّة التحرّك الكتلي السريع تراجعت، والباقي <b>تحرّكات صغيرة غير خطيرة</b>.';
+  $("mOut").innerHTML=t;
+  $("ageL").textContent=A<0.34?"حديثة التكوين":A<0.67?"متوسطة العمر":"قديمة";
+}
+function set(){A=parseInt(age.value,10)/100;base();text();frame();}
+age.addEventListener("input",set);
+document.addEventListener("masar-theme",frame);
+set();
+if(!reduce){(function loop(){frame();setTimeout(function(){requestAnimationFrame(loop);},40);})();}
+})();
+</script>
+</body>
+</html>
