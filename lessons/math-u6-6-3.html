@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أساليب عرض البيانات · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+span[dir=ltr]{white-space:nowrap}
+body{--plane:#f1edff;--c1:#ffc9a8;--c2:#a9d6ff;--c3:#b4e8cb;--c4:#f7b8cf;--bar:#bcdcff;--barS:#2f7fd0;--crv:#d8455e;--grid:#ded6ff;--ok:#25935f;--no:#d8455e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plane:#24203d;--c1:#7a4a2f;--c2:#2c5478;--c3:#2b6047;--c4:#74364f;--bar:#2c4e72;--barS:#7cbcff;--crv:#ff7d8f;--grid:#3a3460;--ok:#6fd6a0;--no:#ff7d8f}}
+:root[data-theme="dark"] body{--plane:#24203d;--c1:#7a4a2f;--c2:#2c5478;--c3:#2b6047;--c4:#74364f;--bar:#2c4e72;--barS:#7cbcff;--crv:#ff7d8f;--grid:#3a3460;--ok:#6fd6a0;--no:#ff7d8f}
+.stage{display:block;width:100%;max-width:420px;margin-inline:auto;height:auto;border-radius:20px;background:var(--plane);box-shadow:var(--press);margin-top:10px}
+.stage text{font-family:var(--body);font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.controls.c2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.controls.c2 .ctl{padding:8px 12px}
+.controls.c2 .ctl label{font-size:13.5px;gap:6px}
+.controls.c2 .ctl label i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:4px;vertical-align:middle}
+.tw{overflow-x:auto;margin-top:10px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);padding:6px}
+.ft{border-collapse:separate;border-spacing:3px;margin-inline:auto;font-variant-numeric:tabular-nums;font-size:13.5px;text-align:center}
+.ft th{font-size:12px;color:var(--muted);font-weight:700;padding:4px 4px;line-height:1.3}
+.ft td{padding:5px 6px;border-radius:9px;background:var(--plane);white-space:nowrap}
+.ft td.nm{font-weight:800;text-align:start}
+.ft td.nm i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-inline-end:5px;vertical-align:middle}
+.ft tr.tot td{background:var(--p-butter);font-weight:800}
+.ft td b{color:var(--sc)}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.wf{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:1.05rem}
+.wf .frac{font-size:.95rem}
+.lawbox{margin-top:12px;padding:14px 16px;border-radius:22px;background:var(--p-butter);box-shadow:var(--clay-sm);text-align:center;line-height:2.1}
+.lawbox small{display:block;color:var(--muted);font-weight:500;font-size:13.5px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media (max-width:520px){.cols2{grid-template-columns:1fr}}
+.srt .bin h4{font-size:13px}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:8px;font-size:13.5px;font-weight:700}
+.legend2 span i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:middle}
+.cls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:ltr;margin-top:10px}
+.cls span{padding:4px 10px;border-radius:12px;background:var(--p-sky);box-shadow:var(--clay-sm);font-weight:800;font-size:14px}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الرياضيات</span><span class="chip">الدرس 6-3 · ص 208 إلى 212</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة السادسة: الإحصاء</p>
+  <h1 id="t">أساليب عرض البيانات</h1>
+  <p>سألنا <b>25 طالباً</b>: كيف توصل المدرسة؟ طلع عندنا جدول أرقام. الجدول صحيح، بس العين ما تفهمه بسرعة. لو حوّلناه إلى <b>كعكة ملوّنة</b>، تعرف من نظرة وحدة مين الأكثر. اليوم نتعلّم <mark>نحسب نصيب كل فئة، ونرسمه قطاعات دائرية، ومدرّجاً تكرارياً، ومنحنى</mark>.</p>
+</section>
+
+<section class="panel" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر الكعكة: كل قطعة بحجم تكرارها</h2></div>
+  <p class="cap" style="margin-top:0">حرّك المؤشّرات لتغيّر عدد الطلاب في كل وسيلة. راقب الكعكة والجدول: نصيب كل فئة يتغيّر، لكن المجموع يبقى <b>كعكة كاملة</b>.</p>
+  <div class="controls c2" id="ctls"></div>
+  <svg class="stage" id="pie" style="direction:ltr" viewBox="0 0 300 220" role="img" aria-label="قطاعات دائرية لوسيلة الوصول إلى المدرسة، كل قطاع زاويته تتناسب مع تكرار الفئة"></svg>
+  <div class="legend2" id="leg"></div>
+  <div class="tw"><table class="ft" id="pt" aria-label="جدول التكرار والتكرار النسبي والمئوي والزاوية المركزية لكل فئة"></table></div>
+  <div class="labout" id="pOut" aria-live="polite"></div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>🔢</span></span><div><h3>التكرار <span class="en">Frequency</span></h3><p>كم مرة ظهرت القيمة أو الفئة. في المختبر: عدد الطلاب في كل وسيلة.</p><span class="hook">كم واحد رفع يده؟</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>½</span></span><div><h3>التكرار النسبي <span class="en">Relative Frequency</span></h3><p>تكرار القيمة (أو الفئة) ÷ مجموع التكرارات. كسر بين 0 و1. (في الكتاب مكتوب Rational Frequency.)</p><span class="hook">نصيبك من الكعكة ككسر.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>%</span></span><div><h3>التكرار المئوي <span class="en">Percent Frequency</span></h3><p>النسبة المئوية للتكرار = التكرار النسبي × <span dir="ltr">100%</span>.</p><span class="hook">نفس النصيب، بلغة المئة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>🥧</span></span><div><h3>القطاعات الدائرية <span class="en">Pie Chart</span></h3><p>دائرة مقسومة قطاعات بعدد الفئات، كل قطاع لفئة وبلون مختلف. للبيانات <b>الكيفية</b>.</p><span class="hook">كعكة، وكل قطعة لفئة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub sm"><span dir="ltr">360°</span></span><div><h3>الزاوية المركزية للقطاع</h3><p>الزاوية عند مركز الدائرة اللي تحدّد حجم القطاع. مجموع كل الزوايا <span dir="ltr">360°</span>.</p><span class="hook">فتحة قطعة الكعكة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub sm"><span dir="ltr">15−</span></span><div><h3>الفئة</h3><p>مدى من القيم. <span dir="ltr">15−</span> تعني من 15 إلى أقل من بداية الفئة التالية.</p><span class="hook">رف في المكتبة له بداية ونهاية.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>🎯</span></span><div><h3>مركز الفئة <span class="en">Center of Interval</span></h3><p>منتصف الفئة = (بدايتها + نهايتها) ÷ 2.</p><span class="hook">وسط الرف.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>📊</span></span><div><h3>المدرج التكراري <span class="en">Histogram</span></h3><p>مستطيلات متلاصقة: قاعدة كل مستطيل طول الفئة، وارتفاعه تكرار الفئة.</p><span class="hook">درج، وكل درجة فئة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>〰️</span></span><div><h3>المنحنى التكراري <span class="en">Frequency Curve</span></h3><p>منحنى يمرّ بنقاط (مركز الفئة، تكرارها)، ويُقفل عند فئة تكرارها صفر في البداية والنهاية.</p><span class="hook">تلّ يلبس الدرج.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">التكرار النسبي والتكرار المئوي</h2></div>
+  <p>تذكّر من الدرس الأول: البيانات نوعان، <b>كيفية</b> (كلمات مثل: باص، أزرق، ممتاز) و<b>كمية</b> (أرقام مثل: الطول، الوقت). وعرضناها قبل بالجداول التكرارية والأعمدة والخط المنكسر. اليوم نضيف أدوات جديدة، وأولها: <b>كم نصيب كل فئة من الكل؟</b></p>
+  <div class="lawbox">
+    <span class="wf">التكرار النسبي = <span class="frac"><span>تكرار القيمة (أو الفئة)</span><span>مجموع التكرارات</span></span></span>
+    <br><span class="wf">التكرار المئوي = التكرار النسبي × <span dir="ltr">100%</span></span>
+    <small>في المختبر: باص المدرسة 8 من 25، فالتكرار النسبي <span dir="ltr">8/25 = 0.32</span>، والمئوي <span dir="ltr">0.32 × 100% = 32%</span>.</small>
+  </div>
+  <div class="tip" style="margin-top:10px"><b>تحقّق دائماً:</b> مجموع التكرارات النسبية = 1، ومجموع التكرارات المئوية = <span dir="ltr">100%</span>.</div>
+  <p style="margin-top:12px"><b>سؤال يحبّه الكتاب:</b> "ما النسبة المئوية للي أطوالهم <b>أقل من</b> 170؟" نجمع تكرارات <b>كل الفئات اللي قبل</b> <span dir="ltr">170−</span>، ونقسم على المجموع، ونضرب في <span dir="ltr">100%</span>. أما "170 <b>فأكثر</b>" فتبدأ <b>من</b> فئة <span dir="ltr">170−</span> نفسها وتكمل للنهاية.</p>
+
+  <div class="act" data-act="type" data-key="type" data-answer="35" data-tol="0.01"
+       data-ok="صح! التكرار النسبي ⁦14 ÷ 40 = 0.35⁩، والمئوي ⁦0.35 × 100% = 35%⁩."
+       data-no="ليست هذه. اقسم تكرار الفئة على مجموع التكرارات، ثم اضرب في 100."
+       data-hint="⁦14 ÷ 40⁩ = ؟ ثم اضرب الناتج في 100.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>سألنا <b>40 طالباً</b> عن الوجبة المفضّلة في المقصف، و<b>14</b> اختاروا الفطيرة. كم التكرار المئوي للفطيرة؟ (اكتب الرقم بدون علامة %)</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">القطاعات الدائرية</h2></div>
+  <p>نستخدمها لعرض التوزيع التكراري لبيانات <b>كيفية</b> مقسّمة إلى فئات. نقسم الدائرة إلى قطاعات <b>عددها = عدد الفئات</b>، كل قطاع يمثّل فئة واحدة، ويأخذ <b>لوناً أو تظليلاً مختلفاً</b> عن غيره. وحجم القطاع تحدّده زاويته المركزية:</p>
+  <div class="lawbox">
+    <span class="wf">قياس الزاوية المركزية لقطاع = التكرار النسبي × <span dir="ltr">360°</span></span>
+    <small>الدائرة كلها <span dir="ltr">360°</span>، وكل فئة تأخذ منها بقدر نصيبها: باص المدرسة <span dir="ltr">8/25 × 360° = 115.2°</span>.</small>
+  </div>
+  <div class="tip" style="margin-top:10px"><b>تحقّق دائماً:</b> مجموع الزوايا المركزية = <span dir="ltr">360°</span>. لو طلع غير كذا، فيه غلطة في حساب.</div>
+
+  <div class="act" data-act="order" data-key="order" data-rtl
+       data-answer='["قياس الزاوية المركزية","=","التكرار النسبي","×","360°"]'
+       data-extra='["100%"]'
+       data-ok="ممتاز! الزاوية = التكرار النسبي × 360°، لأن الدائرة كاملة 360°."
+       data-no="تذكّر: الدائرة الكاملة 360°، و100% للتكرار المئوي وليست للزاوية.">
+    <h3>رتّب القانون <span class="k">نشاط</span></h3>
+    <p>اضغط القطع بالترتيب لتبني قانون الزاوية المركزية. فيها قطعة دخيلة.</p>
+  </div>
+
+  <h3 style="margin-top:16px">مثال محلول</h3>
+  <div class="qbox">سألنا <b>30 طالباً</b> عن رياضتهم المفضّلة: كرة القدم <b>12</b>، السباحة <b>9</b>، كرة السلة <b>6</b>، البادل <b>3</b>. أوجد التكرار النسبي والمئوي لكل فئة، ثم مثّل البيانات بالقطاعات الدائرية.</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>مجموع التكرارات</b> = <span dir="ltr">12 + 9 + 6 + 3 = 30</span>.</span></li>
+    <li><span><b>التكرار النسبي:</b> القدم <span dir="ltr">12/30 = 0.4</span>، السباحة <span dir="ltr">9/30 = 0.3</span>، السلة <span dir="ltr">6/30 = 0.2</span>، البادل <span dir="ltr">3/30 = 0.1</span>. (المجموع 1 ✓)</span></li>
+    <li><span><b>التكرار المئوي:</b> نضرب في <span dir="ltr">100%</span>: <span dir="ltr">40%</span>، <span dir="ltr">30%</span>، <span dir="ltr">20%</span>، <span dir="ltr">10%</span>. (المجموع <span dir="ltr">100%</span> ✓)</span></li>
+    <li><span><b>الزوايا المركزية:</b> القدم <span dir="ltr">0.4 × 360° = 144°</span>، السباحة <span dir="ltr">0.3 × 360° = 108°</span>، السلة <span dir="ltr">0.2 × 360° = 72°</span>، البادل <span dir="ltr">0.1 × 360° = 36°</span>. (المجموع <span dir="ltr">360°</span> ✓)</span></li>
+    <li><span>نرسم دائرة، ونقيس كل زاوية بالمنقلة من المركز، ونلوّن كل قطاع بلون، ونكتب اسم الفئة وزاويتها: <svg class="stage" id="pie2" style="direction:ltr;margin-top:8px" viewBox="0 0 300 200" role="img" aria-label="قطاعات دائرية: كرة القدم 144 درجة، السباحة 108، كرة السلة 72، البادل 36"></svg><span class="legend2" id="leg2"></span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">المدرج التكراري والمنحنى التكراري</h2></div>
+  <p>لما تكون البيانات <b>أرقاماً مجمّعة في فئات</b> (جدول تكراري ذو فئات)، نرسم <b>مدرجاً تكرارياً</b>: كل مستطيل يمثّل فئة. <b>قاعدته</b> على الخط الأفقي هي <b>طول الفئة</b>، و<b>ارتفاعه</b> يساوي <b>تكرار الفئة</b>. والمستطيلات متلاصقة لأن الفئات متّصلة.</p>
+  <p>مثال من عندنا: الزمن اللي يحتاجه <b>30 طالباً</b> للوصول إلى المدرسة بالدقائق، وطول كل فئة 5 دقائق:</p>
+  <div class="tw"><table class="ft" id="ht" aria-label="جدول تكراري ذو فئات لزمن الوصول إلى المدرسة بالدقائق، مع مراكز الفئات"></table></div>
+
+  <h3 style="margin-top:14px">مركز الفئة</h3>
+  <div class="lawbox">
+    <span class="wf">مركز الفئة = <span class="frac"><span>بداية الفئة + نهايتها</span><span>2</span></span></span>
+    <small>الفئة <span dir="ltr">10−</span> تبدأ عند 10 وتنتهي عند 15 (بداية التالية)، فمركزها <span dir="ltr">(10 + 15) ÷ 2 = 12.5</span>. والفئة الأخيرة <span dir="ltr">30−</span> نهايتها <span dir="ltr">30 + 5 = 35</span>، فمركزها 32.5.</small>
+  </div>
+
+  <h3 style="margin-top:14px">ارسمها خطوة خطوة</h3>
+  <p class="cap" style="margin-top:0">شغّل الطبقات بالأزرار. جرّب المنحنى وحده (بدون المستطيلات): هذا رسم المنحنى مباشرة من مراكز الفئات.</p>
+  <div class="btns"><button class="tg" type="button" id="hB" aria-pressed="true">المدرج التكراري</button><button class="tg" type="button" id="hP" aria-pressed="false">النقاط</button><button class="tg" type="button" id="hC" aria-pressed="false">المنحنى التكراري</button></div>
+  <svg class="stage" id="hist" style="direction:ltr" viewBox="0 0 384 286" role="img" aria-label="مدرج تكراري لزمن الوصول إلى المدرسة، ونقاط عند منتصفات الأضلاع العليا، ومنحنى تكراري يصلها ويُقفل عند الصفر"></svg>
+  <div class="labout" id="hOut" aria-live="polite"></div>
+
+  <div class="cols2">
+    <div class="box sky"><h3>المنحنى من الجدول مباشرة</h3><p>نعيّن النقاط <b>(مركز الفئة، تكرارها)</b>، ونصلها بمنحنى، ونُقفله في <b>البداية والنهاية</b> عند مركز فئة <b>تكرارها صفر</b>: هنا <span dir="ltr">(2.5, 0)</span> و<span dir="ltr">(37.5, 0)</span>.</p></div>
+    <div class="box mint"><h3>المنحنى من المدرج</h3><p>نأخذ <b>منتصفات الأضلاع العليا</b> للمستطيلات، ونصلها <b>يدوياً دون مسطرة</b> بمنحنى ناعم، ونُقفله عند الصفر بالطريقة نفسها.</p></div>
+  </div>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["قطاعات دائرية","مدرج ومنحنى تكراري"]'
+       data-items='[["لون السيارات في موقف المدرسة",0,"اللون كلمة، يعني بيانات كيفية: نعرضها بالقطاعات الدائرية."],["أطوال 40 طالباً في فئات 150− و155− ...",1,"أطوال بالأرقام في فئات: جدول تكراري ذو فئات، فنرسم مدرجاً ومنحنى."],["تقديرات طلاب: ممتاز، جيد جداً، جيد",0,"التقدير كلمات: بيانات كيفية، فالقطاعات الدائرية."],["أوزان حقائب الطلاب بالكيلوجرام في فئات",1,"أوزان بالأرقام في فئات: مدرج تكراري ومنحنى."],["فصيلة الدم لطلاب الصف",0,"الفصيلة (A، B، AB، O) بيانات كيفية: قطاعات دائرية."],["درجات الحرارة اليومية في شهر، في فئات",1,"درجات حرارة بالأرقام في فئات: مدرج ومنحنى."]]'
+       data-ok="ممتاز! القطاعات الدائرية للبيانات الكيفية، والمدرج والمنحنى لجدول تكراري ذي فئات.">
+    <h3>أي عرض يناسب؟ <span class="k">نشاط</span></h3>
+    <p>اضغط على كل بيانات، ثم على طريقة العرض المناسبة لها.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">5</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">6</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>بطارية جوّالك</h3><p>إعدادات البطارية تعرض نصيب كل تطبيق كنسبة مئوية، وبعضها يرسمها حلقة ملوّنة: قطاعات دائرية بالضبط.</p></div>
+    <div class="card"><h3>ميزانية البيت</h3><p>كم من الراتب للأكل، وكم للبنزين، وكم للادّخار؟ الكعكة توضّح أكبر مصروف من نظرة.</p></div>
+    <div class="card"><h3>أطوال الطلاب في العيادة</h3><p>لو رسمت أطوال طلاب مدرستك مدرجاً تكرارياً، يطلع المنحنى غالباً مثل التلّ: أغلبهم في الوسط، وقليل جداً قصار أو طوال.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">7</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>فئة تكرارها 9 من مجموع تكرارات 40. قياس الزاوية المركزية لقطاعها:</p>
+      <div class="opts"><button>22.5°</button><button data-ok>81°</button><button>9°</button></div>
+      <p class="why" hidden>الصحيح 81°: التكرار النسبي <span dir="ltr">9/40 = 0.225</span>، والزاوية <span dir="ltr">0.225 × 360° = 81°</span>. أما 22.5 فهو التكرار المئوي وليس الزاوية.</p></div>
+    <div class="q"><p>جدول فئاته <span dir="ltr">20−</span> و<span dir="ltr">25−</span> ... و<span dir="ltr">45−</span> (طول الفئة 5). المنحنى التكراري يُقفل في <b>البداية</b> عند النقطة:</p>
+      <div class="opts"><button>(20, 0)</button><button data-ok>(17.5, 0)</button><button>(22.5, 0)</button></div>
+      <p class="why" hidden>الصحيح <span dir="ltr">(17.5, 0)</span>: نقفل عند مركز فئة قبل الأولى تكرارها صفر، وهي <span dir="ltr">15−</span>، ومركزها <span dir="ltr">(15 + 20) ÷ 2 = 17.5</span>. أما 22.5 فهو مركز الفئة الأولى نفسها، وتكرارها ليس صفراً.</p></div>
+    <div class="q"><p>جدول: الفئات <span dir="ltr">10−</span>، <span dir="ltr">20−</span>، <span dir="ltr">30−</span>، <span dir="ltr">40−</span> وتكراراتها 5، 8، 4، 3 (المجموع 20). النسبة المئوية للقيم <b>الأقل من 30</b>:</p>
+      <div class="opts"><button>35%</button><button data-ok>65%</button><button>40%</button></div>
+      <p class="why" hidden>الصحيح <span dir="ltr">65%</span>: الأقل من 30 هي الفئتان <span dir="ltr">10−</span> و<span dir="ltr">20−</span>، تكرارهما <span dir="ltr">5 + 8 = 13</span>، و<span dir="ltr">13/20 × 100% = 65%</span>. الفئة <span dir="ltr">30−</span> تبدأ من 30 فلا تدخل.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>التكرار النسبي</b> = تكرار الفئة ÷ مجموع التكرارات، و<b>التكرار المئوي</b> = التكرار النسبي × <span dir="ltr">100%</span>.</li>
+      <li><b>القطاعات الدائرية</b> للبيانات الكيفية: الزاوية المركزية = التكرار النسبي × <span dir="ltr">360°</span>، ومجموع الزوايا <span dir="ltr">360°</span>.</li>
+      <li><b>المدرج التكراري</b>: قاعدة المستطيل طول الفئة وارتفاعه تكرارها. <b>المنحنى التكراري</b> يصل (مركز الفئة، تكرارها) ويُقفل عند مركز فئة تكرارها صفر في البداية والنهاية.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الرياضيات، الصف الحادي عشر، الوحدة السادسة، ص 208 إلى 212</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"math-u6-6-3"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function r1(x){return Math.round(x*10)/10;}
+function r2(x){return Math.round(x*100)/100;}
+var COL=["var(--c1)","var(--c2)","var(--c3)","var(--c4)"];
+/* pie: data [[name,f],...] drawn into svg el; centre cx,cy radius r */
+function pie(el,data,cx,cy,R){
+  var tot=data.reduce(function(s,d){return s+d[1];},0),o="",a0=-90;
+  if(!tot){el.innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="var(--muted)" stroke-dasharray="5 5"/><text x="'+cx+'" y="'+cy+'" fill="var(--muted)">لا توجد بيانات</text>';return;}
+  var nz=data.filter(function(d){return d[1]>0;}).length;
+  data.forEach(function(d,i){
+    if(!d[1])return;
+    var ang=d[1]/tot*360,a1=a0+ang,rad=Math.PI/180;
+    if(nz===1){o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="'+COL[i]+'" stroke="var(--card)" stroke-width="2"/>';}
+    else{
+      var x0=cx+R*Math.cos(a0*rad),y0=cy+R*Math.sin(a0*rad),x1=cx+R*Math.cos(a1*rad),y1=cy+R*Math.sin(a1*rad);
+      o+='<path d="M'+cx+' '+cy+' L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+R+' '+R+' 0 '+(ang>180?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+' Z" fill="'+COL[i]+'" stroke="var(--card)" stroke-width="2"/>';
+    }
+    if(ang>=24){var m=(a0+ang/2)*rad,lx=cx+R*0.62*Math.cos(m),ly=cy+R*0.62*Math.sin(m);
+      o+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" fill="var(--text)" style="font-size:12px">'+r1(ang)+'°</text>';}
+    a0=a1;
+  });
+  el.innerHTML=o;
+}
+function legend(el,data){el.innerHTML=data.map(function(d,i){return '<span><i style="background:'+COL[i]+'"></i>'+d[0]+'</span>';}).join("");}
+
+/* ---- lab ---- */
+var L=[["باص المدرسة",8],["سيارة الأهل",10],["مشياً",4],["سيارة أجرة",3]];
+$("ctls").innerHTML=L.map(function(d,i){return '<div class="ctl"><label for="s'+i+'"><span><i style="background:'+COL[i]+'"></i>'+d[0]+'</span><b id="v'+i+'">'+d[1]+'</b></label><input type="range" dir="ltr" id="s'+i+'" min="0" max="15" step="1" value="'+d[1]+'"></div>';}).join("");
+legend($("leg"),L);
+function lab(){
+  var tot=L.reduce(function(s,d){return s+d[1];},0);
+  pie($("pie"),L,150,110,92);
+  var h='<thead><tr><th>الفئة</th><th>التكرار</th><th>التكرار<br>النسبي</th><th>التكرار<br>المئوي</th><th>الزاوية</th></tr></thead><tbody>';
+  L.forEach(function(d,i){h+='<tr><td class="nm"><i style="background:'+COL[i]+'"></i>'+d[0]+'</td><td>'+d[1]+'</td><td dir="ltr">'+(tot?r2(d[1]/tot):'')+'</td><td dir="ltr">'+(tot?r1(d[1]/tot*100)+'%':'')+'</td><td dir="ltr">'+(tot?r1(d[1]/tot*360)+'°':'')+'</td></tr>';});
+  h+='<tr class="tot"><td class="nm">المجموع</td><td>'+tot+'</td><td>'+(tot?'1':'')+'</td><td dir="ltr">'+(tot?'100%':'')+'</td><td dir="ltr">'+(tot?'360°':'')+'</td></tr></tbody>';
+  $("pt").innerHTML=h;
+  if(!tot){$("pOut").textContent="ما في ولا طالب! حرّك أي مؤشّر لتظهر الكعكة.";return;}
+  var mx=0;L.forEach(function(d,i){if(d[1]>L[mx][1])mx=i;});
+  $("pOut").innerHTML='المجموع الآن <b>'+tot+'</b> طالباً. أكبر قطعة: <b>'+L[mx][0]+'</b>، زاويتها <span dir="ltr">'+L[mx][1]+'/'+tot+' × 360° = '+r1(L[mx][1]/tot*360)+'°</span>. وكل الزوايا معاً <span dir="ltr">360°</span> دائماً.';
+}
+L.forEach(function(d,i){$("s"+i).addEventListener("input",function(e){d[1]=+e.target.value;$("v"+i).textContent=d[1];lab();});});
+lab();
+
+/* ---- worked example pie ---- */
+var W=[["كرة القدم",12],["السباحة",9],["كرة السلة",6],["البادل",3]];
+function ex(){pie($("pie2"),W,150,100,88);}
+legend($("leg2"),W);ex();
+
+/* ---- histogram ---- */
+var LO=[5,10,15,20,25,30],F=[3,6,10,7,3,1],W5=5;
+var th='<thead><tr><th>الفئة</th>'+LO.map(function(a){return '<td dir="ltr">'+a+'−</td>';}).join("")+'<th>المجموع</th></tr></thead><tbody>';
+th+='<tr><th>التكرار</th>'+F.map(function(f){return '<td>'+f+'</td>';}).join("")+'<td>30</td></tr>';
+th+='<tr><th>مركز الفئة</th>'+LO.map(function(a){return '<td><b>'+(a+W5/2)+'</b></td>';}).join("")+'<td></td></tr></tbody>';
+$("ht").innerHTML=th;
+var X0=40,PX=7.5,Y0=212,PY=17;   /* x in minutes 0..40 -> 40..340, y freq 0..10 -> 212..42 */
+function X(v){return X0+v*PX;} function Y(v){return Y0-v*PY;}
+var on={b:true,p:false,c:false};
+/* monotone cubic through points (Fritsch-Carlson), no dips below zero */
+function mono(P){
+  var n=P.length,d=[],m=[],i;
+  for(i=0;i<n-1;i++)d.push((P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]));
+  m[0]=d[0];m[n-1]=d[n-2];
+  for(i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+  for(i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue;}var a=m[i]/d[i],b=m[i+1]/d[i],s=a*a+b*b;if(s>9){var t=3/Math.sqrt(s);m[i]=t*a*d[i];m[i+1]=t*b*d[i];}}
+  var s2="M"+X(P[0][0])+" "+Y(P[0][1]);
+  for(i=0;i<n-1;i++){var h=P[i+1][0]-P[i][0];
+    s2+=" C"+X(P[i][0]+h/3).toFixed(1)+" "+Y(P[i][1]+m[i]*h/3).toFixed(1)+" "+X(P[i+1][0]-h/3).toFixed(1)+" "+Y(P[i+1][1]-m[i+1]*h/3).toFixed(1)+" "+X(P[i+1][0])+" "+Y(P[i+1][1]);}
+  return s2;
+}
+function hist(){
+  var o="",k;
+  for(k=0;k<=10;k+=2)o+='<line x1="'+X(0)+'" x2="'+X(40)+'" y1="'+Y(k)+'" y2="'+Y(k)+'" stroke="var(--grid)" stroke-width="1"/><text x="'+(X0-12)+'" y="'+Y(k)+'" fill="var(--muted)">'+k+'</text>';
+  o+='<text x="'+(X0+2)+'" y="20" fill="var(--text)" style="text-anchor:start">التكرار</text>';
+  if(on.b)LO.forEach(function(a,i){o+='<rect x="'+X(a)+'" y="'+Y(F[i])+'" width="'+(W5*PX)+'" height="'+(F[i]*PY)+'" fill="var(--bar)" stroke="var(--barS)" stroke-width="1.5"/>';});
+  o+='<line x1="'+X(0)+'" x2="'+(X(40)+6)+'" y1="'+Y0+'" y2="'+Y0+'" stroke="var(--text)" stroke-width="1.6"/><line x1="'+X0+'" x2="'+X0+'" y1="'+Y0+'" y2="'+(Y(10)-8)+'" stroke="var(--text)" stroke-width="1.6"/>';
+  for(k=5;k<=35;k+=5)o+='<text x="'+X(k)+'" y="'+(Y0+12)+'" fill="var(--text)">'+k+'</text>';
+  o+='<text x="'+(X(40)+10)+'" y="'+Y0+'" fill="var(--muted)" style="text-anchor:start;font-size:10.5px">دقيقة</text>';
+  var P=[[2.5,0]].concat(LO.map(function(a,i){return [a+2.5,F[i]];}),[[37.5,0]]);
+  if(on.c)o+='<path d="'+mono(P)+'" fill="none" stroke="var(--crv)" stroke-width="2.6"/>';
+  if(on.p||on.c){
+    P.forEach(function(p,i){var z=(i===0||i===P.length-1);
+      o+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5" fill="'+(z?"var(--card)":"var(--crv)")+'" stroke="var(--crv)" stroke-width="2"/>';
+      o+='<text x="'+X(p[0])+'" y="'+(Y0+28+(i%2)*14)+'" fill="var(--crv)" style="font-size:10.5px">'+p[0]+'</text>';});
+    o+='<text x="'+X(20)+'" y="'+(Y0+62)+'" fill="var(--muted)" style="font-size:10.5px">مراكز الفئات (بالأحمر)</text>';
+  }
+  $("hist").innerHTML=o;
+}
+function say(t){$("hOut").innerHTML=t;}
+function tg(id,key,msg){$(id).addEventListener("click",function(){on[key]=!on[key];$(id).setAttribute("aria-pressed",String(on[key]));hist();say(on[key]?msg:"أخفينا هذه الطبقة. شغّلها مرة ثانية أو جرّب غيرها.");});}
+tg("hB","b",'كل مستطيل فئة: قاعدته <b>طول الفئة</b> (5 دقائق) وارتفاعه <b>تكرارها</b>. أطول مستطيل للفئة <span dir="ltr">15−</span> وتكرارها 10.');
+tg("hP","p",'النقاط هي <b>(مركز الفئة، التكرار)</b>: <span dir="ltr">(7.5, 3), (12.5, 6), (17.5, 10), ...</span>. وهي نفسها منتصفات الأضلاع العليا للمستطيلات. والنقطتان المفرّغتان <span dir="ltr">(2.5, 0)</span> و<span dir="ltr">(37.5, 0)</span> لفئتين تكرارهما صفر قبل الأولى وبعد الأخيرة.');
+tg("hC","c",'المنحنى يمرّ بكل النقاط بخطّ ناعم (يدوياً، بدون مسطرة)، ويبدأ عند <span dir="ltr">(2.5, 0)</span> وينتهي عند <span dir="ltr">(37.5, 0)</span>: هذا معنى "نُقفل المنحنى عند الصفر".');
+say("المدرج ظاهر الآن. شغّل <b>النقاط</b> ثم <b>المنحنى التكراري</b>، وجرّب تطفي المدرج لترى المنحنى وحده.");
+hist();
+window.addEventListener("masar-theme",function(){lab();ex();hist();});
+})();
+</script>
+</body>
+</html>

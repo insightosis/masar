@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="chemistry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التغيّرات الحرارية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr]{unicode-bidi:isolate}
+body{--plate:#fff6ef;--glass:#9a93b8;--liq:#d8f1fb;--hot:#e8825f;--cold:#4f9fd9;--line:#b9c4cf;--lvl:#7a6fb0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plate:#2b2420;--glass:#8a83a8;--liq:#21404f;--hot:#ff9f7a;--cold:#7cc0ff;--line:#4a5866;--lvl:#c3b8ff}}
+:root[data-theme="dark"] body{--plate:#2b2420;--glass:#8a83a8;--liq:#21404f;--hot:#ff9f7a;--cold:#7cc0ff;--line:#4a5866;--lvl:#c3b8ff}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--plate);box-shadow:var(--press)}
+.fx{direction:ltr;unicode-bidi:isolate;font-family:"Noto Serif",Georgia,serif;white-space:nowrap}
+.fx sub,.fx sup{font-size:.66em}
+.gp>*{min-width:0}
+.gp bdi{display:inline-block;max-width:100%;white-space:normal;vertical-align:top}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.rx{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rx button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;padding:7px 12px;border-radius:14px;background:var(--card);color:var(--text);box-shadow:var(--clay-sm)}
+.rx button[aria-pressed="true"]{background:var(--soft);outline:2px solid var(--sc)}
+.eqline{direction:ltr;text-align:center;font-family:"Noto Serif",Georgia,serif;font-size:15.5px;padding:8px 10px;margin-top:8px;border-radius:16px;background:var(--card);box-shadow:var(--clay-sm);overflow-x:auto;white-space:nowrap}
+.eqline sub{font-size:.66em}
+.law .fbox{overflow-x:auto}
+.cols3{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}}
+.cols2>*,.cols3>*{min-width:0}
+.ktbl{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14.5px}
+.ktbl th{font-size:13px;color:var(--muted);font-weight:700;text-align:start;padding:0 10px}
+.ktbl td{background:var(--card);padding:7px 10px;box-shadow:var(--clay-sm)}
+.ktbl td:first-child{border-radius:0 14px 14px 0}
+.ktbl td:last-child{border-radius:14px 0 0 14px}
+.ktbl td.n{direction:ltr;text-align:center;font-family:"Noto Serif",Georgia,serif;font-weight:700}
+.ktbl td.s{direction:ltr;text-align:start;font-family:"Noto Serif",Georgia,serif}
+.ktbl tr.z td{background:var(--soft)}
+.tblwrap{overflow-x:auto}
+.hess{margin-top:12px;padding:14px;border-radius:22px;background:var(--plate);box-shadow:var(--press)}
+.hess h3{margin:0 0 6px;font-size:1.05rem}
+.hrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.hrow .eqline{flex:1;margin-top:0;text-align:left;white-space:normal;font-size:14.5px;line-height:1.7}
+.hrow .eqline .dh{display:block}
+.hrow button,.hgo{font:inherit;font-size:14px;font-weight:800;border:0;cursor:pointer;padding:8px 12px;border-radius:14px;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);white-space:nowrap}
+.hrow button[aria-pressed="true"]{background:var(--p-peach)}
+.hgo{margin-top:10px;background:var(--soft)}
+.dh{font-weight:800}
+.dh.neg{color:var(--cold)}.dh.pos{color:var(--hot)}
+.tgt{font-size:14.5px;font-weight:700}
+.flow{stroke-dasharray:7 6;animation:fl 1.1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-26}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
+</head>
+<body style="--sc:#17b388">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الكيمياء</span><span class="chip">الدرس 1-1 · ص 82 إلى 92</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثالثة: الكيمياء الحرارية · الفصل الأول</p>
+  <h1 id="t">التغيّرات الحرارية</h1>
+  <p>تشعل <b>غاز الطبخ</b> فتسخن القدر. تحطّ <b>كمّادة باردة</b> على كدمة فتبرد بدون ثلاجة. كل تفاعل كيميائي <mark>يتبادل حرارة</mark> مع اللي حوله: يا يعطي، يا ياخذ، يا لا هذا ولا ذاك. في هذا الدرس نعرف <b>اتجاه</b> الحرارة و<b>كمّيتها</b>، ونحسبها حتى لتفاعل يحتاج ملايين السنين. ابدأ بالمختبر.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر: وين تروح الحرارة؟</h2><span class="legend"><span><i style="background:var(--hot);width:10px;height:10px"></i>حرارة طالعة</span><span><i style="background:var(--cold);width:10px;height:10px"></i>حرارة داخلة</span></span></div>
+  <p class="note" style="margin-top:0">اختر تفاعلاً، وشوف الحرارة بين <b>النظام</b> (الدورق) و<b>المحيط</b>، ومخطّط الإنثالبي على اليمين.</p>
+  <div class="rx" id="rxBtns" role="group" aria-label="اختر تفاعلاً"></div>
+  <div class="eqline" id="rxEq" aria-live="polite"></div>
+  <svg class="stage" id="labSvg" style="direction:ltr;margin-top:10px" viewBox="0 0 400 290" role="img" aria-label="دورق يمثّل النظام وأسهم حرارة بينه وبين المحيط، وترمومتر للمحيط، ومخطّط مستويات الإنثالبي للمتفاعلات والنواتج"></svg>
+  <div class="labout" id="labOut" aria-live="polite"></div>
+  <p class="note">قيم <span class="fx">ΔH</span> من أمثلة الكتاب. ارتفاع الدرجات في المخطّط <b>تقريبي للتوضيح</b>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>⚗</span></span><div><h3>النظام <span class="en">System</span></h3><p>الجزء اللي ندرسه: المواد المتفاعلة ونواتج التفاعل داخل الأنبوب أو الدورق.</p><span class="hook">اللي داخل الدورق.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>◌</span></span><div><h3>المحيط <span class="en">Surroundings</span></h3><p>كل شيء حول النظام: الدورق نفسه، الهواء، يدك. <b>الفضاء = النظام + المحيط</b>.</p><span class="hook">اللي برّا الدورق.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>♨</span></span><div><h3>الحرارة <span class="en">Heat</span></h3><p>طاقة تتدفّق داخل النظام أو خارجه بسبب <b>اختلاف درجة الحرارة</b> بين النظام ومحيطه.</p><span class="hook">طاقة في الطريق.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span class="fx" style="font-size:.85em">ΔH</span></span><div><h3>التغيّر في الإنثالبي (المحتوى الحراري) <span class="en">Enthalpy change</span></h3><p>كمّية الحرارة المُمتصّة أو المنطلقة في تفاعل تحت <b>ضغط ثابت</b>. <span class="fx">H</span> = المحتوى الحراري، و<span class="fx">Δ</span> (دلتا) = "التغيّر في".</p><span class="hook">نقيس الفرق، مو المخزون.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span class="fx" style="font-size:.85em">°</span></span><div><h3>الظروف القياسية <span class="en">Standard conditions</span></h3><p>الدائرة الصغيرة فوق <span class="fx">ΔH°</span> تعني قياسية (تُقرأ "نود"): <span class="fx">T = 25 °C = 298 K</span> و<span class="fx">P = 1 atm = 101.3 kPa</span>.</p><span class="hook">° = غرفة عادية وضغط جوّي.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span class="fx" style="font-size:.75em">ΔH°<sub>f</sub></span></span><div><h3>حرارة التكوين القياسية <span class="en">Standard Heat of Formation</span></h3><p>التغيّر في الإنثالبي عند تكوين <b>مول واحد</b> من مركّب من <b>عناصره الأوّلية</b>، وكل المواد في حالتها القياسية.</p><span class="hook">f = formation (تكوين).</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>🔥</span></span><div><h3>حرارة الاحتراق القياسية <span class="en">Standard Heat of Combustion</span></h3><p>الحرارة المنطلقة عند احتراق <b>مول واحد</b> من مادّة احتراقاً تامّاً في وفرة من الأكسجين، في الظروف القياسية.</p><span class="hook">احتراق = دائماً سالبة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span>∑</span></span><div><h3>قانون هس للجمع الحراري <span class="en">Hess's Law of Heat Summation</span></h3><p>حرارة التفاعل <b>ثابتة</b> سواء حدث في خطوة واحدة أو عدّة خطوات. نجمع المعادلات، ونجمع حراراتها.</p><span class="hook">الطريق ما يغيّر الحساب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span class="fx">kJ</span></span><div><h3>الكيلوجول <span class="en">kilojoule</span></h3><p>وحدة كمّية الحرارة: <span class="fx">1 kJ = 1000 J</span>. وحرارة التكوين تُكتب <span class="fx">kJ/mol</span> لأنها لكل مول.</p><span class="hook">الجول نسبة للعالم جول.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">1. النظام والمحيط والحرارة</h2></div>
+  <p><b>الكيمياء الحرارية</b> فرع يدرس التغيّرات الحرارية اللي ترافق التفاعلات: كم طاقة تنطلق أو تُمتصّ، وكيف نحسبها <b>بدون تجربة</b> أحياناً. وأول خطوة: نقسم العالم قسمين.</p>
+  <svg class="stage" viewBox="0 0 400 190" role="img" aria-label="دورق فيه محلول هو النظام، وحوله منطقة المحيط، وسهمان بينهما للحرارة" style="direction:ltr;margin-top:10px">
+    <rect x="14" y="14" width="372" height="162" rx="20" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="30" y="38" font-size="13" font-weight="800" fill="var(--muted)">المحيط</text>
+    <path d="M182 40 h36 v34 l40 62 q8 20 -12 22 h-92 q-20 -2 -12 -22 l40 -62 z" fill="var(--card)" stroke="var(--glass)" stroke-width="3"/>
+    <path d="M168 110 h64 l20 30 q6 16 -10 18 h-84 q-16 -2 -10 -18 z" fill="var(--liq)"/>
+    <text x="200" y="140" font-size="13" font-weight="800" fill="var(--text)" text-anchor="middle">النظام</text>
+    <path d="M262 100 H340" stroke="var(--hot)" stroke-width="4" stroke-linecap="round"/><path d="M332 92 L344 100 L332 108" fill="none" stroke="var(--hot)" stroke-width="4" stroke-linecap="round"/>
+    <text x="300" y="88" font-size="11.5" font-weight="700" fill="var(--hot)" text-anchor="middle">يطرد حرارة</text>
+    <path d="M60 100 H136" stroke="var(--cold)" stroke-width="4" stroke-linecap="round"/><path d="M128 92 L140 100 L128 108" fill="none" stroke="var(--cold)" stroke-width="4" stroke-linecap="round"/>
+    <text x="98" y="88" font-size="11.5" font-weight="700" fill="var(--cold)" text-anchor="middle">يمتصّ حرارة</text>
+  </svg>
+  <div class="cols2">
+    <div class="box mint"><h3>النظام</h3><p>الجزء المعيّن اللي ندرسه. في الكيمياء: المتفاعلات والنواتج. ممكن يكون مادّة نقية أو خليطاً، صلباً أو سائلاً أو غازاً.</p></div>
+    <div class="box sky"><h3>المحيط</h3><p>ما تبقّى من الفضاء حول النظام. والاثنان معاً: <b>الفضاء = النظام + المحيط</b>.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>الحرارة</b> هي الطاقة اللي <b>تنتقل</b> بين النظام والمحيط لأن درجتي حرارتهما مختلفتان. مثل الماء بين خزّانين: يمشي من العالي للواطي.</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">2. ثلاثة أنواع من التفاعلات</h2></div>
+  <p>نصنّف التفاعل حسب الحرارة اللي ترافقه:</p>
+  <div class="cols3">
+    <div class="box peach"><h3>طارد للحرارة <span class="en" style="font-size:.8em">Exothermic</span></h3><p>النظام <b>يطرد</b> الحرارة إلى محيطه، فيسخن المحيط. قيمة التغيّر <b>سالبة</b>.</p>
+      <div class="eqline">CH<sub>4(g)</sub> + 2O<sub>2(g)</sub> → CO<sub>2(g)</sub> + 2H<sub>2</sub>O<sub>(l)</sub> + 890 kJ</div>
+      <div class="eqline">HCl<sub>(aq)</sub> + NaOH<sub>(aq)</sub> → NaCl<sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub> + 57 kJ</div>
+      <p style="margin-top:6px">وذوبان <span class="fx">NaOH</span> في الماء كذلك يطلق حرارة يمتصّها المحيط.</p></div>
+    <div class="box sky"><h3>ماصّ للحرارة <span class="en" style="font-size:.8em">Endothermic</span></h3><p>النظام <b>يمتصّ</b> الحرارة من محيطه، فيبرد المحيط. قيمة التغيّر <b>موجبة</b>.</p>
+      <div class="eqline">2C<sub>(s)</sub> + H<sub>2(g)</sub> + 227 kJ → C<sub>2</sub>H<sub>2(g)</sub></div>
+      <div class="eqline">CO<sub>2(g)</sub> + 395 kJ → C<sub>(s, graphite)</sub> + O<sub>2(g)</sub></div></div>
+    <div class="box lav"><h3>لاحراري <span class="en" style="font-size:.8em">Athermic</span></h3><p>لا يطرد ولا يمتصّ: حرارة <b>تفكيك</b> روابط المتفاعلات = حرارة <b>تكوين</b> روابط النواتج، فـ <span class="fx">ΔH = 0</span>. مثل حمض الأستيك مع الإيثانول ← إستر + ماء.</p>
+      <div class="eqline" style="font-size:13px">CH<sub>3</sub>COOH<sub>(l)</sub> + C<sub>2</sub>H<sub>5</sub>OH<sub>(l)</sub> ⇌ CH<sub>3</sub>COOC<sub>2</sub>H<sub>5(l)</sub> + H<sub>2</sub>O<sub>(l)</sub></div></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> شوف وين مكتوبة الحرارة في المعادلة. <b>مع النواتج</b> (بعد السهم) = طلعت من النظام = <b>طارد</b>. <b>مع المتفاعلات</b> (قبل السهم) = دخلت النظام = <b>ماصّ</b>.</p>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["طارد للحرارة (ΔH سالبة)","ماصّ للحرارة (ΔH موجبة)"]'
+       data-items='[["CH₄ + 2O₂ → CO₂ + 2H₂O + 890 kJ",0,"الحرارة مكتوبة مع النواتج: خرجت من النظام، فالتفاعل طارد."],["2C + H₂ + 227 kJ → C₂H₂",1,"الحرارة مكتوبة مع المتفاعلات: دخلت النظام، فالتفاعل ماصّ."],["إذابة NaOH في الماء والكأس يسخن",0,"الكأس (المحيط) سخن، يعني النظام أعطاه حرارة: طارد."],["2H₂O(g) → 2H₂ + O₂   ΔH = +483.6 kJ",1,"ΔH موجبة تعني أن النظام امتصّ حرارة: ماصّ."],["كمّادة باردة تبرد يدك لمّا تكسرها",1,"يدك (المحيط) بردت، يعني النظام سحب منها حرارة: ماصّ."],["2H₂ + O₂ → 2H₂O(g)   ΔH = −483.6 kJ",0,"ΔH سالبة تعني أن النظام فقد حرارة: طارد."]]'
+       data-ok="ممتاز! المحيط يسخن والحرارة بعد السهم و ΔH سالبة = طارد. المحيط يبرد والحرارة قبل السهم و ΔH موجبة = ماصّ.">
+    <h3>صنّف <span class="k">نشاط</span></h3>
+    <p>كل تفاعل في أيّ سلّة؟</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">3. حرارة التفاعل والتغيّر في الإنثالبي</h2></div>
+  <p>أغلب التفاعلات تصير في أوعية <b>مفتوحة</b>: الحجم ممكن يتغيّر، لكن الضغط ثابت تقريباً (الضغط الجوي). حرارة التفاعل تحت هذا الضغط الثابت نسمّيها <span class="fx">ΔH</span>.</p>
+  <p>الحرف <span class="fx">H</span> هو <b>المحتوى الحراري</b> (الإنثالبي) للنظام. ما نقدر نقيس <span class="fx">H</span> نفسه، لكن نقدر نقيس <b>التغيّر</b> فيه. مثل حساب البنك: ما تعرف كم كان فيه من البداية، لكن تعرف كم دخل وكم طلع.</p>
+  <div class="law wide" style="background:var(--p-lav);margin-top:10px;text-align:center">
+    <h3>التغيّر في الإنثالبي لتفاعل</h3>
+    <div class="fbox" style="direction:ltr"><span class="f fx">ΔH<sub>(Reaction)</sub> = ΔH<sub>(Products)</sub> − ΔH<sub>(Reactants)</sub></span></div>
+    <p>إنثالبي النواتج ناقص إنثالبي المتفاعلات.</p>
+  </div>
+  <table class="ktbl" style="margin-top:10px">
+    <thead><tr><th>نوع التفاعل</th><th style="text-align:center">إشارة ΔH</th></tr></thead>
+    <tbody>
+      <tr><td>ماصّ للحرارة</td><td class="n">ΔH<sub>r</sub> &gt; 0</td></tr>
+      <tr><td>طارد للحرارة</td><td class="n">ΔH<sub>r</sub> &lt; 0</td></tr>
+      <tr><td>لاحراري</td><td class="n">ΔH<sub>r</sub> = 0</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:10px">لو <b>عكست</b> المعادلة، تنعكس <b>إشارة</b> <span class="fx">ΔH</span> وتبقى القيمة نفسها:</p>
+  <div class="eqline">2H<sub>2(g)</sub> + O<sub>2(g)</sub> → 2H<sub>2</sub>O<sub>(g)</sub> &nbsp; ΔH = −483.6 kJ</div>
+  <div class="eqline">2H<sub>2</sub>O<sub>(g)</sub> → 2H<sub>2(g)</sub> + O<sub>2(g)</sub> &nbsp; ΔH = +483.6 kJ</div>
+
+  <h3 style="margin-top:16px">حرارة التفاعل</h3>
+  <p><b>حرارة التفاعل</b> هي كمّية الحرارة اللي تنطلق أو تُمتصّ لمّا يتفاعل عدد من مولات المتفاعلات لتتكوّن النواتج. وهي <b>محصّلة</b> شيئين: طاقة <b>تحطيم</b> الروابط في المتفاعلات، وطاقة <b>تكوين</b> روابط جديدة في النواتج. أهم أنواعها:</p>
+  <div class="cols2">
+    <div class="box butter"><h3>حرارة التكوين</h3><p>Heat of Formation</p></div>
+    <div class="box peach"><h3>حرارة الاحتراق</h3><p>Heat of Combustion</p></div>
+    <div class="box mint"><h3>حرارة التعادل</h3><p>Heat of Neutralisation</p></div>
+    <div class="box sky"><h3>حرارة الانصهار</h3><p>Heat of Fusion</p></div>
+    <div class="box lav"><h3>حرارة التبخير</h3><p>Heat of Vapourisation</p></div>
+    <div class="box pink"><h3>وغيرها...</h3><p>وأهمها لحساباتنا: حرارة التكوين.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">4. حرارة التكوين القياسية</h2></div>
+  <p>أحياناً قياس حرارة تفاعل صعب أو مستحيل (تخيّل تكسر حجر <b>زمرّد</b> غالي لتقيس حرارته!). الحل: نحسبها من جدول جاهز اسمه <b>حرارات التكوين القياسية</b> <span class="fx">ΔH°<sub>f</sub></span>.</p>
+  <div class="box butter" style="margin-top:10px"><h3>شروط حرارة التكوين القياسية</h3>
+    <p>• تُحسب لكل <b>مول واحد</b> من المركّب الناتج من اتّحاد عناصره الأوّلية في حالتها القياسية.<br>• تساوي <b>المحتوى الحراري للمركّب</b> في الظروف القياسية.<br>• تساوي <b>صفراً</b> للعنصر في حالته العنصرية (الحرّة الطبيعية) عند <span dir="ltr">25 °C</span> و<span dir="ltr">101.3 kPa</span>.</p></div>
+  <p style="margin-top:10px">العناصر اللي <span class="fx">ΔH°<sub>f</sub> = 0</span> لها: <span class="fx">H<sub>2(g)</sub></span>، <span class="fx">N<sub>2(g)</sub></span>، <span class="fx">O<sub>2(g)</sub></span>، <span class="fx">F<sub>2(g)</sub></span>، <span class="fx">Cl<sub>2(g)</sub></span>، <span class="fx">Br<sub>2(l)</sub></span>، <span class="fx">I<sub>2(s)</sub></span>، و<span class="fx">C<sub>(graphite)</sub></span>. انتبه للحالة: <span class="fx">Br<sub>2(g)</sub></span> مو صفر، و<span class="fx">C<sub>(diamond)</sub></span> مو صفر.</p>
+
+  <svg class="stage" viewBox="0 0 400 170" role="img" aria-label="مخطّط مستويات: الهيدروجين ونصف مول أكسجين في الأعلى عند الصفر، والماء السائل في الأسفل، وسهم نازل قيمته سالب 285.8 كيلوجول لكل مول" style="direction:ltr;margin-top:10px">
+    <line x1="40" y1="20" x2="40" y2="155" stroke="var(--line)" stroke-width="2"/>
+    <text x="30" y="90" font-size="13" font-weight="800" fill="var(--muted)" text-anchor="middle">H</text>
+    <line x1="60" y1="36" x2="200" y2="36" stroke="var(--lvl)" stroke-width="4" stroke-linecap="round"/>
+    <text x="130" y="28" font-size="13" font-weight="700" fill="var(--text)" text-anchor="middle">H₂(g) + ½O₂(g)   (0)</text>
+    <line x1="60" y1="140" x2="200" y2="140" stroke="var(--lvl)" stroke-width="4" stroke-linecap="round"/>
+    <text x="130" y="160" font-size="13" font-weight="700" fill="var(--text)" text-anchor="middle">H₂O(l)</text>
+    <path d="M220 40 V132" stroke="var(--cold)" stroke-width="4" stroke-linecap="round"/><path d="M212 124 L220 136 L228 124" fill="none" stroke="var(--cold)" stroke-width="4" stroke-linecap="round"/>
+    <text x="236" y="84" font-size="13.5" font-weight="800" fill="var(--cold)">ΔH°f = −285.8</text>
+    <text x="236" y="102" font-size="12" font-weight="700" fill="var(--muted)">kJ/mol</text>
+  </svg>
+  <p class="note">الماء في مستوى <b>أوطى</b> من عناصره: محتواه الحراري أقل، والفرق طلع حرارة. لذلك تكوين الماء طارد.</p>
+
+  <div class="law wide" style="background:var(--p-mint);margin-top:12px;text-align:center">
+    <h3>حرارة التفاعل القياسية من حرارات التكوين</h3>
+    <div class="fbox" style="direction:ltr"><span class="f fx">ΔH°<sub>(reaction)</sub> = ΔH°<sub>f (Products)</sub> − ΔH°<sub>f (Reactants)</sub></span></div>
+    <p>اضرب <span class="fx">ΔH°<sub>f</sub></span> لكل مادّة في <b>عدد مولاتها</b> من المعادلة الموزونة، واجمع كل جهة، ثم اطرح.</p>
+  </div>
+
+  <div class="act" data-act="order" data-key="order" data-answer='["ΔH°","=","ΔH°f (Products)","−","ΔH°f (Reactants)"]' data-extra='["+"]'
+       data-ok="ممتاز! حرارة التفاعل = حرارات تكوين النواتج − حرارات تكوين المتفاعلات. النواتج أولاً، مثل ΔT = النهاية − البداية."
+       data-no="القطع الحمراء في غير مكانها. ابدأ بالنواتج ثم اطرح المتفاعلات، والإشارة + فخ.">
+    <h3>رتّب القانون <span class="k">نشاط</span></h3>
+    <p>كوّن قانون حرارة التفاعل القياسية. فيه قطعة زائدة.</p>
+  </div>
+
+  <h3 style="margin-top:16px">جدول: حرارات التكوين <span class="fx">ΔH°<sub>f</sub> (kJ/mol)</span> عند <span dir="ltr">25 °C</span> و<span dir="ltr">101.3 kPa</span></h3>
+  <div class="tblwrap"><table class="ktbl">
+    <thead><tr><th>المادّة</th><th style="text-align:center">ΔH°<sub>f</sub></th><th>المادّة</th><th style="text-align:center">ΔH°<sub>f</sub></th></tr></thead>
+    <tbody>
+      <tr><td class="s">H<sub>2</sub>O<sub>(l)</sub></td><td class="n">−285.80</td><td class="s">CO<sub>(g)</sub></td><td class="n">−110.50</td></tr>
+      <tr><td class="s">H<sub>2</sub>O<sub>(g)</sub></td><td class="n">−241.80</td><td class="s">CO<sub>2(g)</sub></td><td class="n">−393.50</td></tr>
+      <tr><td class="s">H<sub>2</sub>O<sub>2(l)</sub></td><td class="n">−187.80</td><td class="s">CH<sub>4(g)</sub></td><td class="n">−74.86</td></tr>
+      <tr><td class="s">CaCO<sub>3(s)</sub></td><td class="n">−1207.00</td><td class="s">CaO<sub>(s)</sub></td><td class="n">−635.10</td></tr>
+      <tr><td class="s">Fe<sub>2</sub>O<sub>3(s)</sub></td><td class="n">−822.1</td><td class="s">Al<sub>2</sub>O<sub>3(s)</sub></td><td class="n">−1676.00</td></tr>
+      <tr><td class="s">NO<sub>(g)</sub></td><td class="n">90.37</td><td class="s">NO<sub>2(g)</sub></td><td class="n">33.85</td></tr>
+      <tr><td class="s">NH<sub>3(g)</sub></td><td class="n">−46.19</td><td class="s">HCl<sub>(g)</sub></td><td class="n">−92.31</td></tr>
+      <tr><td class="s">NaCl<sub>(s)</sub></td><td class="n">−411.20</td><td class="s">SO<sub>2(g)</sub></td><td class="n">−296.10</td></tr>
+      <tr><td class="s">Br<sub>2(g)</sub></td><td class="n">30.91</td><td class="s">C<sub>(diamond)</sub></td><td class="n">1.90</td></tr>
+      <tr><td class="s">O<sub>3(g)</sub></td><td class="n">142.00</td><td class="s">I<sub>2(g)</sub></td><td class="n">62.40</td></tr>
+      <tr class="z"><td class="s">O<sub>2</sub>, H<sub>2</sub>, N<sub>2</sub>, Cl<sub>2</sub>, F<sub>2</sub></td><td class="n">0</td><td class="s">Br<sub>2(l)</sub>, I<sub>2(s)</sub>, C<sub>(graphite)</sub>, Fe<sub>(s)</sub></td><td class="n">0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">مختارات من جدول (11) في الكتاب: ارجع للكتاب للجدول كاملاً.</p>
+
+  <div class="act" data-act="type" data-key="type" data-answer="-26.9" data-tol="0.2"
+       data-ok="صح! النواتج: 3 × (−393.5) = −1180.5. المتفاعلات: (−822.1) + 3 × (−110.5) = −1153.6. والفرق: −1180.5 − (−1153.6) = −26.9 kJ، طارد."
+       data-hint="Fe عنصر فحرارة تكوينه صفر. النواتج = 3 × ΔH°f(CO₂). المتفاعلات = ΔH°f(Fe₂O₃) + 3 × ΔH°f(CO). ثم نواتج − متفاعلات."
+       data-no="ليس هذا. لا تنسَ ضرب كل قيمة في عدد مولاتها (3 للـ CO و 3 للـ CO₂)، وانتبه لطرح عدد سالب.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>في فرن صهر الحديد يصير هذا التفاعل. احسب <span class="fx">ΔH°</span> بالـ <span class="fx">kJ</span> من الجدول:</p>
+    <div class="eqline">Fe<sub>2</sub>O<sub>3(s)</sub> + 3CO<sub>(g)</sub> → 2Fe<sub>(s)</sub> + 3CO<sub>2(g)</sub></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">5. حرارة الاحتراق القياسية</h2></div>
+  <p>هي الحرارة <b>المنطلقة</b> عند احتراق مول واحد من مادّة (عنصر أو مركّب) احتراقاً تامّاً في وفرة من الأكسجين أو الهواء عند <span dir="ltr">25 °C</span> و<span dir="ltr">1 atm</span>. ويُشترط:</p>
+  <div class="cols2">
+    <div class="box peach"><h3>مول واحد</h3><p>لكل مول من المادّة المحترقة، في حالتها القياسية.</p></div>
+    <div class="box butter"><h3>احتراق تام</h3><p>في الهواء الجوّي أو كمّية وافرة من الأكسجين، في الظروف القياسية.</p></div>
+    <div class="box pink"><h3>إشارة سالبة</h3><p>تُعتبر منطلقة، فتأخذ دائماً إشارة <b>سالبة</b>.</p></div>
+    <div class="box sky"><h3>مثال من حياتك</h3><p>احتراق مول ميثان (غاز الطبخ) يطلق نحو <span dir="ltr">890 kJ</span>، يعني <span dir="ltr">ΔH ≈ −890 kJ</span>.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">6. قانون هس للجمع الحراري</h2></div>
+  <p>تخيّل تطلع من بيتك للطابق الخامس: بالمصعد مباشرة، أو بالدرج طابقاً طابقاً. <b>الارتفاع نفسه</b> في الحالتين. الحرارة كذلك:</p>
+  <div class="law wide" style="background:var(--p-butter);margin-top:10px;text-align:center">
+    <h3>قانون هس</h3>
+    <p style="font-size:16px">حرارة تفاعل كيميائي <b>قيمة ثابتة</b> سواء حدث مباشرة في <b>خطوة واحدة</b> أو في <b>عدّة خطوات</b>، بشرط أن تكون المتفاعلات والنواتج نفسها (والضغط ودرجة الحرارة ثابتين).</p>
+    <p><b>القاعدة:</b> لمّا نجمع المعادلات الكيميائية الحرارية لنحصل على المعادلة النهائية، <b>نجمع حراراتها</b> لنحصل على حرارة التفاعل النهائية.</p>
+  </div>
+  <p style="margin-top:10px">نحتاجه لتفاعل <b>بطيء جداً</b> (الألماس يتحوّل إلى جرافيت في ملايين السنين، فما نقدر نقيسه)، أو تفاعل يعطي <b>نواتج إضافية</b> (حرق الكربون لتكوين <span class="fx">CO</span> يطلّع معه <span class="fx">CO<sub>2</sub></span> كناتج ثانوي).</p>
+
+  <div class="hess" id="h1">
+    <h3>جرّب بيدك: اقلب واجمع (1)</h3>
+    <p class="tgt">المطلوب: <span class="fx">C<sub>(diamond)</sub> → C<sub>(graphite)</sub></span><br><span class="fx">ΔH° = ?</span></p>
+    <div class="hrows"></div>
+    <button class="hgo" type="button">اجمع المعادلتين</button>
+    <div class="labout" aria-live="polite">اقلب المعادلة اللي تحتاجها ثم اضغط "اجمع". تذكّر: القلب يعكس إشارة ΔH.</div>
+  </div>
+
+  <svg class="stage" viewBox="0 0 400 230" role="img" aria-label="مخطّط مستويات لقانون هس: الألماس والأكسجين في الأعلى، والجرافيت والأكسجين تحته بقليل، وثاني أكسيد الكربون في الأسفل. سهم نازل سالب 395.4 وسهم صاعد موجب 393.5 والفرق سالب 1.9" style="direction:ltr;margin-top:12px">
+    <line x1="30" y1="16" x2="30" y2="205" stroke="var(--line)" stroke-width="2"/>
+    <text x="20" y="110" font-size="13" font-weight="800" fill="var(--muted)" text-anchor="middle">H</text>
+    <line x1="50" y1="38" x2="190" y2="38" stroke="var(--lvl)" stroke-width="4" stroke-linecap="round"/>
+    <text x="120" y="30" font-size="12.5" font-weight="700" fill="var(--text)" text-anchor="middle">C(diamond) + O₂</text>
+    <line x1="230" y1="62" x2="380" y2="62" stroke="var(--lvl)" stroke-width="4" stroke-linecap="round"/>
+    <text x="305" y="80" font-size="12.5" font-weight="700" fill="var(--text)" text-anchor="middle">C(graphite) + O₂</text>
+    <line x1="50" y1="190" x2="380" y2="190" stroke="var(--lvl)" stroke-width="4" stroke-linecap="round"/>
+    <text x="215" y="210" font-size="12.5" font-weight="700" fill="var(--text)" text-anchor="middle">CO₂(g)</text>
+    <path d="M70 44 V180" stroke="var(--cold)" stroke-width="3.5"/><path d="M63 172 L70 184 L77 172" fill="none" stroke="var(--cold)" stroke-width="3.5"/>
+    <text x="82" y="120" font-size="12.5" font-weight="800" fill="var(--cold)">−395.4 kJ</text>
+    <path d="M340 184 V96" stroke="var(--hot)" stroke-width="3.5"/><path d="M333 104 L340 92 L347 104" fill="none" stroke="var(--hot)" stroke-width="3.5"/>
+    <text x="330" y="140" font-size="12.5" font-weight="800" fill="var(--hot)" text-anchor="end">+393.5 kJ</text>
+    <path d="M205 40 V56" stroke="var(--sc)" stroke-width="3.5"/><path d="M199 50 L205 60 L211 50" fill="none" stroke="var(--sc)" stroke-width="3"/>
+    <text x="214" y="44" font-size="12.5" font-weight="800" fill="var(--sc)">−1.9 kJ</text>
+  </svg>
+  <p class="note">نزلنا من الألماس إلى <span class="fx">CO<sub>2</sub></span> ثم صعدنا إلى الجرافيت: الصافي <span class="fx">−395.4 + 393.5 = −1.9 kJ</span>. إذن تحوّل الألماس إلى جرافيت <b>طارد</b> للحرارة.</p>
+
+  <div class="hess" id="h2">
+    <h3>جرّب بيدك: اقلب واجمع (2)</h3>
+    <p class="tgt">المطلوب: <span class="fx">C<sub>(graphite)</sub> + ½O<sub>2(g)</sub> → CO<sub>(g)</sub></span><br><span class="fx">ΔH° = ?</span></p>
+    <div class="hrows"></div>
+    <button class="hgo" type="button">اجمع المعادلتين</button>
+    <div class="labout" aria-live="polite">المواد المتماثلة على جانبي السهم تنحذف عند الجمع (كلها أو جزء منها).</div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s8">
+  <div class="sec-head"><span class="num">8</span><h2 id="s8">مثال محلول: حلّل، احسب، قيّم</h2></div>
+  <div class="qbox">(أ) احسب <span class="fx">ΔH°</span> لاحتراق الميثان من جدول حرارات التكوين:<br><span class="fx">CH<sub>4(g)</sub> + 2O<sub>2(g)</sub> → CO<sub>2(g)</sub> + 2H<sub>2</sub>O<sub>(l)</sub></span><br>(ب) استخدم قانون هس لتحسب حرارة تبخير مول من الماء <span class="fx">H<sub>2</sub>O<sub>(l)</sub> → H<sub>2</sub>O<sub>(g)</sub></span> من:<br><span class="fx">H<sub>2(g)</sub> + ½O<sub>2(g)</sub> → H<sub>2</sub>O<sub>(l)</sub> ΔH° = −285.8 kJ</span><br><span class="fx">H<sub>2(g)</sub> + ½O<sub>2(g)</sub> → H<sub>2</sub>O<sub>(g)</sub> ΔH° = −241.8 kJ</span></div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>(أ) حلّل:</b> المعلوم من الجدول (kJ/mol):<br><span class="fx">ΔH°<sub>f</sub>(CH<sub>4</sub>) = −74.86</span><br><span class="fx">ΔH°<sub>f</sub>(O<sub>2</sub>) = 0</span><br><span class="fx">ΔH°<sub>f</sub>(CO<sub>2</sub>) = −393.5</span><br><span class="fx">ΔH°<sub>f</sub>(H<sub>2</sub>O<sub>(l)</sub>) = −285.8</span><br>المجهول: <span class="fx">ΔH°</span></span></li>
+    <li><span><b>احسب:</b> المتفاعلات:<br><span class="fx">1 × (−74.86) + 2 × 0 = −74.86 kJ</span><br>النواتج:<br><span class="fx">1 × (−393.5) + 2 × (−285.8) = −965.1 kJ</span></span></li>
+    <li><span><span class="fx">ΔH° = (−965.1) − (−74.86) = −890.24 kJ</span>.</span></li>
+    <li><span><b>قيّم:</b> سالبة لأن الاحتراق يطلق حرارة دائماً، وتطابق تقريباً <span dir="ltr">890 kJ</span> المكتوبة مع نواتج معادلة الميثان. <span class="ans"><span class="fx">ΔH° ≈ −890 kJ</span></span></span></li>
+    <li><span><b>(ب) اقلب الأولى:</b> <span class="fx">H<sub>2</sub>O<sub>(l)</sub> → H<sub>2(g)</sub> + ½O<sub>2(g)</sub> ΔH° = +285.8 kJ</span>.</span></li>
+    <li><span><b>اجمعها مع الثانية:</b> <span class="fx">H<sub>2</sub></span> و<span class="fx">½O<sub>2</sub></span> على الجانبين تنحذف، فيبقى <span class="fx">H<sub>2</sub>O<sub>(l)</sub> → H<sub>2</sub>O<sub>(g)</sub></span> و<span class="fx">ΔH° = +285.8 + (−241.8) = +44.0 kJ</span>.</span></li>
+    <li><span><b>قيّم:</b> موجبة، يعني التبخير <b>ماصّ</b>: الماء يسحب حرارة ليتبخّر، ولهذا العرق يبرّد جسمك. <span class="ans"><span class="fx">ΔH° = +44.0 kJ/mol</span></span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">9</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">10</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>غاز الطبخ</h3><p>احتراق الميثان طارد: النظام (الغاز المشتعل) يعطي حرارة للمحيط (القدر والهواء).</p></div>
+    <div class="card"><h3>الكمّادة الباردة</h3><p>تفاعل ماصّ داخل الكيس يسحب حرارة من يدك، فتحسّ بالبرودة.</p></div>
+    <div class="card"><h3>العرق في الصيف</h3><p>تبخّر الماء ماصّ للحرارة (<span dir="ltr">+44 kJ/mol</span>)، فيسحب حرارة من جلدك ويبرّدك.</p></div>
+  </div>
+  <p class="note"><span class="help">إثراء</span>الجول <span class="fx">J</span> وحدة الحرارة في النظام الدولي <span class="fx">(1 J = 1 kg·m²·s⁻²)</span>. وقديماً استُخدم <b>السعر الحراري</b>: الحرارة اللازمة لرفع درجة حرارة جرام ماء درجة واحدة، و<span class="fx">1 cal = 4.18 J</span>. وكلمة إنثالبي يونانية تعني "الحرارة من الداخل".</p>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">11</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>في التفاعل الطارد للحرارة:</p>
+      <div class="opts"><button><span class="fx">ΔH</span> موجبة والمحيط يبرد</button><button data-ok><span class="fx">ΔH</span> سالبة والنظام يطرد الحرارة إلى المحيط</button><button><span class="fx">ΔH = 0</span> لأن الحرارة تخرج</button></div>
+      <p class="why" hidden>الصحيح: ΔH سالبة. النظام يفقد حرارة (محتواه الحراري يقلّ) فيكسبها المحيط ويسخن. الموجبة للماصّ، والصفر للاحراري.</p></div>
+    <div class="q"><p>أيّ مادّة حرارة تكوينها القياسية <span class="fx">ΔH°<sub>f</sub></span> تساوي صفراً؟</p>
+      <div class="opts"><button><span class="fx">O<sub>3(g)</sub></span></button><button data-ok><span class="fx">Br<sub>2(l)</sub></span></button><button><span class="fx">C<sub>(diamond)</sub></span></button><button><span class="fx">CO<sub>(g)</sub></span></button></div>
+      <p class="why" hidden>الصحيح: Br₂(l)، لأن البروم عنصر وحالته الطبيعية القياسية سائلة. O₃ (142) والألماس (1.90) عناصر لكن مو في حالتها القياسية الطبيعية، و CO مركّب.</p></div>
+    <div class="q"><p>إذا كان للتفاعل <span class="fx">A → B</span> قيمة <span class="fx">ΔH = −120 kJ</span>، فإن <span class="fx">ΔH</span> للتفاعل <span class="fx">B → A</span>:</p>
+      <div class="opts"><button><span class="fx">−120 kJ</span></button><button><span class="fx">0 kJ</span></button><button data-ok><span class="fx">+120 kJ</span></button></div>
+      <p class="why" hidden>الصحيح: +120 kJ. عكس المعادلة يعكس إشارة ΔH ويبقي قيمتها: اللي طلع في الاتجاه الأول لازم يدخل في الاتجاه المعاكس.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>طارد: <span class="fx">ΔH &lt; 0</span> (النظام يطرد الحرارة للمحيط). ماصّ: <span class="fx">ΔH &gt; 0</span>. لاحراري: <span class="fx">ΔH = 0</span>. وعكس المعادلة يعكس الإشارة.</li>
+      <li><span class="fx">ΔH°<sub>(reaction)</sub> = ΔH°<sub>f (Products)</sub> − ΔH°<sub>f (Reactants)</sub></span> مع الضرب في المولات، و<span class="fx">ΔH°<sub>f</sub> = 0</span> للعنصر في حالته القياسية (<span dir="ltr">25 °C</span>، <span dir="ltr">101.3 kPa</span>).</li>
+      <li>قانون هس: حرارة التفاعل ثابتة مهما كانت الخطوات، فنقلب ونجمع المعادلات ونجمع حراراتها.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الكيمياء، الصف الحادي عشر، الوحدة الثالثة، ص 82 إلى 92</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"chem-u3-1-1"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function T(x,y,s,fs,c,a){return '<text x="'+x+'" y="'+y+'" font-size="'+(fs||12)+'" font-weight="700" fill="'+(c||"var(--text)")+'" text-anchor="'+(a||"middle")+'">'+s+'</text>';}
+function fmt(v){var s=(Math.round(v*10)/10).toFixed(1);return (v>0?"+":v<0?"−":"")+s.replace("-","");}
+
+/* ---------- lab: heat flow + enthalpy levels ---------- */
+var RX=[
+ {b:"احتراق الميثان",eq:'CH<sub>4(g)</sub> + 2O<sub>2(g)</sub> → CO<sub>2(g)</sub> + 2H<sub>2</sub>O<sub>(l)</sub>',dh:-890},
+ {b:"تعادل HCl و NaOH",eq:'HCl<sub>(aq)</sub> + NaOH<sub>(aq)</sub> → NaCl<sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub>',dh:-57},
+ {b:"تكوين الإيثاين",eq:'2C<sub>(s)</sub> + H<sub>2(g)</sub> → C<sub>2</sub>H<sub>2(g)</sub>',dh:227},
+ {b:"تفكيك CO₂",eq:'CO<sub>2(g)</sub> → C<sub>(s, graphite)</sub> + O<sub>2(g)</sub>',dh:395},
+ {b:"تكوين الإستر",eq:'CH<sub>3</sub>COOH<sub>(l)</sub> + C<sub>2</sub>H<sub>5</sub>OH<sub>(l)</sub> ⇌ CH<sub>3</sub>COOC<sub>2</sub>H<sub>5(l)</sub> + H<sub>2</sub>O<sub>(l)</sub>',dh:0}
+];
+var cur=0,box=$("rxBtns");
+RX.forEach(function(r,i){var b=document.createElement("button");b.type="button";b.textContent=r.b;b.setAttribute("aria-pressed",i===0?"true":"false");
+  b.addEventListener("click",function(){cur=i;[].forEach.call(box.children,function(x,j){x.setAttribute("aria-pressed",j===i?"true":"false");});draw();});box.appendChild(b);});
+function arrow(x1,y1,x2,y2,col){var a=Math.atan2(y2-y1,x2-x1),h=9,s='';
+  s+='<line class="flow" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="4" stroke-linecap="round"/>';
+  s+='<path d="M'+(x2-h*Math.cos(a-0.5))+' '+(y2-h*Math.sin(a-0.5))+' L'+x2+' '+y2+' L'+(x2-h*Math.cos(a+0.5))+' '+(y2-h*Math.sin(a+0.5))+'" fill="none" stroke="'+col+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';return s;}
+function draw(){
+  var r=RX[cur],dh=r.dh,h='',col=dh<0?"var(--hot)":"var(--cold)";
+  /* surroundings frame */
+  h+='<rect x="8" y="8" width="192" height="274" rx="18" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"/>';
+  h+=T(104,28,"المحيط",13,"var(--muted)");
+  /* flask = system */
+  h+='<path d="M90 70 h28 v30 l34 54 q8 18 -10 20 h-76 q-18 -2 -10 -20 l34 -54 z" fill="var(--card)" stroke="var(--glass)" stroke-width="3"/>';
+  h+='<path d="M76 128 h56 l16 26 q6 14 -8 16 h-72 q-14 -2 -8 -16 z" fill="var(--liq)"/>';
+  h+=T(104,160,"النظام",12.5);
+  /* heat arrows (in their own ring around the flask) */
+  var P=[[60,120,24,100],[148,120,184,100],[60,165,24,190],[148,165,184,190]];
+  P.forEach(function(p){ if(dh<0)h+=arrow(p[0],p[1],p[2],p[3],col); else if(dh>0)h+=arrow(p[2],p[3],p[0],p[1],col); });
+  if(dh===0)h+=T(104,206,"لا تدفّق حراري",12,"var(--muted)");
+  /* thermometer of surroundings */
+  var lvl=dh<0?40:dh>0?92:66;
+  h+='<rect x="24" y="214" width="160" height="14" rx="7" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>';
+  h+='<rect x="26" y="216" width="'+(lvl*1.5)+'" height="10" rx="5" fill="'+(dh<0?"var(--hot)":dh>0?"var(--cold)":"var(--line)")+'"/>';
+  h+=T(104,250,"حرارة المحيط: "+(dh<0?"ترتفع":dh>0?"تنخفض":"ثابتة"),12.5,dh===0?"var(--muted)":col);
+  h+=T(104,270,dh<0?"المحيط يسخن":dh>0?"المحيط يبرد":"لا يسخن ولا يبرد",11,"var(--muted)");
+  /* enthalpy level diagram */
+  h+='<line x1="218" y1="30" x2="218" y2="262" stroke="var(--line)" stroke-width="2"/>'+T(218,22,"H",13,"var(--muted)");
+  var d=dh===0?0:Math.round(26+90*Math.sqrt(Math.abs(dh)/900)),mid=146,yr=mid-(dh<0?d/2:-d/2),yp=mid+(dh<0?d/2:-d/2);
+  if(dh===0){yr=yp=mid;}
+  h+='<line x1="230" y1="'+yr+'" x2="296" y2="'+yr+'" stroke="var(--lvl)" stroke-width="5" stroke-linecap="round"/>';
+  h+='<line x1="316" y1="'+yp+'" x2="382" y2="'+yp+'" stroke="var(--lvl)" stroke-width="5" stroke-linecap="round"/>';
+  h+=T(263,yr-9,"متفاعلات",11.5)+T(349,yp-9,"نواتج",11.5);
+  if(dh!==0){h+='<line x1="306" y1="'+yr+'" x2="306" y2="'+(yp+(dh<0?-8:8))+'" stroke="'+col+'" stroke-width="3"/>';
+    h+='<path d="M300 '+(yp+(dh<0?-12:12))+' L306 '+(yp+(dh<0?-2:2))+' L312 '+(yp+(dh<0?-12:12))+'" fill="none" stroke="'+col+'" stroke-width="3"/>';}
+  h+=T(305,272,"ΔH = "+(dh>0?"+":dh<0?"−":"")+Math.abs(dh)+" kJ",14,dh===0?"var(--text)":col);
+  $("labSvg").innerHTML=h;
+  $("rxEq").innerHTML=r.eq;
+  var t;
+  if(dh<0)t='<b>طارد للحرارة.</b> النواتج في مستوى <b>أوطى</b> من المتفاعلات، والفرق <span class="fx">'+Math.abs(dh)+' kJ</span> طلع من النظام إلى المحيط، فـ <span class="fx">ΔH</span> <b>سالبة</b>.';
+  else if(dh>0)t='<b>ماصّ للحرارة.</b> النواتج في مستوى <b>أعلى</b> من المتفاعلات: النظام سحب <span class="fx">'+dh+' kJ</span> من المحيط، فـ <span class="fx">ΔH</span> <b>موجبة</b>.';
+  else t='<b>لاحراري.</b> حرارة تفكيك روابط المتفاعلات تساوي حرارة تكوين روابط النواتج، فالمستويان متساويان و <span class="fx">ΔH = 0</span>.';
+  $("labOut").innerHTML=t;
+}
+draw();
+
+/* ---------- Hess: flip and add ---------- */
+var NM={Cd:'C<sub>(diamond)</sub>',Cg:'C<sub>(graphite)</sub>',O2:'O<sub>2(g)</sub>',CO2:'CO<sub>2(g)</sub>',CO:'CO<sub>(g)</sub>'};
+var ORDK=['Cd','Cg','CO','O2','CO2'];
+function co(n){return n===1?"":n===0.5?"½":String(n);}
+function side(o){var k=Object.keys(o);return k.length?k.map(function(s){return co(o[s])+NM[s];}).join(" + "):"0";}
+function eqHtml(l,r,dh){return side(l)+' → '+side(r)+' &nbsp; <span class="dh '+(dh<0?"neg":"pos")+'">ΔH° = '+fmt(dh)+' kJ</span>';}
+function hess(id,eqs,target,okMsg){
+  var root=$(id),rows=root.querySelector(".hrows"),out=root.querySelector(".labout"),flip=eqs.map(function(){return false;});
+  eqs.forEach(function(e,i){var d=document.createElement("div");d.className="hrow";
+    d.innerHTML='<button type="button" aria-pressed="false">اقلب ('+(i+1)+')</button><div class="eqline"></div>';
+    var b=d.querySelector("button"),q=d.querySelector(".eqline");
+    function paint(){var f=flip[i];q.innerHTML='('+(i+1)+') '+(f?eqHtml(e.r,e.l,-e.dh):eqHtml(e.l,e.r,e.dh));b.setAttribute("aria-pressed",f?"true":"false");}
+    b.addEventListener("click",function(){flip[i]=!flip[i];paint();out.textContent="قلبت المعادلة ("+(i+1)+")"+(flip[i]?": انعكست إشارة ΔH.":": رجعت كما كانت.");});
+    paint();rows.appendChild(d);});
+  root.querySelector(".hgo").addEventListener("click",function(){
+    var net={},dh=0;
+    eqs.forEach(function(e,i){var L=flip[i]?e.r:e.l,R=flip[i]?e.l:e.r;dh+=flip[i]?-e.dh:e.dh;
+      Object.keys(L).forEach(function(s){net[s]=(net[s]||0)-L[s];});Object.keys(R).forEach(function(s){net[s]=(net[s]||0)+R[s];});});
+    var l={},r={};Object.keys(net).sort(function(a,b){return ORDK.indexOf(a)-ORDK.indexOf(b);}).forEach(function(s){var v=Math.round(net[s]*100)/100;if(v<0)l[s]=-v;else if(v>0)r[s]=v;});
+    var match=JSON.stringify(sortO(l))===JSON.stringify(sortO(target.l))&&JSON.stringify(sortO(r))===JSON.stringify(sortO(target.r));
+    var res='<span class="fx" style="white-space:normal">'+eqHtml(l,r,dh)+'</span><br>';
+    out.innerHTML=res+(match?'<b>✓ هذي المعادلة المطلوبة!</b> '+okMsg:'هذي <b>مو</b> المعادلة المطلوبة. شوف أيّ مادّة لازم تكون على اليسار وأيّها على اليمين، واقلب المعادلة المناسبة.');
+  });
+}
+function sortO(o){var x={};Object.keys(o).sort().forEach(function(k){x[k]=o[k];});return x;}
+hess("h1",[{l:{Cd:1,O2:1},r:{CO2:1},dh:-395.4},{l:{Cg:1,O2:1},r:{CO2:1},dh:-393.5}],{l:{Cd:1},r:{Cg:1}},
+  'قلبنا (2) فصارت <span class="fx">+393.5</span>، والجمع: <span class="fx">−395.4 + 393.5 = <b>−1.9 kJ</b></span>. التحوّل طارد.');
+hess("h2",[{l:{CO:1,O2:0.5},r:{CO2:1},dh:-283.0},{l:{Cg:1,O2:1},r:{CO2:1},dh:-393.5}],{l:{Cg:1,O2:0.5},r:{CO:1}},
+  'قلبنا (1) فصارت <span class="fx">+283.0</span>، و<span class="fx">CO₂</span> انحذف، ومن <span class="fx">O₂</span> بقي <span class="fx">½</span> فقط على اليسار: <span class="fx">−393.5 + 283.0 = <b>−110.5 kJ/mol</b></span>، وهي حرارة تكوين <span class="fx">CO</span>.');
+})();
+</script>
+</body>
+</html>
