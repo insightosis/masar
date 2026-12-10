@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="geology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العوامل والمحفّزات المتحكمة بالتحرّك الكتلي · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr]{unicode-bidi:isolate;white-space:nowrap}
+body{--plate:#fff4ea;--sky2:#e6f2fb;--rock:#d9c3a5;--rock2:#c4a47f;--edge:#7d6a92;--boulder:#8d7b6a;--water:#5aa9e6;--wet:#9cc8ec;--leaf:#4fa37a;--risk:#d1557a;--calm:#4fa37a;--track:#efe6f7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plate:#2a2238;--sky2:#2c3046;--rock:#6a5844;--rock2:#836b50;--edge:#c9b6e6;--boulder:#cbb8a3;--water:#6fb8f0;--wet:#3f6688;--leaf:#7fd1a8;--risk:#ff8fb1;--calm:#7fd1a8;--track:#3a3150}}
+:root[data-theme="dark"] body{--plate:#2a2238;--sky2:#2c3046;--rock:#6a5844;--rock2:#836b50;--edge:#c9b6e6;--boulder:#cbb8a3;--water:#6fb8f0;--wet:#3f6688;--leaf:#7fd1a8;--risk:#ff8fb1;--calm:#7fd1a8;--track:#3a3150}
+.stage{display:block;width:100%;height:auto;border-radius:22px;background:var(--plate);box-shadow:var(--press)}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.meter{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;font-weight:700}
+.meter .bar{flex:1;height:14px;border-radius:9px;background:var(--track);box-shadow:var(--press);overflow:hidden}
+.meter .fill{display:block;height:100%;width:50%;border-radius:9px;background:var(--calm);transition:width .2s}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.cols2{grid-template-columns:1fr}}
+.cols2 .box p{font-size:14.5px}
+.mini{display:block;width:100%;height:auto;border-radius:16px;background:var(--plate);margin-top:8px}
+.trig{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media (max-width:420px){.trig{grid-template-columns:1fr}}
+.trig .box h3{display:flex;align-items:center;gap:8px}
+.trig .ic{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--card);box-shadow:var(--clay-sm);font-size:18px;flex:none}
+.btns{flex-wrap:wrap}
+</style>
+</head>
+<body style="--sc:#e2653f">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الجيولوجيا</span><span class="chip">الدرس 1-2 · ص 116 إلى 118</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الرابعة: العمليات التي تغيّر تضاريس الأرض · الفصل الأول: التحرّك الكتلي</p>
+  <h1 id="t">العوامل والمحفّزات المتحكمة بالتحرّك الكتلي</h1>
+  <p>الجاذبية تسحب كل منحدر طول الوقت، ومع ذلك أغلب المنحدرات ثابتة. ليش ينهار منحدر <b>اليوم بالذات</b>؟ لأن شي ثاني <mark>يضغط الزر</mark>: مطر غزير، أو قاعدة انقطعت، أو شجر احترق، أو زلزال. هذي اسمها <b>المحفّزات</b>، وفي هذا الدرس نعرف <b>أربعة منها</b> و<b>زاوية الاستقرار</b>.</p>
+</section>
+
+<section class="panel" id="lab-sec" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر الكومة: متى ينهار المنحدر؟</h2></div>
+  <p class="muted" style="margin:4px 0 0">ارفع زاوية الكومة، ثم جرّب المحفّزات واحدًا واحدًا، وشوف متى تنزلق الحبيبات.</p>
+  <svg class="stage" id="pSvg" viewBox="0 0 400 230" role="img" aria-label="كومة من الحبيبات على أرض مستوية، تتغيّر زاويتها، وتنزلق إذا زادت على زاوية الاستقرار" style="margin-top:10px"></svg>
+  <div class="controls">
+    <div class="ctl"><label for="ang">زاوية المنحدر: <b id="angL">30°</b></label><input type="range" id="ang" min="15" max="48" value="30" aria-describedby="angL"></div>
+  </div>
+  <div class="btns" role="group" aria-label="المحفّزات">
+    <button class="tg" type="button" id="bWater" aria-pressed="false">💧 تشبّع بالماء</button>
+    <button class="tg" type="button" id="bVeg" aria-pressed="true">🌱 نبات وجذور</button>
+    <button class="tg" type="button" id="bQuake">〰 زلزال</button>
+    <button class="tg" type="button" id="bReset">من جديد</button>
+  </div>
+  <div class="meter"><span>الخطر على المنحدر</span><span class="bar"><span class="fill" id="rk"></span></span></div>
+  <div class="labout" id="pOut" aria-live="polite"></div>
+  <p class="cap">نموذج مبسّط من عندنا للفهم: أرقام الحدود فيه تقريبية للتوضيح. اللي من الكتاب: زاوية الاستقرار بين <span dir="ltr">25°</span> و<span dir="ltr">40°</span>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span>↓</span></span><div><h3>الجاذبية الأرضية <span class="en">Gravity</span></h3><p>القوّة اللي <b>تتحكّم</b> بالتحرّك الكتلي. المحفّزات تساعدها بس.</p><span class="hook">الجاذبية السائق، والمحفّز يضغط الزر.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub"><span>⚡</span></span><div><h3>المحفّز <span class="en">Trigger</span></h3><p>عامل يبدأ الحركة نحو أسفل المنحدر: <b>الماء، الانحدار بالغ الحدّة، إزالة النبات، الزلازل</b>.</p><span class="hook">أربعة: ماء، حدّة، نبات، زلزال.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span>∠</span></span><div><h3>زاوية الاستقرار <span class="en">Angle of Repose</span></h3><p>الزاوية اللي تكون عندها الحبيبات <b>ثابتة</b>، بين <span dir="ltr">25°</span> و<span dir="ltr">40°</span> حسب <b>شكل الحبيبات وحجمها</b>.</p><span class="hook">آخر زاوية "تستريح" فيها الحبيبات.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>◣</span></span><div><h3>الانحدار بالغ الحدّة <span class="en">Oversteepened Slope</span></h3><p>منحدر صار <b>أحدّ من زاوية الاستقرار</b>، فما يقدر يبقى ثابتًا.</p><span class="hook">أحدّ من اللازم = غير مستقر.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span>≈</span></span><div><h3>التسييل <span class="en">Liquefaction</span></h3><p>المواد السطحية <b>المشبعة بالماء</b> تفقد تماسكها أثناء <b>الزلزال</b> وتنساب <b>مثل السوائل</b>.</p><span class="hook">زلزال + تربة مشبعة = أرض تسيل.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">الجاذبية تتحكّم، والمحفّزات تبدأ</h2></div>
+  <p><b>الجاذبية الأرضية</b> هي القوّة اللي <b>تتحكّم</b> بالتحرّك الكتلي. لكن فيه <b>عوامل أخرى</b> تلعب دورًا مهمًّا في <b>تحفيز</b> الحركة نحو أسفل المنحدرات. فكّر في كرة على طرف طاولة: الجاذبية موجودة دائمًا، لكن الكرة ما تطيح إلا لو أحد دزّها.</p>
+  <div class="trig">
+    <div class="box sky"><h3><span class="ic">💧</span>1.1 الماء</h3><p>التربة تتشبّع فتتباعد حبيباتها ويختفي تماسكها.</p></div>
+    <div class="box pink"><h3><span class="ic">◣</span>2.1 الانحدارات بالغة الحدّة</h3><p>المنحدر يصير أحدّ من زاوية الاستقرار.</p></div>
+    <div class="box mint"><h3><span class="ic">🌱</span>3.1 إزالة النبات</h3><p>تختفي الجذور اللي تربط التربة والدرع اللي يحميها.</p></div>
+    <div class="box peach"><h3><span class="ic">〰</span>4.1 الزلازل</h3><p>الاهتزاز يخلخل الصخور والمواد غير المتماسكة ويقتلعها.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">1.1 الماء</h2></div>
+  <p>أحيانًا يبدأ التحرّك الكتلي لما <b>تتشبّع المواد السطحية بالماء</b>، بسبب <b>هطول أمطار غزيرة</b> أو <b>فترة ذوبان جليد طويلة</b>. شوف الفرق بين التربتين:</p>
+  <div class="cols2">
+    <div class="box peach"><h3>(أ) تربة جافّة</h3>
+      <svg class="mini" viewBox="0 0 180 100" role="img" aria-label="حبيبات متلاصقة في تربة جافة على منحدر مستقر">
+        <path d="M0 100 L180 30 V100 Z" fill="var(--rock2)"/>
+        <g fill="var(--rock)" stroke="var(--edge)" stroke-width="1.2"><circle cx="40" cy="20" r="9"/><circle cx="58" cy="20" r="9"/><circle cx="76" cy="20" r="9"/><circle cx="49" cy="36" r="9"/><circle cx="67" cy="36" r="9"/><circle cx="85" cy="36" r="9"/><circle cx="58" cy="52" r="9"/><circle cx="76" cy="52" r="9"/></g>
+      </svg>
+      <p>الماء قليل أو معدوم: <b>تماسك قوي</b> يثبّت الحبيبات في مكانها. <b>منحدر مستقر</b>.</p></div>
+    <div class="box sky"><h3>(ب) تربة مشبعة بالماء</h3>
+      <svg class="mini" viewBox="0 0 180 100" role="img" aria-label="حبيبات متباعدة يحيط بها الماء على منحدر غير مستقر">
+        <path d="M0 100 L180 30 V100 Z" fill="var(--rock2)"/>
+        <rect x="24" y="6" width="84" height="64" rx="10" fill="var(--wet)"/>
+        <g fill="var(--rock)" stroke="var(--edge)" stroke-width="1.2"><circle cx="38" cy="18" r="8"/><circle cx="66" cy="16" r="8"/><circle cx="94" cy="22" r="8"/><circle cx="50" cy="42" r="8"/><circle cx="82" cy="46" r="8"/><circle cx="40" cy="60" r="7"/></g>
+        <path d="M120 40 l22 9 M134 42 l8 7 -10 2" stroke="var(--risk)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <p>الماء <b>يدفع الحبيبات بعيدًا</b> عن بعضها و<b>يتلاشى تماسكها</b>، فتنزلق التربة. <b>منحدر غير مستقر</b>.</p></div>
+  </div>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> الماء هنا <b>مو وسيط ينقل التربة</b> مثل النهر. هو <b>يحفّز</b> الحركة لأنه يلغي التماسك، والجاذبية هي اللي تسحب.</p>
+  <p class="note" style="margin-top:10px"><span class="help">مثال الكتاب</span><b>جدّة، ديسمبر <span dir="ltr">2009</span>:</b> الأمطار الغزيرة حفّزت <b>مئات الانزلاقات الأرضية</b>. السيول الطينية والفيضانات سبّبت أضرارًا بالغة في الممتلكات، وفُقد <span dir="ltr">122</span> شخصًا.</p>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">2.1 الانحدارات بالغة الحدّة</h2></div>
+  <p>اسكب سكّر أو رمل جاف على صحن: يكوّن كومة لها <b>زاوية ثابتة</b>. لو حاولت تخليها أحدّ، الحبيبات الزايدة تنزلق. هذي الزاوية اسمها <b>زاوية الاستقرار</b>: الزاوية اللي تكون عندها الحبيبات <b>ثابتة</b>.</p>
+  <div class="cols2">
+    <div class="box"><h3>كم قيمتها؟</h3>
+      <svg class="mini" viewBox="0 0 180 100" role="img" aria-label="كومتان: الأولى بزاوية 25 درجة والثانية بزاوية 40 درجة">
+        <path d="M6 88 L46 70 L86 88 Z" fill="var(--rock)" stroke="var(--edge)" stroke-width="1.5"/>
+        <path d="M96 88 L136 54 L176 88 Z" fill="var(--rock)" stroke="var(--edge)" stroke-width="1.5"/>
+        <path d="M24 88 A18 18 0 0 0 23 80" fill="none" stroke="var(--risk)" stroke-width="2"/>
+        <path d="M118 88 A20 20 0 0 0 115 77" fill="none" stroke="var(--risk)" stroke-width="2"/>
+        <text x="46" y="60" font-size="13" font-weight="800" fill="var(--text)" text-anchor="middle">25°</text>
+        <text x="136" y="44" font-size="13" font-weight="800" fill="var(--text)" text-anchor="middle">40°</text>
+      </svg>
+      <p>بين <span dir="ltr">25°</span> و<span dir="ltr">40°</span>، حسب <b>شكل الحبيبات وحجمها</b>.</p></div>
+    <div class="box pink"><h3>ليش يصير المنحدر أحدّ؟</h3>
+      <ul class="pts">
+        <li><b>النهر يعرّي قاعدة</b> جوانب الوادي.</li>
+        <li><b>الأمواج تصطدم بالجرف الشاطئي</b> وتعرّي قاعدته.</li>
+        <li><b>أنشطة الإنسان</b> غالبًا تكوّن انحدارات غير مستقرة بالغة الحدّة.</li>
+      </ul></div>
+  </div>
+  <p style="margin-top:10px">المنحدر بالغ الحدّة قد يحرّك <b>مساحات كبيرة من الركام</b> أو <b>التربة المتماسكة</b> أو حتى <b>أجزاء من طبقات الجبل</b>. وبعد عملية أو أكثر من التحرّك الكتلي <b>تنخفض حدّة الانحدار فيستعيد استقراره</b>. جرّبها في المختبر: ارفع الزاوية فوق الحد، وشوف الكومة ترجع لزاوية أهدأ.</p>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! زاوية الاستقرار بين 25° و40°، وتعتمد على شكل الحبيبات وحجمها.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>تتراوح زاوية الاستقرار ما بين <span class="gap"></span> استنادًا إلى شكل الحبيبات وحجمها.</p>
+    <div class="opts">
+      <button class="pc" data-no="أقل بكثير من الكتاب. الحبيبات تبقى ثابتة حتى زوايا أكبر من 20°.">⁦5°⁩ و ⁦20°⁩</button>
+      <button class="pc" data-ok>⁦25°⁩ و ⁦40°⁩</button>
+      <button class="pc" data-no="هذي أحدّ من زاوية الاستقرار: عند 60° الحبيبات المفككة تنزلق.">⁦45°⁩ و ⁦60°⁩</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">3.1 إزالة النبات</h2></div>
+  <p>النبات يساعد المنحدر بطريقتين:</p>
+  <div class="cols2">
+    <div class="box mint"><h3>الجذور = حبل</h3><p>الجذور <b>تربط حبيبات التربة</b> والطبقة السطحية المفككة ببعضها، فيستقر المنحدر ويقاوم التعرية.</p></div>
+    <div class="box sky"><h3>الأوراق = مظلّة</h3><p>النبات يعمل <b>كدرع</b> يحمي التربة من <b>التعرية الناتجة عن هطول الأمطار</b>.</p></div>
+  </div>
+  <p style="margin-top:10px">لما يختفي النبات <b>يزيد التحرّك الكتلي</b>، خاصّة إذا كان <b>المنحدر شديدًا والمياه متوفّرة</b>. ويختفي النبات بسبب <b>قطع الغابات لصناعة الأخشاب</b> أو <b>الحرائق</b>.</p>
+  <h3 style="margin-top:14px">الحرائق تسرّع التحرّك الكتلي بطرق أخرى</h3>
+  <ul class="pts">
+    <li>تنزع النبات اللي يثبّت التربة.</li>
+    <li>تجفّ الطبقة العليا من التربة <b>وتتفكّك</b> (مع الطقس الجافّ) فتميل إلى <b>الانزلاق</b> على المنحدرات الشديدة.</li>
+    <li>قد تكوّن <b>طبقة طاردة غير منفذة للماء</b>: تمنع نفاذ الماء أو تبطئه، فتزيد <b>كمية المياه الجارية</b> وقت المطر، فيتولّد <b>سيل من الطين اللزج والركام الصخري</b>.</li>
+  </ul>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["يزيد التحرّك الكتلي","يساعد على الاستقرار"]'
+       data-items='[["تربة مشبعة بأمطار غزيرة",0],["حريق يجفّف الطبقة العليا ويفكّكها",0],["قطع الغابات لصناعة الأخشاب",0],["أمواج تعرّي قاعدة جرف شاطئي",0],["جذور تربط حبيبات التربة",1,"الجذور تربط الحبيبات وتثبّت المنحدر."],["تربة جافة تماسك حبيباتها قوي",1,"عندما يكون الماء نادرًا يقوم التماسك بتثبيت الحبيبات."],["منحدر انخفضت حدّته بعد انزلاق",1,"بعد التحرّك الكتلي تنخفض حدّة الانحدار فيستعيد استقراره."]]'
+       data-ok="ممتاز! الماء الزائد والحرائق وقطع الغابات وتعرية القاعدة تحفّز الحركة. الجذور والتماسك والانحدار الأهدأ تثبّت المنحدر.">
+    <h3>صنّف <span class="k">نشاط</span></h3>
+    <p>كل حالة: تزيد التحرّك الكتلي، أو تساعد المنحدر يبقى ثابتًا؟</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">4.1 الزلازل</h2></div>
+  <p>الزلازل من <b>أهم المحفّزات</b>، لأنها مع <b>الارتدادات</b> اللي بعدها <b>تخلخل كميات ضخمة</b> من الصخور والمواد غير المتماسكة <b>وتقتلعها</b>.</p>
+  <p>وفيه شي غريب: الاهتزاز العنيف يخلّي المواد السطحية <b>المشبعة بالماء</b> تفقد تماسكها و<b>تنساب مثل السوائل</b>. هذا اسمه <b>التسييل</b> <span class="en" dir="ltr">Liquefaction</span>. جرّبه في المختبر: شغّل الماء، ثم الزلزال.</p>
+  <p class="note" style="margin-top:10px"><span class="help">للفهم فقط</span>هزّ كوب رمل مبلول بالماء: سطحه يصير طريًّا ويلمع بالماء، والرمل يتصرّف كأنه عجين سائل.</p>
+
+  <div class="act" data-act="match" data-key="match"
+       data-pairs='[["الماء","يدفع الحبيبات بعيدًا ويلغي تماسكها"],["الانحدار بالغ الحدّة","زاوية أكبر من زاوية الاستقرار"],["إزالة النبات","تختفي الجذور التي تربط التربة"],["الزلازل","اهتزاز يخلخل الصخور وقد يسبّب التسييل"]]'
+       data-ok="صح! هذي المحفّزات الأربعة للتحرّك الكتلي، وكل واحد بطريقته.">
+    <h3>وصّل المحفّز بطريقته <span class="k">نشاط</span></h3>
+    <p>اختر المحفّز، ثم الطريقة اللي يحفّز بها الحركة.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">2. التحرّك الكتلي من دون محفّزات</h2></div>
+  <p>مو كل انزلاق له سبب واضح. كثير من التحرّكات الكتلية <b>السريعة</b> تحدث <b>دون محفّز ظاهر</b>. السبب: <b>تماسك مواد المنحدر يضعف تدريجيًا مع الوقت</b> بفعل:</p>
+  <ul class="pts">
+    <li><b>التجوية</b> لفترة طويلة.</li>
+    <li><b>تسرّب الماء</b>.</li>
+    <li>عوامل طبيعية أخرى.</li>
+  </ul>
+  <p>ولما ينخفض التماسك <b>تحت المستوى اللازم</b> لإبقاء المواد مستقرة على المنحدر، يحدث التحرّك الكتلي. مثل حبل يتآكل شوي شوي ثم ينقطع فجأة بدون ما أحد يشدّه أكثر.</p>
+</section>
+
+<section class="sec" aria-labelledby="s8">
+  <div class="sec-head"><span class="num">8</span><h2 id="s8">مثال محلول: مراجعة الدرس</h2></div>
+  <div class="qbox">(1) كيف تؤدّي إزالة النبات إلى التحرّك الكتلي؟ (2) ما ارتباط الزلازل بالانزلاقات الأرضية؟ (3) كيف يؤثّر الماء في عمليات التحرّك الكتلي؟ (4) هل تحتاج حوادث التحرّك الكتلي السريع إلى محفّز دائمًا؟ اشرح.</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>النبات:</b> جذوره تربط حبيبات التربة والطبقة السطحية المفككة، ويعمل كدرع يحميها من تعرية الأمطار. إزالته (بقطع الغابات أو الحرائق) تزيد التحرّك الكتلي، خاصّة على المنحدرات الشديدة مع توفّر المياه. والحرائق أيضًا تجفّف التربة وتفكّكها، وقد تكوّن طبقة طاردة غير منفذة للماء تزيد المياه الجارية فيتولّد سيل من الطين والركام.</span></li>
+    <li><span><b>الزلازل:</b> من أهم المحفّزات، فهي وارتداداتها تخلخل كميات ضخمة من الصخور والمواد غير المتماسكة وتقتلعها، وقد تجعل المواد المشبعة بالماء تفقد تماسكها وتنساب كالسوائل (التسييل).</span></li>
+    <li><span><b>الماء:</b> عندما تتشبّع التربة بالماء (أمطار غزيرة أو ذوبان جليد طويل) تُدفع الحبيبات بعيدًا عن بعضها ويتلاشى تماسكها، فتنزلق التربة نحو أسفل المنحدر.</span></li>
+    <li><span><span class="ans">لا. كثير من التحرّكات الكتلية السريعة تحدث دون محفّز ظاهر، لأن تماسك مواد المنحدر يضعف تدريجيًا بالتجوية الطويلة وتسرّب الماء، وعندما ينخفض تحت المستوى اللازم للاستقرار يحدث التحرّك الكتلي.</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">9</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">10</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>قلعة الرمل</h3><p>لو غرّقت قلعة الرمل بالماء تنهار وتسيل. الماء الزايد يبعد الحبيبات عن بعضها، تمامًا مثل التربة المشبعة.</p></div>
+    <div class="card"><h3>قطع الطرق في الجبال</h3><p>لما يشقّون طريقًا في جبل، يقطعون قاعدة المنحدر فيصير أحدّ. لذلك تشوف جدرانًا وشبكًا تمسك الصخور.</p></div>
+    <div class="card"><h3>زراعة المنحدرات</h3><p>يزرعون الشجر والعشب على جوانب الطرق والتلال لأن الجذور تربط التربة والأوراق تحميها من المطر.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">11</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>تفقد المواد السطحية المشبعة بالماء تماسكها أثناء الزلزال فتنساب على غرار السوائل. تُسمّى هذه الظاهرة:</p>
+      <div class="opts"><button>التجوية</button><button data-ok>التسييل</button><button>زاوية الاستقرار</button></div>
+      <p class="why" hidden>الصحيح: التسييل (Liquefaction). يحتاج اهتزازًا عنيفًا ومواد مشبعة بالماء.</p></div>
+    <div class="q"><p>بعد الحريق قد تتكوّن في التربة طبقة طاردة غير منفذة للماء، فيكون أثرها:</p>
+      <div class="opts"><button>تقليل المياه الجارية وتثبيت المنحدر</button><button data-ok>زيادة المياه الجارية فيتولّد سيل من الطين والركام</button><button>زيادة زاوية الاستقرار</button></div>
+      <p class="why" hidden>الصحيح: الطبقة تمنع نفاذ الماء أو تبطئه، فتزيد المياه الجارية وقت المطر ويتولّد سيل من الطين اللزج والركام الصخري.</p></div>
+    <div class="q"><p>تحدث بعض التحرّكات الكتلية السريعة دون محفّز ظاهر، والسبب:</p>
+      <div class="opts"><button data-ok>ضعف تماسك مواد المنحدر تدريجيًا بالتجوية وتسرّب الماء</button><button>اختفاء الجاذبية الأرضية</button><button>زيادة النبات على المنحدر</button></div>
+      <p class="why" hidden>الصحيح: التماسك يضعف مع الوقت، وعندما ينخفض تحت المستوى اللازم للاستقرار يحدث التحرّك الكتلي.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li><b>الجاذبية</b> تتحكّم بالتحرّك الكتلي، و<b>أربعة محفّزات</b> تبدؤه: الماء، الانحدارات بالغة الحدّة، إزالة النبات، الزلازل.</li>
+      <li><b>زاوية الاستقرار:</b> الزاوية التي تكون عندها الحبيبات ثابتة، بين <span dir="ltr">25°</span> و<span dir="ltr">40°</span> حسب شكل الحبيبات وحجمها.</li>
+      <li>الماء يلغي التماسك، والزلزال مع التربة المشبعة يسبّب <b>التسييل</b>، وقد يحدث التحرّك الكتلي <b>دون محفّز</b> عندما يضعف التماسك مع الوقت.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الجيولوجيا، الصف الحادي عشر، الوحدة الرابعة، ص 116 إلى 118</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"geo-u4-1-2"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+var svg=$("pSvg"),ang=$("ang"),bW=$("bWater"),bV=$("bVeg"),bQ=$("bQuake"),bR=$("bReset");
+var reduce=false;try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+var S={a:30,wet:false,veg:true,quake:0,slid:0,msg:""},BASE=204,CX=200,HALF=150,anim=null;
+function limit(){var L=36;if(S.veg)L+=4;if(S.wet)L-=12;if(S.quake){L-=S.wet?30:8;}return L;}
+function pile(a){var h=Math.min(170,Math.tan(a*Math.PI/180)*HALF);return {h:h,top:BASE-h};}
+function draw(){
+  var p=pile(S.a),dx=S.quake?(Math.random()*6-3):0,h="";
+  h+='<rect x="0" y="0" width="400" height="230" fill="var(--sky2)"/>';
+  h+='<g transform="translate('+dx.toFixed(1)+',0)">';
+  h+='<rect x="0" y="'+BASE+'" width="400" height="26" fill="var(--rock2)"/>';
+  var L=CX-HALF,R=CX+HALF;
+  h+='<path d="M'+L+' '+BASE+' L'+CX+' '+p.top.toFixed(1)+' L'+R+' '+BASE+' Z" fill="'+(S.wet?'var(--wet)':'var(--rock)')+'" stroke="var(--edge)" stroke-width="2"/>';
+  for(var i=1;i<6;i++){var f=i/6;
+    [[L+(CX-L)*f,BASE-(BASE-p.top)*f],[R-(R-CX)*f,BASE-(BASE-p.top)*f]].forEach(function(q){
+      h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+(q[1]-4).toFixed(1)+'" r="4" fill="var(--boulder)" stroke="var(--edge)" stroke-width=".8"/>';
+      if(S.veg&&i>1)h+='<path d="M'+(q[0]+7).toFixed(1)+' '+(q[1]-1).toFixed(1)+' v-12 m0 5 l-5 -5 m5 2 l5 -5" stroke="var(--leaf)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M'+(q[0]+7).toFixed(1)+' '+(q[1]+1).toFixed(1)+' l-3 9 m3 -9 l3 9" stroke="var(--leaf)" stroke-width="1.2" opacity=".7"/>';
+    });}
+  for(var k=0;k<S.slid;k++){var side=k%2?1:-1,x=CX+side*(HALF+8+(k>>1)*9);h+='<circle cx="'+x+'" cy="'+(BASE-4)+'" r="4.5" fill="var(--boulder)" stroke="var(--edge)" stroke-width=".8"/>';}
+  h+='</g>';
+  var ax=L+40;h+='<path d="M'+ax+' '+BASE+' A40 40 0 0 0 '+(L+40*Math.cos(S.a*Math.PI/180)).toFixed(1)+' '+(BASE-40*Math.sin(S.a*Math.PI/180)).toFixed(1)+'" fill="none" stroke="var(--risk)" stroke-width="2.5"/>';
+  h+='<text x="'+(L+40)+'" y="'+(BASE+18)+'" font-size="13" font-weight="800" fill="var(--text)">'+Math.round(S.a)+'°</text>';
+  h+='<text x="200" y="22" font-size="13" font-weight="800" fill="var(--text)" text-anchor="middle">'+(S.a>limit()?"غير مستقر: الحبيبات تنزلق":"مستقر")+'</text>';
+  svg.innerHTML=h;
+  var r=Math.max(0,Math.min(1,(S.a-limit()+12)/16));
+  $("rk").style.width=Math.round(8+92*r)+"%";$("rk").style.background=r>0.7?"var(--risk)":"var(--calm)";
+  $("angL").textContent=Math.round(S.a)+"°";
+}
+function explain(){
+  var t,L=limit();
+  if(S.quake)t='<b>الأرض تهتز...</b>';
+  else if(S.msg)t=S.msg;
+  else if(!S.veg&&S.a<=L)t='<b>بدون نبات:</b> ما فيه جذور تربط الحبيبات، فالمنحدر صار <b>أضعف</b> ويتحمّل زاوية أقل. ارفع الزاوية وشوف متى ينهار.';
+  else if(S.a>L)t='الزاوية أكبر من اللي تتحمّله الحبيبات: <b>انحدار بالغ الحدّة</b>.';
+  else t='المنحدر <b>ثابت</b> عند هذه الزاوية'+(S.wet?' رغم الماء، لأنه هادئ.':'. جرّب ترفع الزاوية أو تضيف محفّزًا.');
+  $("pOut").innerHTML=t;
+}
+function settle(cause){
+  var L=limit();
+  if(S.a<=L){draw();explain();return;}
+  S.msg=cause;
+  if(anim)clearInterval(anim);
+  var target=Math.max(15,L-1);
+  if(reduce){S.slid=Math.min(16,S.slid+4);S.a=target;finish();return;}
+  anim=setInterval(function(){S.a=Math.max(target,S.a-1.2);if(S.slid<16&&Math.random()<.6)S.slid++;draw();if(S.a<=target){clearInterval(anim);anim=null;finish();}},45);
+}
+function finish(){ang.value=Math.round(S.a);if(!S.quake)S.msg+=' <br>بعد الانزلاق <b>انخفضت حدّة الانحدار</b> إلى '+Math.round(S.a)+'° <b>فاستعاد استقراره</b>.';draw();explain();}
+ang.addEventListener("input",function(){if(anim){clearInterval(anim);anim=null;}S.a=parseInt(ang.value,10);S.msg="";draw();explain();});
+ang.addEventListener("change",function(){settle('الزاوية صارت <b>أحدّ من زاوية الاستقرار</b>، فانزلقت الحبيبات الزائدة.');});
+bW.addEventListener("click",function(){S.wet=!S.wet;bW.setAttribute("aria-pressed",S.wet);S.msg="";settle('<b>التربة تشبّعت بالماء:</b> الماء دفع الحبيبات بعيدًا عن بعضها و<b>تلاشى تماسكها</b>، فانزلقت.');draw();explain();});
+bV.addEventListener("click",function(){S.veg=!S.veg;bV.setAttribute("aria-pressed",S.veg);S.msg="";settle('<b>أُزيل النبات:</b> راحت الجذور اللي كانت تربط الحبيبات، فانزلق المنحدر.');draw();explain();});
+bQ.addEventListener("click",function(){
+  if(anim){clearInterval(anim);anim=null;}
+  S.quake=1;S.msg="";draw();explain();
+  var n=0,shake=setInterval(function(){draw();if(++n>14){clearInterval(shake);var L=limit();
+    var moved=S.a>L;
+    if(moved){S.slid=Math.min(16,S.slid+(S.wet?8:4));S.a=Math.max(S.wet?15:L,15);ang.value=Math.round(S.a);}
+    S.msg=!moved?'<b>زلزال:</b> اهتزّت الكومة لكنها بقيت ثابتة لأن زاويتها هادئة والتربة جافة. جرّب زاوية أحدّ، أو شغّل الماء ثم الزلزال.':S.wet?'<b>تسييل!</b> الاهتزاز العنيف خلّى التربة <b>المشبعة بالماء</b> تفقد تماسكها وتنساب مثل السائل، فانهارت حتى الزوايا الهادئة.':'<b>زلزال:</b> الاهتزاز خلخل الحبيبات غير المتماسكة واقتلعها، فنزل اللي كان على الحافة.';
+    S.quake=0;draw();explain();}},reduce?1:50);
+});
+bR.addEventListener("click",function(){if(anim){clearInterval(anim);anim=null;}S={a:30,wet:false,veg:true,quake:0,slid:0,msg:""};ang.value=30;bW.setAttribute("aria-pressed","false");bV.setAttribute("aria-pressed","true");draw();explain();});
+window.addEventListener("masar-theme",draw);document.addEventListener("masar-theme",draw);
+draw();explain();
+})();
+</script>
+</body>
+</html>
