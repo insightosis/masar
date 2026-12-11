@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القاعدة التجريبية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr],bdi[dir=ltr],b[dir=ltr]{unicode-bidi:isolate}
+span[dir=ltr]{white-space:nowrap}
+body{--plane:#f1edff;--curve:#8a63f2;--mean:#e8825f;--r1:#f7c3e0;--r2:#bfe8b8;--r3:#c9bdf5;--sel:#ffd66b;--grid:#ded6ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--plane:#24203d;--curve:#c3a8ff;--mean:#ff9f7a;--r1:#6b3a5c;--r2:#2f5a3a;--r3:#463a78;--sel:#9a7a1e;--grid:#3a3460}}
+:root[data-theme="dark"] body{--plane:#24203d;--curve:#c3a8ff;--mean:#ff9f7a;--r1:#6b3a5c;--r2:#2f5a3a;--r3:#463a78;--sel:#9a7a1e;--grid:#3a3460}
+.stage{display:block;width:100%;max-width:420px;margin-inline:auto;height:auto;border-radius:20px;background:var(--plane);box-shadow:var(--press);margin-top:10px}
+.stage text{font-family:var(--body);font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.stage .rg{cursor:pointer}
+.stage text,.stage line,.stage path:not(.rg){pointer-events:none}
+.m{font-family:"Noto Serif",Georgia,serif;font-style:italic;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.m sub{font-size:.66em}
+.xb{text-decoration:overline}
+.labout{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px;min-height:2.4em}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.presets button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;padding:7px 12px;border-radius:14px;background:var(--card);color:var(--text);box-shadow:var(--clay-sm)}
+.presets button[aria-pressed="true"]{background:var(--soft);outline:2px solid var(--sc)}
+.sl{display:grid;grid-template-columns:4.6em 1fr 3em;align-items:center;gap:8px;margin-top:6px}
+.sl label{font-weight:800;font-size:14px}
+.sl input{width:100%;accent-color:var(--sc)}
+.sl output{font-weight:800;text-align:center;direction:ltr}
+.lawbox{margin-top:12px;padding:14px 16px;border-radius:22px;background:var(--p-butter);box-shadow:var(--clay-sm);line-height:1.9}
+.rule{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;align-items:center;margin-top:8px;padding:8px 10px;border-radius:16px;background:var(--card);box-shadow:var(--clay-sm)}
+.rule .pct{display:grid;place-items:center;height:2.4em;border-radius:12px;font-weight:800;direction:ltr}
+.rule>span{min-width:0}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media (max-width:520px){.cols2{grid-template-columns:1fr}}
+.stp{counter-reset:s;list-style:none;padding:0;margin:10px 0 0}
+.stp li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;margin-top:8px;padding:10px 12px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);font-size:15px}
+.stp li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-weight:800}
+.stp li>span{min-width:0}
+.gp>*{min-width:0}
+.gp bdi{display:inline-block;max-width:100%;white-space:normal;vertical-align:top}
+.helpt{font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky)}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الرياضيات</span><span class="chip">الدرس 6-5 · ص 216 إلى 219</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة السادسة: الإحصاء</p>
+  <h1 id="t">القاعدة التجريبية</h1>
+  <p>قِس أطوال 1000 طالب في المدرسة. أغلبهم <b>قريبون من المتوسط</b>، وقليل جداً قصار جداً أو طوال جداً. لو رسمت التكرارات يطلع لك شكل <mark>جرس</mark>. ومع الجرس قاعدة سحرية: إذا عرفت <span class="m"><span class="xb">x</span></span> و<span class="m">σ</span> فقط، تقدر تقول <b>كم في المئة</b> من الطلاب في أي فترة، بدون ما تعدّهم.</p>
+</section>
+
+<section class="panel" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر الجرس: كم في المئة داخل الفترة؟</h2></div>
+  <p class="cap" style="margin-top:0">أطوال طلاب (cm) توزيعها طبيعي. حرّك المتوسط والانحراف المعياري، واختر كم انحرافاً معيارياً تبتعد عن المتوسط.</p>
+  <div class="presets" id="kb" role="group" aria-label="اختر عدد الانحرافات المعيارية"></div>
+  <svg class="stage" id="bell" style="direction:ltr" viewBox="0 0 360 210" role="img" aria-label="منحنى جرس متماثل حول المتوسط، والجزء المظلّل هو الفترة من المتوسط ناقص k انحراف معياري إلى المتوسط زائد k انحراف معياري، وتحت المحور القيم المقابلة"></svg>
+  <div class="sl"><label for="mu">المتوسط <span class="m"><span class="xb">x</span></span></label><input id="mu" type="range" min="140" max="180" step="1" value="160" dir="ltr"><output for="mu"></output></div>
+  <div class="sl"><label for="sd">الانحراف <span class="m">σ</span></label><input id="sd" type="range" min="2" max="12" step="1" value="6" dir="ltr"><output for="sd"></output></div>
+  <div class="labout" id="bOut" aria-live="polite"></div>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس ومصطلحاته</h2></div>
+  <div class="syms">
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub"><span class="m xb">x</span></span><div><h3>المتوسط الحسابي <span class="en">Mean</span></h3><p>مركز البيانات، وفي التوزيع الطبيعي هو <b>قمّة الجرس</b> بالضبط.</p><span class="hook">الخط فوق x = متوسط.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub"><span class="m">σ</span></span><div><h3>الانحراف المعياري <span class="en">Standard Deviation</span></h3><p>"خطوة" نمشيها يميناً ويساراً من المتوسط: خطوة، خطوتان، ثلاث خطوات.</p><span class="hook">σ = طول الخطوة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub"><span>🔔</span></span><div><h3>التوزيع الطبيعي <span class="en">Normal Distribution</span></h3><p>توزيع البيانات <b>بشكل متماثل</b> حول المتوسط الحسابي، ومنحناه التكراري على شكل جرس.</p><span class="hook">طبيعي = الجرس المتماثل.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub"><span style="font-size:.9em;font-weight:800">%</span></span><div><h3>القاعدة التجريبية <span class="en">Empirical Rule</span></h3><p>تقول كم في المئة من البيانات تقع على بُعد خطوة أو خطوتين أو ثلاث خطوات σ من المتوسط.</p><span class="hook">68 ثم 95 ثم 99.7: كل خطوة تضيف أقل.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub"><span style="font-weight:800;direction:ltr">[ , ]</span></span><div><h3>الفترة</h3><p>كل القيم من الطرف الأيسر إلى الطرف الأيمن. نكتبها بقوسين مربّعين.</p><span class="hook">اطرح للطرف الأيسر، واجمع للأيمن.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">المدى والانحراف المعياري: تذكير</h2></div>
+  <div class="cols2">
+    <div class="box butter"><h3>بيانات متقاربة</h3><p><span dir="ltr">14, 15, 16, 17, 18</span><br>المدى = 4، <span class="m"><span class="xb">x</span> = 16</span>، <span class="m">σ ≈ 1.414</span><br>القيم <b>تتجمّع</b> حول المتوسط.</p></div>
+    <div class="box mint"><h3>بيانات متباعدة</h3><p><span dir="ltr">3, 9, 17, 23, 28</span><br>المدى = 25، المتوسط = 16، <span class="m">σ ≈ 9.077</span><br>القيم <b>تبتعد</b> عن المتوسط.</p></div>
+  </div>
+  <p style="margin-top:10px">نفس المتوسط 16، لكن <span class="m">σ</span> يكشف الفرق. والآن: إذا كانت البيانات موزّعة بطريقة خاصة اسمها <b>التوزيع الطبيعي</b>، نقدر نعرف أكثر من "قريبة أو بعيدة": نعرف <b>النسبة المئوية</b>.</p>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">التوزيع الطبيعي: شكل الجرس</h2></div>
+  <svg class="stage" id="plain" style="direction:ltr" viewBox="0 0 360 146" role="img" aria-label="منحنى جرس متماثل، خط متقطّع في المنتصف عند المتوسط وعليه: المتوسط = الوسيط = المنوال، والطرفان يقتربان من المحور ولا يلمسانه"></svg>
+  <p style="margin-top:10px"><b>من خواص منحنى التوزيع الطبيعي:</b></p>
+  <ol class="stp">
+    <li><span>على شكل <b>ناقوس (جرس) متماثل</b> حول المتوسط الحسابي: النصف الأيسر صورة مرآة للأيمن.</span></li>
+    <li><span>تتساوى فيه قيم <b>المتوسط الحسابي والوسيط والمنوال</b>: الثلاثة عند القمّة.</span></li>
+    <li><span>طرفاه <b>ينحدران تدريجياً</b> ويمتدان إلى ما لا نهاية، و<b>لا يلتقيان</b> مع المحور الأفقي أبداً.</span></li>
+  </ol>
+
+  <div class="act" data-act="sort" data-key="sort" data-bins='["من خواص التوزيع الطبيعي","ليست من خواصه"]'
+       data-items='[["متماثل حول المتوسط الحسابي",0,"الجرس متماثل: يسار المتوسط صورة مرآة ليمينه."],["المتوسط = الوسيط = المنوال",0,"في التوزيع الطبيعي الثلاثة عند القمّة نفسها."],["طرفاه يقتربان من المحور الأفقي ولا يلمسانه",0,"الطرفان يمتدّان إلى ما لا نهاية بدون ما يلتقيان بالمحور."],["قمّته على يمين المتوسط",1,"القمّة فوق المتوسط بالضبط، لا يمينه ولا يساره."],["طرفاه يلمسان المحور عند x̄ ± 3σ",1,"حتى بعد 3σ يبقى جزء صغير (0.15%) على كل جهة، والطرفان لا يلمسان المحور."],["المنوال أكبر من المتوسط",1,"هذا توزيع ملتوٍ، لا طبيعي. في الطبيعي المنوال = المتوسط."]]'
+       data-ok="ممتاز! جرس متماثل، المتوسط والوسيط والمنوال متساوية، والطرفان لا يلمسان المحور أبداً.">
+    <h3>صنّف <span class="k">نشاط</span></h3>
+    <p>كل جملة: من خواص منحنى التوزيع الطبيعي أم لا؟</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">القاعدة التجريبية</h2></div>
+  <p>إذا عرفنا <span class="m"><span class="xb">x</span></span> و<span class="m">σ</span> لبيانات كمّية، ومنحناها التكراري <b>على شكل جرس</b>، نطبّق القاعدة:</p>
+  <div class="lawbox">
+    <div class="rule"><span class="pct" style="background:var(--r1)">68%</span><span>حوالى <b>68%</b> من القيم تقع في الفترة <span class="m">[<span class="xb">x</span> − σ, <span class="xb">x</span> + σ]</span></span></div>
+    <div class="rule"><span class="pct" style="background:var(--r2)">95%</span><span>حوالى <b>95%</b> من القيم تقع في الفترة <span class="m">[<span class="xb">x</span> − 2σ, <span class="xb">x</span> + 2σ]</span></span></div>
+    <div class="rule"><span class="pct" style="background:var(--r3)">99.7%</span><span>حوالى <b>99.7%</b> من القيم تقع في الفترة <span class="m">[<span class="xb">x</span> − 3σ, <span class="xb">x</span> + 3σ]</span></span></div>
+  </div>
+  <div class="tip" style="margin-top:10px"><b>للحفظ:</b> 68 ثم 95 ثم 99.7. خطوة واحدة تأخذ ثلثي البيانات تقريباً، وثلاث خطوات تأخذ <b>كلها تقريباً</b>. والباقي خارج <span class="m">3σ</span> هو 0.3% فقط (0.15% على كل جهة).</div>
+
+  <div class="act" data-act="gap" data-key="gap" data-ok="صح! 95% من البيانات تبعد عن المتوسط خطوتين σ على الأكثر: ⁦[x̄ − 2σ, x̄ + 2σ]⁩.">
+    <h3>أكمل الناقص <span class="k">نشاط</span></h3>
+    <p>حوالى <b>95%</b> من قيم البيانات تقع في الفترة:</p>
+    <p style="direction:ltr;text-align:center;font-size:1.2rem"><span class="m">[<span class="xb">x</span> − </span><span class="gap"></span><span class="m">, <span class="xb">x</span> + 2σ]</span></p>
+    <div class="opts"><button class="pc" data-no="خطوة σ واحدة تعطي 68% فقط.">σ</button><button class="pc" data-ok>2σ</button><button class="pc" data-no="ثلاث خطوات 3σ تعطي 99.7%.">3σ</button><button class="pc" data-no="ليس نصف σ. القاعدة تمشي بخطوات كاملة: σ ثم 2σ ثم 3σ.">σ ÷ 2</button></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">قطّع الجرس واجمع</h2></div>
+  <p>لأن الجرس متماثل، نقسم كل نسبة نصفين: <b>68% = 34% + 34%</b>. والفرق بين 95% و68% هو 27% = <b>13.5% + 13.5%</b>. وما يبقى خارج <span class="m">2σ</span> هو 5% = <b>2.5% + 2.5%</b>.</p>
+  <p class="cap">اضغط على القطع لتختارها، وشوف مجموعها. جرّب: كم في المئة <b>أكبر من</b> <span class="m"><span class="xb">x</span> − σ</span>؟</p>
+  <svg class="stage" id="pick" style="direction:ltr" viewBox="0 0 360 190" role="img" aria-label="جرس مقسوم إلى ست قطع: 2.5% و 13.5% و 34% و 34% و 13.5% و 2.5%، تحت المحور x̄ − 2σ و x̄ − σ و x̄ و x̄ + σ و x̄ + 2σ. اضغط القطع لجمع نسبها"></svg>
+  <div class="row" style="margin-top:8px"><button class="lite" id="pickClr" type="button">امسح الاختيار</button></div>
+  <div class="labout" id="pOut" aria-live="polite"></div>
+  <div class="note" style="margin-top:10px"><b>قاعدة سريعة:</b> "أكبر من <span class="m"><span class="xb">x</span> − σ</span>" = 34 + 34 + 13.5 + 2.5 = <b>84%</b>. "أقل من <span class="m"><span class="xb">x</span> − 2σ</span>" = <b>2.5%</b>. "أقل من <span class="m"><span class="xb">x</span></span>" = <b>50%</b>.</div>
+
+  <div class="act" data-act="type" data-key="type" data-answer="97.5" data-tol="0.05"
+       data-ok="صح! 20 − 2×2 = 16، يعني 16 h هي x̄ − 2σ. أكبر منها = 100% − 2.5% = 97.5% (أو 13.5 + 34 + 34 + 13.5 + 2.5)."
+       data-hint="أوجد كم خطوة σ بين 16 و 20: (20 − 16) ÷ 2 = 2، يعني 16 = x̄ − 2σ. الآن اجمع كل القطع اللي على يمينها."
+       data-no="ليس هذا. 16 h هي x̄ − 2σ، والجزء الوحيد اللي على يسارها هو 2.5%. كل الباقي أكبر منها.">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>عمر شحن بطارية جوال: متوسط <span dir="ltr">20 h</span> وانحراف معياري <span dir="ltr">2 h</span>، والتوزيع طبيعي. كم <b>في المئة</b> من الجوالات يدوم شحنها <b>أكثر من</b> <span dir="ltr">16 h</span>؟ (اكتب الرقم بدون %)</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">مثال محلول: مصنع العصير</h2></div>
+  <div class="qbox">حجم علب عصير في مصنع: المتوسط الحسابي <span dir="ltr">250 mL</span> والانحراف المعياري <span dir="ltr">4 mL</span>، والمنحنى التكراري على شكل جرس.
+    <br>(a) طبّق القاعدة التجريبية.
+    <br>(b) هل نتوقّع علبة حجمها <span dir="ltr">265 mL</span>؟ فسّر.
+    <br>(c) ما النسبة المئوية للعلب التي حجمها <b>أقل من</b> <span dir="ltr">246 mL</span>؟</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>(a)</b> <span class="m"><span class="xb">x</span> = 250</span>، <span class="m">σ = 4</span>:<br>حوالى 68%: <span dir="ltr">⁦[250 − 4, 250 + 4]⁩ = ⁦[246, 254]⁩</span></span></li>
+    <li><span>حوالى 95%: <span dir="ltr">⁦[250 − 8, 250 + 8]⁩ = ⁦[242, 258]⁩</span></span></li>
+    <li><span>حوالى 99.7%: <span dir="ltr">⁦[250 − 12, 250 + 12]⁩ = ⁦[238, 262]⁩</span></span></li>
+    <li><span><b>(b)</b> <span dir="ltr">265</span> تقع <b>خارج</b> الفترة <span dir="ltr">⁦[238, 262]⁩</span> اللي فيها 99.7% من العلب، لذلك <b>من غير المتوقّع</b> أن توجد علبة حجمها <span dir="ltr">265 mL</span>.</span></li>
+    <li><span><b>(c)</b> <span dir="ltr">246 = 250 − 4</span> هي <span class="m"><span class="xb">x</span> − σ</span>. القطع اللي على يسارها: <span dir="ltr">13.5% + 2.5% = 16%</span>. <span class="ans">حوالى 16% من العلب أقل من 246 mL</span></span></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">7</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd2">
+  <div class="sec-head"><span class="num">8</span><h2 id="sd2">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>مراقبة الجودة</h3><p>المصانع تستخدم القاعدة التجريبية لدراسة الجودة: منتج يطلع خارج <span class="m">3σ</span> علامة إن في الآلة خلل.</p></div>
+    <div class="card"><h3>ضمان البطاريات</h3><p>الشركة تختار مدّة الضمان بحيث تخرب قبلها نسبة صغيرة جداً من البطاريات، مثل 2.5%.</p></div>
+    <div class="card"><h3>مقاسات الملابس</h3><p>أطوال الناس تقريباً جرس. لهذا المحلات تجيب كثيراً من المقاسات الوسطى وقليلاً من الصغيرة جداً والكبيرة جداً.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">9</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>درجات اختبار توزيعها طبيعي: <span class="m"><span class="xb">x</span> = 70</span> و<span class="m">σ = 5</span>. الفترة التي تقع فيها حوالى 99.7% من الدرجات:</p>
+      <div class="opts"><button>⁦[65, 75]⁩</button><button>⁦[60, 80]⁩</button><button data-ok>⁦[55, 85]⁩</button></div>
+      <p class="why" hidden>الصحيح ⁦[55, 85]⁩: 3σ = 15، و 70 − 15 = 55، و 70 + 15 = 85. أما ⁦[65, 75]⁩ فهي 68%، و ⁦[60, 80]⁩ هي 95%.</p></div>
+    <div class="q"><p>في التوزيع الطبيعي، النسبة المئوية للقيم الواقعة بين <span class="m"><span class="xb">x</span></span> و<span class="m"><span class="xb">x</span> + σ</span>:</p>
+      <div class="opts"><button>68%</button><button data-ok>34%</button><button>13.5%</button></div>
+      <p class="why" hidden>الصحيح 34%: الفترة ⁦[x̄ − σ, x̄ + σ]⁩ فيها 68%، والجرس متماثل، فكل نصف 34%.</p></div>
+    <div class="q"><p>متوسط وزن أكياس رز <span dir="ltr">5 kg</span> و<span class="m">σ = 0.1 kg</span> والتوزيع طبيعي. كيس وزنه <span dir="ltr">5.4 kg</span>:</p>
+      <div class="opts"><button>متوقّع، لأنه قريب من 5</button><button data-ok>غير متوقّع، لأنه خارج ⁦[4.7, 5.3]⁩</button><button>متوقّع، لأنه داخل ⁦[4.8, 5.2]⁩</button></div>
+      <p class="why" hidden>الصحيح: 3σ = 0.3، فالفترة اللي فيها 99.7% هي ⁦[4.7, 5.3]⁩. و 5.4 خارجها، فوجوده غير متوقّع.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>التوزيع الطبيعي جرس متماثل حول <span class="m"><span class="xb">x</span></span>، فيه المتوسط = الوسيط = المنوال، وطرفاه لا يلمسان المحور.</li>
+      <li>القاعدة التجريبية: 68% في <span class="m">[<span class="xb">x</span> − σ, <span class="xb">x</span> + σ]</span>، و95% في <span class="m">[<span class="xb">x</span> − 2σ, <span class="xb">x</span> + 2σ]</span>، و99.7% في <span class="m">[<span class="xb">x</span> − 3σ, <span class="xb">x</span> + 3σ]</span>.</li>
+      <li>القطع: 34% + 34%، ثم 13.5% + 13.5%، ثم 2.5% + 2.5%، وقيمة خارج فترة 99.7% غير متوقّعة.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الرياضيات، الصف الحادي عشر، الوحدة السادسة، ص 216 إلى 219</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"math-u6-6-5"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function T(x,y,s,c,fs,w){return '<text x="'+x+'" y="'+y+'" fill="'+(c||"var(--text)")+'"'+(fs?' style="font-size:'+fs+'px'+(w?';font-weight:'+w:'')+'"':'')+'>'+s+'</text>';}
+function f(z){return Math.exp(-z*z/2);}
+/* curve geometry: z from -3.6 to 3.6 */
+function G(x0,x1,base,H){var s=(x1-x0)/7.2;return {X:function(z){return x0+(z+3.6)*s;},Y:function(z){return base-H*f(z);},base:base};}
+function path(g,a,b){var d="M"+g.X(a).toFixed(1)+","+g.base;for(var z=a;z<=b+1e-9;z+=0.05)d+=" L"+g.X(z).toFixed(1)+","+g.Y(z).toFixed(1);d+=" L"+g.X(b).toFixed(1)+","+g.base+" Z";return d;}
+function line(g){var d="";for(var z=-3.6;z<=3.6001;z+=0.05)d+=(d?" L":"M")+g.X(z).toFixed(1)+","+g.Y(z).toFixed(1);return '<path d="'+d+'" fill="none" stroke="var(--curve)" stroke-width="3"/>';}
+var XB='x̄';
+
+/* ---- plain bell ---- */
+(function(){var g=G(20,340,118,96),h='';
+  h+='<line x1="14" y1="118" x2="348" y2="118" stroke="var(--muted)" stroke-width="2"/>';
+  h+='<path d="'+path(g,-3.6,3.6)+'" fill="var(--r1)" opacity=".55"/>'+line(g);
+  h+='<line x1="180" y1="24" x2="180" y2="118" stroke="var(--mean)" stroke-width="2.5" stroke-dasharray="5 4"/>';
+  h+=T(180,134,XB,"var(--mean)",14)+T(180,12,"المتوسط = الوسيط = المنوال","var(--mean)",11);
+  h+=T(52,100,"يقترب ولا يلمس","var(--muted)",10)+T(308,100,"يقترب ولا يلمس","var(--muted)",10);
+  $("plain").innerHTML=h;})();
+
+/* ---- lab: bell with k-sigma band ---- */
+var K=1,PCT={1:"68",2:"95",3:"99.7"},kb=$("kb");
+[1,2,3].forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=(k===1?"σ":k+"σ")+" ± ";b.setAttribute("aria-pressed",k===1?"true":"false");
+  b.addEventListener("click",function(){K=k;[].forEach.call(kb.children,function(c,j){c.setAttribute("aria-pressed",j===k-1?"true":"false");});draw();});kb.appendChild(b);});
+var mu=$("mu"),sd=$("sd");
+function draw(){
+  var m=+mu.value,s=+sd.value,g=G(20,340,150,120),h='';
+  var fill=K===1?"var(--r1)":K===2?"var(--r2)":"var(--r3)";
+  h+='<path d="'+path(g,-K,K)+'" fill="'+fill+'"/>';
+  h+=line(g);
+  h+='<line x1="14" y1="150" x2="348" y2="150" stroke="var(--muted)" stroke-width="2"/>';
+  for(var z=-3;z<=3;z++){var x=g.X(z),on=Math.abs(z)<=K;
+    h+='<line x1="'+x+'" y1="146" x2="'+x+'" y2="154" stroke="var(--muted)" stroke-width="1.5"/>';
+    h+=T(x,166,String(m+z*s),on?"var(--text)":"var(--muted)",11,on?800:500);
+    h+=T(x,182,z===0?XB:(z>0?"+":"−")+(Math.abs(z)===1?"":Math.abs(z))+"σ","var(--muted)",10);}
+  h+='<line x1="180" y1="26" x2="180" y2="150" stroke="var(--mean)" stroke-width="2" stroke-dasharray="5 4"/>';
+  h+=T(180,96,PCT[K]+"%","var(--text)",17,800);
+  h+='<line x1="'+g.X(-K)+'" y1="198" x2="'+g.X(K)+'" y2="198" stroke="var(--sc)" stroke-width="3" stroke-linecap="round"/>';
+  $("bell").innerHTML=h;
+  mu.nextElementSibling.textContent=m;sd.nextElementSibling.textContent=s;
+  var a=m-K*s,b=m+K*s,ks=K===1?"σ":K+"σ";
+  $("bOut").innerHTML='الفترة <span class="m">[<span class="xb">x</span> − '+ks+', <span class="xb">x</span> + '+ks+']</span> = <span dir="ltr">['+m+' − '+(K*s)+', '+m+' + '+(K*s)+'] = ['+a+', '+b+']</span><br>حوالى <b>'+PCT[K]+'%</b> من الطلاب أطوالهم بين <span dir="ltr">'+a+' cm</span> و<span dir="ltr">'+b+' cm</span>.'+(K===3?' تقريباً الكل: طالب خارج هذه الفترة نادر جداً.':'');
+}
+mu.addEventListener("input",draw);sd.addEventListener("input",draw);draw();
+
+/* ---- pick pieces ---- */
+var P=[[-3.6,-2,"2.5"],[-2,-1,"13.5"],[-1,0,"34"],[0,1,"34"],[1,2,"13.5"],[2,3.6,"2.5"]],SEL=[0,0,0,0,0,0];
+var CL=["var(--r3)","var(--r2)","var(--r1)","var(--r1)","var(--r2)","var(--r3)"];
+function drawP(){
+  var g=G(20,340,140,118),h='';
+  P.forEach(function(p,i){h+='<rect class="rg" data-i="'+i+'" x="'+g.X(p[0]).toFixed(1)+'" y="8" width="'+(g.X(p[1])-g.X(p[0])).toFixed(1)+'" height="160" fill="transparent"/>';});
+  P.forEach(function(p,i){h+='<path class="rg" data-i="'+i+'" d="'+path(g,p[0],p[1])+'" fill="'+(SEL[i]?"var(--sel)":CL[i])+'" stroke="var(--card)" stroke-width="1.5" tabindex="0" role="button" aria-pressed="'+(SEL[i]?"true":"false")+'" aria-label="قطعة '+p[2]+'%"/>';});
+  h+=line(g)+'<line x1="14" y1="140" x2="348" y2="140" stroke="var(--muted)" stroke-width="2"/>';
+  var lab=[[-2.55,128],[-1.5,118],[-0.5,90],[0.5,90],[1.5,118],[2.55,128]];
+  P.forEach(function(p,i){h+=T(g.X(lab[i][0]),lab[i][1],p[2]+"%","var(--text)",i===2||i===3?13:10,800);});
+  [-2,-1,0,1,2].forEach(function(z){var x=g.X(z);h+='<line x1="'+x+'" y1="136" x2="'+x+'" y2="144" stroke="var(--muted)" stroke-width="1.5"/>'+T(x,158,z===0?XB:XB+(z>0?"+":"−")+(Math.abs(z)===1?"":Math.abs(z))+"σ","var(--muted)",10);});
+  $("pick").innerHTML=h;
+  var sum=0,parts=[];SEL.forEach(function(v,i){if(v){sum+=+P[i][2];parts.push(P[i][2]);}});
+  $("pOut").innerHTML=parts.length?'<span dir="ltr">'+parts.join("% + ")+'% = <b>'+(Math.round(sum*10)/10)+'%</b></span>'+({"001111":' ← هذه "أكبر من x̄ − σ" بالضبط.',"111100":' ← هذه "أقل من x̄ + σ".',"111111":' ← الجرس كله.',"000111":' ← نصف الجرس: أكبر من x̄.',"100000":' ← أقل من x̄ − 2σ.',"110000":' ← أقل من x̄ − σ.'}[SEL.join("")]||''):'اختر قطعة أو أكثر.';
+}
+$("pick").addEventListener("click",function(e){var t=e.target.closest(".rg");if(!t)return;var i=+t.getAttribute("data-i");SEL[i]=SEL[i]?0:1;drawP();});
+$("pick").addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target.closest(".rg");if(!t)return;e.preventDefault();var i=+t.getAttribute("data-i");SEL[i]=SEL[i]?0:1;drawP();var n=$("pick").querySelector('[data-i="'+i+'"]');if(n)n.focus();});
+$("pickClr").addEventListener("click",function(){SEL=[0,0,0,0,0,0];drawP();});
+drawP();
+window.addEventListener("masar-theme",function(){draw();drawP();});
+})();
+</script>
+</body>
+</html>
