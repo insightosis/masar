@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="physics">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسارات الأقمار الصناعية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr]{unicode-bidi:isolate;white-space:nowrap}
+.plab{display:block;width:100%;height:auto;border-radius:22px;background:var(--sky);box-shadow:var(--press)}
+.plab text,.mini text{direction:ltr}
+.mini{display:block;width:100%;max-width:380px;height:auto;margin:8px auto 0;border-radius:16px;background:var(--sky)}
+.help{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:9px;background:var(--p-sky);color:var(--text);margin-inline-end:6px}
+.ctl input[type=range]{direction:ltr;width:100%}
+.meter{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.meter>div{padding:8px 6px;border-radius:18px;background:var(--card);box-shadow:var(--clay-sm);text-align:center;font-size:12.5px;font-weight:700}
+.meter b{display:block;font-family:var(--display);font-size:1.12rem;direction:ltr}
+.ebar{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:10px;font-size:13px;font-weight:700}
+.ebar .tr{height:16px;border-radius:9px;background:var(--card);box-shadow:var(--press);overflow:hidden;direction:ltr}
+.ebar .tr i{display:block;height:100%;border-radius:9px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tbl2{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:14px;margin-top:8px}
+.tbl2 td,.tbl2 th{padding:7px 8px;background:var(--card);text-align:center}
+.tbl2 th{background:var(--p-peach);font-size:12.5px}
+.tbl2 td:first-child,.tbl2 th:first-child{border-radius:0 14px 14px 0}
+.tbl2 td:last-child,.tbl2 th:last-child{border-radius:14px 0 0 14px}
+.tbl2 td.n{direction:ltr;unicode-bidi:isolate;font-weight:800;white-space:nowrap}
+.sub{display:block;margin-top:8px;padding:10px 12px;border-radius:16px;background:var(--card);box-shadow:var(--clay-sm);overflow-x:auto;text-align:center}
+.sub .f{font-size:1rem}
+.law .lawf{font-size:1.15rem}
+.rad .frac{font-size:.92em}
+@media (max-width:420px){.two2{grid-template-columns:1fr}.law .lawf{font-size:1rem}.sub .f{font-size:.86rem}.meter b{font-size:1rem}.tbl2{font-size:13px}}
+</style>
+</head>
+<body style="--sc:#f07c2a">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الدرس"><span class="chip">الفيزياء</span><span class="chip">الدرس 4-1 · ص 105 إلى 110</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">الوحدة الثانية · الفصل الرابع: حركة الأقمار الصناعية</p>
+  <h1 id="t">مسارات الأقمار الصناعية</h1>
+  <p>الأرض تجذب القمر الصناعي طول الوقت. يعني هو <b>يسقط</b> نحوها في كل لحظة! فليش ما يطيح علينا أبداً؟ لأنه يتحرّك <mark>جانبياً بسرعة كبيرة</mark>، فكلما سقط قليلاً، انحنى سطح الأرض تحته بنفس المقدار. السرّ كله في <b>سرعة الإطلاق</b>.</p>
+</section>
+
+<section class="panel" aria-labelledby="lab-title">
+  <div class="lab-head"><h2 id="lab-title">مختبر الإطلاق</h2><span class="legend"><span><i style="background:var(--vy)"></i>السرعة</span><span><i style="background:var(--vx)"></i>قوة الجاذبية</span></span></div>
+  <svg class="plab" id="orb" viewBox="0 0 400 300" role="img" aria-label="الأرض وقمر صناعي يُطلق أفقياً من النقطة B فوقها، ومسار القمر يتغيّر بحسب سرعة الإطلاق"></svg>
+  <div class="controls">
+    <div class="ctl"><label for="v0"><span>سرعة الإطلاق v<sub>0</sub> عند النقطة B</span><b id="lv0" dir="ltr"></b></label><input type="range" id="v0" min="8" max="12.5" step="0.1" value="8"></div>
+  </div>
+  <div class="meter"><div>المسار<b id="mType" style="direction:rtl"></b></div><div>السرعة الآن<b id="mV"></b></div><div>بين السرعة والجاذبية<b id="mAng"></b></div></div>
+  <div class="ebar" aria-label="طاقة الحركة وطاقة الوضع">
+    <span>طاقة الحركة KE</span><span class="tr"><i id="bK" style="background:var(--vy)"></i></span>
+    <span>طاقة الوضع PE</span><span class="tr"><i id="bP" style="background:var(--vx)"></i></span>
+    <span>المجموع</span><span class="tr"><i id="bT" style="background:var(--path);width:100%"></i></span>
+  </div>
+  <p class="msg" id="oMsg" aria-live="polite"></p>
+  <p class="cap">جرّب: <span dir="ltr">8</span> ثم <span dir="ltr">9.5</span> ثم <span dir="ltr">11.2</span> ثم <span dir="ltr">12</span>. راقب الزاوية بين السهمين وشريطي الطاقة. (طاقة الوضع هنا مقيسة من النقطة B، والرسم للتوضيح وليس بمقياس رسم.)</p>
+</section>
+
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">رموز الدرس</h2></div>
+  <div class="syms">
+    <div class="sym"><span class="bub sm"><span dir="ltr">v<sub>0</sub></span></span><div><h3>سرعة الإطلاق <span class="en">Launch speed</span></h3><p>السرعة التي يُطلق بها القمر عند النقطة <span dir="ltr">B</span>، <b>عمودية</b> على <span dir="ltr">OB</span>.</p><span class="hook">0 = لحظة البداية.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub sm"><span dir="ltr">v<sub>e</sub></span></span><div><h3>سرعة الإفلات <span class="en">Escape Velocity</span></h3><p>أدنى سرعة يجب أن يتّخذها الجسم ليتحرّر من الجاذبية: <span dir="ltr">(11.2) km/s</span> للأرض.</p><span class="hook">e = escape، يهرب.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub sm"><span dir="ltr">G</span></span><div><h3>ثابت الجذب العام <span class="en">Gravitational constant</span></h3><p><span dir="ltr">G = (6.67 × 10<sup>−11</sup>) N.m²/kg²</span></p><span class="hook">رقم صغير جداً: الجذب يحتاج كتلاً ضخمة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-mint)"><span class="bub sm"><span dir="ltr">M , m</span></span><div><h3>الكتلتان <span class="en">Masses</span></h3><p><span dir="ltr">M</span> كتلة الأرض، و<span dir="ltr">m</span> كتلة القمر الصناعي.</p><span class="hook">الكبيرة كبيرة، والصغيرة صغيرة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-butter)"><span class="bub sm"><span dir="ltr">d</span></span><div><h3>البعد عن مركز الأرض <span class="en">Distance</span></h3><p>بُعد القمر عن <b>مركز</b> الأرض، لا عن سطحها.</p><span class="hook">d من المركز: نصف القطر + الارتفاع.</span></div></div>
+    <div class="sym" style="--bb:var(--p-peach)"><span class="bub sm"><span dir="ltr">v</span></span><div><h3>السرعة الخطية <span class="en">Linear Speed</span></h3><p>سرعة القمر على مداره الدائري، مقدارها <b>ثابت</b>.</p><span class="hook">كم كيلومتر يقطع كل ثانية.</span></div></div>
+    <div class="sym" style="--bb:var(--p-sky)"><span class="bub sm"><span dir="ltr">ω</span></span><div><h3>السرعة الدائرية (الزاوية) <span class="en">Rotational Speed</span></h3><p>الزاوية التي يمسحها القمر كل ثانية، بالـ <span dir="ltr">rad/s</span>.</p><span class="hook">ω تشبه دائرة صغيرة مفتوحة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-pink)"><span class="bub sm"><span dir="ltr">T</span></span><div><h3>الزمن الدوري <span class="en">Period</span></h3><p>زمن دورة كاملة واحدة حول الأرض، بالثواني.</p><span class="hook">T = Time للّفة الواحدة.</span></div></div>
+    <div class="sym" style="--bb:var(--p-lav)"><span class="bub sm"><span dir="ltr">KE , PE</span></span><div><h3>طاقة الحركة وطاقة الوضع <span class="en">Kinetic · Potential Energy</span></h3><p>مجموعهما <b>ثابت</b> في كل مواضع المدار (لا احتكاك).</p><span class="hook">K = حركة، P = مكان.</span></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">أشكال المسارات</h2></div>
+  <p>الإطلاق يتمّ على <b>مرحلتين</b>: صاروخ يحمل القمر إلى نقطة <span dir="ltr">B</span> في الفضاء الخارجي، ثم يُطلق القمر بسرعة <span dir="ltr">v<sub>0</sub></span> <b>عمودية</b> على <span dir="ltr">OB</span> (يعني موازية لسطح الأرض). شكل المسار يعتمد على <span dir="ltr">v<sub>0</sub></span>:</p>
+  <table class="tbl2" aria-label="شكل المسار بحسب سرعة الإطلاق">
+    <thead><tr><th>سرعة الإطلاق</th><th>شكل المسار</th><th>ماذا يحدث؟</th></tr></thead>
+    <tbody>
+      <tr><td class="n">v<sub>0</sub> = (8) km/s</td><td>دائري</td><td>يدور حول الأرض</td></tr>
+      <tr><td class="n">8 &lt; v<sub>0</sub> &lt; v<sub>e</sub></td><td>قطع ناقص (بيضاوي)</td><td>يبقى في مدار الأرض</td></tr>
+      <tr><td class="n">v<sub>0</sub> = v<sub>e</sub></td><td>قطع مكافئ</td><td>يفلت ولا يرجع</td></tr>
+      <tr><td class="n">v<sub>0</sub> &gt; v<sub>e</sub></td><td>قطع زائد</td><td>يفلت ويبتعد نحو اللانهاية</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">و<span dir="ltr">v<sub>e</sub> = (11.2) km/s</span>. في الحالتين الأخيرتين <b>لن يقترب</b> القمر من الأرض مجدّداً. ونفس الحسابات تنفع لحساب سرعة <b>الكواكب حول الشمس</b>.</p>
+
+  <div class="act" data-act="match" data-key="match"
+       data-pairs='[["⁦v₀ = 8 km/s⁩","مسار دائري"],["⁦8 < v₀ < 11.2 km/s⁩","قطع ناقص (بيضاوي)"],["⁦v₀ = 11.2 km/s⁩","قطع مكافئ، يفلت"],["⁦v₀ > 11.2 km/s⁩","قطع زائد، يفلت"]]'
+       data-ok="ممتاز! أقلّ من 11.2 يبقى حول الأرض، و 11.2 فأكثر يفلت.">
+    <h3>وصّل السرعة بشكل المسار <span class="k">نشاط</span></h3>
+    <p>اضغط السرعة ثم شكل مسارها. تقدر تتأكّد من المختبر فوق.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">ليش السرعة ما تتغيّر في المدار الدائري؟</h2></div>
+  <p>تخيّل كرة بولينج تتدحرج على <b>سطح زجاجي أفقي</b> أملس. الجاذبية تسحبها <b>لتحت</b>، لكن الكرة تتحرّك <b>أفقياً</b>. هل الجاذبية تسرّعها؟ لا! لأن الجاذبية <b>عمودية</b> على اتجاه الحركة، وما لها أي <b>مركّبة</b> باتجاه الحركة: لا تدفعها للأمام ولا للخلف.</p>
+  <svg class="mini" id="perp" viewBox="0 0 380 170" aria-hidden="true"></svg>
+  <p class="cap">يسار: الكرة على السطح الأفقي. يمين: القمر في مداره الدائري. في الحالتين الجاذبية تعامد اتجاه الحركة بزاوية <span dir="ltr">90°</span>.</p>
+  <div class="tip"><b>الخلاصة:</b> في المدار الدائري يتعامد اتجاه حركة القمر مع قوة الجاذبية في <b>كل</b> المواضع، فلا يتغيّر <b>مقدار</b> سرعته، بل يتغيّر <b>اتجاهها</b> فقط. فالسرعة متعامدة مع الجاذبية، <b>موازية لسطح الأرض</b>، ومقدارها <b>ثابت</b>.</div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">نحسب السرعة والزمن الدوري</h2></div>
+  <p>قوة جذب الأرض للقمر هي نفسها <b>القوة الجاذبة المركزية</b> التي تلفّه في الدائرة (تذكّر <span dir="ltr">a<sub>c</sub> = v² ÷ d</span> و <span dir="ltr">F = m.a<sub>c</sub></span>). نساوي القوتين:</p>
+  <div class="laws">
+    <div class="law"><h3>(1) قوة الجذب</h3><span class="f lawf">F = G <span class="frac"><span>Mm</span><span>d²</span></span></span></div>
+    <div class="law"><h3>(2) القوة المركزية</h3><span class="f lawf">F = m <span class="frac"><span>v²</span><span>d</span></span></span></div>
+  </div>
+  <p style="margin-top:10px">من (1) و(2): <span dir="ltr">m</span> تختصر من الطرفين، و<span dir="ltr">d</span> مرّة واحدة، فيطلع:</p>
+  <div class="laws" style="grid-template-columns:1fr">
+    <div class="law"><h3>السرعة الخطية للقمر الصناعي</h3><span class="f lawf">v = <span class="rad"><span><span class="frac"><span>GM</span><span>d</span></span></span></span></span><p>لا توجد <span dir="ltr">m</span>: سرعة القمر <b>لا تعتمد على كتلته</b>، بل على كتلة الأرض وبُعده عن مركزها. كلما ابتعد، صارت سرعته أقلّ.</p></div>
+  </div>
+  <p style="margin-top:10px">ومن العلاقة <span dir="ltr">ω = v ÷ d</span> نحصل على السرعة الدائرية، ومن <span dir="ltr">T = 2π ÷ ω</span> على الزمن الدوري:</p>
+  <div class="laws">
+    <div class="law"><h3>السرعة الدائرية (الزاوية)</h3><span class="f lawf">ω = <span class="frac"><span>v</span><span>d</span></span> = <span class="rad"><span><span class="frac"><span>GM</span><span>d³</span></span></span></span></span></div>
+    <div class="law"><h3>الزمن الدوري</h3><span class="f lawf">T = 2π <span class="rad"><span><span class="frac"><span>d³</span><span>GM</span></span></span></span></span><p>أو بتربيع الطرفين: <span dir="ltr">T² = 4π² d³ ÷ GM</span></p></div>
+  </div>
+
+  <div class="act" data-act="order" data-key="order" data-answer='["T","=","2π","√","(d³ ÷ GM)"]' data-extra='["(GM ÷ d³)","4π"]'
+       data-ok="ممتاز! T = 2π √(d³ ÷ GM): كلما زاد البعد d زاد زمن الدورة."
+       data-no="القطع الحمراء في غير مكانها. تحت الجذر في الزمن الدوري: d³ فوق و GM تحت (عكس ω)، وأمام الجذر 2π.">
+    <h3>رتّب القانون <span class="k">نشاط</span></h3>
+    <p>اضغط القطع بالترتيب من اليسار لليمين لتكتب قانون الزمن الدوري. في قطعتين زائدتين!</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">مثال محلول</h2></div>
+  <div class="qbox">قمر صناعي يُكمل دورة كاملة حول الأرض كل <span dir="ltr">2 h</span>. كم ارتفاع مداره عن <b>سطح</b> الأرض؟ علماً أن <span dir="ltr">M = (6 × 10<sup>24</sup>) kg</span> و<span dir="ltr">R = (6400) km</span>.</div>
+  <div class="row"><button class="lite" id="hideSol" type="button" aria-pressed="false">أخفِ الحل وجرّب أولاً</button></div>
+  <ol class="steps" id="steps">
+    <li><span><b>المعلوم:</b> <span dir="ltr">T = 2 × 3600 = (7200) s</span>، <span dir="ltr">M</span>، <span dir="ltr">R = (6.4 × 10<sup>6</sup>) m</span>، <span dir="ltr">G</span>. <b>المجهول:</b> الارتفاع <span dir="ltr">h</span>، والبعد عن المركز <span dir="ltr">d = R + h</span>.</span></li>
+    <li><span><b>القانون:</b> من <span dir="ltr">T² = 4π² d³ ÷ GM</span> نعزل <span dir="ltr">d³</span>:<span class="sub"><span class="f">d³ = <span class="frac"><span>G M T²</span><span>4π²</span></span></span></span><b>عوّض:</b><span class="sub"><span class="f">d³ = <span class="frac"><span>6.67 × 10<sup>−11</sup> × 6 × 10<sup>24</sup> × 7200²</span><span>4π²</span></span></span></span></span></li>
+    <li><span><b>احسب:</b> <span dir="ltr">d³ ≈ 5.26 × 10<sup>20</sup> m³</span>، إذن <span dir="ltr">d ≈ (8.07 × 10<sup>6</sup>) m</span>.</span></li>
+    <li><span><b>اطرح نصف القطر:</b><span class="sub"><span class="f ans">h = d − R ≈ 8.07 × 10<sup>6</sup> − 6.4 × 10<sup>6</sup></span></span><span class="sub"><span class="f ans">h ≈ (1.67 × 10<sup>6</sup>) m</span></span> أي حوالي <span dir="ltr">1670 km</span>.</span></li>
+    <li><span><b>قيّم:</b> منطقي. مثال الكتاب (دورة كل <span dir="ltr">3 h</span>) يعطي <span dir="ltr">4.17 × 10<sup>6</sup> m</span>: زمن أطول يعني مداراً أبعد.</span></li>
+  </ol>
+  <p class="tip" style="margin-top:10px"><b>فخ:</b> <span dir="ltr">d</span> في القوانين هو البعد عن <b>مركز</b> الأرض. إذا أعطاك الارتفاع عن السطح فاجمعه مع نصف القطر، وإذا طلب الارتفاع فاطرح نصف القطر في النهاية. (في مثال الكتاب كُتب الارتفاع <span dir="ltr">d</span> فصار البعد عن المركز <span dir="ltr">(R + d)</span>.) ولا تنسَ تحويل <span dir="ltr">km</span> إلى <span dir="ltr">m</span> والساعات إلى ثوانٍ.</p>
+
+  <div class="act" data-act="type" data-key="type" data-answer="7.56" data-tol="0.06"
+       data-ok="صح! d = 7 × 10⁶ m، و v = √(4.0 × 10¹⁴ ÷ 7 × 10⁶) ≈ 7.56 × 10³ m/s ≈ 7.56 km/s."
+       data-no="ليست هذه. احسب d من المركز أولاً (6400 + 600 km)، ثم v = √(GM ÷ d) بالمتر، ثم حوّل إلى km/s."
+       data-hint="GM = 6.67 × 10⁻¹¹ × 6 × 10²⁴ ≈ 4.0 × 10¹⁴ ، و d = 7.0 × 10⁶ m">
+    <h3>اكتب الجواب <span class="k">نشاط</span></h3>
+    <p>قمر صناعي يدور على ارتفاع <span dir="ltr">600 km</span> فوق سطح الأرض. احسب سرعته الخطية بالـ <span dir="ltr">km/s</span>. (<span dir="ltr">M = 6 × 10<sup>24</sup> kg</span> ، <span dir="ltr">R = 6400 km</span>)</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s6">
+  <div class="sec-head"><span class="num">6</span><h2 id="s6">مسار القطع الناقص والطاقة</h2></div>
+  <p>إذا كانت سرعة القمر <b>أكبر</b> من <span dir="ltr">(8) km/s</span> و<b>أصغر</b> من <span dir="ltr">(11.2) km/s</span>، يتخطّى المسار الدائري ويبتعد عن الأرض في مسار <b>أقلّ انحناء</b>. الآن حركته <b>ليست عمودية</b> على الجاذبية:</p>
+  <div class="two2">
+    <div class="box sky"><h3>وهو يبتعد</h3><p>الجاذبية لها مركّبة <b>عكس</b> حركته، فتخفض سرعته تدريجياً حتى أبعد نقطة.</p></div>
+    <div class="box peach"><h3>وهو يرجع</h3><p>يقترب من الأرض بسرعة <b>متزايدة</b> حتى تعود لقيمتها الأولى، وتتكرّر الحركة مرّة بعد مرّة.</p></div>
+  </div>
+  <p style="margin-top:10px">هذا المسار اسمه <b>القطع الناقص</b> (<span dir="ltr">Ellipse</span>). <span class="help">جرّبها بيدك</span>ثبّت دبّوسين في ورقة، واربط حولهما خيطاً مرخيّاً، وشدّه بقلم رصاص ولفّ: يطلع قطع ناقص. قرّب الدبوسين يصير أقرب للدائرة، وبعّدهما يصير أطول.</p>
+
+  <h3 style="margin-top:14px">حفظ الطاقة</h3>
+  <p>القمر عنده <b>طاقة حركة</b> (لأنه يتحرّك) و<b>طاقة وضع</b> (لأنه على ارتفاع)، و<b>مجموعهما ثابت</b> في كل المواضع لعدم وجود احتكاك.</p>
+  <div class="two2">
+    <div class="box mint"><h3>المدار الدائري</h3><p>البعد عن المركز <b>ثابت</b> ← طاقة الوضع ثابتة ← طاقة الحركة ثابتة ← <b>السرعة ثابتة</b>.</p></div>
+    <div class="box butter"><h3>القطع الناقص</h3><p>عند <b>الأوج</b> (<span dir="ltr">Apogee</span>، أبعد نقطة): طاقة الوضع <b>أكبر</b> ما يمكن وطاقة الحركة <b>أقلّ</b> ما يمكن. وعند <b>الحضيض</b> (<span dir="ltr">Perigee</span>، أقرب نقطة): العكس.</p></div>
+  </div>
+  <p class="cap">ارجع للمختبر على <span dir="ltr">9.5</span>: القمر <b>يبطئ</b> عند الأوج و<b>يسرع</b> عند الحضيض، وشريط المجموع لا يتغيّر.</p>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+  <div class="sec-head"><span class="num">7</span><h2 id="s7">سرعة الإفلات</h2></div>
+  <p>لو أطلقنا الصاروخ <b>رأسياً</b> لأعلى بسرعة <span dir="ltr">(8) km/s</span>؟ يرجع مع حمولته إلى نقطة إطلاقه بنفس السرعة وينفجر! لذلك يحتاج المكوك <b>مرحلتين</b>: إطلاق <b>رأسي</b> حتى يخرج من الغلاف الجوّي، ثم إطلاق <b>أفقي</b> بسرعة <span dir="ltr">(8) km/s</span> خارج الغلاف الجوّي لتفادي احتكاك الهواء.</p>
+  <p>وإذا أطلقنا جسماً بسرعة <b>أكبر</b> من <span dir="ltr">(11.2) km/s</span> (مع إهمال مقاومة الهواء) يغادر الأرض: تقلّ سرعته وهو يبتعد لكنه <b>لا يتوقّف</b>. والجاذبية تقلّ بسرعة مع البعد (قانون <b>التربيع العكسي</b>)، فهي كبيرة <b>قرب</b> الأرض فقط، ولهذا يُستهلك معظم الشغل المبذول في الإطلاق <b>بالقرب من الأرض</b>.</p>
+  <p>نستنتجها من <b>حفظ الطاقة الميكانيكية</b> (الجاذبية قوة محفوظة): جسم كتلته <span dir="ltr">m</span> ينطلق من سطح الأرض بسرعة <span dir="ltr">v<sub>e</sub></span> ويصل إلى اللانهاية حيث سرعته صفر وطاقة وضعه صفر:</p>
+  <div class="laws">
+    <div class="law"><h3>حفظ الطاقة</h3><span class="f lawf"><span class="frac"><span>1</span><span>2</span></span> m v<sub>e</sub>² − <span class="frac"><span>GMm</span><span>r</span></span> = 0 + 0</span><p>طاقة الحركة = طاقة الوضع (بالمقدار).</p></div>
+    <div class="law"><h3>سرعة الإفلات</h3><span class="f lawf">v<sub>e</sub> = <span class="rad"><span><span class="frac"><span>2GM</span><span>r</span></span></span></span> = (11.2) km/s</span><p><span dir="ltr">r</span> هنا <b>نصف قطر الأرض</b>.</p></div>
+  </div>
+  <p class="note" style="margin-top:10px">لاحظ: سرعة الإفلات تعتمد على <b>خصائص الكوكب فقط</b> (<span dir="ltr">M</span> و<span dir="ltr">r</span>)، لا على كتلة الجسم المُطلَق.</p>
+</section>
+
+<section class="sec" aria-labelledby="sg">
+  <div class="sec-head"><span class="num">8</span><h2 id="sg">النقاط الذهبية</h2></div>
+  <p class="muted" style="margin-top:-4px">اللي يحبّه الاختبار، والفخاخ اللي يطيح فيها أغلب الطلاب.</p>
+  <div class="gold" id="gold"></div>
+</section>
+
+<section class="sec" aria-labelledby="sd">
+  <div class="sec-head"><span class="num">9</span><h2 id="sd">في حياتك</h2></div>
+  <div class="life">
+    <div class="card"><h3>صحن الستلايت</h3><p>صحن التلفزيون على السطح ثابت لا يتحرّك، لأن القمر الذي يستقبل منه يدور مع الأرض بنفس زمنها الدوري، فيبدو ثابتاً فوقنا (مسار أرضي استقراري).</p></div>
+    <div class="card"><h3>مهندسو الأقمار</h3><p>يصمّمونها لتتحمّل انعدام الوزن واختراق الغلاف الجوّي، ويختارون سرعة واتجاه الإطلاق لتدخل المسار المطلوب بالضبط.</p></div>
+    <div class="card"><h3>بايونير 10</h3><p>أُطلقت عام <span dir="ltr">1972</span> بسرعة أكبر من سرعة الإفلات، وغادرت المجموعة الشمسية عام <span dir="ltr">1984</span>.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sq">
+  <div class="sec-head"><span class="num">10</span><h2 id="sq">اختبر فهمك</h2></div>
+  <div class="quiz">
+    <div class="q"><p>علّل: لا تغيّر الجاذبية الأرضية مقدار سرعة قمر صناعي في مداره <b>الدائري</b>.</p>
+      <div class="opts"><button>لأن الجاذبية تنعدم في الفضاء</button><button data-ok>لأن قوة الجاذبية عمودية على اتجاه حركته فلا مركّبة لها باتجاه الحركة</button><button>لأن قوة الجاذبية في نفس اتجاه حركته</button></div>
+      <p class="why" hidden>الصحيح: الجاذبية تعامد اتجاه الحركة في كل المواضع، فتغيّر اتجاه السرعة فقط لا مقدارها. والجاذبية موجودة، وهي التي تبقيه في المدار.</p></div>
+    <div class="q"><p>قمر صناعي على مسار قطع ناقص. أين تكون طاقة حركته <b>أكبر</b> ما يمكن؟</p>
+      <div class="opts"><button>عند نقطة الأوج</button><button data-ok>عند نقطة الحضيض</button><button>متساوية في كل المواضع</button></div>
+      <p class="why" hidden>الصحيح: عند الحضيض (أقرب نقطة) طاقة الوضع أقلّ ما يمكن، والمجموع ثابت، فطاقة الحركة أكبر ما يمكن والسرعة أكبر. عند الأوج العكس.</p></div>
+    <div class="q"><p>قمران صناعيان على المدار الدائري نفسه، كتلة الأوّل ضعف كتلة الثاني. سرعة الأوّل:</p>
+      <div class="opts"><button>ضعف سرعة الثاني</button><button>نصف سرعة الثاني</button><button data-ok>تساوي سرعة الثاني</button></div>
+      <p class="why" hidden>الصحيح: تساويها. v = √(GM ÷ d) تعتمد على كتلة الأرض M والبعد d فقط، وكتلة القمر m اختُصرت.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>شكل المسار من <span dir="ltr">v<sub>0</sub></span>: <span dir="ltr">8 km/s</span> دائري، بين <span dir="ltr">8</span> و<span dir="ltr">11.2</span> قطع ناقص، <span dir="ltr">= v<sub>e</sub></span> قطع مكافئ، <span dir="ltr">&gt; v<sub>e</sub></span> قطع زائد. وفي الدائري الجاذبية <b>عمودية</b> على الحركة فالسرعة ثابتة المقدار.</li>
+      <li><span dir="ltr">v = √(GM ÷ d)</span> و <span dir="ltr">ω = √(GM ÷ d³)</span> و <span dir="ltr">T = 2π √(d³ ÷ GM)</span>، و<span dir="ltr">d</span> من <b>مركز</b> الأرض.</li>
+      <li>مجموع <span dir="ltr">KE + PE</span> ثابت: الحركة أكبر عند الحضيض وأقلّ عند الأوج. وسرعة الإفلات <span dir="ltr">v<sub>e</sub> = √(2GM ÷ r) = (11.2) km/s</span> تعتمد على الكوكب فقط.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">يرتبط بهذا الدرس</h2></div>
+  <div class="links" id="links"></div>
+  <div class="finish"><p id="finMsg">خلّصت الدرس؟ سجّله ليظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الدرس كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: كتاب الطالب، الفيزياء، الصف الحادي عشر، الوحدة الثانية، الفصل الرابع، ص 105 إلى 110</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson.init({id:"phy-u2-4-1"});
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+var NS="http://www.w3.org/2000/svg";
+/* ---------- orbit lab: units r0 = 1 (point B), GM chosen so v_circle = 8, v_escape = sqrt(128) ---------- */
+var GM=64,VE=Math.sqrt(128),CX=200,CY=112,S=62,RE=0.56;
+var pts=[],k=0,raf=0,type="";
+function vint(s){return s<=11.2?8+(s-8)*(VE-8)/3.2:VE+(s-11.2);}
+function kind(s){s=Math.round(s*10)/10;return s<=8?"c":s<11.2?"e":s===11.2?"p":"h";}
+var NAME={c:"دائري",e:"قطع ناقص",p:"قطع مكافئ",h:"قطع زائد"};
+var SAY={c:"v₀ = 8 km/s: مسار دائري. السهمان متعامدان دائماً (90°)، فالسرعة ثابتة وطاقة الحركة ثابتة.",
+  e:"بين 8 و 11.2: قطع ناقص. وهو يبتعد الزاوية أكبر من 90° فالجاذبية تبطّئه، وعند الرجوع أصغر من 90° فتسرّعه. والمجموع ثابت.",
+  p:"v₀ = v_e = 11.2 km/s: قطع مكافئ. يفلت من جاذبية الأرض ولن يقترب منها مجدّداً.",
+  h:"أكبر من 11.2: قطع زائد. يفلت ويبتعد نحو اللانهاية، وتقلّ سرعته لكنه لا يتوقّف."};
+function sim(s){
+  var v=vint(s),x=0,y=1,vx=v,vy=0,dt=0.0004,ang=0,prev=Math.atan2(y,x),out=[];
+  function acc(px,py){var r=Math.sqrt(px*px+py*py),a=-GM/(r*r*r);return [a*px,a*py];}
+  var a=acc(x,y);
+  for(var i=0;i<60000;i++){
+    if(i%8===0)out.push([x,y,vx,vy]);
+    vx+=a[0]*dt/2;vy+=a[1]*dt/2;x+=vx*dt;y+=vy*dt;a=acc(x,y);vx+=a[0]*dt/2;vy+=a[1]*dt/2;
+    var th=Math.atan2(y,x),d=th-prev;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;ang+=d;prev=th;
+    if(Math.abs(ang)>=2*Math.PI)break;
+    var r=Math.sqrt(x*x+y*y);if(r>4.2||r<RE)break;
+  }
+  return {p:out,v0:v};
+}
+function P(x,y){return [CX+S*x,CY-S*y];}
+var cur=null;
+function draw(){
+  var s=+$("v0").value;type=kind(s);cur=sim(s);pts=cur.p;k=0;
+  $("lv0").textContent=s.toFixed(1)+" km/s";$("mType").textContent=NAME[type];$("oMsg").textContent=SAY[type];
+  var o='<defs><marker id="ahV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--vy)"/></marker><marker id="ahG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--vx)"/></marker></defs>';
+  var E=P(0,0);
+  o+='<circle cx="'+E[0]+'" cy="'+E[1]+'" r="'+(RE*S)+'" fill="var(--p-mint)" stroke="var(--path)" stroke-width="2"/>';
+  o+='<text x="'+E[0]+'" y="'+(E[1]+5)+'" font-size="13" font-weight="800" text-anchor="middle" fill="var(--text)">O</text>';
+  var d="";pts.forEach(function(q,i){var p=P(q[0],q[1]);d+=(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);});
+  o+='<path d="'+d+'" fill="none" stroke="var(--path)" stroke-width="2.5" stroke-dasharray="6 5"/>';
+  var B=P(0,1);
+  o+='<line x1="'+E[0]+'" y1="'+E[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>';
+  o+='<text x="'+(B[0]-12)+'" y="'+(B[1]-8)+'" font-size="13" font-weight="800" fill="var(--text)">B</text>';
+  o+='<g id="sat"><line id="aV" stroke="var(--vy)" stroke-width="3" marker-end="url(#ahV)"/><line id="aG" stroke="var(--vx)" stroke-width="3" marker-end="url(#ahG)"/><circle id="dot" r="7" fill="var(--path)" stroke="var(--text)" stroke-width="1.5"/></g>';
+  $("orb").innerHTML=o;
+  cancelAnimationFrame(raf);tick();
+}
+function show(){
+  var q=pts[k],p=P(q[0],q[1]),r=Math.sqrt(q[0]*q[0]+q[1]*q[1]),sp=Math.sqrt(q[2]*q[2]+q[3]*q[3]);
+  $("dot").setAttribute("cx",p[0]);$("dot").setAttribute("cy",p[1]);
+  var L=34,ux=q[2]/sp,uy=q[3]/sp;
+  $("aV").setAttribute("x1",p[0]);$("aV").setAttribute("y1",p[1]);$("aV").setAttribute("x2",p[0]+L*ux);$("aV").setAttribute("y2",p[1]-L*uy);
+  $("aG").setAttribute("x1",p[0]);$("aG").setAttribute("y1",p[1]);$("aG").setAttribute("x2",p[0]-28*q[0]/r);$("aG").setAttribute("y2",p[1]+28*q[1]/r);
+  var cos=(-q[0]*q[2]-q[1]*q[3])/(r*sp),deg=Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI;
+  if(type==="c")deg=90;
+  var shown=sp*(+$("v0").value)/cur.v0;
+  $("mV").textContent=shown.toFixed(1)+" km/s";$("mAng").textContent=Math.round(deg)+"°";
+  var tot=cur.v0*cur.v0/2,ke=sp*sp/2,pe=Math.max(0,tot-ke);
+  $("bK").style.width=(100*ke/tot).toFixed(1)+"%";$("bP").style.width=(100*pe/tot).toFixed(1)+"%";
+}
+var last=0;
+function tick(t){
+  if(!pts.length)return;show();
+  if(t&&t-last>30){k++;last=t;if(k>=pts.length)k=0;}
+  if(!t)last=0;
+  raf=requestAnimationFrame(tick);
+}
+$("v0").addEventListener("input",draw);
+
+/* ---------- perpendicular figure ---------- */
+function perp(){
+  var o='<defs><marker id="a2V" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--vy)"/></marker><marker id="a2G" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--vx)"/></marker></defs>';
+  /* glass + ball */
+  o+='<rect x="20" y="96" width="150" height="10" rx="5" fill="var(--p-sky)" stroke="var(--muted)" stroke-width="1.2"/>';
+  o+='<circle cx="80" cy="78" r="18" fill="var(--path)" stroke="var(--text)" stroke-width="1.5"/>';
+  o+='<line x1="80" y1="78" x2="150" y2="78" stroke="var(--vy)" stroke-width="3" marker-end="url(#a2V)"/>';
+  o+='<line x1="80" y1="78" x2="80" y2="150" stroke="var(--vx)" stroke-width="3" marker-end="url(#a2G)"/>';
+  o+='<path d="M80 96 h12 v-12" fill="none" stroke="var(--text)" stroke-width="1.5"/>';
+  o+='<text x="130" y="68" font-size="12" font-weight="800" fill="var(--vy)">v</text><text x="88" y="146" font-size="12" font-weight="800" fill="var(--vx)">F</text><text x="98" y="118" font-size="11" font-weight="700" fill="var(--text)">90°</text>';
+  /* earth + orbit */
+  o+='<circle cx="290" cy="92" r="64" fill="none" stroke="var(--path)" stroke-width="2" stroke-dasharray="6 5"/>';
+  o+='<circle cx="290" cy="92" r="30" fill="var(--p-mint)" stroke="var(--path)" stroke-width="2"/>';
+  o+='<circle cx="290" cy="28" r="7" fill="var(--path)" stroke="var(--text)" stroke-width="1.5"/>';
+  o+='<line x1="290" y1="28" x2="345" y2="28" stroke="var(--vy)" stroke-width="3" marker-end="url(#a2V)"/>';
+  o+='<line x1="290" y1="28" x2="290" y2="62" stroke="var(--vx)" stroke-width="3" marker-end="url(#a2G)"/>';
+  o+='<path d="M290 40 h12 v-12" fill="none" stroke="var(--text)" stroke-width="1.5"/>';
+  o+='<circle cx="352" cy="110" r="6" fill="var(--path)" stroke="var(--text)" stroke-width="1.5"/>';
+  o+='<line x1="352" y1="110" x2="344" y2="150" stroke="var(--vy)" stroke-width="3" marker-end="url(#a2V)"/>';
+  o+='<line x1="352" y1="110" x2="324" y2="105" stroke="var(--vx)" stroke-width="3" marker-end="url(#a2G)"/>';
+  o+='<text x="290" y="97" font-size="11" font-weight="800" text-anchor="middle" fill="var(--text)">الأرض</text>';
+  $("perp").innerHTML=o;
+}
+perp();draw();
+window.addEventListener("masar-theme",function(){perp();draw();});
+})();
+</script>
+</body>
+</html>
