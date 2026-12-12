@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الرياضيات: تمارين واختبار قصير · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr]{unicode-bidi:isolate;white-space:nowrap}
+.plan4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.plan4 div{padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14.5px}
+.plan4 b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink)}
+.rules{margin:12px 0 0;padding-inline-start:1.2em;font-size:15px;color:var(--muted)}
+.u{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:10px;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);margin-inline-end:6px;vertical-align:middle}
+.q .u{margin-bottom:4px}
+.tlab{display:block;width:100%;height:auto;border-radius:22px;background:var(--sky);box-shadow:var(--press)}
+.tlab text{direction:ltr}
+.ctl input[type=range]{direction:ltr}
+.eqn{margin:10px 0 0;padding:10px 14px;border-radius:18px;background:var(--card);box-shadow:var(--press);text-align:center;font-size:1.15rem;font-weight:700;direction:ltr}
+.shots{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:30px}
+.shots span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--card);box-shadow:var(--clay-sm);color:var(--muted)}
+.shots span.hit{background:var(--ok-soft);color:var(--ok)}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+.clock b{font-family:var(--display);font-size:1.6rem;min-width:84px;text-align:center;padding:4px 14px;border-radius:18px;background:var(--card);box-shadow:var(--press);direction:ltr;font-variant-numeric:tabular-nums}
+.clock b.late{color:var(--bad)}
+.map{display:grid;gap:10px}
+.map .row5{display:grid;grid-template-columns:minmax(90px,auto) 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm)}
+.map .bar{height:12px;border-radius:9px;background:var(--p-sky);box-shadow:var(--press);overflow:hidden}
+.map .bar i{display:block;height:100%;border-radius:9px;background:var(--ok)}
+.map .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
+.map .back{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.wl{display:grid;gap:10px}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الصفحة"><span class="chip">مراجعة الرياضيات · المساء</span><span class="chip">29 درساً · ص 12 إلى 227</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">تثبيت قبل الاختبارات · الوحدات 1 إلى 6</p>
+  <h1 id="t">تمارين واختبار قصير</h1>
+  <p>الصبح رتّبت القوانين والفخاخ. الحين تحلّ بيدك: مسألة أو مسألتين من كل نوع في الكتاب، بأرقام جديدة، ثم اختبار قصير بمؤقّت مثل الامتحان. <mark>كم وحدة تطلع فيها بدون ولا غلطة؟</mark></p>
+  <div class="plan4">
+    <div><b>20 د</b>الجولة 1: الجذور والدوال</div>
+    <div><b>20 د</b>الجولة 2: كثيرات الحدود واللوغاريتمات</div>
+    <div><b>15 د</b>الجولة 3: المتجهات والإحصاء</div>
+    <div><b>10 د</b>الجولة 4: رتّب وصنّف</div>
+    <div><b>20 د</b>الجولة 5: الاختبار القصير</div>
+  </div>
+  <ul class="rules">
+    <li>ورقة وقلم وآلة حاسبة جنبك، والدروس مسكّرة.</li>
+    <li>المحاولة الأولى بس هي اللي تنحسب، فاكتب الخطوات قبل ما تضغط.</li>
+    <li>في آخر الصفحة تطلع لك <b>خريطة أخطائك</b> لكل وحدة، مع روابط الدروس اللي تحتاج ترجع لها.</li>
+  </ul>
+</section>
+
+<!-- ===== Round 1: units 1 and 2 ===== -->
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">الجذور والدوال</h2></div>
+  <p>الوحدتان 1 و 2. خمس مسائل ومختبر.</p>
+
+  <div class="act" data-act="gap" data-key="u1-conj" data-u="1" data-l="math-u1-1-1"
+       data-ok="صح! اضرب في المرافق ⁦3 + √3⁩: البسط ⁦6(3 + √3)⁩ والمقام ⁦9 − 3 = 6⁩، فيبقى ⁦3 + √3⁩.">
+    <h3><span class="u">الوحدة 1</span>إنطاق المقام</h3>
+    <p><span dir="ltr">6 ÷ (3 − √3) =</span> <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-ok><span dir="ltr">3 + √3</span></button><button class="pc" data-no="المقام بعد الضرب في المرافق هو ⁦a² − b = 9 − 3 = 6⁩، لا ⁦9 + 3 = 12⁩."><span dir="ltr">(3 + √3) ÷ 2</span></button><button class="pc" data-no="هذا ناتج الضرب في ⁦3 − √3⁩ نفسه. المرافق يغيّر الإشارة بين الحدّين: ⁦3 + √3⁩."><span dir="ltr">3 − √3</span></button></div>
+  </div>
+
+  <div class="act" data-act="type" data-key="u1-exp" data-u="1" data-l="math-u1-1-2" data-answer="4" data-tol="0"
+       data-ok="صح! ارفع الطرفين للأس المقلوب ⁦2/3⁩: ⁦x = 8^(2/3) = (∛8)² = 2² = 4⁩. تأكّد: ⁦4^(3/2) = (√4)³ = 8⁩ ✓"
+       data-hint="الأس ⁦3/2⁩ يروح إذا رفعت الطرفين للأس ⁦2/3⁩. والدليل يصير مقام الأس: ⁦8^(2/3) = (∛8)²⁩."
+       data-no="ليست هذه. لا تقسم 8 على ⁦3/2⁩: ارفع الطرفين للأس ⁦2/3⁩، يعني جذر تكعيبي ثم تربيع.">
+    <h3><span class="u">الوحدة 1</span>معادلة بأس نسبي</h3>
+    <p>حل <span dir="ltr">x<sup>3/2</sup> = 8</span> في <span dir="ltr">x &gt; 0</span>.</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="u1-rad" data-u="1" data-l="math-u1-1-3" data-answer="9" data-tol="0"
+       data-ok="صح! الشرط ⁦x ≥ 5⁩. ربّع: ⁦x + 7 = x² − 10x + 25⁩ ⇒ ⁦x² − 11x + 18 = 0⁩ ⇒ ⁦(x − 2)(x − 9) = 0⁩. والـ 2 دخيل لأنه أقل من 5."
+       data-hint="الطرف الأيمن ⁦x − 5⁩ لازم ما يكون سالباً، فالشرط ⁦x ≥ 5⁩. ربّع الطرفين، حلّل، ثم افحص كل حل بالشرط."
+       data-no="ليست هذه. إذا طلع لك 2 فهو حل دخيل: ⁦√9 = 3⁩ لكن ⁦2 − 5 = −3⁩. افحص بالشرط ⁦x ≥ 5⁩.">
+    <h3><span class="u">الوحدة 1</span>معادلة جذرية</h3>
+    <p>حل <span dir="ltr">√(x + 7) = x − 5</span>. اكتب الحل المقبول.</p>
+  </div>
+
+  <div class="act" data-act="gap" data-key="u2-dom" data-u="2" data-l="math-u2-2-1"
+       data-ok="صح! المجذور لا يكون سالباً: ⁦6 − 2x ≥ 0⁩ ⇒ ⁦x ≤ 3⁩، والـ 3 داخلة لأن ⁦√0 = 0⁩.">
+    <h3><span class="u">الوحدة 2</span>مجال دالة</h3>
+    <p>مجال <span dir="ltr">f(x) = √(6 − 2x)</span> هو <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="عند القسمة على العدد السالب ⁦−2⁩ تنقلب المتباينة: ⁦x ≤ 3⁩ لا ⁦x ≥ 3⁩."><span dir="ltr">[3, ∞)</span></button><button class="pc" data-ok><span dir="ltr">(−∞, 3]</span></button><button class="pc" data-no="الـ 3 تدخل في المجال: ⁦f(3) = √0 = 0⁩ معرّفة. القوس مغلق."><span dir="ltr">(−∞, 3)</span></button></div>
+  </div>
+
+  <div class="act" data-act="type" data-key="u2-vertex" data-u="2" data-l="math-u2-2-3" data-answer="-5" data-tol="0"
+       data-ok="صح! محور التماثل ⁦x = −b ÷ 2a = 8 ÷ 4 = 2⁩، و ⁦f(2) = 8 − 16 + 3 = −5⁩. و ⁦a = 2 > 0⁩ فهي قيمة صغرى."
+       data-hint="أوجد محور التماثل ⁦x = −b ÷ 2a⁩ أولاً، ثم عوّض به في الدالة."
+       data-no="ليست هذه. القيمة الصغرى هي y عند الرأس لا x. إذا طلع لك 2 فهذا محور التماثل، عوّض به.">
+    <h3><span class="u">الوحدة 2</span>قيمة صغرى</h3>
+    <p>كم القيمة الصغرى للدالة <span dir="ltr">f(x) = 2x² − 8x + 3</span>؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="u2-inv" data-u="2" data-l="math-u2-2-5" data-answer="5" data-tol="0"
+       data-ok="صح! بدّل x و y: ⁦x = 2y − 6⁩ ⇒ ⁦f⁻¹(x) = (x + 6) ÷ 2⁩، و ⁦f⁻¹(4) = 10 ÷ 2 = 5⁩. تأكّد: ⁦f(5) = 4⁩ ✓"
+       data-hint="أوجد ⁦f⁻¹⁩ بتبديل x و y ثم الحل لـ y. أو اسأل: أي x يعطي ⁦f(x) = 4⁩؟"
+       data-no="ليست هذه. ⁦f⁻¹(4)⁩ ليست ⁦f(4)⁩ ولا ⁦1 ÷ f(4)⁩: هي العدد اللي تعطيه f فيطلع 4.">
+    <h3><span class="u">الوحدة 2</span>الدالة العكسية</h3>
+    <p>إذا كانت <span dir="ltr">f(x) = 2x − 6</span>، فكم <span dir="ltr">f⁻¹(4)</span>؟</p>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="s1b">
+  <div class="lab-head"><h2 id="s1b">مختبر: طابق القطع المكافئ</h2><span class="legend">الوحدة 2 · صورة الرأس</span></div>
+  <div class="act" data-act="lab" data-key="u2-lab" data-u="2" data-l="math-u2-2-4" id="pLab" style="margin:0;box-shadow:none;padding:0;background:none">
+    <p>نافورة ترمي الماء، وأعلى نقطة يوصلها هي الرأس <span dir="ltr">(−1 , 4)</span>، والماء يمرّ بالنقطة <span dir="ltr">(1 , −4)</span>. <b>اضبط a و h و k</b> في <span dir="ltr">y = a(x − h)² + k</span> حتى يمرّ المنحنى بالنقطتين. احسب a على الورقة أولاً: فحصتان أو أقل تنحسب صح من أول مرة.</p>
+    <svg class="tlab" id="psv" viewBox="0 0 400 300" role="img" aria-label="مستوى إحداثي فيه منحنى قطع مكافئ ونقطتان مطلوبتان"></svg>
+    <p class="eqn" id="pEq"></p>
+    <div class="controls">
+      <div class="ctl"><label for="pA"><span>a (الفتحة والاتجاه)</span><b dir="ltr">a = <span id="pAv">1</span></b></label><input type="range" id="pA" min="-3" max="3" step="0.5" value="1"></div>
+      <div class="ctl"><label for="pH"><span>h (الإزاحة الأفقية)</span><b dir="ltr">h = <span id="pHv">0</span></b></label><input type="range" id="pH" min="-4" max="4" step="1" value="0"></div>
+      <div class="ctl"><label for="pK"><span>k (الإزاحة الرأسية)</span><b dir="ltr">k = <span id="pKv">0</span></b></label><input type="range" id="pK" min="-5" max="5" step="1" value="0"></div>
+    </div>
+    <div class="btns">
+      <button class="go" id="pGo" type="button">افحص ▶</button>
+      <button class="lite" id="pHint" type="button">تلميح</button>
+    </div>
+    <div class="shots" id="pShots" aria-label="فحوصاتك"></div>
+    <p class="fb" id="pMsg" aria-live="polite"></p>
+    <p class="cap">الرأس يحدّد h و k مباشرة، والنقطة الثانية تحدّد a: عوّض بها في المعادلة وحلّ لـ a.</p>
+  </div>
+</section>
+
+<!-- ===== Round 2: units 3 and 4 ===== -->
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">كثيرات الحدود واللوغاريتمات</h2></div>
+  <p>الوحدتان 3 و 4. ست مسائل.</p>
+
+  <div class="act" data-act="type" data-key="u3-factor" data-u="3" data-l="math-u3-3-3" data-answer="-2" data-tol="0"
+       data-ok="صح! نظرية العامل: ⁦(x − 2)⁩ عامل ⟺ ⁦f(2) = 0⁩. ⁦8 + 2k − 4 = 0⁩ ⇒ ⁦k = −2⁩."
+       data-hint="⁦(x − 2)⁩ عامل يعني ⁦f(2) = 0⁩. عوّض ⁦x = 2⁩ وحلّ لـ k."
+       data-no="ليست هذه. عوّض بـ ⁦x = 2⁩ (صفر العامل ⁦x − 2⁩) لا ⁦x = −2⁩، ثم ⁦8 + 2k − 4 = 0⁩.">
+    <h3><span class="u">الوحدة 3</span>نظرية العامل</h3>
+    <p>أوجد قيمة k التي تجعل <span dir="ltr">(x − 2)</span> عاملاً من عوامل <span dir="ltr">f(x) = x³ + kx − 4</span>.</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="u3-rem" data-u="3" data-l="math-u3-3-4" data-answer="-10" data-tol="0"
+       data-ok="صح! صفر ⁦(x + 1)⁩ هو ⁦−1⁩. ⁦f(−1) = −2 − 3 − 4 − 1 = −10⁩. والقسمة التركيبية على ⁦−1⁩ تعطي الباقي نفسه."
+       data-hint="نظرية الباقي: الباقي ⁦f(a)⁩ حيث ⁦x − a = x + 1⁩، يعني ⁦a = −1⁩. انتبه: ⁦(−1)³ = −1⁩ و ⁦(−1)² = 1⁩."
+       data-no="ليست هذه. عوّض بـ ⁦x = −1⁩ (لا ⁦+1⁩) وانتبه للإشارات: ⁦2(−1)³ = −2⁩ و ⁦−3(−1)² = −3⁩ و ⁦4(−1) = −4⁩.">
+    <h3><span class="u">الوحدة 3</span>باقي القسمة</h3>
+    <p>كم باقي قسمة <span dir="ltr">2x³ − 3x² + 4x − 1</span> على <span dir="ltr">(x + 1)</span>؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="u4-decay" data-u="4" data-l="math-u4-4-1" data-answer="8748" data-tol="1"
+       data-ok="صح! تناقص 10% يعني ⁦b = 1 − 0.1 = 0.9⁩، و ⁦y = 12000(0.9)³ = 12000 × 0.729 = 8748⁩."
+       data-hint="⁦y = abˣ⁩ مع ⁦a = 12000⁩ و ⁦b = 1 + I = 1 − 0.10⁩ و ⁦x = 3⁩."
+       data-no="ليست هذه. لا تطرح 30% مرة واحدة (هذا 8400): كل سنة تضرب في ⁦0.9⁩، فـ ⁦12000 × 0.9 × 0.9 × 0.9⁩.">
+    <h3><span class="u">الوحدة 4</span>تضاؤل أسي</h3>
+    <p>سيارة ثمنها <span dir="ltr">12000</span> دينار، وتنقص قيمتها <span dir="ltr">10%</span> كل سنة. كم تصير قيمتها بعد 3 سنوات؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="u4-logeq" data-u="4" data-l="math-u4-4-5" data-answer="2" data-tol="0"
+       data-ok="صح! المجال ⁦x > 1⁩. ⁦log₃ (x + 1)(x − 1) = 1⁩ ⇒ ⁦x² − 1 = 3⁩ ⇒ ⁦x = ±2⁩. نرفض ⁦−2⁩ لأنه خارج المجال."
+       data-hint="المجال أولاً: ⁦x + 1 > 0⁩ و ⁦x − 1 > 0⁩. اجمع اللوغاريتمين لوغاريتم ضرب، ثم الصورة الأسية ⁦3¹⁩."
+       data-no="ليست هذه. ⁦log₃ m + log₃ n = log₃ mn⁩، فتصير ⁦x² − 1 = 3¹⁩. والحل السالب يُرفض لأنه خارج المجال.">
+    <h3><span class="u">الوحدة 4</span>معادلة لوغاريتمية</h3>
+    <p>حل <span dir="ltr">log₃ (x + 1) + log₃ (x − 1) = 1</span>. اكتب الحل المقبول.</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="u4-ln" data-u="4" data-l="math-u4-4-6" data-answer="10.04" data-tol="0.02"
+       data-ok="صح! الصورة الأسية: ⁦2x = e³⁩، إذن ⁦x = e³ ÷ 2 ≈ 20.09 ÷ 2 ≈ 10.04⁩."
+       data-hint="⁦ln y = x ⟺ y = eˣ⁩. حوّل ⁦ln(2x) = 3⁩ إلى ⁦2x = e³⁩."
+       data-no="ليست هذه. لا تقسم 3 على 2: ⁦ln(2x) = 3⁩ تعني ⁦2x = e³ ≈ 20.09⁩.">
+    <h3><span class="u">الوحدة 4</span>اللوغاريتم الطبيعي</h3>
+    <p>حل <span dir="ltr">ln (2x) = 3</span>، واكتب x مقرّباً لأقرب جزء من مئة.</p>
+  </div>
+
+  <div class="act" data-act="gap" data-key="u4-asym" data-u="4" data-l="math-u4-4-2"
+       data-ok="صح! ⁦k = −4⁩ يسحب المنحنى 4 وحدات للأسفل، فيقترب من الخط ⁦y = −4⁩ بدل محور x. و ⁦h = 1⁩ يحرّكه يميناً ولا يغيّر هذا الخط.">
+    <h3><span class="u">الوحدة 4</span>أكمل الناقص</h3>
+    <p>منحنى <span dir="ltr">y = 3(2)<sup>x − 1</sup> − 4</span> يقترب من الخط <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="h يحرّك المنحنى أفقياً فقط، والخط اللي يقترب منه أفقي يتغيّر بـ k."><span dir="ltr">y = 1</span></button><button class="pc" data-no="هذا قبل الانسحاب. ⁦− 4⁩ في الآخر تنزّل الخط 4 وحدات."><span dir="ltr">y = 0</span></button><button class="pc" data-ok><span dir="ltr">y = −4</span></button></div>
+  </div>
+</section>
+
+<!-- ===== Round 3: units 5 and 6 ===== -->
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">المتجهات والإحصاء</h2></div>
+  <p>الوحدتان 5 و 6. ست مسائل.</p>
+
+  <div class="act" data-act="type" data-key="u5-norm" data-u="5" data-l="math-u5-5-1" data-answer="13" data-tol="0"
+       data-ok="صح! ⁦<AB> = <6 − 1 , 14 − 2> = <5 , 12>⁩، و ⁦‖AB‖ = √(25 + 144) = √169 = 13⁩."
+       data-hint="النهاية ناقص البداية: ⁦<x_B − x_A , y_B − y_A>⁩، ثم ⁦‖U‖ = √(x² + y²)⁩."
+       data-no="ليست هذه. لا تجمع 5 + 12: المعيار ⁦√(5² + 12²)⁩.">
+    <h3><span class="u">الوحدة 5</span>معيار متجه</h3>
+    <p>إذا كانت <span dir="ltr">A(1 , 2)</span> و <span dir="ltr">B(6 , 14)</span>، فكم <span dir="ltr">‖AB‖</span>؟</p>
+  </div>
+
+  <div class="act" data-act="gap" data-key="u5-comb" data-u="5" data-l="math-u5-5-2"
+       data-ok="صح! ⁦2A = <6 , −4>⁩، ثم ⁦2A − B = <6 − (−1) , −4 − 5> = <7 , −9>⁩.">
+    <h3><span class="u">الوحدة 5</span>أكمل الناقص</h3>
+    <p>إذا كان <span dir="ltr">A = &lt;3 , −2&gt;</span> و <span dir="ltr">B = &lt;−1 , 5&gt;</span>، فإن <span dir="ltr">2A − B =</span> <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="⁦6 − (−1) = 7⁩ لا 5: طرح السالب جمع."><span dir="ltr">&lt;5 , −9&gt;</span></button><button class="pc" data-ok><span dir="ltr">&lt;7 , −9&gt;</span></button><button class="pc" data-no="هذا ⁦2A + B⁩. المطلوب طرح B: ⁦<6 − (−1) , −4 − 5>⁩."><span dir="ltr">&lt;5 , 1&gt;</span></button></div>
+  </div>
+
+  <div class="act" data-act="type" data-key="u5-angle" data-u="5" data-l="math-u5-5-3" data-answer="60" data-tol="0.5"
+       data-ok="صح! ⁦A · B = 4 × 1 + 0 × √3 = 4⁩، و ⁦‖A‖ = 4⁩ و ⁦‖B‖ = √(1 + 3) = 2⁩. ⁦cos(A, B) = 4 ÷ 8 = 1/2⁩ ⇒ الزاوية ⁦60°⁩."
+       data-hint="⁦cos(A, B) = A · B ÷ (‖A‖ ‖B‖)⁩. احسب الضرب الداخلي بالإحداثيات، ثم المعيارين."
+       data-no="ليست هذه. إذا طلع لك 30 فأنت أخذت sin بدل cos. ⁦cos(A, B) = 1/2⁩ تعني ⁦60°⁩.">
+    <h3><span class="u">الوحدة 5</span>الزاوية بين متجهين</h3>
+    <p>أوجد قياس الزاوية بين <span dir="ltr">A = &lt;4 , 0&gt;</span> و <span dir="ltr">B = &lt;1 , √3&gt;</span> بالدرجات.</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="u5-perp" data-u="5" data-l="math-u5-5-3" data-answer="6" data-tol="0"
+       data-ok="صح! متعامدان ⟺ الضرب الداخلي صفر: ⁦2k + 3 × (−4) = 0⁩ ⇒ ⁦2k = 12⁩ ⇒ ⁦k = 6⁩."
+       data-hint="⁦A ⊥ B ⟺ A · B = 0⁩، و ⁦A · B = x_A x_B + y_A y_B⁩."
+       data-no="ليست هذه. اكتب ⁦2 × k + 3 × (−4) = 0⁩ وانتبه للإشارة السالبة.">
+    <h3><span class="u">الوحدة 5</span>شرط التعامد</h3>
+    <p>أوجد k إذا كان المتجه <span dir="ltr">&lt;k , 3&gt;</span> عمودياً على <span dir="ltr">&lt;2 , −4&gt;</span>.</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="u6-strat" data-u="6" data-l="math-u6-6-2" data-answer="21" data-tol="0"
+       data-ok="صح! كسر المعاينة ⁦60 ÷ 1200 = 0.05⁩، وحجم العينة من الحادي عشر ⁦420 × 0.05 = 21⁩."
+       data-hint="كسر المعاينة = حجم العينة ÷ حجم المجتمع. حجم العينة من كل طبقة = كسر المعاينة × حجم الطبقة."
+       data-no="ليست هذه. لا تقسم 60 على 3 بالتساوي: كل طبقة تأخذ نصيباً يتناسب مع حجمها، ⁦420 × (60 ÷ 1200)⁩.">
+    <h3><span class="u">الوحدة 6</span>عينة طبقية</h3>
+    <p>مدرسة فيها <span dir="ltr">1200</span> طالب: <span dir="ltr">480</span> في العاشر، و <span dir="ltr">420</span> في الحادي عشر، و <span dir="ltr">300</span> في الثاني عشر. نريد عينة طبقية حجمها <span dir="ltr">60</span>. كم طالباً نختار من الحادي عشر؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="u6-sd" data-u="6" data-l="math-u6-6-4" data-answer="6.32" data-tol="0.02"
+       data-ok="صح! ⁦x̄ = (2 × 10 + 6 × 20 + 2 × 30) ÷ 10 = 20⁩. ⁦v = (2 × 100 + 6 × 0 + 2 × 100) ÷ 10 = 40⁩، و ⁦σ = √40 ≈ 6.32⁩."
+       data-hint="المتوسط ⁦x̄ = Σnᵢxᵢ ÷ Σnᵢ⁩، ثم ⁦v = Σnᵢ(xᵢ − x̄)² ÷ Σnᵢ⁩، ثم ⁦σ = √v⁩."
+       data-no="ليست هذه. إذا طلع لك 40 فهذا التباين v، خذ الجذر. وإذا طلع لك 20 فهذا المتوسط.">
+    <h3><span class="u">الوحدة 6</span>الانحراف المعياري</h3>
+    <p>درجات 10 طلاب: الدرجة <span dir="ltr">10</span> تكررت مرتين، و <span dir="ltr">20</span> ست مرات، و <span dir="ltr">30</span> مرتين. أوجد الانحراف المعياري <span dir="ltr">σ</span> لأقرب جزء من مئة.</p>
+  </div>
+</section>
+
+<!-- ===== Round 4: order and sort ===== -->
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">رتّب وصنّف</h2></div>
+
+  <div class="act" data-act="order" data-key="u3-steps" data-u="3" data-l="math-u3-3-5" data-rtl
+       data-answer='["اكتب الأصفار النسبية الممكنة","جرّب حتى تجد صفراً يجعل P(a) = 0","اقسم تركيبياً على (x − a)","حل المعادلة التربيعية الناتجة"]' data-extra='["اقسم الطرفين على x"]'
+       data-ok="صح! والقطعة الزائدة فخ: القسمة على x تضيّع الحل 0. أخرج x عاملاً مشتركاً بدلها."
+       data-no="القطع الحمراء في غير مكانها. قائمة المرشّحين أولاً، ثم صفر واحد، ثم القسمة التركيبية تنزّل الدرجة إلى تربيعية.">
+    <h3><span class="u">الوحدة 3</span>حل معادلة كثيرة حدود من الدرجة الثالثة</h3>
+    <p>رتّب الخطوات. فيه قطعة زائدة خطأ.</p>
+  </div>
+
+  <div class="act" data-act="order" data-key="u5-steps" data-u="5" data-l="math-u5-5-3" data-rtl
+       data-answer='["احسب A · B","احسب ‖A‖ و ‖B‖","اقسم A · B على ‖A‖ ‖B‖","أوجد الزاوية من قيمة cos"]' data-extra='["اجمع ‖A‖ + ‖B‖"]'
+       data-ok="صح! ⁦cos(A, B) = A · B ÷ (‖A‖ ‖B‖)⁩: ضرب المعيارين في المقام، لا جمعهما."
+       data-no="القطع الحمراء في غير مكانها. الضرب الداخلي والمعياران أولاً، ثم القسمة، وآخر شي الزاوية.">
+    <h3><span class="u">الوحدة 5</span>الزاوية بين متجهين</h3>
+    <p>رتّب الخطوات. فيه قطعة زائدة.</p>
+  </div>
+
+  <div class="act" data-act="sort" data-key="u4-sort" data-u="4" data-l="math-u4-4-1" data-bins='["نمو أسي","تضاؤل أسي"]'
+       data-items='[["⁦y = 5(1.2)ˣ⁩",0,"⁦b = 1.2 > 1⁩: نمو."],["⁦y = 0.5(4)ˣ⁩",0,"⁦b = 4 > 1⁩: نمو، حتى لو ⁦a = 0.5⁩ صغيرة. a لا تحدّد النوع."],["زيادة 7% كل سنة",0,"⁦b = 1 + 0.07 = 1.07 > 1⁩: نمو."],["⁦y = 8(0.75)ˣ⁩",1,"⁦0 < b = 0.75 < 1⁩: تضاؤل."],["⁦y = 2(1/3)ˣ⁩",1,"⁦b = 1/3⁩ بين 0 و 1: تضاؤل."],["نقص 25% كل سنة",1,"⁦b = 1 − 0.25 = 0.75 < 1⁩: تضاؤل."]]'
+       data-ok="ممتاز! الأساس b هو اللي يقرّر: أكبر من 1 نمو، وبين 0 و 1 تضاؤل.">
+    <h3><span class="u">الوحدة 4</span>نمو أم تضاؤل؟</h3>
+    <p>صنّف كل دالة أو وصف حسب عامل التغيّر b.</p>
+  </div>
+</section>
+
+<!-- ===== Round 5: short test ===== -->
+<section class="sec" aria-labelledby="s5">
+  <div class="sec-head"><span class="num">5</span><h2 id="s5">الاختبار القصير</h2></div>
+  <p>عشرة أسئلة، سؤال أو اثنين من كل وحدة. شغّل المؤقّت وحاول تخلّص قبل ما يخلص، مثل الامتحان.</p>
+  <div class="clock"><button class="chk" id="tGo" type="button">ابدأ المؤقّت</button><b id="tShow">20:00</b><span class="muted" id="tNote">20 دقيقة لعشرة أسئلة</span></div>
+  <div class="quiz">
+    <div class="q" data-u="1" data-l="math-u1-1-1"><span class="u">الوحدة 1</span><p>تبسيط <span dir="ltr">√(x²)</span> لكل عدد حقيقي x هو:</p>
+      <div class="opts"><button>x</button><button data-ok><span dir="ltr">|x|</span></button><button><span dir="ltr">±x</span></button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">|x|</span>. الجذر التربيعي لا يعطي سالباً، فلو <span dir="ltr">x = −3</span> يكون <span dir="ltr">√9 = 3 = |−3|</span>.</p></div>
+    <div class="q" data-u="2" data-l="math-u2-2-6"><span class="u">الوحدة 2</span><p>مجموعة حل <span dir="ltr">x² − x − 6 ≤ 0</span> هي:</p>
+      <div class="opts"><button data-ok><span dir="ltr">[−2 , 3]</span></button><button><span dir="ltr">(−∞ , −2] ∪ [3 , ∞)</span></button><button><span dir="ltr">[−3 , 2]</span></button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">(x − 3)(x + 2) ≤ 0</span>، والإشارة سالبة بين الصفرين −2 و 3، والقوسان مغلقان لأن المتباينة فيها مساواة.</p></div>
+    <div class="q" data-u="2" data-l="math-u2-2-6"><span class="u">الوحدة 2</span><p>مجموعة حل <span dir="ltr">(x − 3) ÷ (x + 1) ≥ 0</span> هي:</p>
+      <div class="opts"><button><span dir="ltr">(−∞ , −1] ∪ [3 , ∞)</span></button><button data-ok><span dir="ltr">(−∞ , −1) ∪ [3 , ∞)</span></button><button><span dir="ltr">(−1 , 3]</span></button></div>
+      <p class="why" hidden>الصحيح: −1 صفر المقام فالكسر عنده غير معرّف، فالقوس مفتوح دائماً حتى مع ≥. أما 3 فصفر البسط فتدخل.</p></div>
+    <div class="q" data-u="3" data-l="math-u3-3-1"><span class="u">الوحدة 3</span><p>الدالة <span dir="ltr">f(x) = x⁴ − 3x²</span>:</p>
+      <div class="opts"><button data-ok>زوجية</button><button>فردية</button><button>لا زوجية ولا فردية</button></div>
+      <p class="why" hidden>الصحيح: زوجية، لأن <span dir="ltr">f(−x) = (−x)⁴ − 3(−x)² = x⁴ − 3x² = f(x)</span>، وبيانها متماثل حول محور y.</p></div>
+    <div class="q" data-u="3" data-l="math-u3-3-2"><span class="u">الوحدة 3</span><p>سلوك النهاية لـ <span dir="ltr">f(x) = −2x³ + x</span>:</p>
+      <div class="opts"><button>الطرفان لأعلى</button><button>الطرف الأيسر لأسفل والأيمن لأعلى</button><button data-ok>الطرف الأيسر لأعلى والأيمن لأسفل</button></div>
+      <p class="why" hidden>الصحيح: الحد الرئيسي <span dir="ltr">−2x³</span>: المعامل سالب فالطرف الأيمن لأسفل، والدرجة فردية فالأيسر عكسه، لأعلى.</p></div>
+    <div class="q" data-u="3" data-l="math-u3-3-5"><span class="u">الوحدة 3</span><p>مجموعة حل <span dir="ltr">x³ − 2x² − 5x + 6 = 0</span> هي:</p>
+      <div class="opts"><button><span dir="ltr">{−1 , 2 , −3}</span></button><button data-ok><span dir="ltr">{1 , −2 , 3}</span></button><button><span dir="ltr">{1 , 2 , 3}</span></button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">P(1) = 1 − 2 − 5 + 6 = 0</span>، والقسمة التركيبية على <span dir="ltr">(x − 1)</span> تعطي <span dir="ltr">x² − x − 6 = (x − 3)(x + 2)</span>.</p></div>
+    <div class="q" data-u="4" data-l="math-u4-4-3"><span class="u">الوحدة 4</span><p>قيمة <span dir="ltr">log₂ (1/8)</span> هي:</p>
+      <div class="opts"><button data-ok><span dir="ltr">−3</span></button><button><span dir="ltr">3</span></button><button><span dir="ltr">1/3</span></button></div>
+      <p class="why" hidden>الصحيح: −3، لأن <span dir="ltr">2⁻³ = 1/8</span>. اللوغاريتم هو الأس، والكسر الأقل من 1 يعطي أساً سالباً.</p></div>
+    <div class="q" data-u="4" data-l="math-u4-4-4"><span class="u">الوحدة 4</span><p>صوت شدّته <span dir="ltr">I = 10⁶ I₀</span>. مستواه <span dir="ltr">L = 10 log (I ÷ I₀)</span> بالديسيبل:</p>
+      <div class="opts"><button><span dir="ltr">6</span></button><button data-ok><span dir="ltr">60</span></button><button><span dir="ltr">10⁶</span></button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">L = 10 log 10⁶ = 10 × 6 = 60</span>. لا تنسَ الضرب في 10 بعد اللوغاريتم.</p></div>
+    <div class="q" data-u="6" data-l="math-u6-6-5"><span class="u">الوحدة 6</span><p>درجات اختبار موزّعة طبيعياً، <span dir="ltr">x̄ = 70</span> و <span dir="ltr">σ = 5</span>. نسبة الطلاب بين 60 و 80 تقريباً:</p>
+      <div class="opts"><button><span dir="ltr">68%</span></button><button data-ok><span dir="ltr">95%</span></button><button><span dir="ltr">99.7%</span></button></div>
+      <p class="why" hidden>الصحيح: 60 و 80 هما <span dir="ltr">x̄ ± 2σ = 70 ± 10</span>، والقاعدة التجريبية تقول 95%. أما 68% فلـ <span dir="ltr">x̄ ± σ</span>، أي بين 65 و 75.</p></div>
+    <div class="q" data-u="6" data-l="math-u6-6-6"><span class="u">الوحدة 6</span><p>سارة أخذت 80 في الرياضيات (<span dir="ltr">x̄ = 70 , σ = 5</span>) و 85 في الفيزياء (<span dir="ltr">x̄ = 75 , σ = 10</span>). في أي مادة أداؤها أفضل مقارنة بصفّها؟</p>
+      <div class="opts"><button data-ok>الرياضيات</button><button>الفيزياء</button><button>متساويان لأن كل درجة فوق متوسطها بـ 10</button></div>
+      <p class="why" hidden>الصحيح: الرياضيات، <span dir="ltr">z = (80 − 70) ÷ 5 = 2</span>، والفيزياء <span dir="ltr">z = (85 − 75) ÷ 10 = 1</span>. نقارن القيم المعيارية لا الفروق، والأكبر أفضل.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sm">
+  <div class="sec-head"><span class="num">★</span><h2 id="sm">خريطة أخطائك</h2></div>
+  <p id="mapNote">حل الجولات وبتتعبّى هنا: كم صح من أول محاولة في كل وحدة، والدروس اللي تحتاج ترجع لها.</p>
+  <div class="map" id="map"></div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>الفخاخ الثلاثة اللي لازم ما تقع فيها</h2>
+    <ol>
+      <li>افحص بالشرط أو المجال في الآخر: الحل الدخيل في المعادلة الجذرية، والحل السالب في المعادلة اللوغاريتمية.</li>
+      <li>انتبه للإشارات: صفر <bdi dir="ltr" style="white-space:nowrap">(x + 1)</bdi> هو −1، ورأس <bdi dir="ltr" style="white-space:nowrap">a(x + 1)² + k</bdi> عند <bdi dir="ltr" style="white-space:nowrap">h = −1</bdi>، وصفر المقام يبقى قوساً مفتوحاً.</li>
+      <li>لا تقف عند نصف الطريق: <bdi dir="ltr" style="white-space:nowrap">σ = √v</bdi>، والتضاؤل يتكرّر كل سنة <bdi dir="ltr" style="white-space:nowrap">(0.9)³</bdi>، وقارن بـ z لا بالفرق.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">دروس الرياضيات</h2></div>
+  <p>أي وحدة طلعت فيها أخطاء؟ ارجع لدرسها من هنا، وحل «حاول أن تحل» فيه مرة ثانية.</p>
+  <div class="wl" id="weekLinks"></div>
+  <div class="finish"><p id="finMsg">خلّصت التمارين والاختبار؟ سجّلها لتظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل المراجعة كمنجزة</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: دروس الرياضيات 1-1 إلى 6-6 من كتاب الطالب للصف الحادي عشر، ص 12 إلى 227 (المسائل بأرقام جديدة على أنواع تمارين الكتاب)</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+var LESSON_ID=window.LESSON_ID="review-math-pm";
+(function(){
+"use strict";
+var CAT=(window.PLAN&&PLAN.catalog||[]).filter(function(c){return c.subject==="math";});
+var IDS=CAT.map(function(c){return c.id;});
+var UNITS=[];CAT.forEach(function(c){if(!UNITS.some(function(u){return u.n===c.unit;}))UNITS.push({n:c.unit,t:c.unitTitle});});
+var S=LAB.subjects;
+function unitOf(id){var m=/^math-u(\d+)-/.exec(id);return m?+m[1]:0;}
+function $(i){return document.getElementById(i);}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function node(id){var n=Lab.node(id,"../");if(!n)return "";var st='style="--sc:'+S.math.color+'"',ic=Lab.icon(S.math.icon,15);
+  return n.url?'<a class="node" '+st+' href="'+esc(n.url)+'">'+ic+esc(n.title)+(n.done?" ✓":"")+'</a>':'<span class="node soon" '+st+'>'+ic+esc(n.title)+'</span>';}
+
+/* mistake map by unit: watch every first-try result (lesson.js sends each one to Lab.check once) */
+var QS=[].slice.call(document.querySelectorAll(".q")), RES={}, TOT={};
+var orig=Lab.check;
+Lab.check=function(key,ok){
+  if(orig)orig.apply(Lab,arguments);
+  var el=/^q\d+$/.test(key)?QS[+key.slice(1)]:document.querySelector('.act[data-key="'+key+'"]');
+  if(el&&el.dataset.u){RES[key]={u:+el.dataset.u,l:el.dataset.l,ok:!!ok};drawMap();}
+};
+QS.concat([].slice.call(document.querySelectorAll(".act[data-u]"))).forEach(function(el){TOT[el.dataset.u]=(TOT[el.dataset.u]||0)+1;});
+function drawMap(){
+  var keys=Object.keys(RES);if(!keys.length)return;
+  var right=keys.filter(function(k){return RES[k].ok;}).length, all=Object.keys(TOT).reduce(function(a,u){return a+TOT[u];},0);
+  $("mapNote").textContent="أجبت "+keys.length+" من "+all+"، وصح من أول محاولة "+right+".";
+  $("map").innerHTML=[1,2,3,4,5,6].filter(function(u){return TOT[u]&&keys.some(function(k){return RES[k].u===u;});}).map(function(u){
+    var mine=keys.filter(function(k){return RES[k].u===u;}),ok=mine.filter(function(k){return RES[k].ok;}).length;
+    var back=[];mine.forEach(function(k){if(!RES[k].ok&&back.indexOf(RES[k].l)<0)back.push(RES[k].l);});
+    var pct=mine.length?Math.round(100*ok/mine.length):0;
+    return '<div class="row5"><b>الوحدة '+u+'</b><span class="bar" role="img" aria-label="'+pct+'%"><i style="width:'+pct+'%"></i></span><span class="n" dir="ltr">'+ok+' / '+mine.length+'</span>'
+      +(back.length?'<div class="back"><span>ارجع إلى:</span>'+back.map(node).join("")+'</div>':(mine.length?'<div class="back" style="color:var(--ok)">ولا غلطة هنا حتى الحين.</div>':''))+'</div>';
+  }).join("");
+}
+
+/* parabola lab: target vertex (-1, 4) through (1, -4)  =>  a = -2, h = -1, k = 4 */
+var TA=-2,TH=-1,TK=4,PX=1,PY=-4,runs=0,lab=$("pLab"),sv=$("psv"),A=1,H=0,K=0;
+var O={x:200,y:150},U=24;
+function gx(x){return O.x+U*x;} function gy(y){return O.y-U*y;}
+function fmt(v){return v<0?"−"+Math.abs(v):String(v);}
+function eq(){var a=A===1?"":(A===-1?"−":String(A).replace("-","−"));
+  var hh=H===0?"x²":(H>0?"(x − "+H+")²":"(x + "+(-H)+")²");
+  var kk=K===0?"":(K>0?" + "+K:" − "+(-K));
+  $("pEq").textContent=A===0?"y = "+(K<0?"−"+(-K):K):"y = "+a+hh+kk;}
+function draw(){
+  var h='<rect x="0" y="0" width="400" height="300" fill="var(--sky)"/>';
+  for(var i=-8;i<=8;i++)h+='<line x1="'+gx(i)+'" y1="6" x2="'+gx(i)+'" y2="294" stroke="var(--text)" stroke-opacity=".08"/>';
+  for(var j=-6;j<=6;j++)h+='<line x1="8" y1="'+gy(j)+'" x2="392" y2="'+gy(j)+'" stroke="var(--text)" stroke-opacity=".08"/>';
+  h+='<line x1="8" y1="'+O.y+'" x2="392" y2="'+O.y+'" stroke="var(--text)" stroke-width="1.5"/><line x1="'+O.x+'" y1="6" x2="'+O.x+'" y2="294" stroke="var(--text)" stroke-width="1.5"/>';
+  for(i=-6;i<=6;i+=2)if(i)h+='<text x="'+gx(i)+'" y="'+(O.y+14)+'" font-size="10" text-anchor="middle" fill="var(--muted)">'+i+'</text>';
+  for(j=-4;j<=4;j+=2)if(j)h+='<text x="'+(O.x-6)+'" y="'+(gy(j)+4)+'" font-size="10" text-anchor="end" fill="var(--muted)">'+j+'</text>';
+  var d="",first=true;for(var x=-8.2;x<=8.2;x+=0.05){var y=A*(x-H)*(x-H)+K;if(y>7||y<-7){first=true;continue;}d+=(first?"M":"L")+gx(x).toFixed(1)+","+gy(y).toFixed(1);first=false;}
+  h+='<path d="'+d+'" fill="none" stroke="var(--sc)" stroke-width="3.5" stroke-linecap="round"/>';
+  h+='<circle cx="'+gx(TH)+'" cy="'+gy(TK)+'" r="7" fill="var(--p-peach)" stroke="var(--text)" stroke-width="1.5"/><text x="'+(gx(TH)-12)+'" y="'+(gy(TK)-10)+'" font-size="12" font-weight="700" text-anchor="end" fill="var(--text)">(−1, 4)</text>';
+  h+='<circle cx="'+gx(PX)+'" cy="'+gy(PY)+'" r="7" fill="var(--p-mint)" stroke="var(--text)" stroke-width="1.5"/><text x="'+(gx(PX)+12)+'" y="'+(gy(PY)+4)+'" font-size="12" font-weight="700" fill="var(--text)">(1, −4)</text>';
+  if(A!==0)h+='<circle cx="'+gx(H)+'" cy="'+gy(K)+'" r="4" fill="var(--sc)"/>';
+  sv.innerHTML=h;eq();
+}
+function say(t,c){var m=$("pMsg");m.textContent=t;m.className="fb"+(c?" "+c:"");}
+function bind(id,set){$(id).addEventListener("input",function(){set(+this.value);$(id+"v").textContent=fmt(+this.value);say("");draw();});}
+bind("pA",function(v){A=v;});bind("pH",function(v){H=v;});bind("pK",function(v){K=v;});
+$("pHint").addEventListener("click",function(){say("الرأس ⁦(h, k) = (−1, 4)⁩، فـ ⁦y = a(x + 1)² + 4⁩. عوّض بـ ⁦(1, −4)⁩: ⁦−4 = a(2)² + 4⁩، وحلّ لـ a.");});
+$("pGo").addEventListener("click",function(){
+  if(lab.classList.contains("win"))return;runs++;
+  var vOk=(H===TH&&K===TK),yAt=A*(PX-H)*(PX-H)+K,pOk=Math.abs(yAt-PY)<1e-9,win=vOk&&A===TA;
+  var sp=document.createElement("span");sp.innerHTML='<bdi dir="ltr">a = '+fmt(A)+', h = '+fmt(H)+', k = '+fmt(K)+'</bdi>';if(win)sp.className="hit";$("pShots").appendChild(sp);
+  if(win){lab.classList.add("win");["pA","pH","pK"].forEach(function(i){$(i).disabled=true;});
+    say("طابقت! ⁦y = −2(x + 1)² + 4⁩. من النقطة: ⁦−4 = 4a + 4⁩ ⇒ ⁦a = −2⁩، سالبة لأن الماء ينزل بعد القمة (قيمة عظمى).","ok");
+    Lesson.record("u2-lab",runs<=2);return;}
+  if(!vOk){
+    if(H===-TH&&K===TK)say("انتبه لإشارة h: الرأس عند ⁦x = −1⁩، يعني ⁦(x − (−1)) = (x + 1)⁩، فـ ⁦h = −1⁩.","no");
+    else say("الرأس مو في مكانه. الرأس هو ⁦(h, k)⁩ نفسه، فاقرأ h و k من النقطة ⁦(−1, 4)⁩ مباشرة.","no");
+  }else if(A>0)say("الرأس صح. لكن ⁦a > 0⁩ تفتح المنحنى لأعلى فيصير الرأس قيمة صغرى، والماء يطلع للقمة ثم ينزل. a لازم سالبة.","no");
+  else if(!pOk)say("الرأس صح، لكن المنحنى يمرّ عند ⁦x = 1⁩ بـ ⁦y = "+String(yAt).replace("-","−")+"⁩ بدل ⁦−4⁩. عوّض بالنقطة: ⁦−4 = a(1 + 1)² + 4⁩.","no");
+});
+draw();
+window.addEventListener("masar-theme",draw);
+
+/* exam-style countdown, in its own row */
+var left=1200,tm=null;
+function show(){var m=Math.floor(Math.abs(left)/60),s=Math.abs(left)%60;$("tShow").textContent=(left<0?"+":"")+m+":"+(s<10?"0":"")+s;$("tShow").classList.toggle("late",left<0);}
+$("tGo").addEventListener("click",function(){
+  if(tm){clearInterval(tm);tm=null;this.textContent="كمّل المؤقّت";return;}
+  this.textContent="أوقف المؤقّت";
+  tm=setInterval(function(){left--;show();if(left===0)$("tNote").textContent="انتهى الوقت! كمّل، والوقت الزائد يظهر بعلامة +.";},1000);
+});
+show();
+
+/* links to every math lesson, by unit */
+$("weekLinks").innerHTML=UNITS.map(function(u){
+  var ids=IDS.filter(function(id){return unitOf(id)===u.n;});
+  return '<div class="lrow"><span>الوحدة '+u.n+': '+esc(u.t)+'</span>'+ids.map(node).join("")+'</div>';
+}).join("");
+})();
+Lesson.init({id:"review-math-pm"});
+</script>
+</body>
+</html>
