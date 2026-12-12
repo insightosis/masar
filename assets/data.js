@@ -18,6 +18,20 @@ window.LAB = {
   /* Lessons not published yet are looked up in PLAN.catalog (assets/plan.js), so links to them show as "قريباً". */
   lessons: [
     {
+      "id": "review-math-am",
+      "date": "2026-12-12",
+      "subject": "mixed",
+      "unit": "مراجعة الرياضيات · الوحدات 1 إلى 6 · 29 درساً",
+      "title": "مراجعة الرياضيات: الملخصات والنقاط الذهبية",
+      "url": "lessons/review-math-am.html",
+      "minutes": 45,
+      "prereq": [],
+      "related": [],
+      "next": [],
+      "terms": [],
+      "gold": []
+    },
+    {
       "id": "math-u6-6-6",
       "date": "2026-12-11",
       "subject": "math",

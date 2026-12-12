@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الرياضيات: الملخصات والنقاط الذهبية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.dots a{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:var(--clay-sm);display:block}
+.dots a.done{outline:3px solid var(--ok);outline-offset:2px}
+.dots .gapu{width:8px}
+.plan4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.plan4 div{padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14.5px}
+.plan4 b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fil .tg{font-size:14px;padding:6px 14px}
+.fil .tg[aria-pressed=true]{background:var(--sb,var(--p-lav))}
+.deck{padding:18px;border-radius:28px;background:var(--card);box-shadow:var(--clay);min-height:230px;display:flex;flex-direction:column;gap:10px}
+.deck .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.deck .front{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.3;color:var(--text)}
+.deck .en{direction:ltr;unicode-bidi:isolate;display:block;font-size:14px;color:var(--muted);font-weight:500;font-family:var(--body)}
+.deck .back{padding:12px 14px;border-radius:18px;background:var(--p-mint);box-shadow:var(--press);font-size:1.02rem;line-height:1.75}
+.deck .back[hidden]{display:none}
+.deck .row{margin-top:auto}
+.yes{cursor:pointer;font:inherit;font-weight:800;border:0;border-radius:16px;padding:8px 18px;background:var(--ok-soft);color:var(--ok);box-shadow:var(--clay-sm)}
+.count{font-size:14px;color:var(--muted);margin:10px 4px 0;font-weight:600}
+.law .f{white-space:nowrap;font-size:1.08rem;margin:0;max-width:100%}
+.law ul{margin:0;padding-inline-start:1.1em;font-size:14.5px;color:var(--muted);display:grid;gap:4px}
+.law ul .f{color:var(--text)}
+.law .u{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:10px;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);margin-bottom:6px}
+.law.l1{background:var(--p-lav)}.law.l2{background:var(--p-sky)}.law.l3{background:var(--p-peach)}
+.law.l4{background:var(--p-pink)}.law.l5{background:var(--p-mint)}.law.l6{background:var(--p-butter)}
+.glist{display:grid;gap:10px}
+.glist h3{margin:10px 0 0;font-size:1.05rem}
+.glist h3 a{color:inherit}
+.wl{display:grid;gap:10px}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الصفحة"><span class="chip">مراجعة الرياضيات · الصباح</span><span class="chip">29 درساً · ص 12 إلى 227</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">تثبيت قبل الاختبارات · الوحدات 1 إلى 6</p>
+  <h1 id="t">الرياضيات كلها في 45 دقيقة</h1>
+  <p>جذور، قطوع مكافئة، كثيرات حدود، لوغاريتمات، أسهم، وجرس الإحصاء. ست وحدات و 29 درساً. اليوم ما فيه درس جديد: نرتّب اللي تعرفه في رأسك، ونطارد الفخاخ اللي تضيّع الدرجات. <mark>تقدر تقول باقي قسمة ⁦f(x)⁩ على ⁦(x − a)⁩ من غير ما تقسم؟</mark></p>
+  <div class="dots" id="dots" aria-label="دروس الرياضيات، كل دائرة درس، والمحاطة بإطار أخضر منجزة"></div>
+  <div class="plan4">
+    <div><b>15 د</b>بطاقات المصطلحات</div>
+    <div><b>15 د</b>قوانين الوحدات الست</div>
+    <div><b>10 د</b>الفخاخ والنقاط الذهبية</div>
+    <div><b>5 د</b>تحدّي سريع</div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="s1">
+  <div class="lab-head"><h2 id="s1">بطاقات سريعة</h2><span class="legend">شوف المصطلح، قل معناه بصوت، ثم اقلب</span></div>
+  <div class="fil" id="deckFil"></div>
+  <div class="deck" id="deck" aria-live="polite"></div>
+  <p class="count" id="deckCount"></p>
+  <p class="cap">«عرفتها» تشيلها من الكومة. «راجعها» ترجعها آخر الكومة لين تعرفها. ابدأ بالوحدة اللي تحسّها أضعف.</p>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">قوانين الوحدات الست</h2></div>
+  <p>اقرأ عنوان البطاقة، غطِّ القوانين بيدك، واكتبها من راسك على ورقة. بعدين اكشف وتأكّد. اللي ما طلع معك علّم عليه.</p>
+  <div class="laws">
+    <div class="law l1">
+      <span class="u">الوحدة 1</span><h3>الأعداد الحقيقية</h3>
+      <ul>
+        <li><span class="f">√(x²) = |x|</span> لكن <span class="f">∛(x³) = x</span></li>
+        <li><span class="f">x<sup>m/n</sup> = <sup>n</sup>√(x<sup>m</sup>) = (<sup>n</sup>√x)<sup>m</sup></span>: الدليل يصير مقام الأس</li>
+        <li>مرافق <span class="f">a + √b</span> هو <span class="f">a − √b</span>، وضربهما <span class="f">a² − b</span> بلا جذر</li>
+        <li>المعادلة الجذرية: افصل الجذر، حدّد الشرط، ارفع للأس، ثم تأكّد من الشرط (الحل الدخيل)</li>
+        <li><span class="f">a<sup>m</sup> = a<sup>n</sup> ⇒ m = n</span> بشرط <span class="f">a ∉ {−1, 0, 1}</span></li>
+      </ul>
+    </div>
+    <div class="law l2">
+      <span class="u">الوحدة 2</span><h3>الدوال الحقيقية</h3>
+      <ul>
+        <li>المجال: كثيرة الحدود ℝ، الجذر الزوجي المجذور <span class="f">≥ 0</span>، الكسر ℝ عدا أصفار المقام</li>
+        <li><span class="f">f(x) = ax² + bx + c</span> ومحور التماثل <span class="f">x = −b ÷ 2a</span></li>
+        <li><span class="f">y = a(x − h)² + k</span>: الرأس <span class="f">(h, k)</span>، و <span class="f">a &gt; 0</span> صغرى، <span class="f">a &lt; 0</span> عظمى</li>
+        <li>المعكوس: بدّل x و y ثم حلّ، والبيانان متماثلان حول <span class="f">y = x</span></li>
+        <li><span class="f">y = √(x − h) + k</span> يبدأ من <span class="f">(h, k)</span></li>
+        <li>المتباينة: المعادلة المناظرة، ثم جدول الإشارات، وأصفار المقام لا تدخل الحل</li>
+      </ul>
+    </div>
+    <div class="law l3">
+      <span class="u">الوحدة 3</span><h3>كثيرات الحدود</h3>
+      <ul>
+        <li><span class="f">y = ax<sup>n</sup></span>: زوجية إذا <span class="f">f(−x) = f(x)</span>، فردية إذا <span class="f">f(−x) = −f(x)</span></li>
+        <li>سلوك النهاية من الحد الرئيسي: إشارته تحدد اليمين، والدرجة الزوجية تكرره يساراً والفردية تعكسه</li>
+        <li>نظرية العامل: <span class="f">(x − a)</span> عامل ⟺ <span class="f">f(a) = 0</span></li>
+        <li>نظرية الباقي: باقي <span class="f">f(x) ÷ (x − a)</span> هو <span class="f">f(a)</span></li>
+        <li>المقسوم = المقسوم عليه × الناتج + الباقي</li>
+        <li>الأصفار النسبية الممكنة <span class="f">a/b</span>: a من عوامل الحد الثابت، b من عوامل المعامل الرئيسي</li>
+      </ul>
+    </div>
+    <div class="law l4">
+      <span class="u">الوحدة 4</span><h3>الدوال الأسية واللوغاريتمية</h3>
+      <ul>
+        <li><span class="f">y = ab<sup>x</sup></span>: <span class="f">b &gt; 1</span> نمو، <span class="f">0 &lt; b &lt; 1</span> تضاؤل، و <span class="f">b = 1 + I</span></li>
+        <li><span class="f">y = a(b)<sup>x − h</sup> + k</span> انسحاب h أفقياً و k رأسياً</li>
+        <li><span class="f">y = b<sup>x</sup> ⟺ log<sub>b</sub> y = x</span></li>
+        <li><span class="f">log<sub>b</sub> mn = log<sub>b</sub> m + log<sub>b</sub> n</span> و <span class="f">log<sub>b</sub> (m/n) = log<sub>b</sub> m − log<sub>b</sub> n</span> و <span class="f">log<sub>b</sub> m<sup>k</sup> = k log<sub>b</sub> m</span></li>
+        <li>تغيير الأساس: <span class="f">log<sub>b</sub> m = log m ÷ log b</span></li>
+        <li><span class="f">ln e = 1</span> و <span class="f">e<sup>ln k</sup> = k</span>، والصوت <span class="f">L = 10 log(I ÷ I<sub>0</sub>)</span></li>
+      </ul>
+    </div>
+    <div class="law l5">
+      <span class="u">الوحدة 5</span><h3>المتجهات</h3>
+      <ul>
+        <li><span class="f">&lt;AB&gt; = &lt;x<sub>B</sub> − x<sub>A</sub> , y<sub>B</sub> − y<sub>A</sub>&gt;</span> و <span class="f">‖U‖ = √(x² + y²)</span></li>
+        <li>شال: <span class="f">&lt;LM&gt; + &lt;MN&gt; = &lt;LN&gt;</span>، و <span class="f">A ± B = &lt;x<sub>A</sub> ± x<sub>B</sub> , y<sub>A</sub> ± y<sub>B</sub>&gt;</span></li>
+        <li><span class="f">&lt;x, y&gt; = x i + y j</span></li>
+        <li>الضرب الداخلي: <span class="f">A · B = ‖A‖ ‖B‖ cos(A, B)</span></li>
+        <li>بالإحداثيات: <span class="f">A · B = x<sub>A</sub>x<sub>B</sub> + y<sub>A</sub>y<sub>B</sub></span></li>
+        <li><span class="f">A ⊥ B ⟺ A · B = 0</span> و <span class="f">A ∥ B ⟺ x<sub>A</sub>y<sub>B</sub> − x<sub>B</sub>y<sub>A</sub> = 0</span></li>
+      </ul>
+    </div>
+    <div class="law l6">
+      <span class="u">الوحدة 6</span><h3>الإحصاء</h3>
+      <ul>
+        <li>كسر المعاينة = حجم العينة ÷ حجم المجتمع، وطول الفترة = حجم المجتمع ÷ حجم العينة</li>
+        <li>التكرار النسبي = التكرار ÷ مجموع التكرارات، والزاوية المركزية = التكرار النسبي × 360°</li>
+        <li>المتوسط: <span class="f">x̄ = Σn<sub>i</sub>x<sub>i</sub> ÷ Σn<sub>i</sub></span></li>
+        <li>التباين: <span class="f">v = Σn<sub>i</sub>(x<sub>i</sub> − x̄)² ÷ Σn<sub>i</sub></span> والانحراف المعياري <span class="f">σ = √v</span></li>
+        <li>القاعدة التجريبية: 68% في <span class="f">x̄ ± σ</span>، و 95% في <span class="f">x̄ ± 2σ</span>، و 99.7% في <span class="f">x̄ ± 3σ</span></li>
+        <li>القيمة المعيارية <span class="f">z = (x − x̄) ÷ σ</span>، والأكبر أفضل</li>
+      </ul>
+    </div>
+  </div>
+  <div class="act" data-act="match" data-key="match" data-pairs='[["⁦√(x²)⁩","⁦|x|⁩"],["⁦log_b mᵏ⁩","⁦k log_b m⁩"],["باقي قسمة ⁦f(x)⁩ على ⁦(x − a)⁩","⁦f(a)⁩"],["محور تماثل ⁦ax² + bx + c⁩","⁦x = −b ÷ 2a⁩"],["⁦A ⊥ B⁩","⁦A · B = 0⁩"],["القيمة المعيارية z","⁦(x − x̄) ÷ σ⁩"]]'
+       data-ok="ممتاز! ستة قوانين من ست وحدات في دقيقة.">
+    <h3>وصّل الطرف الأيسر بالأيمن <span class="k">نشاط 1</span></h3>
+    <p>قانون من كل وحدة. اضغط بطاقة من العمود الأول، ثم ما يساويها من العمود الثاني.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">الفخاخ والنقاط الذهبية</h2></div>
+  <p>اختر وحدة. ابدأ بـ <span class="lb trap">فخ</span> لأنها أكثر شي يضيّع درجات، ثم <span class="lb exam">سؤال مكرر</span>.</p>
+  <div class="fil" id="goldFil"></div>
+  <div class="fil" id="goldType"></div>
+  <div class="glist" id="goldList"></div>
+  <div class="act srt" data-act="sort" data-key="sort" data-bins='["صحيحة","فخ: خطأ"]'
+       data-items='[["⁦√18 + √50 = 8√2⁩",0,"صحيحة: ⁦3√2 + 5√2 = 8√2⁩ بعد التبسيط، فالجذران متشابهان."],["⁦log_b(m + n) = log_b m + log_b n⁩",1,"فخ: خاصية الضرب ⁦log_b mn⁩ هي اللي تصير مجموعاً، لا ⁦log_b(m + n)⁩."],["رأس ⁦y = 2(x + 3)² − 5⁩ هو ⁦(3, −5)⁩",1,"فخ: إشارة h معكوسة داخل القوس، فالرأس ⁦(−3, −5)⁩."],["تناقص 15% يعني عامل التغير ⁦b = 0.85⁩",0,"صحيحة: ⁦b = 1 + I = 1 − 0.15 = 0.85⁩."],["الصفر ⁦−2⁩ يعطي العامل ⁦(x − 2)⁩",1,"فخ: العامل ⁦(x − (−2)) = (x + 2)⁩."],["⁦<AB> − <AC> = <CB>⁩",0,"صحيحة: ⁦<AB> + <CA> = <CA> + <AB> = <CB>⁩ بعلاقة شال."],["التباين v هو الانحراف المعياري",1,"فخ: ⁦σ = √v⁩. لا تنسَ الجذر في الآخر."],["أصفار المقام لا تدخل حل المتباينة حتى مع ⁦≥⁩",0,"صحيحة: عندها الكسر غير معرّف، فنفتح القوس دائماً."],["⁦x³ − 9x = 0⁩: نقسم على x فالحل ⁦{3, −3}⁩",1,"فخ: القسمة على x تضيّع الحل 0. أخرج x عاملاً مشتركاً: الحل ⁦{0, 3, −3}⁩."]]'
+       data-ok="كل البطاقات في مكانها! الفخاخ صارت مكشوفة لك.">
+    <h3>صحيحة أم فخ؟ <span class="k">نشاط 2</span></h3>
+    <p>جمل من الوحدات الست. بعضها صح، وبعضها فخ يقع فيه كثيرون في الاختبار.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">تحدّي سريع</h2></div>
+  <div class="act" data-act="order" data-key="order" data-rtl data-answer='["افصل الجذر في طرف","حدّد شرط الحل","ارفع الطرفين لأس يحذف الجذر","حلّ المعادلة الناتجة","تأكّد أن كل حل يحقق الشرط"]' data-extra='["اجمع الجذرين تحت جذر واحد"]'
+       data-ok="صح! وبالخطوة الأخيرة تكشف الحل الدخيل، مثل 4 في ⁦5 + √(x − 3) = x⁩."
+       data-no="القطع الحمراء في غير مكانها. ابدأ بفصل الجذر، واختم بالتأكّد من الشرط. وتذكّر: ما نجمع جذرين تحت جذر واحد.">
+    <h3>رتّب خطوات حل المعادلة الجذرية <span class="k">نشاط 3</span></h3>
+    <p>من الوحدة 1، وتتكرّر في الوحدات بعدها. فيه قطعة زائدة خطأ.</p>
+  </div>
+  <div class="quiz" style="margin-top:16px">
+    <div class="q"><p>ما باقي قسمة ⁦x³ − 2x² + 4⁩ على ⁦(x − 2)⁩؟</p>
+      <div class="opts"><button>0</button><button data-ok>4</button><button>−12</button></div>
+      <p class="why" hidden>الصحيح: 4. نظرية الباقي: الباقي ⁦f(2) = 8 − 8 + 4 = 4⁩. أما −12 فهي ⁦f(−2)⁩: صفر ⁦(x − 2)⁩ هو 2 لا −2.</p></div>
+    <div class="q"><p>⁦A = <3, 4>⁩ و ⁦B = <−4, 3>⁩. ما العلاقة بينهما؟</p>
+      <div class="opts"><button data-ok>متعامدان</button><button>متوازيان</button><button>لا متعامدان ولا متوازيان</button></div>
+      <p class="why" hidden>الصحيح: متعامدان، لأن ⁦A · B = 3 × (−4) + 4 × 3 = 0⁩. وللتوازي نحسب ⁦3 × 3 − (−4) × 4 = 25 ≠ 0⁩.</p></div>
+    <div class="q"><p>درجة 82 في اختبار متوسطه ⁦x̄ = 70⁩ وانحرافه المعياري ⁦σ = 8⁩. كم قيمتها المعيارية؟</p>
+      <div class="opts"><button>12</button><button>−1.5</button><button data-ok>1.5</button></div>
+      <p class="why" hidden>الصحيح: ⁦z = (82 − 70) ÷ 8 = 1.5⁩، موجبة لأن الدرجة فوق المتوسط. (12 هو الفرق قبل القسمة على σ.)</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>الجبر والدوال: <bdi dir="ltr">√(x²) = |x|</bdi>، والرأس عند <bdi dir="ltr">x = −b ÷ 2a</bdi>، وباقي القسمة على <bdi dir="ltr">(x − a)</bdi> هو <bdi dir="ltr">f(a)</bdi>.</li>
+      <li>الأسية واللوغاريتمية: <bdi dir="ltr">y = bˣ ⟺ log_b y = x</bdi>، و <bdi dir="ltr">log mn = log m + log n</bdi>، والمجال قبل الحل.</li>
+      <li>المتجهات والإحصاء: <bdi dir="ltr">A ⊥ B ⟺ A · B = 0</bdi>، و <bdi dir="ltr">σ = √v</bdi>، و <bdi dir="ltr">z = (x − x̄) ÷ σ</bdi>.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">دروس الرياضيات</h2></div>
+  <p>أي بطاقة أو قانون ما عرفته؟ ارجع لدرسه من هنا. وفي المساء: تمارين واختبار قصير على الوحدات نفسها.</p>
+  <div class="wl" id="weekLinks"></div>
+  <div class="finish"><p id="finMsg">خلّصت المراجعة؟ سجّلها لتظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل المراجعة كمنجزة</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: دروس الرياضيات 1-1 إلى 6-6 من كتاب الطالب للصف الحادي عشر، ص 12 إلى 227</footer>
+</div>
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+var LESSON_ID=window.LESSON_ID="review-math-am";
+Lesson.init({id:"review-math-am"});
+(function(){
+"use strict";
+var CAT=(window.PLAN&&PLAN.catalog||[]).filter(function(c){return c.subject==="math";});
+var IDS=CAT.map(function(c){return c.id;});
+var UNITS=[];CAT.forEach(function(c){if(!UNITS.some(function(u){return u.n===c.unit;}))UNITS.push({n:c.unit,t:c.unitTitle});});
+var SOFT=["var(--p-lav)","var(--p-sky)","var(--p-peach)","var(--p-pink)","var(--p-mint)","var(--p-butter)"];
+var S=LAB.subjects, LS=IDS.map(function(id){return Lab.lesson(id);}).filter(Boolean);
+function unitOf(id){var m=/^math-u(\d+)-/.exec(id);return m?+m[1]:0;}
+function $(i){return document.getElementById(i);}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function filters(el,withAll,cur,on){
+  var keys=(withAll?["all"]:[]).concat(UNITS.filter(function(u){return LS.some(function(l){return unitOf(l.id)===u.n;});}).map(function(u){return u.n;}));
+  el.innerHTML=keys.map(function(k){return '<button class="tg" type="button" data-k="'+k+'" aria-pressed="'+(String(k)===String(cur))+'" style="--sb:'+(k==="all"?"var(--p-lav)":SOFT[(k-1)%6])+'">'+(k==="all"?"الكل":"الوحدة "+k)+'</button>';}).join("");
+  el.addEventListener("click",function(e){var b=e.target.closest(".tg");if(!b)return;[].forEach.call(el.children,function(x){x.setAttribute("aria-pressed",String(x===b));});on(b.dataset.k==="all"?"all":+b.dataset.k);});
+}
+
+/* one dot per math lesson, a small gap between units */
+var last=0;
+$("dots").innerHTML=IDS.map(function(id){var n=Lab.node(id,"../");if(!n)return "";var u=unitOf(id),g=(last&&u!==last)?'<span class="gapu"></span>':"";last=u;
+  return g+'<a href="'+esc(n.url||"#")+'" style="--c:'+S.math.color+'" class="'+(n.done?"done":"")+'" title="'+esc(n.title)+'" aria-label="'+esc(n.title)+'"></a>';}).join("");
+
+/* quick-fire deck from the terms of every math lesson */
+var ALL=[];LS.forEach(function(l){(l.terms||[]).forEach(function(t){ALL.push({u:unitOf(l.id),lt:l.title,ar:t.ar,en:t.en,def:t.def});});});
+var pile=[],known=0,open=false,cur="all";
+function deal(k){cur=k;pile=shuffle(ALL.filter(function(c){return k==="all"||c.u===k;}));known=0;open=false;draw();}
+function draw(){
+  var d=$("deck");
+  if(!pile.length){d.innerHTML='<p class="front">خلصت الكومة!</p><p>عرفت '+known+' بطاقة. جرّب وحدة ثانية أو ابدأ من جديد.</p><div class="row"><button class="chk" type="button" id="again">ابدأ من جديد</button></div>';
+    $("again").addEventListener("click",function(){deal(cur);});$("deckCount").textContent="";return;}
+  var c=pile[0];
+  d.innerHTML='<div class="meta"><span class="chip">الوحدة '+c.u+'</span><span>'+esc(c.lt)+'</span></div><p class="front" style="margin:0">'+esc(c.ar)+'<span class="en">'+esc(c.en)+'</span></p>'
+    +'<p class="back"'+(open?"":" hidden")+'>'+esc(c.def)+'</p>'
+    +'<div class="row">'+(open?'<button class="yes" type="button" id="yes">عرفتها ✓</button><button class="lite" type="button" id="no">راجعها ↺</button>':'<button class="chk" type="button" id="flip">اقلب البطاقة</button>')+'</div>';
+  if(open){$("yes").addEventListener("click",function(){pile.shift();known++;open=false;draw();});
+           $("no").addEventListener("click",function(){pile.push(pile.shift());open=false;draw();});}
+  else $("flip").addEventListener("click",function(){open=true;draw();$("yes").focus();});
+  $("deckCount").textContent="باقي "+pile.length+" بطاقة · عرفت "+known;
+}
+filters($("deckFil"),true,"all",deal);deal("all");
+
+/* golden points by unit and label */
+var gu=1,gt="trap",TAG={exam:"سؤال مكرر",fast:"قاعدة سريعة",trap:"فخ"};
+var star='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#f2a51f"/></svg>';
+function gold(){
+  var h=LS.filter(function(l){return unitOf(l.id)===gu;}).map(function(l){
+    var g=(l.gold||[]).filter(function(x){return gt==="all"||x.type===gt;});
+    if(!g.length)return "";
+    return '<h3><a href="../'+esc(l.url)+'">'+esc(l.title)+'</a></h3>'+g.map(function(x){return '<div class="gp">'+star+'<p><span class="lb '+x.type+'">'+TAG[x.type]+'</span>'+esc(x.text)+'</p></div>';}).join("");
+  }).join("");
+  $("goldList").innerHTML=h||'<p class="muted">لا نقاط من هذا النوع في هذه الوحدة.</p>';
+}
+filters($("goldFil"),false,1,function(k){gu=k;gold();});
+var ty=$("goldType");
+ty.innerHTML=[["trap","الفخاخ"],["exam","سؤال مكرر"],["fast","قاعدة سريعة"],["all","الكل"]].map(function(x){return '<button class="tg" type="button" data-k="'+x[0]+'" aria-pressed="'+(x[0]===gt)+'">'+x[1]+'</button>';}).join("");
+ty.addEventListener("click",function(e){var b=e.target.closest(".tg");if(!b)return;[].forEach.call(ty.children,function(x){x.setAttribute("aria-pressed",String(x===b));});gt=b.dataset.k;gold();});
+gold();
+
+/* links to every math lesson, by unit */
+$("weekLinks").innerHTML=UNITS.map(function(u){
+  var ids=IDS.filter(function(id){return unitOf(id)===u.n;});
+  return '<div class="lrow"><span>الوحدة '+u.n+': '+esc(u.t)+'</span>'+ids.map(function(id){var n=Lab.node(id,"../");if(!n)return "";var st='style="--sc:'+S.math.color+'"',ic=Lab.icon(S.math.icon,15);
+    return n.url?'<a class="node" '+st+' href="'+esc(n.url)+'">'+ic+esc(n.title)+(n.done?" ✓":"")+'</a>':'<span class="node soon" '+st+'>'+ic+esc(n.title)+'</span>';}).join("")+'</div>';
+}).join("");
+})();
+</script>
+</body>
+</html>
