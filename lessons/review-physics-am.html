@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="physics">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الفيزياء: الملخصات والنقاط الذهبية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.dots a{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:var(--clay-sm);display:block}
+.dots a.done{outline:3px solid var(--ok);outline-offset:2px}
+.dots .gapu{width:8px}
+.plan4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.plan4 div{padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14.5px}
+.plan4 b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fil .tg{font-size:14px;padding:6px 14px}
+.fil .tg[aria-pressed=true]{background:var(--sb,var(--p-lav))}
+.deck{padding:18px;border-radius:28px;background:var(--card);box-shadow:var(--clay);min-height:230px;display:flex;flex-direction:column;gap:10px}
+.deck .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.deck .front{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.3;color:var(--text)}
+.deck .en{direction:ltr;unicode-bidi:isolate;display:block;font-size:14px;color:var(--muted);font-weight:500;font-family:var(--body)}
+.deck .back{padding:12px 14px;border-radius:18px;background:var(--p-mint);box-shadow:var(--press);font-size:1.02rem;line-height:1.75}
+.deck .back[hidden]{display:none}
+.deck .row{margin-top:auto}
+.yes{cursor:pointer;font:inherit;font-weight:800;border:0;border-radius:16px;padding:8px 18px;background:var(--ok-soft);color:var(--ok);box-shadow:var(--clay-sm)}
+.count{font-size:14px;color:var(--muted);margin:10px 4px 0;font-weight:600}
+.law .f{white-space:nowrap;font-size:1.08rem;margin:0;max-width:100%}
+.law ul{margin:0;padding-inline-start:1.1em;font-size:14.5px;color:var(--muted);display:grid;gap:4px}
+.law ul .f{color:var(--text)}
+.law .u{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:10px;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);margin-bottom:6px}
+.law.l1{background:var(--p-lav)}.law.l2{background:var(--p-sky)}.law.l3{background:var(--p-peach)}
+.law.l4{background:var(--p-pink)}.law.l5{background:var(--p-mint)}.law.l6{background:var(--p-butter)}
+.glist{display:grid;gap:10px}
+.glist h3{margin:10px 0 0;font-size:1.05rem}
+.glist h3 a{color:inherit}
+.wl{display:grid;gap:10px}
+</style>
+</head>
+<body style="--sc:#f07c2a">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الصفحة"><span class="chip">مراجعة الفيزياء · الصباح</span><span class="chip">13 درساً · ص 14 إلى 111</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">تثبيت قبل الاختبارات · الفصول 1 إلى 4</p>
+  <h1 id="t">الفيزياء كلها في 30 دقيقة</h1>
+  <p>أسهم تتجمّع، كرة تطير في قوس، سيارة تلفّ في منعطف، كرسي يكاد ينقلب، وقمر يدور فوق رؤوسنا. أربعة فصول و 13 درساً. اليوم ما فيه درس جديد: نرتّب القوانين في رأسك، ونطارد الفخاخ اللي تضيّع الدرجات. <mark>لو انقطع خيط حجر يدور فوق رأسك، وين يروح بالضبط؟</mark></p>
+  <div class="dots" id="dots" aria-label="دروس الفيزياء، كل دائرة درس، والمحاطة بإطار أخضر منجزة"></div>
+  <div class="plan4">
+    <div><b>10 د</b>بطاقات المصطلحات</div>
+    <div><b>10 د</b>قوانين الفصول الأربعة</div>
+    <div><b>7 د</b>الفخاخ والنقاط الذهبية</div>
+    <div><b>3 د</b>تحدّي سريع</div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="s1">
+  <div class="lab-head"><h2 id="s1">بطاقات سريعة</h2><span class="legend">شوف المصطلح، قل معناه بصوت، ثم اقلب</span></div>
+  <div class="fil" id="deckFil"></div>
+  <div class="deck" id="deck" aria-live="polite"></div>
+  <p class="count" id="deckCount"></p>
+  <p class="cap">«عرفتها» تشيلها من الكومة. «راجعها» ترجعها آخر الكومة لين تعرفها. ابدأ بالفصل اللي تحسّه أضعف.</p>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">قوانين الفصول الأربعة</h2></div>
+  <p>اقرأ عنوان البطاقة، غطِّ القوانين بيدك، واكتبها من راسك على ورقة. بعدين اكشف وتأكّد. وتذكّر في كل مسألة: <span class="f">g = (10) m/s²</span>.</p>
+  <div class="laws">
+    <div class="law l1">
+      <span class="u">الفصل 1</span><h3>المتجهات وحركة القذيفة</h3>
+      <ul>
+        <li>المحصّلة: <span class="f">R = √(A² + B² + 2AB cos θ)</span> واتجاهها <span class="f">sin α = B sin θ ÷ R</span></li>
+        <li>الضرب القياسي <span class="f">AB cos α</span> ناتجه عدد، والاتجاهي <span class="f">AB sin α</span> ناتجه متجه عمودي (قاعدة اليد اليمنى)</li>
+        <li>التحليل: <span class="f">Ax = A cos θ</span> و <span class="f">Ay = A sin θ</span> و <span class="f">A = √(Ax² + Ay²)</span></li>
+        <li>عدة متجهات: نجمع المركبات، ثم <span class="f">R = √(Rx² + Ry²)</span> و <span class="f">tan θ = Ry ÷ Rx</span></li>
+        <li>القذيفة: <span class="f">v0x = v0 cos θ</span> ثابتة، و <span class="f">v0y = v0 sin θ</span>، و <span class="f">ay = −g</span></li>
+        <li><span class="f">hmax = v0² sin²θ ÷ 2g</span> و <span class="f">t′ = 2v0 sin θ ÷ g</span> و <span class="f">R = v0² sin 2θ ÷ g</span></li>
+      </ul>
+    </div>
+    <div class="law l2">
+      <span class="u">الفصل 2</span><h3>الحركة الدائرية</h3>
+      <ul>
+        <li><span class="f">s = rθ</span> و θ بالراديان، و <span class="f">2π rad = 360°</span></li>
+        <li><span class="f">ω = Δθ ÷ Δt</span> واحدة لكل الجسم، و <span class="f">v = rω</span> تكبر بالبعد عن المحور</li>
+        <li><span class="f">T = 2π ÷ ω = 2πr ÷ v</span> و <span class="f">f = 1 ÷ T</span></li>
+        <li>منتظمة العجلة: <span class="f">ω = θ″t + ω0</span> و <span class="f">Δθ = ½θ″t² + ω0t</span></li>
+        <li><span class="f">ac = v² ÷ r</span> و <span class="f">Fc = mv² ÷ r</span>، واتجاههما دائماً نحو المركز</li>
+        <li>منعطف أفقي: <span class="f">f = μmg</span>، ومنعطف مائل بلا احتكاك: <span class="f">tan θ = v² ÷ rg</span></li>
+        <li>الطاردة المركزية خيالية: موجودة فقط لمشاهد داخل النظام الدوّار</li>
+      </ul>
+    </div>
+    <div class="law l3">
+      <span class="u">الفصل 3</span><h3>مركز الثقل</h3>
+      <ul>
+        <li>متجانس منتظم: المركز الهندسي. المثلث على <span class="f">h/3</span> والمخروط المصمت على <span class="f">h/4</span> من القاعدة</li>
+        <li>جسمان: <span class="f">x<sub>c.m.</sub> = (m₁x₁ + m₂x₂) ÷ (m₁ + m₂)</span></li>
+        <li>عدة كتل: <span class="f">x<sub>c.m.</sub> = (1/M) Σ mᵢxᵢ</span> ومثلها <span class="f">y<sub>c.m.</sub></span></li>
+        <li>ينقلب الجسم إذا خرج الخط العمودي من مركز ثقله عن القاعدة الحاملة</li>
+        <li>الزاوية الحدّية: <span class="f">θc = 90 − tan⁻¹(2h<sub>CG</sub> ÷ b)</span></li>
+        <li>الاتزان: مستقرّ (الإزاحة ترفع مركز الثقل)، قلق (تخفضه)، محايد (لا تغيّره)</li>
+        <li>الإنسان الواقف: مركز الكتلة على 58% من الطول، 2 إلى 3 cm أسفل السرّة</li>
+      </ul>
+    </div>
+    <div class="law l4">
+      <span class="u">الفصل 4</span><h3>حركة الأقمار الصناعية</h3>
+      <ul>
+        <li>الجذب العام: <span class="f">F = G m₁m₂ ÷ d²</span></li>
+        <li>مدار دائري: <span class="f">v = √(GM ÷ d)</span> و <span class="f">T = 2π √(d³ ÷ GM)</span>، و d من مركز الأرض</li>
+        <li><span class="f">(8) km/s</span> دائري، بين 8 و 11.2 قطع ناقص، <span class="f">(11.2) km/s</span> قطع مكافئ، وأكبر قطع زائد</li>
+        <li>سرعة الإفلات: <span class="f">vₑ = √(2GM ÷ r)</span> وتعتمد على الكوكب فقط</li>
+        <li>طاقة الوضع + طاقة الحركة ثابتة في كل المدار</li>
+      </ul>
+    </div>
+  </div>
+  <div class="act" data-act="match" data-key="match" data-pairs='[["المدى الأفقي R","⁦v0² sin 2θ ÷ g⁩"],["أقصى ارتفاع hmax","⁦v0² sin²θ ÷ 2g⁩"],["السرعة الخطية v","⁦rω⁩"],["القوة الجاذبة المركزية Fc","⁦mv² ÷ r⁩"],["الزاوية الحدّية θc","⁦90 − tan⁻¹(2h_CG ÷ b)⁩"],["سرعة قمر في مدار دائري","⁦√(GM ÷ d)⁩"]]'
+       data-ok="ممتاز! ستة قوانين من الفصول الأربعة في دقيقة.">
+    <h3>وصّل الكمية بقانونها <span class="k">نشاط 1</span></h3>
+    <p>اضغط بطاقة من العمود الأول، ثم قانونها من العمود الثاني.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">الفخاخ والنقاط الذهبية</h2></div>
+  <p>اختر فصلاً. ابدأ بـ <span class="lb trap">فخ</span> لأنها أكثر شي يضيّع درجات، ثم <span class="lb exam">سؤال مكرر</span>.</p>
+  <div class="fil" id="goldFil"></div>
+  <div class="fil" id="goldType"></div>
+  <div class="glist" id="goldList"></div>
+  <div class="act srt" data-act="sort" data-key="sort" data-bins='["صحيحة","فخ: خطأ"]'
+       data-items='[["عند أعلى نقطة في مسار القذيفة سرعتها صفر",1,"فخ: هناك ⁦vy = 0⁩ فقط، والسرعة ⁦v = v0 cos θ⁩، والعجلة g موجودة."],["زاويتا إطلاق 30° و 60° بالسرعة نفسها تعطيان المدى نفسه",0,"صحيحة: مجموعهما 90°، و ⁦sin 60° = sin 120°⁩."],["في الحركة الدائرية المنتظمة العجلة صفر",1,"فخ: اتجاه السرعة يتغيّر، فيه ⁦ac = v² ÷ r⁩ نحو المركز."],["كل نقاط القرص الدوّار لها السرعة الزاوية نفسها",0,"صحيحة: ω واحدة، أما ⁦v = rω⁩ فتكبر بالبعد عن المحور."],["عند قطع الخيط يطير الحجر للخارج على امتداد الخيط",1,"فخ: يتحرك في خط مستقيم مماس للدائرة لحظة القطع (القانون الأول لنيوتن)."],["القوة الطاردة المركزية لا يراها إلا مشاهد داخل النظام الدوّار",0,"صحيحة: هي قوة خيالية ليس لها رد فعل."],["مركز الثقل دائماً نقطة على مادة الجسم",1,"فخ: في الحلقة والفنجان وإطار المستطيل يقع في الفراغ."],["في قانون الزاوية الحدّية نقسم على نصف القاعدة",0,"صحيحة: ⁦tan α = h_CG ÷ (b/2)⁩، ثم ⁦θc = 90 − α⁩."],["d في ⁦v = √(GM ÷ d)⁩ هو ارتفاع القمر عن سطح الأرض",1,"فخ: d البعد عن مركز الأرض = نصف قطر الأرض + الارتفاع."],["قمر سرعته المماسية ⁦(9) km/s⁩ مساره قطع ناقص",0,"صحيحة: 9 بين 8 و 11.2، فيبقى في مدار الأرض على قطع ناقص."]]'
+       data-ok="كل البطاقات في مكانها! الفخاخ صارت مكشوفة لك.">
+    <h3>صحيحة أم فخ؟ <span class="k">نشاط 2</span></h3>
+    <p>جمل من الفصول الأربعة. بعضها صح، وبعضها فخ يقع فيه كثيرون في الاختبار.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">تحدّي سريع</h2></div>
+  <div class="act" data-act="type" data-key="type" data-answer="2" data-tol="0.05"
+       data-ok="صح! ⁦x = (3 × 0 + 1 × 8) ÷ (3 + 1) = 2⁩ cm، أقرب إلى الكتلة الأكبر."
+       data-no="ليست هذه. اضرب كل كتلة في بعدها، اجمع، ثم اقسم على مجموع الكتل."
+       data-hint="⁦x_c.m. = (m₁x₁ + m₂x₂) ÷ (m₁ + m₂)⁩، والكتلة 3 kg عند الصفر فحاصل ضربها صفر.">
+    <h3>أين مركز الكتلة؟ <span class="k">نشاط 3</span></h3>
+    <p>كتلة ⁦(3) kg⁩ عند ⁦x = 0⁩ وكتلة ⁦(1) kg⁩ عند ⁦x = (8) cm⁩. اكتب ⁦x_c.m.⁩ بالسنتيمتر.</p>
+  </div>
+  <div class="quiz" style="margin-top:16px">
+    <div class="q"><p>كرة تُقذف بسرعة ⁦(20) m/s⁩ بزاوية 30° فوق الأفق. كم مداها الأفقي تقريباً؟ (⁦sin 60° ≈ 0.866⁩)</p>
+      <div class="opts"><button>⁦(5) m⁩</button><button data-ok>⁦(34.6) m⁩</button><button>⁦(40) m⁩</button></div>
+      <p class="why" hidden>الصحيح: ⁦R = v0² sin 2θ ÷ g = 400 × 0.866 ÷ 10 ≈ (34.6) m⁩. الرقم 40 يطلع لو حسبت ⁦2 sin θ⁩ بدل ⁦sin 2θ⁩، والرقم 5 هو أقصى ارتفاع ⁦hmax⁩.</p></div>
+    <div class="q"><p>سيارة في منعطف دائري. إذا تضاعفت سرعتها ونصف القطر نفسه، القوة الجاذبة المركزية اللازمة تصير:</p>
+      <div class="opts"><button>ضعفين</button><button data-ok>4 أضعاف</button><button>نصف ما كانت</button></div>
+      <p class="why" hidden>الصحيح: 4 أضعاف، لأن ⁦Fc = mv² ÷ r⁩ تتناسب مع مربع السرعة: ⁦2² = 4⁩.</p></div>
+    <div class="q"><p>كرسي مركز ثقله مرتفع وقاعدته ضيقة. ماذا يحدث لزاويته الحدّية θc؟</p>
+      <div class="opts"><button data-ok>تصغر، فينقلب بإمالة صغيرة</button><button>تكبر، فيصير أثبت</button><button>لا تتغيّر</button></div>
+      <p class="why" hidden>الصحيح: تصغر. في ⁦θc = 90 − tan⁻¹(2h_CG ÷ b)⁩ كبر ⁦h_CG⁩ وصغر b يكبّران ⁦tan⁻¹⁩ فتصغر θc. الزاوية الحدّية الكبيرة تعني ثباتاً أكبر.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>القذيفة: أفقياً سرعة ثابتة <bdi dir="ltr">v0 cos θ</bdi>، ورأسياً عجلة g، والمدى <bdi dir="ltr">R = v0² sin 2θ ÷ g</bdi>.</li>
+      <li>الحركة الدائرية: <bdi dir="ltr">v = rω</bdi> و <bdi dir="ltr">Fc = mv² ÷ r</bdi> نحو المركز، والطاردة المركزية خيالية.</li>
+      <li>مركز الثقل فوق القاعدة الحاملة يعني ثبات، والقمر في مدار دائري <bdi dir="ltr">v = √(GM ÷ d)</bdi> و d من مركز الأرض.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">دروس الفيزياء</h2></div>
+  <p>أي بطاقة أو قانون ما عرفته؟ ارجع لدرسه من هنا. وفي المساء: تمارين واختبار قصير على الفصول نفسها.</p>
+  <div class="wl" id="weekLinks"></div>
+  <div class="finish"><p id="finMsg">خلّصت المراجعة؟ سجّلها لتظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل المراجعة كمنجزة</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: دروس الفيزياء 1-1 إلى 4-1 ومراجعات الفصول من كتاب الطالب للصف الحادي عشر، ص 14 إلى 111</footer>
+</div>
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+var LESSON_ID=window.LESSON_ID="review-physics-am";
+Lesson.init({id:"review-physics-am"});
+(function(){
+"use strict";
+var CAT=(window.PLAN&&PLAN.catalog||[]).filter(function(c){return c.subject==="physics";});
+var IDS=CAT.map(function(c){return c.id;});
+var UNITS=[{n:1,t:"المتجهات وحركة القذيفة"},{n:2,t:"الحركة الدائرية"},{n:3,t:"مركز الثقل"},{n:4,t:"حركة الأقمار الصناعية"}];
+var SOFT=["var(--p-lav)","var(--p-sky)","var(--p-peach)","var(--p-pink)","var(--p-mint)","var(--p-butter)"];
+var S=LAB.subjects, LS=IDS.map(function(id){return Lab.lesson(id);}).filter(Boolean);
+function unitOf(id){var m=/^phy-u\d+-(\d+)-/.exec(id);return m?+m[1]:0;}
+function $(i){return document.getElementById(i);}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function filters(el,withAll,cur,on){
+  var keys=(withAll?["all"]:[]).concat(UNITS.filter(function(u){return LS.some(function(l){return unitOf(l.id)===u.n;});}).map(function(u){return u.n;}));
+  el.innerHTML=keys.map(function(k){return '<button class="tg" type="button" data-k="'+k+'" aria-pressed="'+(String(k)===String(cur))+'" style="--sb:'+(k==="all"?"var(--p-lav)":SOFT[(k-1)%6])+'">'+(k==="all"?"الكل":"الفصل "+k)+'</button>';}).join("");
+  el.addEventListener("click",function(e){var b=e.target.closest(".tg");if(!b)return;[].forEach.call(el.children,function(x){x.setAttribute("aria-pressed",String(x===b));});on(b.dataset.k==="all"?"all":+b.dataset.k);});
+}
+
+/* one dot per physics lesson, a small gap between units */
+var last=0;
+$("dots").innerHTML=IDS.map(function(id){var n=Lab.node(id,"../");if(!n)return "";var u=unitOf(id),g=(last&&u!==last)?'<span class="gapu"></span>':"";last=u;
+  return g+'<a href="'+esc(n.url||"#")+'" style="--c:'+S.physics.color+'" class="'+(n.done?"done":"")+'" title="'+esc(n.title)+'" aria-label="'+esc(n.title)+'"></a>';}).join("");
+
+/* quick-fire deck from the terms of every physics lesson */
+var ALL=[];LS.forEach(function(l){(l.terms||[]).forEach(function(t){ALL.push({u:unitOf(l.id),lt:l.title,ar:t.ar,en:t.en,def:t.def});});});
+var pile=[],known=0,open=false,cur="all";
+function deal(k){cur=k;pile=shuffle(ALL.filter(function(c){return k==="all"||c.u===k;}));known=0;open=false;draw();}
+function draw(){
+  var d=$("deck");
+  if(!pile.length){d.innerHTML='<p class="front">خلصت الكومة!</p><p>عرفت '+known+' بطاقة. جرّب وحدة ثانية أو ابدأ من جديد.</p><div class="row"><button class="chk" type="button" id="again">ابدأ من جديد</button></div>';
+    $("again").addEventListener("click",function(){deal(cur);});$("deckCount").textContent="";return;}
+  var c=pile[0];
+  d.innerHTML='<div class="meta"><span class="chip">الفصل '+c.u+'</span><span>'+esc(c.lt)+'</span></div><p class="front" style="margin:0">'+esc(c.ar)+'<span class="en">'+esc(c.en)+'</span></p>'
+    +'<p class="back"'+(open?"":" hidden")+'>'+esc(c.def)+'</p>'
+    +'<div class="row">'+(open?'<button class="yes" type="button" id="yes">عرفتها ✓</button><button class="lite" type="button" id="no">راجعها ↺</button>':'<button class="chk" type="button" id="flip">اقلب البطاقة</button>')+'</div>';
+  if(open){$("yes").addEventListener("click",function(){pile.shift();known++;open=false;draw();});
+           $("no").addEventListener("click",function(){pile.push(pile.shift());open=false;draw();});}
+  else $("flip").addEventListener("click",function(){open=true;draw();$("yes").focus();});
+  $("deckCount").textContent="باقي "+pile.length+" بطاقة · عرفت "+known;
+}
+filters($("deckFil"),true,"all",deal);deal("all");
+
+/* golden points by unit and label */
+var gu=1,gt="trap",TAG={exam:"سؤال مكرر",fast:"قاعدة سريعة",trap:"فخ"};
+var star='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#f2a51f"/></svg>';
+function gold(){
+  var h=LS.filter(function(l){return unitOf(l.id)===gu;}).map(function(l){
+    var g=(l.gold||[]).filter(function(x){return gt==="all"||x.type===gt;});
+    if(!g.length)return "";
+    return '<h3><a href="../'+esc(l.url)+'">'+esc(l.title)+'</a></h3>'+g.map(function(x){return '<div class="gp">'+star+'<p><span class="lb '+x.type+'">'+TAG[x.type]+'</span>'+esc(x.text)+'</p></div>';}).join("");
+  }).join("");
+  $("goldList").innerHTML=h||'<p class="muted">لا نقاط من هذا النوع في هذا الفصل.</p>';
+}
+filters($("goldFil"),false,1,function(k){gu=k;gold();});
+var ty=$("goldType");
+ty.innerHTML=[["trap","الفخاخ"],["exam","سؤال مكرر"],["fast","قاعدة سريعة"],["all","الكل"]].map(function(x){return '<button class="tg" type="button" data-k="'+x[0]+'" aria-pressed="'+(x[0]===gt)+'">'+x[1]+'</button>';}).join("");
+ty.addEventListener("click",function(e){var b=e.target.closest(".tg");if(!b)return;[].forEach.call(ty.children,function(x){x.setAttribute("aria-pressed",String(x===b));});gt=b.dataset.k;gold();});
+gold();
+
+/* links to every physics lesson, by unit */
+$("weekLinks").innerHTML=UNITS.map(function(u){
+  var ids=IDS.filter(function(id){return unitOf(id)===u.n;});
+  return '<div class="lrow"><span>الفصل '+u.n+': '+esc(u.t)+'</span>'+ids.map(function(id){var n=Lab.node(id,"../");if(!n)return "";var st='style="--sc:'+S.physics.color+'"',ic=Lab.icon(S.physics.icon,15);
+    return n.url?'<a class="node" '+st+' href="'+esc(n.url)+'">'+ic+esc(n.title)+(n.done?" ✓":"")+'</a>':'<span class="node soon" '+st+'>'+ic+esc(n.title)+'</span>';}).join("")+'</div>';
+}).join("");
+})();
+</script>
+</body>
+</html>
