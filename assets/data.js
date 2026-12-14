@@ -18,6 +18,20 @@ window.LAB = {
   /* Lessons not published yet are looked up in PLAN.catalog (assets/plan.js), so links to them show as "قريباً". */
   lessons: [
     {
+      "id": "review-chemistry-pm",
+      "date": "2026-12-14",
+      "subject": "mixed",
+      "unit": "مراجعة الكيمياء · الوحدات 1 إلى 3 · 10 دروس",
+      "title": "مراجعة الكيمياء: تمارين واختبار قصير",
+      "url": "lessons/review-chemistry-pm.html",
+      "minutes": 90,
+      "prereq": [],
+      "related": [],
+      "next": [],
+      "terms": [],
+      "gold": []
+    },
+    {
       "id": "review-chemistry-am",
       "date": "2026-12-14",
       "subject": "mixed",
