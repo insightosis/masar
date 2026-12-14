@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="chemistry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الكيمياء: الملخصات والنقاط الذهبية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.dots a{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:var(--clay-sm);display:block}
+.dots a.done{outline:3px solid var(--ok);outline-offset:2px}
+.dots .gapu{width:8px}
+.plan4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.plan4 div{padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14.5px}
+.plan4 b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fil .tg{font-size:14px;padding:6px 14px}
+.fil .tg[aria-pressed=true]{background:var(--sb,var(--p-lav))}
+.deck{padding:18px;border-radius:28px;background:var(--card);box-shadow:var(--clay);min-height:230px;display:flex;flex-direction:column;gap:10px}
+.deck .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.deck .front{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.3;color:var(--text)}
+.deck .en{direction:ltr;unicode-bidi:isolate;display:block;font-size:14px;color:var(--muted);font-weight:500;font-family:var(--body)}
+.deck .back{padding:12px 14px;border-radius:18px;background:var(--p-mint);box-shadow:var(--press);font-size:1.02rem;line-height:1.75}
+.deck .back[hidden]{display:none}
+.deck .row{margin-top:auto}
+.yes{cursor:pointer;font:inherit;font-weight:800;border:0;border-radius:16px;padding:8px 18px;background:var(--ok-soft);color:var(--ok);box-shadow:var(--clay-sm)}
+.count{font-size:14px;color:var(--muted);margin:10px 4px 0;font-weight:600}
+.law .f{white-space:nowrap;font-size:1.08rem;margin:0;max-width:100%}
+.law ul{margin:0;padding-inline-start:1.1em;font-size:14.5px;color:var(--muted);display:grid;gap:4px}
+.law ul .f{color:var(--text);white-space:normal}
+.law .u{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:10px;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);margin-bottom:6px}
+.law.l1{background:var(--p-lav)}.law.l2{background:var(--p-sky)}.law.l3{background:var(--p-peach)}
+.law.l4{background:var(--p-pink)}.law.l5{background:var(--p-mint)}.law.l6{background:var(--p-butter)}
+.glist{display:grid;gap:10px}
+.glist h3{margin:10px 0 0;font-size:1.05rem}
+.glist h3 a{color:inherit}
+.wl{display:grid;gap:10px}
+</style>
+</head>
+<body style="--sc:#17b388">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الصفحة"><span class="chip">مراجعة الكيمياء · الصباح</span><span class="chip">10 دروس · ص 14 إلى 92</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">تثبيت قبل الاختبارات · الوحدات 1 إلى 3</p>
+  <h1 id="t">الكيمياء كلها في 30 دقيقة</h1>
+  <p>أفلاك تتداخل رأساً لرأس أو جنباً إلى جنب، ماء يفكّ بلّورة الملح، ضوء يتشتّت في الحليب، وتفاعل يطرد حرارته أو يمتصّها. ثلاث وحدات و 10 دروس. اليوم ما فيه درس جديد: نرتّب القوانين في رأسك، ونطارد الفخاخ اللي تضيّع الدرجات. <mark>ليش تطلع الفقاعات فجأة لما تفتح علبة المشروب الغازي؟</mark></p>
+  <div class="dots" id="dots" aria-label="دروس الكيمياء، كل دائرة درس، والمحاطة بإطار أخضر منجزة"></div>
+  <div class="plan4">
+    <div><b>10 د</b>بطاقات المصطلحات</div>
+    <div><b>10 د</b>قوانين الوحدات الثلاث</div>
+    <div><b>7 د</b>الفخاخ والنقاط الذهبية</div>
+    <div><b>3 د</b>تحدّي سريع</div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="s1">
+  <div class="lab-head"><h2 id="s1">بطاقات سريعة</h2><span class="legend">شوف المصطلح، قل معناه بصوت، ثم اقلب</span></div>
+  <div class="fil" id="deckFil"></div>
+  <div class="deck" id="deck" aria-live="polite"></div>
+  <p class="count" id="deckCount"></p>
+  <p class="cap">«عرفتها» تشيلها من الكومة. «راجعها» ترجعها آخر الكومة لين تعرفها. ابدأ بالوحدة اللي تحسّها أضعف.</p>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">قوانين الوحدات الثلاث</h2></div>
+  <p>اقرأ عنوان البطاقة، غطِّ القواعد بيدك، واكتبها من راسك على ورقة. بعدين اكشف وتأكّد. وانتبه دائماً للوحدات: <span class="f">mL → L</span> و <span class="f">g → kg</span>.</p>
+  <div class="laws">
+    <div class="law l1">
+      <span class="u">الوحدة 1</span><h3>الإلكترونات في الذرة: الروابط والتهجين</h3>
+      <ul>
+        <li>تداخل رأساً لرأس (محوري) = <span class="f">σ</span>، وتداخل جانبي لفلكي p متوازيين = <span class="f">π</span></li>
+        <li>أحادية = <span class="f">σ</span>، ثنائية = <span class="f">σ + π</span>، ثلاثية = <span class="f">σ + 2π</span>، و π أضعف ولا تتكوّن إلا بعد σ</li>
+        <li><span class="f">sp³</span>: 4 أفلاك، <span class="f">109.5°</span>، رباعي السطوح <span class="f">CH₄</span></li>
+        <li><span class="f">sp²</span>: 3 أفلاك، <span class="f">120°</span>، <span class="f">C₂H₄</span> فيه <span class="f">5σ + 1π</span></li>
+        <li><span class="f">sp</span>: فلكان، <span class="f">180°</span> خطّي، <span class="f">C₂H₂</span> فيه <span class="f">3σ + 2π</span></li>
+        <li>الأفلاك المهجّنة تكوّن σ فقط، و π دائماً من p غير المهجّن. البنزين <span class="f">C₆H₆</span>: كل كربون sp²</li>
+      </ul>
+    </div>
+    <div class="law l2">
+      <span class="u">الوحدة 2</span><h3>الماء والمحاليل والذوبانية</h3>
+      <ul>
+        <li>الماء قطبي: <span class="f">δ−</span> على O و <span class="f">δ+</span> على H، والشكل الزاوي <span class="f">104.5°</span> يمنع إلغاء القطبية</li>
+        <li>الأشياء المتشابهة تذوب بعضها مع بعض: قطبي مع قطبي وأيوني، وغير قطبي مع غير قطبي</li>
+        <li>إلكتروليت قوي يتفكّك كلّياً <span class="f">NaCl</span>، ضعيف جزئياً <span class="f">HgCl₂</span>، والجلوكوز غير إلكتروليت</li>
+        <li>قطر الجسيم: محلول من <span class="f">0.1 nm</span> إلى <span class="f">1 nm</span>، غروي من <span class="f">1 nm</span> إلى <span class="f">1000 nm</span>، معلّق أكبر من <span class="f">1000 nm</span></li>
+        <li>تندال في الغروي والمعلّق فقط، والحركة البراونية تمنع الغروي من الترسّب</li>
+        <li>أملاح <span class="f">Na⁺ K⁺ NH₄⁺ NO₃⁻</span> تذوب دائماً، والمعادلة الأيونية النهائية تحذف الأيونات المتشابهة</li>
+        <li>قانون هنري: <span class="f">S₁ ÷ P₁ = S₂ ÷ P₂</span>: فتح العلبة يخفض ضغط CO₂ فتطلع الفقاعات، وذوبانية الغاز تقلّ بالحرارة</li>
+      </ul>
+    </div>
+    <div class="law l3">
+      <span class="u">الوحدة 2</span><h3>تركيز المحاليل وخواصها المجمّعة</h3>
+      <ul>
+        <li>النسبة الكتلية <span class="f">(m/m)</span> = كتلة المذاب ÷ كتلة المحلول × 100، والحجمية <span class="f">(V/V)</span> بالأحجام</li>
+        <li>المولارية <span class="f">M = n ÷ V(L)</span> و <span class="f">n = m<sub>s</sub> ÷ M.wt.</span></li>
+        <li>المولالية <span class="f">m = n ÷ kg</span> (كيلوجرامات المذيب)، والكسر المولي <span class="f">X<sub>A</sub> + X<sub>B</sub> = 1</span></li>
+        <li>التخفيف: <span class="f">C₀ × V₀ = C₁ × V₁</span> لأن مولات المذاب ثابتة</li>
+        <li><span class="f">ΔT<sub>bp</sub> = K<sub>bp</sub> × m</span> و <span class="f">K<sub>bp</sub> = 0.512 °C/m</span> للماء</li>
+        <li><span class="f">ΔT<sub>fp</sub> = K<sub>fp</sub> × m</span> و <span class="f">K<sub>fp</sub> = 1.86 °C/m</span> للماء</li>
+      </ul>
+    </div>
+    <div class="law l4">
+      <span class="u">الوحدة 3</span><h3>الكيمياء الحرارية</h3>
+      <ul>
+        <li>طارد <span class="f">ΔH &lt; 0</span>، ماصّ <span class="f">ΔH &gt; 0</span>، لاحراري <span class="f">ΔH = 0</span></li>
+        <li>الظروف القياسية <span class="f">25 °C = 298 K</span> و <span class="f">1 atm = 101.3 kPa</span></li>
+        <li><span class="f">ΔH°f = 0</span> للعنصر في حالته القياسية فقط (<span class="f">Br₂(l)</span> صفر، <span class="f">Br₂(g)</span> لا)</li>
+        <li><span class="f">ΔH°(reaction) =</span> <span class="f">ΔH°f(Products) − ΔH°f(Reactants)</span>، وكل حرارة × عدد مولاتها</li>
+        <li>قانون هس: نقلب ونجمع المعادلات ونجمع حراراتها، وعكس المعادلة يعكس إشارة ΔH</li>
+      </ul>
+    </div>
+  </div>
+  <div class="act" data-act="match" data-key="match" data-pairs='[["تهجين ⁦sp³⁩","⁦109.5°⁩ رباعي السطوح"],["تهجين ⁦sp⁩","⁦180°⁩ خطّي"],["المولارية M","⁦n ÷ V(L)⁩"],["المولالية m","⁦n ÷ kg⁩ مذيب"],["التخفيف","⁦C₀V₀ = C₁V₁⁩"],["قانون هنري","⁦S₁ ÷ P₁ = S₂ ÷ P₂⁩"]]'
+       data-ok="ممتاز! ست قواعد من الوحدات الثلاث في دقيقة.">
+    <h3>وصّل المفهوم بقاعدته <span class="k">نشاط 1</span></h3>
+    <p>اضغط بطاقة من العمود الأول، ثم قاعدتها من العمود الثاني.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">الفخاخ والنقاط الذهبية</h2></div>
+  <p>اختر وحدة. ابدأ بـ <span class="lb trap">فخ</span> لأنها أكثر شي يضيّع درجات، ثم <span class="lb exam">سؤال مكرر</span>.</p>
+  <div class="fil" id="goldFil"></div>
+  <div class="fil" id="goldType"></div>
+  <div class="glist" id="goldList"></div>
+  <div class="act srt" data-act="sort" data-key="sort" data-bins='["صحيحة","فخ: خطأ"]'
+       data-items='[["الرابطة الثنائية فيها رابطتا σ",1,"فخ: الثنائية = σ واحدة + π واحدة."],["الرابطة π تأتي من فلكي p غير مهجّنين بتداخل جانبي",0,"صحيحة: الأفلاك المهجّنة تكوّن σ فقط."],["قطبيتا رابطتي ⁦O−H⁩ تلغي إحداهما الأخرى فالماء غير قطبي",1,"فخ: الشكل الزاوي ⁦104.5°⁩ يمنع الإلغاء، فالماء قطبي."],["⁦BaSO₄⁩ إلكتروليت لكنه لا يوصل في الماء",0,"صحيحة: لا يذوب، فيوصل منصهراً فقط."],["الغروي يترسّب إذا تُرك بدون رجّ",1,"فخ: الحركة البراونية تمنعه من الترسّب. المعلّق هو اللي يترسّب."],["ظاهرة تندال تفرّق المحلول الحقيقي عن الغروي",0,"صحيحة: الغروي يشتّت الضوء، والمحلول الحقيقي لا."],["ذوبانية الغاز تزيد بارتفاع درجة الحرارة",1,"فخ: ذوبانية الغازات تقلّ دائماً بالحرارة، لذلك يقلّ الأكسجين في الماء الساخن."],["⁦20 g⁩ سكّر في ⁦80 g⁩ ماء محلول ⁦25%⁩ كتلياً",1,"فخ: نقسم على كتلة المحلول ⁦100 g⁩، فالنسبة ⁦20%⁩."],["قوانين الخواص المجمّعة تستخدم المولالية m",0,"صحيحة: ⁦ΔT = K × m⁩ والمولالية لكل ⁦1 kg⁩ مذيب."],["⁦ΔH°f = 0⁩ لـ ⁦Br₂(g)⁩",1,"فخ: الصفر للحالة القياسية فقط، والبروم القياسي سائل ⁦Br₂(l)⁩."],["عكس المعادلة الحرارية يعكس إشارة ΔH بالقيمة نفسها",0,"صحيحة: ⁦−483.6 kJ⁩ تصير ⁦+483.6 kJ⁩."]]'
+       data-ok="كل البطاقات في مكانها! الفخاخ صارت مكشوفة لك.">
+    <h3>صحيحة أم فخ؟ <span class="k">نشاط 2</span></h3>
+    <p>جمل من الوحدات الثلاث. بعضها صح، وبعضها فخ يقع فيه كثيرون في الاختبار.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">تحدّي سريع</h2></div>
+  <div class="act" data-act="type" data-key="type" data-answer="0.4" data-tol="0.01"
+       data-ok="صح! ⁦C₁ = C₀V₀ ÷ V₁ = 2 × 50 ÷ 250 = 0.4 M⁩. المولات ما تغيّرت، بس الحجم صار 5 أضعاف."
+       data-no="ليست هذه. مولات المذاب ثابتة في التخفيف: ⁦C₀ × V₀ = C₁ × V₁⁩."
+       data-hint="⁦2 × 50 = C₁ × 250⁩، واقسم الطرفين على 250. (الحجمان بالوحدة نفسها، فما يلزم التحويل إلى لتر هنا.)">
+    <h3>كم صار التركيز؟ <span class="k">نشاط 3</span></h3>
+    <p>أخذنا ⁦(50) mL⁩ من محلول تركيزه ⁦(2) M⁩ وأضفنا ماءً مقطّراً حتى صار الحجم ⁦(250) mL⁩. اكتب التركيز الجديد بالمول لكل لتر.</p>
+  </div>
+  <div class="quiz" style="margin-top:16px">
+    <div class="q"><p>محلول مائي مولاليته ⁦(1) m⁩ من مذاب غير إلكتروليتي وغير متطاير. عند أي درجة يتجمّد؟</p>
+      <div class="opts"><button>⁦−0.512 °C⁩</button><button data-ok>⁦−1.86 °C⁩</button><button>⁦+1.86 °C⁩</button></div>
+      <p class="why" hidden>الصحيح: ⁦ΔTfp = 1.86 × 1 = 1.86 °C⁩، ودرجة التجمّد ⁦0 − 1.86 = −1.86 °C⁩. الرقم 0.512 ثابت الغليان لا التجمّد، والإشارة الموجبة تنسى أن التجمّد ينخفض.</p></div>
+    <div class="q"><p>كم رابطة σ وكم رابطة π في جزيء الإيثاين ⁦C₂H₂⁩؟</p>
+      <div class="opts"><button>⁦5σ⁩ و ⁦1π⁩</button><button data-ok>⁦3σ⁩ و ⁦2π⁩</button><button>⁦2σ⁩ و ⁦3π⁩</button></div>
+      <p class="why" hidden>الصحيح: ⁦3σ⁩ (رابطتا C−H ورابطة بين الكربونين) و ⁦2π⁩ من فلكي p غير المهجّنين، لأن الرابطة الثلاثية = ⁦σ + 2π⁩. الخيار ⁦5σ + 1π⁩ هو الإيثين.</p></div>
+    <div class="q"><p>⁦2H₂ + O₂ → 2H₂O  ΔH = −483.6 kJ⁩. كم ΔH للتفاعل ⁦2H₂O → 2H₂ + O₂⁩؟</p>
+      <div class="opts"><button data-ok>⁦+483.6 kJ⁩</button><button>⁦−483.6 kJ⁩</button><button>⁦+241.8 kJ⁩</button></div>
+      <p class="why" hidden>الصحيح: ⁦+483.6 kJ⁩. عكس المعادلة يعكس الإشارة بالقيمة نفسها، والمولات نفسها (2 مول ماء) فما نقسم على 2.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>الروابط: أحادية σ، ثنائية <bdi dir="ltr">σ + π</bdi>، ثلاثية <bdi dir="ltr">σ + 2π</bdi>، والتهجين <bdi dir="ltr">sp³ 109.5°</bdi> و <bdi dir="ltr">sp² 120°</bdi> و <bdi dir="ltr">sp 180°</bdi>.</li>
+      <li>المحاليل: المتشابهات تذوب، <bdi dir="ltr">M = n ÷ V(L)</bdi> و <bdi dir="ltr">m = n ÷ kg</bdi>، والتخفيف <bdi dir="ltr">C₀V₀ = C₁V₁</bdi>، و <bdi dir="ltr">ΔT = K × m</bdi>.</li>
+      <li>الحرارة: طارد <bdi dir="ltr">ΔH &lt; 0</bdi>، <bdi dir="ltr">ΔH°(reaction) = ΔH°f(Products) − ΔH°f(Reactants)</bdi>، وهس يجمع المعادلات وحراراتها.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">دروس الكيمياء</h2></div>
+  <p>أي بطاقة أو قاعدة ما عرفتها؟ ارجع لدرسها من هنا. وفي المساء: تمارين واختبار قصير على الوحدات نفسها.</p>
+  <div class="wl" id="weekLinks"></div>
+  <div class="finish"><p id="finMsg">خلّصت المراجعة؟ سجّلها لتظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل المراجعة كمنجزة</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: دروس الكيمياء 1-1 إلى 3-1 من كتاب الطالب للصف الحادي عشر، ص 14 إلى 92</footer>
+</div>
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+var LESSON_ID=window.LESSON_ID="review-chemistry-am";
+Lesson.init({id:"review-chemistry-am"});
+(function(){
+"use strict";
+var CAT=(window.PLAN&&PLAN.catalog||[]).filter(function(c){return c.subject==="chemistry";});
+var IDS=CAT.map(function(c){return c.id;});
+var UNITS=[{n:1,t:"الإلكترونات في الذرة"},{n:2,t:"المحاليل"},{n:3,t:"الكيمياء الحرارية"}];
+var SOFT=["var(--p-lav)","var(--p-sky)","var(--p-peach)","var(--p-pink)","var(--p-mint)","var(--p-butter)"];
+var S=LAB.subjects, LS=IDS.map(function(id){return Lab.lesson(id);}).filter(Boolean);
+function unitOf(id){var m=/^chem-u(\d+)-/.exec(id);return m?+m[1]:0;}
+function $(i){return document.getElementById(i);}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function filters(el,withAll,cur,on){
+  var keys=(withAll?["all"]:[]).concat(UNITS.filter(function(u){return LS.some(function(l){return unitOf(l.id)===u.n;});}).map(function(u){return u.n;}));
+  el.innerHTML=keys.map(function(k){return '<button class="tg" type="button" data-k="'+k+'" aria-pressed="'+(String(k)===String(cur))+'" style="--sb:'+(k==="all"?"var(--p-lav)":SOFT[(k-1)%6])+'">'+(k==="all"?"الكل":"الوحدة "+k)+'</button>';}).join("");
+  el.addEventListener("click",function(e){var b=e.target.closest(".tg");if(!b)return;[].forEach.call(el.children,function(x){x.setAttribute("aria-pressed",String(x===b));});on(b.dataset.k==="all"?"all":+b.dataset.k);});
+}
+
+/* one dot per chemistry lesson, a small gap between units */
+var last=0;
+$("dots").innerHTML=IDS.map(function(id){var n=Lab.node(id,"../");if(!n)return "";var u=unitOf(id),g=(last&&u!==last)?'<span class="gapu"></span>':"";last=u;
+  return g+'<a href="'+esc(n.url||"#")+'" style="--c:'+S.chemistry.color+'" class="'+(n.done?"done":"")+'" title="'+esc(n.title)+'" aria-label="'+esc(n.title)+'"></a>';}).join("");
+
+/* quick-fire deck from the terms of every chemistry lesson */
+var ALL=[];LS.forEach(function(l){(l.terms||[]).forEach(function(t){ALL.push({u:unitOf(l.id),lt:l.title,ar:t.ar,en:t.en,def:t.def});});});
+var pile=[],known=0,open=false,cur="all";
+function deal(k){cur=k;pile=shuffle(ALL.filter(function(c){return k==="all"||c.u===k;}));known=0;open=false;draw();}
+function draw(){
+  var d=$("deck");
+  if(!pile.length){d.innerHTML='<p class="front">خلصت الكومة!</p><p>عرفت '+known+' بطاقة. جرّب وحدة ثانية أو ابدأ من جديد.</p><div class="row"><button class="chk" type="button" id="again">ابدأ من جديد</button></div>';
+    $("again").addEventListener("click",function(){deal(cur);});$("deckCount").textContent="";return;}
+  var c=pile[0];
+  d.innerHTML='<div class="meta"><span class="chip">الوحدة '+c.u+'</span><span>'+esc(c.lt)+'</span></div><p class="front" style="margin:0">'+esc(c.ar)+'<span class="en">'+esc(c.en)+'</span></p>'
+    +'<p class="back"'+(open?"":" hidden")+'>'+esc(c.def)+'</p>'
+    +'<div class="row">'+(open?'<button class="yes" type="button" id="yes">عرفتها ✓</button><button class="lite" type="button" id="no">راجعها ↺</button>':'<button class="chk" type="button" id="flip">اقلب البطاقة</button>')+'</div>';
+  if(open){$("yes").addEventListener("click",function(){pile.shift();known++;open=false;draw();});
+           $("no").addEventListener("click",function(){pile.push(pile.shift());open=false;draw();});}
+  else $("flip").addEventListener("click",function(){open=true;draw();$("yes").focus();});
+  $("deckCount").textContent="باقي "+pile.length+" بطاقة · عرفت "+known;
+}
+filters($("deckFil"),true,"all",deal);deal("all");
+
+/* golden points by unit and label */
+var gu=1,gt="trap",TAG={exam:"سؤال مكرر",fast:"قاعدة سريعة",trap:"فخ"};
+var star='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#f2a51f"/></svg>';
+function gold(){
+  var h=LS.filter(function(l){return unitOf(l.id)===gu;}).map(function(l){
+    var g=(l.gold||[]).filter(function(x){return gt==="all"||x.type===gt;});
+    if(!g.length)return "";
+    return '<h3><a href="../'+esc(l.url)+'">'+esc(l.title)+'</a></h3>'+g.map(function(x){return '<div class="gp">'+star+'<p><span class="lb '+x.type+'">'+TAG[x.type]+'</span>'+esc(x.text)+'</p></div>';}).join("");
+  }).join("");
+  $("goldList").innerHTML=h||'<p class="muted">لا نقاط من هذا النوع في هذه الوحدة.</p>';
+}
+filters($("goldFil"),false,1,function(k){gu=k;gold();});
+var ty=$("goldType");
+ty.innerHTML=[["trap","الفخاخ"],["exam","سؤال مكرر"],["fast","قاعدة سريعة"],["all","الكل"]].map(function(x){return '<button class="tg" type="button" data-k="'+x[0]+'" aria-pressed="'+(x[0]===gt)+'">'+x[1]+'</button>';}).join("");
+ty.addEventListener("click",function(e){var b=e.target.closest(".tg");if(!b)return;[].forEach.call(ty.children,function(x){x.setAttribute("aria-pressed",String(x===b));});gt=b.dataset.k;gold();});
+gold();
+
+/* links to every chemistry lesson, by unit */
+$("weekLinks").innerHTML=UNITS.map(function(u){
+  var ids=IDS.filter(function(id){return unitOf(id)===u.n;});
+  return '<div class="lrow"><span>الوحدة '+u.n+': '+esc(u.t)+'</span>'+ids.map(function(id){var n=Lab.node(id,"../");if(!n)return "";var st='style="--sc:'+S.chemistry.color+'"',ic=Lab.icon(S.chemistry.icon,15);
+    return n.url?'<a class="node" '+st+' href="'+esc(n.url)+'">'+ic+esc(n.title)+(n.done?" ✓":"")+'</a>':'<span class="node soon" '+st+'>'+ic+esc(n.title)+'</span>';}).join("")+'</div>';
+}).join("");
+})();
+</script>
+</body>
+</html>
