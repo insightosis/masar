@@ -234,6 +234,7 @@ var SOFT={physics:"var(--p-peach)",math:"var(--p-lav)",chemistry:"var(--p-mint)"
 var S=LAB.subjects, LS=WEEK.map(function(id){return Lab.lesson(id);}).filter(Boolean);
 function $(i){return document.getElementById(i);}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function mix(x){return window.Lab&&Lab.ltr?Lab.ltr(x):esc(x);}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chip(s){return '<span class="chip" style="--sc:'+S[s].color+'">'+Lab.icon(S[s].icon,14)+esc(S[s].name)+'</span>';}
 function filters(el,withAll,cur,on){
@@ -255,7 +256,7 @@ function draw(){
     $("again").addEventListener("click",function(){deal(subj);});$("deckCount").textContent="";return;}
   var c=pile[0];
   d.innerHTML='<div class="meta">'+chip(c.s)+'<span>'+esc(c.lt)+'</span></div><p class="front" style="margin:0">'+esc(c.ar)+'<span class="en">'+esc(c.en)+'</span></p>'
-    +'<p class="back"'+(open?"":" hidden")+'>'+esc(c.def)+'</p>'
+    +'<p class="back"'+(open?"":" hidden")+'>'+mix(c.def)+'</p>'
     +'<div class="row">'+(open?'<button class="yes" type="button" id="yes">عرفتها ✓</button><button class="lite" type="button" id="no">راجعها ↺</button>':'<button class="chk" type="button" id="flip">اقلب البطاقة</button>')+'</div>';
   if(open){$("yes").addEventListener("click",function(){pile.shift();known++;open=false;draw();});
            $("no").addEventListener("click",function(){pile.push(pile.shift());open=false;draw();});}
@@ -271,7 +272,7 @@ function gold(){
   var h=LS.filter(function(l){return l.subject===gs;}).map(function(l){
     var g=(l.gold||[]).filter(function(x){return gt==="all"||x.type===gt;});
     if(!g.length)return "";
-    return '<h3><a href="../'+esc(l.url)+'">'+esc(l.title)+'</a></h3>'+g.map(function(x){return '<div class="gp">'+star+'<p><span class="lb '+x.type+'">'+TAG[x.type]+'</span>'+esc(x.text)+'</p></div>';}).join("");
+    return '<h3><a href="../'+esc(l.url)+'">'+esc(l.title)+'</a></h3>'+g.map(function(x){return '<div class="gp">'+star+'<p><span class="lb '+x.type+'">'+TAG[x.type]+'</span>'+mix(x.text)+'</p></div>';}).join("");
   }).join("");
   $("goldList").innerHTML=h||'<p class="muted">لا نقاط من هذا النوع في هذه المادة.</p>';
 }

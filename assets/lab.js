@@ -132,7 +132,25 @@
   function boot() { trackLesson(); pull(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else setTimeout(boot, 0);
 
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  /* Latin/math runs inside Arabic text (e.g. "<AB> + <BC> = <AC>") are isolated left-to-right so they read in order. */
+  var RUN = /[<(±A-Za-z0-9α-ωΑ-Ωℓ‖√∛∜ⁿᵐ|−-][A-Za-z0-9α-ωΑ-Ωℓ<>=+−\-_,.()⃗√∛∜ⁿᵐ¹²³‖|×÷\/±⇒⇔≤≥≠°′″'·:₀-₉⁰-⁹⁺⁻→⇌\u0304\u1d62▲▼▶ ]*[A-Za-z0-9α-ωΑ-Ωℓ>)⃗¹²³‖|°′″₀-₉⁰-⁹⁺⁻\u0304\u1d62]/g;
+  /* a bracket whose partner sits in the Arabic around the run stays outside it: "(TT أو tt)", "H₂ (s مع s)" */
+  function bare(r) {
+    var open = [], i;
+    for (i = 0; i < r.length; i++) {
+      if (r.charAt(i) === "(") open.push(i);
+      else if (r.charAt(i) === ")") { if (!open.length) return { pre: "", run: r.slice(0, i) }; open.pop(); }
+    }
+    if (!open.length) return { pre: "", run: r };
+    return open[0] ? { pre: "", run: r.slice(0, open[0]).replace(/\s+$/, "") } : { pre: "(", run: r.slice(1, open[1]) };
+  }
+  function ltr(t) { t = String(t); var out = "", last = 0, m; RUN.lastIndex = 0;
+    while ((m = RUN.exec(t))) { var b = bare(m[0]), r = b.run; out += esc(t.slice(last, m.index) + b.pre); RUN.lastIndex = last = m.index + b.pre.length + r.length;
+      out += /[A-Za-zα-ωΑ-Ω<>=+⇒⇔→√∛∜]/.test(r) && /[A-Za-z0-9α-ωΑ-Ω]/.test(r) ? '<bdi dir="ltr">' + esc(r) + "</bdi>" : esc(r); }
+    return out + esc(t.slice(last)); }
   window.Lab = {
+    ltr: ltr,
     syncState: syncState,
     log: log,
     /* every interactive check in a lesson: Lab.check("order", true) */
