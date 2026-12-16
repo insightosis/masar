@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="geology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الجيولوجيا: الملخصات والنقاط الذهبية · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.dots a{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:var(--clay-sm);display:block}
+.dots a.done{outline:3px solid var(--ok);outline-offset:2px}
+.dots .gapu{width:8px}
+.plan4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.plan4 div{padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14.5px}
+.plan4 b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fil .tg{font-size:14px;padding:6px 14px}
+.fil .tg[aria-pressed=true]{background:var(--sb,var(--p-lav))}
+.deck{padding:18px;border-radius:28px;background:var(--card);box-shadow:var(--clay);min-height:230px;display:flex;flex-direction:column;gap:10px}
+.deck .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.deck .front{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.3;color:var(--text)}
+.deck .en{direction:ltr;unicode-bidi:isolate;display:block;font-size:14px;color:var(--muted);font-weight:500;font-family:var(--body)}
+.deck .back{padding:12px 14px;border-radius:18px;background:var(--p-mint);box-shadow:var(--press);font-size:1.02rem;line-height:1.75}
+.deck .back[hidden]{display:none}
+.deck .row{margin-top:auto}
+.yes{cursor:pointer;font:inherit;font-weight:800;border:0;border-radius:16px;padding:8px 18px;background:var(--ok-soft);color:var(--ok);box-shadow:var(--clay-sm)}
+.count{font-size:14px;color:var(--muted);margin:10px 4px 0;font-weight:600}
+.law .f{white-space:nowrap;font-size:1.08rem;margin:0;max-width:100%}
+.law ul{margin:0;padding-inline-start:1.1em;font-size:14.5px;color:var(--muted);display:grid;gap:4px}
+.law ul .f{color:var(--text);white-space:normal}
+.law .u{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:10px;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);margin-bottom:6px}
+.law.l1{background:var(--p-lav)}.law.l2{background:var(--p-sky)}.law.l3{background:var(--p-peach)}
+.law.l4{background:var(--p-pink)}.law.l5{background:var(--p-mint)}.law.l6{background:var(--p-butter)}
+.glist{display:grid;gap:10px}
+.glist h3{margin:10px 0 0;font-size:1.05rem}
+.glist h3 a{color:inherit}
+.wl{display:grid;gap:10px}
+</style>
+</head>
+<body style="--sc:#e2653f">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الصفحة"><span class="chip">مراجعة الجيولوجيا · الصباح</span><span class="chip">19 درساً · ص 14 إلى 124</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">تثبيت قبل الاختبارات · الوحدات 1 إلى 4</p>
+  <h1 id="t">الجيولوجيا كلها في 30 دقيقة</h1>
+  <p>من انفجار قبل 13.7 مليار سنة، إلى نجم يكبر ثم يموت، إلى أرض باردة سخنت وانصهرت، ثم معادن وصخور تحت رجلك، وأخيراً تراب ينزلق على تلّة. أربع وحدات و 19 درساً. اليوم ما فيه درس جديد: نرتّب الأفكار ونطارد الفخاخ. <mark>ليش الماس الصناعي ما ينحسب معدناً مع إنه يطابق الماس الطبيعي تماماً؟</mark></p>
+  <div class="dots" id="dots" aria-label="دروس الجيولوجيا، كل دائرة درس، والمحاطة بإطار أخضر منجزة"></div>
+  <div class="plan4">
+    <div><b>10 د</b>بطاقات المصطلحات</div>
+    <div><b>10 د</b>القواعد الكبرى</div>
+    <div><b>7 د</b>الفخاخ والنقاط الذهبية</div>
+    <div><b>3 د</b>تحدّي سريع</div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="s1">
+  <div class="lab-head"><h2 id="s1">بطاقات سريعة</h2><span class="legend">شوف المصطلح، قل معناه بصوت، ثم اقلب</span></div>
+  <div class="fil" id="deckFil"></div>
+  <div class="deck" id="deck" aria-live="polite"></div>
+  <p class="count" id="deckCount"></p>
+  <p class="cap">«عرفتها» تشيلها من الكومة. «راجعها» ترجعها آخر الكومة لين تعرفها. ابدأ بالوحدة اللي تحسّها أضعف.</p>
+</section>
+
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">القواعد الكبرى</h2></div>
+  <p>اقرأ عنوان البطاقة، غطِّ القواعد بيدك، وقلها من راسك. بعدين اكشف وتأكّد. الجيولوجيا تحب الترتيب: مراحل، أنواع، وأسماء علماء مع سنواتهم.</p>
+  <div class="laws">
+    <div class="law l1">
+      <span class="u">الوحدة 1 · 1 و 2-1 و 2-2</span><h3>الأرض والكون والنجوم</h3>
+      <ul>
+        <li>الجيولوجيا فيزيائية (مواد الأرض وعملياتها) وتاريخية (ترتيب أحداث الماضي زمنياً)</li>
+        <li>الكوارث: تغيّر مفاجئ بكوارث هائلة. الانتظام المستديم (هاتون 1795): الحاضر هو مفتاح الماضي</li>
+        <li>عمر الأرض نحو 4.5 مليار سنة بالنظائر المشعّة</li>
+        <li>الانفجار العظيم قبل نحو 13.7 مليار سنة، وهابل 1929: انزياح نحو الأحمر، فالمجرّات تتباعد والكون يتّسع</li>
+        <li>المجرّات: إهليلجية وحلزونية وعدسية. طاقة النجم من اندماج الهيدروجين إلى هيليوم عند 15 مليون درجة مئوية</li>
+        <li>عمر النجم: أوّلي، بلوغ، عملاق أحمر، موت. المتوسط: نوفا ثم قزم أبيض. الكثيف: سوبر نوفا ثم ثقب أسود</li>
+      </ul>
+    </div>
+    <div class="law l2">
+      <span class="u">الوحدة 1 · 2-3</span><h3>المجموعة الشمسية والأرض</h3>
+      <ul>
+        <li>سحابة الغبار (كويبر): سحابة باردة دارت فصارت قرصاً، دواماته أنوية كواكب ووسطه الشمس الأوّلية</li>
+        <li>التمايز: الأرض الباردة سخنت وانصهرت، الأخف صعد قشرةً، والحديد غاص لبّاً، والوشاح بينهما</li>
+        <li>الغلاف الغازي الأوّلي من البراكين: بخار ماء و <span class="f">CO₂</span> وميثان. الأكسجين جاء لاحقاً من البكتيريا الخضراء المزرقة</li>
+        <li>المحيطات الأولى عذبة، وملوحتها زادت بالتدريج من أملاح القشرة</li>
+      </ul>
+    </div>
+    <div class="law l3">
+      <span class="u">الوحدة 2 · 1-1 و 1-2</span><h3>المعدن وخواصه الفيزيائية</h3>
+      <ul>
+        <li>المعدن: صلب، غير عضوي، طبيعي، له نظام بلّوري مميّز وتركيب كيميائي محدّد</li>
+        <li>عناصر ← معادن ← صخور (نارية ورسوبية ومتحوّلة). شبه المعدن ينقصه التركيب المحدّد أو الشكل البلّوري، مثل الأوبال</li>
+        <li>بصرية: اللون، المخدش، اللمعان، الشفافية، التضوّء. تماسكية: المتانة، الصلادة، الانفصام، المكسر، الكثافة</li>
+        <li>المخدش لون المسحوق وثابت، واللون يتغيّر بالشوائب</li>
+        <li>الصلادة مقاومة الخدش، مقياس موهس من التلك <span class="f">(1)</span> إلى الألماس <span class="f">(10)</span></li>
+      </ul>
+    </div>
+    <div class="law l4">
+      <span class="u">الوحدة 2 · 1-3 إلى 1-5</span><h3>التركيب والبلّورات والأحجار الكريمة</h3>
+      <ul>
+        <li>ثمانية عناصر فوق <span class="f">98%</span> من القشرة: الأكسجين، السيليكون، الألومنيوم، الحديد، الكالسيوم، الصوديوم، البوتاسيوم، المغنيسيوم</li>
+        <li>السيليكاتية أهم المجموعات، وأنواعها حسب ترتيب رباعيات الأوجه: منفردة، مزدوجة، حلقية، سلسالية، مزدوجة السلاسل، صفائحية، هيكلية</li>
+        <li>الكبريتيدات <span class="f">S²⁻</span> بلا أكسجين (الجالينا <span class="f">PbS</span>)، والكبريتات <span class="f">SO₄²⁻</span> (الجبس)</li>
+        <li>النظم البلّورية ستّة: مكعّبي، رباعي، معيّن قائم، سداسي، أحادي الميل، ثلاثي الميل</li>
+        <li>الزاوية بين الوجهية بين العمودين على الوجهين، وثابتة للمعدن الواحد</li>
+        <li>الحجر الكريم: صفاء ولون وقطع وقيراط. ثمينة، شبه كريمة، عضوية (كهرمان، مرجان، عاج، لؤلؤ)</li>
+      </ul>
+    </div>
+    <div class="law l5">
+      <span class="u">الوحدة 3 · 1-1 و 1-2</span><h3>الصخور النارية</h3>
+      <ul>
+        <li>تتكوّن من تبريد الصهارة وتصلّبها. الصهارة على السطح اسمها لافا</li>
+        <li>عند السطح: بركانية (طفحية). في الأعماق: متداخلة (جوفية) مثل الباثوليت والقاطع والسدّ</li>
+        <li>سلسلة باون: من الأوليفين عند حوالى <span class="f">1200°C</span> إلى الكوارتز عند حوالى <span class="f">750°C</span>، بفرعين متواصل وغير متواصل</li>
+        <li>فوق مافية (بريدوتيت)، مافية (بازلت)، وسيطة (أنديزيت)، فلسية (جرانيت) غنية بالسيليكا</li>
+        <li>تبريد بطيء: بلّورات أكبر. سريع: أصغر. سريع جداً: زجاج مثل الأوبسيديان</li>
+      </ul>
+    </div>
+    <div class="law l6">
+      <span class="u">الوحدة 3 · 2-1 إلى 2-3</span><h3>الصخور الرسوبية</h3>
+      <ul>
+        <li>تجوية ← تعرية ونقل ← ترسيب ← دفن ← تحجّر بالتراص والسمنتة</li>
+        <li>فتاتية (حجم الحبيبات هو المعيار)، كيميائية (من محلول)، عضوية (الفحم الحجري)</li>
+        <li>تطبق كاذب (رقائق مائلة)، تطبق متدرّج (الخشن تحت والناعم فوق)، نيم تيارية غير متماثلة ونيم تذبذبية متماثلة</li>
+        <li>البيئات: قارّية، بحرية، انتقالية. الفحم: مستنقعات استوائية. المرجان: بحر ضحل دافئ. الكربونات: بحر عميق</li>
+      </ul>
+    </div>
+    <div class="law l2">
+      <span class="u">الوحدة 3 · 3-1 و 3-2</span><h3>الصخور المتحوّلة</h3>
+      <ul>
+        <li>التحوّل تغيّر صخر إلى نوع آخر بلا انصهار، والأصل ناري أو رسوبي أو متحوّل</li>
+        <li>العوامل: الحرارة (الأهم)، الضغط، السوائل النشطة كيميائياً</li>
+        <li>الضغط المحيط متساوٍ فيقلّ الحجم، والإجهاد التفاضلي غير متساوٍ فتنتظم الحبيبات</li>
+        <li>متورّق: الأردوازي، الشيستوزي، النيسوزي. غير متورّق: الرخام والكوارتزيت</li>
+      </ul>
+    </div>
+    <div class="law l3">
+      <span class="u">الوحدة 4 · 1-1 إلى 1-3</span><h3>التحرّك الكتلي</h3>
+      <ul>
+        <li>تحرّك الصخور والتربة لأسفل المنحدر بالجاذبية وحدها، بلا وسيط ينقلها</li>
+        <li>المحفّزات: الماء، الانحدار الحادّ، إزالة النبات، الزلازل. زاوية الاستقرار بين <span class="f">25°</span> و <span class="f">40°</span></li>
+        <li>التصنيف: نوع المادة، معدّل التحرّك، نوع الحركة (تساقط، انزلاق، انسياب)</li>
+        <li>انزلاق دوراني على سطح مقعّر كالملعقة، وانتقالي على سطح مستوٍ بلا دوران</li>
+        <li>الزحف بطيء جداً لكنه ينقل مواد أكثر من التحرّكات الفجائية</li>
+      </ul>
+    </div>
+  </div>
+  <div class="act" data-act="match" data-key="match" data-pairs='[["الانتظام المستديم","الحاضر مفتاح الماضي"],["هابل 1929","الكون يتّسع"],["المخدش","لون مسحوق المعدن"],["سلسلة باون","الأوليفين أولاً والكوارتز آخراً"],["التطبق المتدرّج","الخشن تحت والناعم فوق"],["الانزلاق الدوراني","سطح مقعّر كالملعقة"]]'
+       data-ok="ممتاز! ست قواعد من أربع وحدات في دقيقة.">
+    <h3>وصّل المفهوم بقاعدته <span class="k">نشاط 1</span></h3>
+    <p>اضغط بطاقة من العمود الأول، ثم قاعدتها من العمود الثاني.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">الفخاخ والنقاط الذهبية</h2></div>
+  <p>اختر وحدة. ابدأ بـ <span class="lb trap">فخ</span> لأنها أكثر شي يضيّع درجات، ثم <span class="lb exam">سؤال مكرر</span>.</p>
+  <div class="fil" id="goldFil"></div>
+  <div class="fil" id="goldType"></div>
+  <div class="glist" id="goldList"></div>
+  <div class="act srt" data-act="sort" data-key="sort" data-bins='["صحيحة","فخ: خطأ"]'
+       data-items='[["الانزياح نحو الأحمر يعني أن المجرّة تقترب منّا",1,"فخ: الطول الموجي يزيد لأن المصدر يبتعد عنّا."],["شمسنا نجم متوسط ونهايتها قزم أبيض",0,"صحيحة: الثقب الأسود مصير النجم الكثيف بعد السوبر نوفا."],["الأكسجين في الغلاف الغازي الأوّلي جاء من البراكين",1,"فخ: البراكين أعطت بخار ماء و ⁦CO₂⁩ وميثان، والأكسجين جاء لاحقاً من البكتيريا الخضراء المزرقة."],["الماس الصناعي ليس معدناً",0,"صحيحة: لم يتكوّن بعمليات جيولوجية طبيعية، رغم أنه يطابق الطبيعي."],["السكّر صلب ومتبلّر إذن هو معدن",1,"فخ: السكّر مركّب عضوي، فليس معدناً. أما الهاليت فمعدن."],["الألماس أصلب المعادن لكنه قابل للكسر",0,"صحيحة: الصلادة غير المتانة."],["الذهب والبلاتين من الأحجار الكريمة",1,"فخ: هي معادن نفيسة لسهولة تشكيلها وصياغتها."],["القاطع يوازي الطبقات والسدّ يقطعها",1,"فخ: العكس. القاطع يقطع الطبقات والسدّ يوازيها."],["الطابوق يُصنع من الصخور الطينية",0,"صحيحة: والإسمنت والجص من الصخور الكلسية."],["الرخام صخر متحوّل متورّق",1,"فخ: الرخام والكوارتزيت غير متورّقين."],["التحرّك الكتلي يحتاج الماء أو الرياح لينقل المواد",1,"فخ: الجاذبية وحدها تحرّكها، والماء محفّز لا ناقل."],["الزحف البطيء ينقل مواد أكثر من الانهيارات الفجائية",0,"صحيحة: الفجائية تعطي انطباعاً كاذباً بأنها الأقوى."]]'
+       data-ok="كل البطاقات في مكانها! الفخاخ صارت مكشوفة لك.">
+    <h3>صحيحة أم فخ؟ <span class="k">نشاط 2</span></h3>
+    <p>جمل من الوحدات الأربع. بعضها صح، وبعضها فخ يقع فيه كثيرون في الاختبار.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">تحدّي سريع</h2></div>
+  <div class="act" data-act="type" data-key="type" data-answer="60" data-tol="0"
+       data-ok="صح! الزاوية بين الوجهية بين العمودين على الوجهين: ⁦180° − 120° = 60°⁩."
+       data-no="ليست هذه. الزاوية بين الوجهية ليست زاوية الوجهين نفسها، بل مكمّلتها."
+       data-hint="الزاوية بين الوجهية = ⁦180°⁩ ناقص الزاوية بين الوجهين.">
+    <h3>كم الزاوية بين الوجهية؟ <span class="k">نشاط 3</span></h3>
+    <p>وجهان متجاوران في بلّورة الكوارتز، والزاوية بينهما ⁦120°⁩. كم الزاوية بين الوجهية بالدرجات؟</p>
+  </div>
+  <div class="quiz" style="margin-top:16px">
+    <div class="q"><p>أي معدن يتبلور أولاً من الصهارة في سلسلة تفاعل باون؟</p>
+      <div class="opts"><button>الكوارتز</button><button data-ok>الأوليفين</button><button>الميكا</button></div>
+      <p class="why" hidden>الصحيح: الأوليفين عند حوالى ⁦1200°C⁩. الكوارتز آخر ما يتبلور عند حوالى ⁦750°C⁩.</p></div>
+    <div class="q"><p>صخر فيه حبيبات خشنة في أسفل الطبقة تصغر تدريجياً نحو أعلاها. ما هذا التركيب؟</p>
+      <div class="opts"><button>التطبق الكاذب</button><button>علامات النيم</button><button data-ok>التطبق المتدرّج</button></div>
+      <p class="why" hidden>الصحيح: التطبق المتدرّج، والتدرّج داخل طبقة واحدة لأن التيار فقد طاقته بسرعة فنزل الخشن أولاً. التطبق الكاذب رقائق مائلة.</p></div>
+    <div class="q"><p>كتلة من التربة انزلقت على سطح منحنٍ مقعّر واستدارت أثناء حركتها. ما نوع الحركة؟</p>
+      <div class="opts"><button data-ok>انزلاق دوراني</button><button>انزلاق انتقالي</button><button>زحف</button></div>
+      <p class="why" hidden>الصحيح: انزلاق دوراني. الانتقالي سطحه مستوٍ بلا دوران، والزحف حركة بطيئة جداً بتناوب التمدّد والانكماش.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>احفظ هذه الثلاث</h2>
+    <ol>
+      <li>الكون بدأ بالانفجار العظيم قبل نحو 13.7 مليار سنة ويتّسع (هابل 1929)، والنجم يعيش على اندماج الهيدروجين ويموت قزماً أبيض أو ثقباً أسود حسب كتلته، والأرض تمايزت إلى قشرة ووشاح ولب.</li>
+      <li>المعدن صلب غير عضوي طبيعي، بتركيب محدّد ونظام بلّوري، ونميّزه بالمخدش والصلادة (موهس <bdi dir="ltr">1</bdi> إلى <bdi dir="ltr">10</bdi>) والانفصام، والمعادن تبني الصخور النارية والرسوبية والمتحوّلة.</li>
+      <li>الصخور تتحوّل من نوع إلى آخر، ثم ينقل التحرّك الكتلي نواتج التجوية لأسفل المنحدر بالجاذبية وحدها: تساقط أو انزلاق أو انسياب.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">دروس الجيولوجيا</h2></div>
+  <p>أي بطاقة أو قاعدة ما عرفتها؟ ارجع لدرسها من هنا. وفي المساء: تمارين واختبار قصير على الوحدات الأربع.</p>
+  <div class="wl" id="weekLinks"></div>
+  <div class="finish"><p id="finMsg">خلّصت المراجعة؟ سجّلها لتظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل المراجعة كمنجزة</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: دروس الجيولوجيا من الوحدة 1 إلى الوحدة 4 (الدرس 1-3) من كتاب الطالب للصف الحادي عشر، ص 14 إلى 124</footer>
+</div>
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+var LESSON_ID=window.LESSON_ID="review-geology-am";
+Lesson.init({id:"review-geology-am"});
+(function(){
+"use strict";
+var CAT=(window.PLAN&&PLAN.catalog||[]).filter(function(c){return c.subject==="geology";});
+var IDS=CAT.map(function(c){return c.id;});
+var UNITS=[{n:1,t:"الكون والأرض",s:"الوحدة 1"},{n:2,t:"مواد الأرض (1): المعادن",s:"الوحدة 2"},{n:3,t:"مواد الأرض (2): الصخور",s:"الوحدة 3"},{n:4,t:"التحرّك الكتلي",s:"الوحدة 4"}];
+var SOFT=["var(--p-lav)","var(--p-sky)","var(--p-peach)","var(--p-pink)","var(--p-mint)","var(--p-butter)"];
+var S=LAB.subjects, LS=IDS.map(function(id){return Lab.lesson(id);}).filter(Boolean);
+function unitOf(id){var m=/^geo-u(\d+)-/.exec(id);return m?+m[1]:0;}
+function uName(n){for(var i=0;i<UNITS.length;i++)if(UNITS[i].n===n)return UNITS[i].s;return "";}
+function $(i){return document.getElementById(i);}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function mix(x){return window.Lab&&Lab.ltr?Lab.ltr(x):esc(x);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function filters(el,withAll,cur,on){
+  var keys=(withAll?["all"]:[]).concat(UNITS.filter(function(u){return LS.some(function(l){return unitOf(l.id)===u.n;});}).map(function(u){return u.n;}));
+  el.innerHTML=keys.map(function(k){return '<button class="tg" type="button" data-k="'+k+'" aria-pressed="'+(String(k)===String(cur))+'" style="--sb:'+(k==="all"?"var(--p-lav)":SOFT[(k-1)%6])+'">'+(k==="all"?"الكل":uName(k))+'</button>';}).join("");
+  el.addEventListener("click",function(e){var b=e.target.closest(".tg");if(!b)return;[].forEach.call(el.children,function(x){x.setAttribute("aria-pressed",String(x===b));});on(b.dataset.k==="all"?"all":+b.dataset.k);});
+}
+
+/* one dot per geology lesson, a small gap between units */
+var last=0;
+$("dots").innerHTML=IDS.map(function(id){var n=Lab.node(id,"../");if(!n)return "";var u=unitOf(id),g=(last&&u!==last)?'<span class="gapu"></span>':"";last=u;
+  return g+'<a href="'+esc(n.url||"#")+'" style="--c:'+S.geology.color+'" class="'+(n.done?"done":"")+'" title="'+esc(n.title)+'" aria-label="'+esc(n.title)+'"></a>';}).join("");
+
+/* quick-fire deck from the terms of every geology lesson */
+var ALL=[];LS.forEach(function(l){(l.terms||[]).forEach(function(t){ALL.push({u:unitOf(l.id),lt:l.title,ar:t.ar,en:t.en,def:t.def});});});
+var pile=[],known=0,open=false,cur="all";
+function deal(k){cur=k;pile=shuffle(ALL.filter(function(c){return k==="all"||c.u===k;}));known=0;open=false;draw();}
+function draw(){
+  var d=$("deck");
+  if(!pile.length){d.innerHTML='<p class="front">خلصت الكومة!</p><p>عرفت '+known+' بطاقة. جرّب وحدة ثانية أو ابدأ من جديد.</p><div class="row"><button class="chk" type="button" id="again">ابدأ من جديد</button></div>';
+    $("again").addEventListener("click",function(){deal(cur);});$("deckCount").textContent="";return;}
+  var c=pile[0];
+  d.innerHTML='<div class="meta"><span class="chip">'+uName(c.u)+'</span><span>'+esc(c.lt)+'</span></div><p class="front" style="margin:0">'+esc(c.ar)+'<span class="en">'+esc(c.en)+'</span></p>'
+    +'<p class="back"'+(open?"":" hidden")+'>'+mix(c.def)+'</p>'
+    +'<div class="row">'+(open?'<button class="yes" type="button" id="yes">عرفتها ✓</button><button class="lite" type="button" id="no">راجعها ↺</button>':'<button class="chk" type="button" id="flip">اقلب البطاقة</button>')+'</div>';
+  if(open){$("yes").addEventListener("click",function(){pile.shift();known++;open=false;draw();});
+           $("no").addEventListener("click",function(){pile.push(pile.shift());open=false;draw();});}
+  else $("flip").addEventListener("click",function(){open=true;draw();$("yes").focus();});
+  $("deckCount").textContent="باقي "+pile.length+" بطاقة · عرفت "+known;
+}
+filters($("deckFil"),true,"all",deal);deal("all");
+
+/* golden points by unit and label */
+var gu=1,gt="trap",TAG={exam:"سؤال مكرر",fast:"قاعدة سريعة",trap:"فخ"};
+var star='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#f2a51f"/></svg>';
+function gold(){
+  var h=LS.filter(function(l){return unitOf(l.id)===gu;}).map(function(l){
+    var g=(l.gold||[]).filter(function(x){return gt==="all"||x.type===gt;});
+    if(!g.length)return "";
+    return '<h3><a href="../'+esc(l.url)+'">'+esc(l.title)+'</a></h3>'+g.map(function(x){return '<div class="gp">'+star+'<p><span class="lb '+x.type+'">'+TAG[x.type]+'</span>'+mix(x.text)+'</p></div>';}).join("");
+  }).join("");
+  $("goldList").innerHTML=h||'<p class="muted">لا نقاط من هذا النوع في هذا الجزء.</p>';
+}
+filters($("goldFil"),false,1,function(k){gu=k;gold();});
+var ty=$("goldType");
+ty.innerHTML=[["trap","الفخاخ"],["exam","سؤال مكرر"],["fast","قاعدة سريعة"],["all","الكل"]].map(function(x){return '<button class="tg" type="button" data-k="'+x[0]+'" aria-pressed="'+(x[0]===gt)+'">'+x[1]+'</button>';}).join("");
+ty.addEventListener("click",function(e){var b=e.target.closest(".tg");if(!b)return;[].forEach.call(ty.children,function(x){x.setAttribute("aria-pressed",String(x===b));});gt=b.dataset.k;gold();});
+gold();
+
+/* links to every geology lesson, by unit */
+$("weekLinks").innerHTML=UNITS.map(function(u){
+  var ids=IDS.filter(function(id){return unitOf(id)===u.n;});
+  return '<div class="lrow"><span>'+esc(u.t)+'</span>'+ids.map(function(id){var n=Lab.node(id,"../");if(!n)return "";var st='style="--sc:'+S.geology.color+'"',ic=Lab.icon(S.geology.icon,15);
+    return n.url?'<a class="node" '+st+' href="'+esc(n.url)+'">'+ic+esc(n.title)+(n.done?" ✓":"")+'</a>':'<span class="node soon" '+st+'>'+ic+esc(n.title)+'</span>';}).join("")+'</div>';
+}).join("");
+})();
+</script>
+</body>
+</html>
