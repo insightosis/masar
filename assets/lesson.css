@@ -97,7 +97,7 @@ svg{max-width:100%;height:auto;display:block}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
 .gap{display:inline-block;min-width:74px;text-align:center;border-radius:12px;padding:0 10px;background:var(--card);box-shadow:var(--press);color:var(--g)}
 .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;direction:ltr;justify-content:center}
-.num-in{font:inherit;font-family:var(--display);font-weight:800;font-size:1.3rem;width:120px;text-align:center;border:0;border-radius:16px;padding:6px 10px;background:var(--card);box-shadow:var(--press);color:var(--text)}
+.num-in{font:inherit;font-family:var(--display);font-weight:800;font-size:1.3rem;width:120px;text-align:center;unicode-bidi:plaintext;border:0;border-radius:16px;padding:6px 10px;background:var(--card);box-shadow:var(--press);color:var(--text)}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
 .win{animation:pop .45s ease}
 
