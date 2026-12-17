@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="mixed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقاط الضعف: تمارين واختبار قصير · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr]{unicode-bidi:isolate;white-space:nowrap}
+.plan4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.plan4 div{padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14.5px}
+.plan4 b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink)}
+.rules{margin:12px 0 0;padding-inline-start:1.2em;font-size:15px;color:var(--muted)}
+.u{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:10px;background:var(--soft,var(--card));color:var(--text);box-shadow:var(--clay-sm);margin-inline-end:6px;vertical-align:middle}
+.u.physics{--soft:var(--p-peach)}.u.chemistry{--soft:var(--p-mint)}.u.biology{--soft:var(--p-sky)}.u.math{--soft:var(--p-lav)}.u.geology{--soft:var(--p-pink)}
+.q .u{margin-bottom:4px}
+.note{padding:12px 16px;border-radius:20px;background:var(--p-sky);box-shadow:var(--clay-sm);font-size:15px;margin:0 0 12px}
+.weak3{display:flex;flex-wrap:wrap;gap:8px}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+.clock b{font-family:var(--display);font-size:1.6rem;min-width:84px;text-align:center;padding:4px 14px;border-radius:18px;background:var(--card);box-shadow:var(--press);direction:ltr;font-variant-numeric:tabular-nums}
+.clock b.late{color:var(--bad)}
+.map{display:grid;gap:10px}
+.map .row5{display:grid;grid-template-columns:minmax(90px,auto) 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm)}
+.map .bar{height:12px;border-radius:9px;background:var(--p-peach);box-shadow:var(--press);overflow:hidden}
+.map .bar i{display:block;height:100%;border-radius:9px;background:var(--ok)}
+.map .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
+.map .back{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.wl{display:grid;gap:10px}
+</style>
+</head>
+<body style="--sc:#d1557a">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الصفحة"><span class="chip">نقاط الضعف · المساء</span><span class="chip">المواد الخمس · ص حسب كل درس</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">تثبيت قبل الاختبارات · المواد الخمس</p>
+  <h1 id="t">تمارين الفخاخ واختبار قصير</h1>
+  <p>الصبح قرأت فخاخ دروسك الأضعف. الحين تحلّها بيدك: نفس الفخاخ اللي تضيّع الدرجة، بأرقام وأمثلة جديدة، والمواد مخلوطة مثل ورقة الامتحان لما تنتقل من سؤال لسؤال. <mark>كم فخ تقدر تطلع منه بدون ما توقع؟</mark></p>
+  <div class="plan4">
+    <div><b>25 د</b>الجولة 1: احسب</div>
+    <div><b>20 د</b>الجولة 2: اختر وعلّل</div>
+    <div><b>20 د</b>الجولة 3: صِل وصنّف ورتّب</div>
+    <div><b>15 د</b>الاختبار القصير</div>
+    <div><b>10 د</b>خريطة أخطائك</div>
+  </div>
+  <ul class="rules">
+    <li>ورقة وقلم جنبك، والدروس مسكّرة. في أسئلة الحساب اكتب القانون والوحدات قبل ما تعوّض.</li>
+    <li>المحاولة الأولى بس هي اللي تنحسب، ففكّر وين الفخ قبل ما تضغط.</li>
+    <li>في آخر الصفحة تطلع لك <b>خريطة أخطائك</b> لكل مادة، مع روابط الدروس اللي تحتاج ترجع لها.</li>
+  </ul>
+</section>
+
+<section class="panel" aria-labelledby="s0">
+  <div class="lab-head"><h2 id="s0">قبل ما تبدأ: دروسك الأضعف</h2><span class="legend">من درجاتك على هذا الجهاز</span></div>
+  <p class="note" id="wkNote"></p>
+  <div class="weak3" id="wk3"></div>
+</section>
+
+<!-- ===== Round 1: calculate ===== -->
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">احسب: الفخ في الوحدات والخطوة الأولى</h2></div>
+  <p>ستة أسئلة، واحد أو اثنين من كل مادة. كل واحد فيه خطوة صغيرة لو نسيتها يطلع الجواب غلط.</p>
+
+  <div class="act" data-act="type" data-key="c-phy-ac" data-u="physics" data-l="phy-u1-2-1" data-answer="10" data-tol="0.05"
+       data-ok="صح! ⁦72 ÷ 3.6 = 20 m/s⁩، و ⁦r = 80 ÷ 2 = 40 m⁩، فـ ⁦ac = v² ÷ r = 400 ÷ 40 = 10 m/s²⁩."
+       data-no="ليست هذه. هل حوّلت km/h إلى m/s؟ وهل أخذت نصف القطر لا القطر؟"
+       data-hint="خطوتان قبل القانون: ⁦v = 72 ÷ 3.6⁩ و ⁦r = 80 ÷ 2⁩، ثم ⁦ac = v² ÷ r⁩.">
+    <h3><span class="u physics">فيزياء</span>سيارة في دوّار</h3>
+    <p>سيارة تدور بسرعة ثابتة ⁦72 km/h⁩ في دوّار <b>قطره</b> ⁦80 m⁩. كم العجلة المركزية بوحدة ⁦m/s²⁩؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="c-chem-fp" data-u="chemistry" data-l="chem-u2-2-4" data-answer="3.72" data-tol="0.02"
+       data-ok="صح! ⁦m = 0.5 ÷ 0.25 = 2 mol/kg⁩، و ⁦ΔTfp = Kfp × m = 1.86 × 2 = 3.72 °C⁩."
+       data-no="ليست هذه. هل حوّلت ⁦250 g⁩ إلى ⁦0.25 kg⁩؟ وهل استخدمت ⁦Kfp = 1.86⁩ لا ⁦Kbp = 0.512⁩؟"
+       data-hint="المولالية: مولات المذاب ÷ كيلوجرامات المذيب. السؤال عن التجمّد، فالثابت ⁦Kfp⁩.">
+    <h3><span class="u chemistry">كيمياء</span>كم تنخفض درجة التجمّد؟</h3>
+    <p>أذبنا ⁦0.5 mol⁩ جلوكوز (غير إلكتروليتي) في ⁦250 g⁩ ماء. للماء ⁦Kfp = 1.86 °C/m⁩ و ⁦Kbp = 0.512 °C/m⁩. كم الانخفاض في درجة التجمّد ⁦ΔTfp⁩ بالدرجة المئوية؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="c-math-decay" data-u="math" data-l="math-u4-4-1" data-answer="144.5" data-tol="0.05"
+       data-ok="صح! عامل التضاؤل ⁦1 − 0.15 = 0.85⁩، فالسعر ⁦200 × 0.85² = 144.5⁩ ديناراً."
+       data-no="ليست هذه. عامل التضاؤل في تناقص 15% هو 0.85 لا 0.15، ونرفعه لعدد السنوات."
+       data-hint="⁦y = a × b^x⁩ مع ⁦a = 200⁩ و ⁦b = 0.85⁩ و ⁦x = 2⁩.">
+    <h3><span class="u math">رياضيات</span>جهاز يرخص كل سنة</h3>
+    <p>جهاز سعره ⁦200⁩ دينار، ويتناقص سعره بنسبة ⁦15%⁩ كل سنة. كم سعره بعد سنتين؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="c-geo-angle" data-u="geology" data-l="geo-u2-1-4" data-answer="60" data-tol="0"
+       data-ok="صح! الزاوية بين الوجهية بين العمودين على الوجهين، فهي ⁦180° − 120° = 60°⁩، وثابتة في كل بلّورات المعدن."
+       data-no="ليست هذه. الزاوية بين الوجهية ليست الزاوية بين الوجهين نفسيهما، بل مكمّلتها."
+       data-hint="⁦180°⁩ ناقص الزاوية بين الوجهين.">
+    <h3><span class="u geology">جيولوجيا</span>الزاوية بين الوجهية</h3>
+    <p>في بلّورة كوارتز، الزاوية بين وجهين متجاورين ⁦120°⁩. كم الزاوية بين الوجهية بالدرجات؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="c-bio-link" data-u="biology" data-l="bio-u2-1-4" data-answer="0" data-tol="0"
+       data-ok="صح! في الارتباط التام يعطي الهجين مشيجين فقط: ⁦AB⁩ و ⁦ab⁩ لكل منهما 50%، فـ ⁦Ab⁩ نسبته 0%."
+       data-no="ليست هذه. لو كان الجينان غير مرتبطين لكانت 25%، لكنهما هنا مرتبطان ارتباطاً تاماً."
+       data-hint="⁦AB⁩ على كروموسوم و ⁦ab⁩ على مماثله، وبلا عبور تنتقل كل قطعة كاملة.">
+    <h3><span class="u biology">أحياء</span>مشيج ما ينوجد</h3>
+    <p>هجين ⁦AaBb⁩، والجينان مرتبطان ارتباطاً تاماً (⁦AB⁩ على كروموسوم و ⁦ab⁩ على مماثله). كم نسبة الأمشاج ⁦Ab⁩؟ (اكتب الرقم فقط، نسبة مئوية)</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="c-phy-sat" data-u="physics" data-l="phy-u2-4-1" data-answer="8000" data-tol="0"
+       data-ok="صح! ⁦d = R + h = 6400 + 1600 = 8000 km⁩ (أي ⁦8 × 10⁶ m⁩ قبل التعويض في القانون)."
+       data-no="ليست هذه. d يُقاس من مركز الأرض، لا من سطحها."
+       data-hint="⁦d⁩ = نصف قطر الأرض + الارتفاع عن السطح.">
+    <h3><span class="u physics">فيزياء</span>بعد القمر الصناعي</h3>
+    <p>قمر صناعي يدور على ارتفاع ⁦1600 km⁩ فوق سطح الأرض، ونصف قطر الأرض ⁦R = 6400 km⁩. كم البعد ⁦d⁩ اللي نعوّضه في قوانين المدار، بالكيلومتر؟</p>
+  </div>
+</section>
+
+<!-- ===== Round 2: choose and explain ===== -->
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">اختر وعلّل: الفخ في السبب</h2></div>
+  <p>خمسة أسئلة «علّل» مثل كتاب التطبيقات. الجواب الغلط هنا دايماً يبدو منطقي، فاقرأ الخيارات كلها.</p>
+
+  <div class="act" data-act="gap" data-key="g-chem-polar" data-u="chemistry" data-l="chem-u2-1-1"
+       data-ok="صح! الرابطتان O−H قطبيتان، والشكل الزاوي ⁦104.5°⁩ يمنعهما من إلغاء بعض، فالجزيء ككل قطبي.">
+    <h3><span class="u chemistry">كيمياء</span>علّل: جزيء الماء قطبي</h3>
+    <p>جزيء الماء قطبي لأن <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="الرابطتان متساويتان في القطبية فعلاً، وهذا وحده كان ممكن يخلّيهما يلغيان بعض لو الجزيء خطّي.">رابطتيه متساويتان في القطبية</button><button class="pc" data-ok>شكله زاوي ⁦104.5°⁩ فلا تلغي قطبية الرابطتين بعضهما</button><button class="pc" data-no="لو كان خطّياً ⁦180°⁩ لألغت القطبيتان بعضهما وصار غير قطبي.">شكله خطّي ⁦180°⁩</button></div>
+  </div>
+
+  <div class="act" data-act="gap" data-key="g-bio-burn" data-u="biology" data-l="bio-u1-1-3"
+       data-ok="صح! السماد الزائد يرفع تركيز المعادن في التربة، فيخرج الماء من الجذور إلى التربة (حرق الجذور)، وقد يموت النبات.">
+    <h3><span class="u biology">أحياء</span>علّل: سماد كثير يذبل النبتة</h3>
+    <p>مزارع زاد السماد كثيراً فذبلت نبتته. السبب أن <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="السماد ما يسدّ الخشب. المشكلة في اتجاه حركة الماء بين التربة والجذر.">السماد سدّ أوعية الخشب</button><button class="pc" data-no="الثغور ما لها علاقة هنا. الذبول بدأ من الجذر.">السماد أغلق الثغور</button><button class="pc" data-ok>تركيز المعادن في التربة صار أعلى، فخرج الماء من الجذور إلى التربة</button></div>
+  </div>
+
+  <div class="act" data-act="gap" data-key="g-math-log" data-u="math" data-l="math-u4-4-5"
+       data-ok="صح! ⁦log(x² ÷ 3) = 2⁩ ⇒ ⁦x² = 300⁩ ⇒ ⁦x = ±10√3⁩، والسالب مرفوض لأن مجال ⁦log x⁩ هو ⁦(0, ∞)⁩.">
+    <h3><span class="u math">رياضيات</span>حل وافحص بالمجال</h3>
+    <p>مجموعة حل المعادلة ⁦2 log x − log 3 = 2⁩ هي <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="⁦−10√3⁩ يخرج من مجال ⁦log x⁩، لأن اللوغاريتم ما يُعرَّف لعدد سالب.">⁦{−10√3 , 10√3}⁩</button><button class="pc" data-ok>⁦{10√3}⁩</button><button class="pc" data-no="⁦2 log x = log x²⁩، فالمعادلة تصير ⁦log(x² ÷ 3) = 2⁩ أي ⁦x² = 300⁩، لا 100.">⁦{10}⁩</button></div>
+  </div>
+
+  <div class="act" data-act="gap" data-key="g-geo-graded" data-u="geology" data-l="geo-u3-2-2"
+       data-ok="صح! التيار فقد طاقته بسرعة، فنزلت الحبيبات الأكبر أوّلاً ثم الأنعم فوقها، داخل الطبقة الواحدة.">
+    <h3><span class="u geology">جيولوجيا</span>علّل: خشن تحت وناعم فوق</h3>
+    <p>في التطبّق المتدرّج تكون الحبيبات الكبيرة في أسفل الطبقة لأن <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-ok>التيار فقد طاقته بسرعة فترسّبت الحبيبات الأكبر أوّلاً</button><button class="pc" data-no="الضغط ما يكبّر الحبيبات. الترتيب جاء من سرعة ترسّبها من التيار.">الضغط من فوق كبّر الحبيبات السفلية</button><button class="pc" data-no="التدرّج داخل طبقة واحدة تكوّنت مرّة وحدة، مو طبقتين من زمنين.">الطبقة السفلية أقدم بملايين السنين</button></div>
+  </div>
+
+  <div class="act" data-act="gap" data-key="g-phy-burst" data-u="physics" data-l="phy-u2-3-1"
+       data-ok="صح! الانفجار قوى داخلية لا تغيّر حركة مركز الثقل، فيكمل نفس القطع المكافئ كأن الانفجار ما صار (بإهمال مقاومة الهواء).">
+    <h3><span class="u physics">فيزياء</span>قذيفة تنفجر في الجو</h3>
+    <p>قذيفة انفجرت في الجو إلى شظايا. بإهمال مقاومة الهواء، مركز ثقل الشظايا <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="الانفجار قوى داخلية، والقوى الداخلية ما توقف مركز الثقل.">يسقط رأسياً لحظة الانفجار</button><button class="pc" data-ok>يكمل القطع المكافئ نفسه</button><button class="pc" data-no="ما فيه مركز ثقل جديد لكل شظية يلغي القديم: مركز ثقل المجموعة كلها يكمل مساره.">يختفي لأن الجسم تفكّك</button></div>
+  </div>
+</section>
+
+<!-- ===== Round 3: match, sort, order ===== -->
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">صِل وصنّف ورتّب</h2></div>
+
+  <div class="act" data-act="match" data-key="m-laws" data-u="mixed" data-l=""
+       data-pairs='[["⁦ac = v² ÷ r⁩","العجلة المركزية"],["⁦v = rω⁩","السرعة الخطية من السرعة الزاوية"],["⁦ΔTbp = Kbp × m⁩","الارتفاع في درجة الغليان"],["⁦M = n ÷ V⁩","المولارية"],["⁦z = (x − x̄) ÷ σ⁩","القيمة المعيارية"],["⁦Wx = W sin θ⁩","مركبة الوزن الموازية للسطح المائل"]]'
+       data-ok="كل الأزواج صحيحة! ستة قوانين من ثلاث مواد، وكل واحد له فخ: الراديان في ⁦ω⁩، والمولالية في ⁦ΔT⁩، والحجم الكلي في ⁦M⁩، والجذر في ⁦σ⁩.">
+    <h3><span class="u">مختلط</span>كل قانون وش يحسب؟</h3>
+    <p>صِل كل قانون بالكمية اللي يحسبها.</p>
+  </div>
+
+  <div class="act" data-act="sort" data-key="s-updown" data-u="mixed" data-l="" data-bins='["يزيد","يقلّ"]'
+       data-items='[["ذوبانية معظم الأملاح الصلبة عند رفع درجة الحرارة",0,"تزيد في معظم المواد الصلبة (ما عدا قلّة مثل ⁦Na₂SO₄⁩ و ⁦Ca(OH)₂⁩)."],["ذوبانية غاز ⁦CO₂⁩ في الماء عند رفع درجة الحرارة",1,"ذوبانية الغازات تقلّ دائماً بارتفاع الحرارة، ولهذا تفقد المشروبات الغازية غازها في الحر."],["درجة تجمّد الماء بعد إذابة سكّر فيه",1,"المذاب يخفض درجة التجمّد ⁦(ΔTfp)⁩ ويرفع درجة الغليان."],["العجلة المركزية إذا ضاعفنا السرعة بنفس نصف القطر",0,"⁦ac = v² ÷ r⁩: ضعف السرعة يعطي أربعة أضعاف العجلة."],["قوة جذب الأرض للقمر الصناعي كلما ابتعد",1,"الجاذبية تتناقص مع مربّع البعد (التربيع العكسي)."],["استقرار جسم إذا خفضنا مركز ثقله",0,"مركز ثقل أوطى يعني أنه يحتاج رفعاً أكبر لينقلب، فيزيد استقراره."],["المياه الجارية على منحدر بعد حريق",0,"فخ: الحريق قد يكوّن طبقة طاردة غير منفذة للماء، فتزيد المياه الجارية وقد يتولّد سيل من الطين."],["ملوحة المحيطات الأولى مع مرور الزمن",0,"كانت عذبة، وزادت ملوحتها لأن الماء الجاري أذاب أملاح القشرة وصبّها فيها."],["قيمة ⁦y = 4(½)ˣ⁩ كلما زادت x",1,"الأساس ½ أصغر من 1، فهذا تضاؤل أسي."],["فتحة الثغور عندما يندر الماء",1,"تضيق الثغور لتقلّل فقد الماء، ولا تُغلق كلياً."]]'
+       data-ok="ممتاز! عشرة تغيّرات من المواد الخمس، وأخطرها الحريق: يزيد المياه الجارية لا يقلّلها.">
+    <h3><span class="u">مختلط</span>يزيد أم يقلّ؟</h3>
+    <p>صنّف كل تغيّر. اضغط على بطاقة، ثم على الخانة.</p>
+  </div>
+
+  <div class="act" data-act="order" data-key="o-flower" data-u="biology" data-l="bio-u1-2-2" data-rtl
+       data-answer='["حبوب اللقاح تنتقل من المتك إلى الميسم","تنمو أنبوبة اللقاح نحو المبيض","نواة ذكرية تتّحد بالخلية البيضية","تتكوّن البذرة"]' data-extra='["الانقسام الميوزي ينتج الأمشاج مباشرة"]'
+       data-ok="صح! التلقيح أوّلاً، ثم نمو الأنبوبة، ثم الإخصاب، ثم البذرة. والقطعة الزائدة فخ: في النباتات الميوزي ينتج جراثيم لا أمشاجاً."
+       data-no="القطع الحمراء في غير مكانها. التلقيح (انتقال حبوب اللقاح) يأتي قبل الإخصاب. وفيه قطعة زائدة خطأ ما لها مكان.">
+    <h3><span class="u biology">أحياء</span>من الزهرة إلى البذرة</h3>
+    <p>رتّب الأحداث من الأول للأخير. فيه قطعة زائدة خطأ.</p>
+  </div>
+</section>
+
+<!-- ===== Round 4: short test ===== -->
+<section class="sec" aria-labelledby="s4">
+  <div class="sec-head"><span class="num">4</span><h2 id="s4">الاختبار القصير</h2></div>
+  <p>عشرة أسئلة، اثنين من كل مادة، مخلوطة. شغّل المؤقّت وحاول تخلّص قبل ما يخلص.</p>
+  <div class="clock"><button class="chk" id="tGo" type="button">ابدأ المؤقّت</button><b id="tShow">12:00</b><span class="muted" id="tNote">12 دقيقة لعشرة أسئلة</span></div>
+  <div class="quiz">
+    <div class="q" data-u="physics" data-l="phy-u1-1-3"><span class="u physics">فيزياء</span><p>كرة قُذفت بسرعة ⁦v0⁩ وزاوية θ. سرعتها عند أعلى نقطة في المسار:</p>
+      <div class="opts"><button>صفر</button><button data-ok>⁦v0 cos θ⁩</button><button>⁦v0 sin θ⁩</button></div>
+      <p class="why" hidden>الصحيح: ⁦v0 cos θ⁩. عند القمّة ⁦vy = 0⁩ فقط، والمركبة الأفقية ثابتة طوال المسار.</p></div>
+    <div class="q" data-u="chemistry" data-l="chem-u2-1-2"><span class="u chemistry">كيمياء</span><p>⁦BaSO₄⁩ مركّب أيوني، لكن خليطه مع الماء لا يوصل التيار لأنه:</p>
+      <div class="opts"><button>مركّب تساهمي</button><button data-ok>لا يذوب في الماء</button><button>لا يحتوي أيونات</button></div>
+      <p class="why" hidden>الصحيح: لا يذوب. التجاذب في بلّورته أقوى من الإماهة، فلا تتحرّر أيوناته في الماء. يوصل منصهراً فقط.</p></div>
+    <div class="q" data-u="math" data-l="math-u2-2-3"><span class="u math">رياضيات</span><p>رأس القطع المكافئ ⁦y = 3(x + 4)² − 1⁩ هو:</p>
+      <div class="opts"><button>⁦(4 , −1)⁩</button><button>⁦(−4 , 1)⁩</button><button data-ok>⁦(−4 , −1)⁩</button></div>
+      <p class="why" hidden>الصحيح: ⁦(−4 , −1)⁩. داخل القوس ⁦x + 4 = x − (−4)⁩ فـ ⁦h = −4⁩، أما k فتؤخذ بإشارتها.</p></div>
+    <div class="q" data-u="geology" data-l="geo-u1-2-1"><span class="u geology">جيولوجيا</span><p>طيف مجرّة بعيدة منزاح نحو الأحمر. معنى ذلك أن المجرّة:</p>
+      <div class="opts"><button data-ok>تبتعد عنّا</button><button>تقترب منّا</button><button>ساكنة</button></div>
+      <p class="why" hidden>الصحيح: تبتعد. الانزياح نحو الأحمر زيادة في الطول الموجي، وهو دليل على اتّساع الكون.</p></div>
+    <div class="q" data-u="biology" data-l="bio-u1-1-2"><span class="u biology">أحياء</span><p>الأكسجين الناتج في البناء الضوئي مصدره:</p>
+      <div class="opts"><button>⁦CO₂⁩</button><button data-ok>شطر الماء في النظام الضوئي (2)</button><button>الجلوكوز</button></div>
+      <p class="why" hidden>الصحيح: شطر الماء في النظام الضوئي (2)، والعمل يبدأ فيه قبل النظام الضوئي (1).</p></div>
+    <div class="q" data-u="physics" data-l="phy-u1-2-1"><span class="u physics">فيزياء</span><p>جسم يتحرّك حركة دائرية منتظمة (سرعة ثابتة المقدار). عجلته:</p>
+      <div class="opts"><button>صفر لأن السرعة ثابتة</button><button data-ok>ثابتة المقدار ودائماً نحو المركز</button><button>للخارج بعيداً عن المركز</button></div>
+      <p class="why" hidden>الصحيح: نحو المركز ⁦ac = v² ÷ r⁩. المقدار ثابت لكن الاتجاه يتغيّر، وتغيّر الاتجاه عجلة.</p></div>
+    <div class="q" data-u="chemistry" data-l="chem-u3-1-1"><span class="u chemistry">كيمياء</span><p>أيّ هذه حرارة تكوينه القياسية ⁦ΔH°f = 0⁩؟</p>
+      <div class="opts"><button>⁦Br₂(g)⁩</button><button data-ok>⁦Br₂(l)⁩</button><button>⁦O₃(g)⁩</button></div>
+      <p class="why" hidden>الصحيح: ⁦Br₂(l)⁩، لأن الصفر للعنصر في حالته القياسية فقط. البروم في الظروف القياسية سائل، و ⁦O₃⁩ ليس الصورة القياسية للأكسجين.</p></div>
+    <div class="q" data-u="math" data-l="math-u2-2-1"><span class="u math">رياضيات</span><p>مجال الدالة ⁦f(x) = 6 ÷ √(−x)⁩ هو:</p>
+      <div class="opts"><button>⁦(−∞ , 0]⁩</button><button data-ok>⁦(−∞ , 0)⁩</button><button>⁦(0 , ∞)⁩</button></div>
+      <p class="why" hidden>الصحيح: ⁦(−∞ , 0)⁩. الجذر يحتاج ⁦x ≤ 0⁩، لكن الصفر يصفّر المقام، فالقوس هلالي.</p></div>
+    <div class="q" data-u="geology" data-l="geo-u3-3-2"><span class="u geology">جيولوجيا</span><p>الرخام صخر متحوّل نسيجه:</p>
+      <div class="opts"><button>متورّق مثل الأردواز</button><button data-ok>غير متورّق، حبيباته متساوية الأبعاد</button><button>زجاجي</button></div>
+      <p class="why" hidden>الصحيح: غير متورّق. الرخام والكوارتزيت حبيباتهما متساوية الأبعاد بفعل التحوّل الحراري.</p></div>
+    <div class="q" data-u="biology" data-l="bio-u2-1-5"><span class="u biology">أحياء</span><p>ولد مصاب بعمى الألوان، وأبوه سليم. من أين جاءه الأليل؟</p>
+      <div class="opts"><button>من أبيه</button><button data-ok>من أمّه، لأنه يأخذ ⁦X⁩ منها دائماً</button><button>نصفه من كل واحد</button></div>
+      <p class="why" hidden>الصحيح: من أمّه. الذكر يأخذ ⁦X⁩ من أمّه و ⁦Y⁩ من أبيه، والجين على ⁦X⁩.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sm">
+  <div class="sec-head"><span class="num">★</span><h2 id="sm">خريطة أخطائك</h2></div>
+  <p id="mapNote">حل الجولات وبتتعبّى هنا: كم صح من أول محاولة في كل مادة، والدروس اللي تحتاج ترجع لها.</p>
+  <div class="map" id="map"></div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>الفخاخ الثلاثة اللي لازم ما تقع فيها</h2>
+    <ol>
+      <li><b>حوّل قبل ما تعوّض:</b> km/h ÷ 3.6، القطر ÷ 2، الجرامات إلى كيلوجرام في المولالية، و d من مركز الأرض.</li>
+      <li><b>افحص الجواب بالشرط:</b> مجال اللوغاريتم والجذر، وأصفار المقام، وعامل التضاؤل ⁦1 − r⁩ لا r.</li>
+      <li><b>السبب الصحيح مو أي سبب:</b> الماء قطبي بسبب الشكل الزاوي، والذكر يرث صفة ⁦X⁩ من أمّه، والحريق يزيد المياه الجارية.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">مراجعات المواد</h2></div>
+  <p>مادة طلعت فيها أخطاء كثيرة؟ ارجع لتمارين مراجعتها المسائية، ثم حل اختبارها القصير مرة ثانية.</p>
+  <div class="wl" id="revLinks"></div>
+  <div class="finish"><p id="finMsg">خلّصت التمارين والاختبار؟ سجّلها لتظهر في لوحة التتبع.</p><button id="finBtn" type="button">سجّل المراجعة كمنجزة</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: دروس الفصل الأول من كتب الطالب الخمسة للصف الحادي عشر، وصفحات كل درس مكتوبة في صفحته (الأسئلة بأرقام وأمثلة جديدة على أنواع أسئلة الكتب)</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+var LESSON_ID=window.LESSON_ID="review-mixed-pm";
+(function(){
+"use strict";
+var S=LAB.subjects, ORDER=["physics","chemistry","biology","math","geology"];
+var SOFT={physics:"var(--p-peach)",chemistry:"var(--p-mint)",biology:"var(--p-sky)",math:"var(--p-lav)",geology:"var(--p-pink)"};
+function $(i){return document.getElementById(i);}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function node(id,sub){var n=Lab.node(id,"../");if(!n)return "";sub=sub||n.subject||(id.split("-")[0]);
+  var s=S[sub]||S[{phy:"physics",chem:"chemistry",bio:"biology",geo:"geology"}[sub]]||S.math;
+  var st='style="--sc:'+s.color+'"',ic=Lab.icon(s.icon,15);
+  return n.url?'<a class="node" '+st+' href="'+esc(n.url)+'">'+ic+esc(n.title)+(n.done?" ✓":"")+'</a>':'<span class="node soon" '+st+'>'+ic+esc(n.title)+'</span>';}
+function subOf(id){return {phy:"physics",chem:"chemistry",bio:"biology",math:"math",geo:"geology"}[String(id).split("-")[0]];}
+
+/* the three weakest lessons on this device (first-try quiz score) */
+var LS=(LAB.lessons||[]).filter(function(l){return S[l.subject]&&!S[l.subject].review;});
+var P=(Lab.progress&&Lab.progress())||{};
+var weak=LS.map(function(l){var q=P[l.id]&&P[l.id].quiz;return q&&q.total?{l:l,r:q.score/q.total}:null;})
+  .filter(function(x){return x&&x.r<1;}).sort(function(a,b){return a.r-b.r;}).slice(0,3);
+if(weak.length){
+  $("wkNote").textContent="أقل "+(weak.length===1?"درس":weak.length===2?"درسين":"ثلاثة دروس")+" في اختباراتك القصيرة. أسئلة اليوم فيها فخاخ من كل المواد، وإذا وقعت في فخ من هذي الدروس ارجع لها أوّلاً.";
+  $("wk3").innerHTML=weak.map(function(x){return node(x.l.id,x.l.subject);}).join("");
+}else{
+  $("wkNote").textContent="ما لقينا درجات ناقصة على هذا الجهاز. ابدأ التمارين مباشرة، وخريطة أخطائك في الآخر بتقول لك وين ترجع.";
+}
+
+/* mistake map by subject: every first-try result goes through Lab.check once */
+var QS=[].slice.call(document.querySelectorAll(".q")), RES={}, TOT={};
+var orig=Lab.check;
+Lab.check=function(key,ok){
+  if(orig)orig.apply(Lab,arguments);
+  var el=/^q\d+$/.test(key)?QS[+key.slice(1)]:document.querySelector('.act[data-key="'+key+'"]');
+  if(el&&el.dataset.u){RES[key]={u:el.dataset.u,l:el.dataset.l,ok:!!ok};drawMap();}
+};
+QS.concat([].slice.call(document.querySelectorAll(".act[data-u]"))).forEach(function(el){TOT[el.dataset.u]=(TOT[el.dataset.u]||0)+1;});
+var NAME={mixed:"مختلط"};ORDER.forEach(function(s){NAME[s]=S[s].name;});
+function drawMap(){
+  var keys=Object.keys(RES);if(!keys.length)return;
+  var right=keys.filter(function(k){return RES[k].ok;}).length, all=Object.keys(TOT).reduce(function(a,u){return a+TOT[u];},0);
+  $("mapNote").textContent="أجبت "+keys.length+" من "+all+"، وصح من أول محاولة "+right+".";
+  $("map").innerHTML=ORDER.concat(["mixed"]).filter(function(u){return keys.some(function(k){return RES[k].u===u;});}).map(function(u){
+    var mine=keys.filter(function(k){return RES[k].u===u;}),ok=mine.filter(function(k){return RES[k].ok;}).length;
+    var back=[];mine.forEach(function(k){var l=RES[k].l;if(!RES[k].ok&&l&&back.indexOf(l)<0)back.push(l);});
+    var pct=Math.round(100*ok/mine.length);
+    return '<div class="row5"><b>'+esc(NAME[u])+'</b><span class="bar" role="img" aria-label="'+pct+'%"><i style="width:'+pct+'%"></i></span><span class="n" dir="ltr">'+ok+' / '+mine.length+'</span>'
+      +(back.length?'<div class="back"><span>ارجع إلى:</span>'+back.map(function(id){return node(id,subOf(id));}).join("")+'</div>'
+        :(ok<mine.length?'<div class="back"><span>راجع القوانين والتغيّرات في الملخّص تحت.</span></div>':'<div class="back" style="color:var(--ok)">ولا غلطة هنا حتى الحين.</div>'))+'</div>';
+  }).join("");
+}
+
+/* exam-style countdown, in its own row */
+var left=720,tm=null;
+function show(){var m=Math.floor(Math.abs(left)/60),s=Math.abs(left)%60;$("tShow").textContent=(left<0?"+":"")+m+":"+(s<10?"0":"")+s;$("tShow").classList.toggle("late",left<0);}
+$("tGo").addEventListener("click",function(){
+  if(tm){clearInterval(tm);tm=null;this.textContent="كمّل المؤقّت";return;}
+  this.textContent="أوقف المؤقّت";
+  tm=setInterval(function(){left--;show();if(left===0)$("tNote").textContent="انتهى الوقت! كمّل، والوقت الزائد يظهر بعلامة +.";},1000);
+});
+show();
+
+/* links to the five subject evening reviews */
+var REV=[["math","review-math-pm"],["physics","review-physics-pm"],["chemistry","review-chemistry-pm"],["biology","review-biology-pm"],["geology","review-geology-pm"]];
+$("revLinks").innerHTML='<div class="lrow"><span>تمارين واختبار قصير</span>'+REV.map(function(r){var s=S[r[0]],n=Lab.node(r[1],"../"),st='style="--sc:'+s.color+';--soft:'+SOFT[r[0]]+'"',ic=Lab.icon(s.icon,15);
+  return n&&n.url?'<a class="node" '+st+' href="'+esc(n.url)+'">'+ic+esc(s.name)+(n.done?" ✓":"")+'</a>':'<span class="node soon" '+st+'>'+ic+esc(s.name)+'</span>';}).join("")+'</div>';
+})();
+Lesson.init({id:"review-mixed-pm"});
+</script>
+</body>
+</html>
