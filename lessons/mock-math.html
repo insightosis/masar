@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="math">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تجريبي كامل: الرياضيات · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr]{unicode-bidi:isolate;white-space:nowrap}
+.plan4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.plan4 div{padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14.5px}
+.plan4 b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink)}
+.rules{margin:12px 0 0;padding-inline-start:1.2em;font-size:15px;color:var(--muted)}
+.u{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:10px;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);margin-inline-end:6px;vertical-align:middle}
+.q .u{margin-bottom:4px}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 0}
+.clock b{font-family:var(--display);font-size:1.6rem;min-width:84px;text-align:center;padding:4px 14px;border-radius:18px;background:var(--card);box-shadow:var(--press);direction:ltr;font-variant-numeric:tabular-nums}
+.clock b.late{color:var(--bad)}
+.part{margin:0 0 6px;font-weight:700;color:var(--ink)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:6px 0 14px}
+.score div{padding:12px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14px;color:var(--muted)}
+.score b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--text);font-variant-numeric:tabular-nums}
+.map{display:grid;gap:10px}
+.map .row5{display:grid;grid-template-columns:minmax(90px,auto) 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm)}
+.map .bar{height:12px;border-radius:9px;background:var(--p-sky);box-shadow:var(--press);overflow:hidden}
+.map .bar i{display:block;height:100%;border-radius:9px;background:var(--ok)}
+.map .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
+.map .back{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.wl{display:grid;gap:10px}
+</style>
+</head>
+<body style="--sc:#8a63f2">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الصفحة"><span class="chip">اختبار تجريبي · الرياضيات</span><span class="chip">29 درساً · ص 12 إلى 227</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">اختبار تجريبي · الوحدات 1 إلى 6</p>
+  <h1 id="t">الرياضيات في ساعة</h1>
+  <p>هذي بروفة الامتحان الحقيقي: نفس شكل الورقة، صواب وخطأ ثم اختيار ثم مسائل مقالية، من كل الوحدات الست. اعتبرها الامتحان نفسه، والنتيجة بتقول لك وين تصرف وقتك في الأيام الباقية. <mark>كم درجة تطلع لو كان الامتحان اليوم؟</mark></p>
+  <div class="plan4">
+    <div><b>9</b>صواب أو خطأ</div>
+    <div><b>15</b>اختيار من متعدد</div>
+    <div><b>12</b>مسألة مقالية</div>
+    <div><b>60 د</b>الوقت كله</div>
+  </div>
+  <ul class="rules">
+    <li>طاولة فاضية: ورقة وقلم وآلة حاسبة بس. الدروس والملخصات مسكّرة.</li>
+    <li>كل سؤال يتصحّح أول ما تجاوب، والمحاولة الأولى بس هي اللي تنحسب. فاكتب الحل على الورقة قبل ما تضغط.</li>
+    <li>إذا علقت في سؤال، اتركه وارجع له في الآخر، مثل الامتحان بالضبط.</li>
+  </ul>
+  <div class="clock"><button class="chk" id="tGo" type="button">ابدأ الاختبار</button><b id="tShow">60:00</b><span class="muted" id="tNote">ساعة كاملة لـ 36 سؤالاً</span></div>
+</section>
+
+<!-- ===== Part 1: true / false ===== -->
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">صواب أو خطأ</h2></div>
+  <p class="part">السؤال الأول: اختر «صحيحة» إذا كانت العبارة صحيحة، و«خاطئة» إذا كانت خاطئة.</p>
+  <div class="quiz">
+    <div class="q" data-u="1" data-l="math-u1-1-1"><span class="u">الوحدة 1</span><p><span dir="ltr">√50 + √8 = √58</span></p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. بسّط أولاً: <span dir="ltr">√50 = 5√2</span> و <span dir="ltr">√8 = 2√2</span>، فالمجموع <span dir="ltr">7√2</span>. نجمع الجذور المتشابهة فقط، ولا نجمع ما تحت الجذر.</p></div>
+    <div class="q" data-u="2" data-l="math-u2-2-1"><span class="u">الوحدة 2</span><p>مجال الدالة <span dir="ltr">f(x) = 1 ÷ √(x − 3)</span> هو <span dir="ltr">[3 , ∞)</span>.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. الجذر في المقام: <span dir="ltr">x − 3 ≥ 0</span> من الجذر، و <span dir="ltr">x ≠ 3</span> من المقام، فالمجال <span dir="ltr">(3 , ∞)</span> بقوس هلالي.</p></div>
+    <div class="q" data-u="2" data-l="math-u2-2-3"><span class="u">الوحدة 2</span><p>رأس القطع المكافئ <span dir="ltr">y = −3(x − 2)² + 7</span> هو <span dir="ltr">(2 , 7)</span>، وهو قيمة عظمى.</p>
+      <div class="opts"><button data-ok>صحيحة</button><button>خاطئة</button></div>
+      <p class="why" hidden>صحيحة. من صورة الرأس <span dir="ltr">h = 2</span> و <span dir="ltr">k = 7</span>، و <span dir="ltr">a = −3 &lt; 0</span> فالفتحة لأسفل والرأس قيمة عظمى.</p></div>
+    <div class="q" data-u="3" data-l="math-u3-3-1"><span class="u">الوحدة 3</span><p>الدالة <span dir="ltr">f(x) = x³ + x</span> دالة فردية.</p>
+      <div class="opts"><button data-ok>صحيحة</button><button>خاطئة</button></div>
+      <p class="why" hidden>صحيحة. <span dir="ltr">f(−x) = −x³ − x = −(x³ + x) = −f(x)</span>، وبيانها متماثل حول نقطة الأصل.</p></div>
+    <div class="q" data-u="3" data-l="math-u3-3-4"><span class="u">الوحدة 3</span><p>باقي قسمة <span dir="ltr">x³ − 2x + 5</span> على <span dir="ltr">(x + 1)</span> يساوي 4.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. نظرية الباقي: الباقي <span dir="ltr">f(−1) = −1 + 2 + 5 = 6</span>. صفر <span dir="ltr">(x + 1)</span> هو ⁦−1⁩ وليس 1.</p></div>
+    <div class="q" data-u="4" data-l="math-u4-4-1"><span class="u">الوحدة 4</span><p>الدالة <span dir="ltr">y = 5(0.8)ˣ</span> تمثّل نمواً أسياً.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. الأساس <span dir="ltr">b = 0.8</span> بين 0 و 1 فهي تضاؤل أسي، وعامل التضاؤل 0.8. الثابت 5 هو القيمة الابتدائية فقط.</p></div>
+    <div class="q" data-u="4" data-l="math-u4-4-4"><span class="u">الوحدة 4</span><p><span dir="ltr">log 6 = log 2 + log 3</span></p>
+      <div class="opts"><button data-ok>صحيحة</button><button>خاطئة</button></div>
+      <p class="why" hidden>صحيحة. خاصية الضرب: <span dir="ltr">log mn = log m + log n</span>، و <span dir="ltr">6 = 2 × 3</span>.</p></div>
+    <div class="q" data-u="5" data-l="math-u5-5-2"><span class="u">الوحدة 5</span><p>لأي ثلاث نقاط A و B و C: <span dir="ltr">AB⃗ − AC⃗ = BC⃗</span></p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. <span dir="ltr">AB⃗ − AC⃗ = AB⃗ + CA⃗ = CA⃗ + AB⃗ = CB⃗</span> (علاقة شال)، و <span dir="ltr">CB⃗ = −BC⃗</span>.</p></div>
+    <div class="q" data-u="6" data-l="math-u6-6-1"><span class="u">الوحدة 6</span><p>عدد الأهداف في مباراة كرة قدم بيانات كمية مستمرة.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. الأهداف نعدّها ولا تقبل الكسور، فهي كمية متقطّعة. المستمرة نقيسها، مثل الأطوال والأوزان.</p></div>
+  </div>
+</section>
+
+<!-- ===== Part 2: multiple choice ===== -->
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">اختيار من متعدد</h2></div>
+  <p class="part">السؤال الثاني: اختر الإجابة الصحيحة.</p>
+  <div class="quiz">
+    <div class="q" data-u="1" data-l="math-u1-1-2"><span class="u">الوحدة 1</span><p><span dir="ltr">(−27)^(2/3) =</span></p>
+      <div class="opts"><button data-ok>9</button><button><span dir="ltr">−9</span></button><button><span dir="ltr">1/9</span></button><button>ليس عدداً حقيقياً</button></div>
+      <p class="why" hidden>الصحيح 9: <span dir="ltr">(∛−27)² = (−3)² = 9</span>. الجذر التكعيبي للسالب موجود، والتربيع يجعل الناتج موجباً.</p></div>
+    <div class="q" data-u="1" data-l="math-u1-1-3"><span class="u">الوحدة 1</span><p>مجموعة حل <span dir="ltr">3^(x + 1) = 1/9</span> هي:</p>
+      <div class="opts"><button><span dir="ltr">{−2}</span></button><button data-ok><span dir="ltr">{−3}</span></button><button><span dir="ltr">{−1}</span></button><button><span dir="ltr">{3}</span></button></div>
+      <p class="why" hidden>الصحيح <span dir="ltr">{−3}</span>: <span dir="ltr">1/9 = 3⁻²</span>، فـ <span dir="ltr">x + 1 = −2</span> ومنها <span dir="ltr">x = −3</span>. الخيار ⁦−2⁩ هو الأس قبل طرح 1.</p></div>
+    <div class="q" data-u="2" data-l="math-u2-2-4"><span class="u">الوحدة 2</span><p>محور تماثل بيان <span dir="ltr">y = 3x² + 12x − 1</span> هو:</p>
+      <div class="opts"><button><span dir="ltr">x = 2</span></button><button><span dir="ltr">x = −4</span></button><button data-ok><span dir="ltr">x = −2</span></button><button><span dir="ltr">x = 4</span></button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">x = −b ÷ 2a = −12 ÷ 6 = −2</span>. لا تنسَ الإشارة السالبة، والمقام <span dir="ltr">2a = 6</span> لا 3.</p></div>
+    <div class="q" data-u="2" data-l="math-u2-2-5"><span class="u">الوحدة 2</span><p>معكوس الدالة <span dir="ltr">f(x) = 3x + 6</span> هو:</p>
+      <div class="opts"><button><span dir="ltr">y = 3x − 6</span></button><button data-ok><span dir="ltr">y = ⅓x − 2</span></button><button><span dir="ltr">y = ⅓x − 6</span></button><button><span dir="ltr">y = ⅓x + 2</span></button></div>
+      <p class="why" hidden>الصحيح: بدّل x و y: <span dir="ltr">x = 3y + 6</span>، ثم <span dir="ltr">y = (x − 6) ÷ 3 = ⅓x − 2</span>. القسمة على 3 تشمل 6 أيضاً.</p></div>
+    <div class="q" data-u="2" data-l="math-u2-2-6"><span class="u">الوحدة 2</span><p>مجموعة حل <span dir="ltr">x² − 4x − 5 &gt; 0</span> هي:</p>
+      <div class="opts"><button><span dir="ltr">(−1 , 5)</span></button><button><span dir="ltr">ℝ/(−1 , 5)</span></button><button data-ok><span dir="ltr">ℝ/[−1 , 5]</span></button><button><span dir="ltr">(−∞ , −5) ∪ (1 , ∞)</span></button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">(x − 5)(x + 1) &gt; 0</span> موجبة خارج الصفرين، والمتباينة بدون مساواة فالصفران لا يدخلان: <span dir="ltr">(−∞ , −1) ∪ (5 , ∞) = ℝ/[−1 , 5]</span>.</p></div>
+    <div class="q" data-u="3" data-l="math-u3-3-2"><span class="u">الوحدة 3</span><p>بعد التبسيط، كثيرة الحدود <span dir="ltr">4x² − (x³ + 4x²) + 7</span> هي:</p>
+      <div class="opts"><button>من الدرجة الثانية، ثلاثية</button><button>من الدرجة الثالثة، ثلاثية</button><button data-ok>من الدرجة الثالثة، ثنائية</button><button>من الدرجة الثانية، ثنائية</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">4x² − x³ − 4x² + 7 = −x³ + 7</span>، حدّان وأكبر أس 3. بسّط دائماً قبل التصنيف.</p></div>
+    <div class="q" data-u="3" data-l="math-u3-3-3"><span class="u">الوحدة 3</span><p>كثيرة الحدود التي أصفارها <span dir="ltr">−1 , 2 , 4</span> ومعاملها الرئيسي 1 هي:</p>
+      <div class="opts"><button><span dir="ltr">(x − 1)(x + 2)(x + 4)</span></button><button data-ok><span dir="ltr">(x + 1)(x − 2)(x − 4)</span></button><button><span dir="ltr">(x + 1)(x + 2)(x + 4)</span></button></div>
+      <p class="why" hidden>الصحيح: الصفر a يعطي العامل <span dir="ltr">(x − a)</span>: الصفر ⁦−1⁩ يعطي <span dir="ltr">(x + 1)</span>، و 2 يعطي <span dir="ltr">(x − 2)</span>، و 4 يعطي <span dir="ltr">(x − 4)</span>.</p></div>
+    <div class="q" data-u="3" data-l="math-u3-3-5"><span class="u">الوحدة 3</span><p>الأصفار النسبية الممكنة لـ <span dir="ltr">3x³ − x + 2</span> هي:</p>
+      <div class="opts"><button><span dir="ltr">±1 , ±3 , ±1/2 , ±3/2</span></button><button data-ok><span dir="ltr">±1 , ±2 , ±1/3 , ±2/3</span></button><button><span dir="ltr">±1 , ±2</span></button><button><span dir="ltr">±1 , ±2 , ±3 , ±6</span></button></div>
+      <p class="why" hidden>الصحيح: البسط a من عوامل الحد الثابت 2 <span dir="ltr">(±1 , ±2)</span>، والمقام b من عوامل المعامل الرئيسي 3 <span dir="ltr">(±1 , ±3)</span>. الخيار الأول قلب الأدوار.</p></div>
+    <div class="q" data-u="4" data-l="math-u4-4-3"><span class="u">الوحدة 4</span><p><span dir="ltr">log₄ 8 =</span></p>
+      <div class="opts"><button>2</button><button><span dir="ltr">2/3</span></button><button data-ok><span dir="ltr">3/2</span></button><button><span dir="ltr">1/2</span></button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">4ˣ = 8</span>، أي <span dir="ltr">2²ˣ = 2³</span>، فـ <span dir="ltr">x = 3/2</span>. الخيار <span dir="ltr">2/3</span> هو <span dir="ltr">log₈ 4</span>.</p></div>
+    <div class="q" data-u="4" data-l="math-u4-4-2"><span class="u">الوحدة 4</span><p>المستقيم الذي يقترب منه بيان <span dir="ltr">y = 3(2)^(x − 1) + 4</span> هو:</p>
+      <div class="opts"><button><span dir="ltr">y = 3</span></button><button data-ok><span dir="ltr">y = 4</span></button><button><span dir="ltr">x = 1</span></button><button><span dir="ltr">y = 0</span></button></div>
+      <p class="why" hidden>الصحيح <span dir="ltr">y = 4</span>: في <span dir="ltr">y = a(b)^(x − h) + k</span> يقترب المنحنى من <span dir="ltr">y = k</span>. الانسحاب 4 لأعلى ينقل الخط <span dir="ltr">y = 0</span> إلى <span dir="ltr">y = 4</span>.</p></div>
+    <div class="q" data-u="4" data-l="math-u4-4-5"><span class="u">الوحدة 4</span><p>مجموعة حل <span dir="ltr">log₂ x + log₂ (x − 2) = 3</span> هي:</p>
+      <div class="opts"><button><span dir="ltr">{4 , −2}</span></button><button data-ok><span dir="ltr">{4}</span></button><button><span dir="ltr">{−2}</span></button><button><span dir="ltr">{5}</span></button></div>
+      <p class="why" hidden>الصحيح: المجال <span dir="ltr">x &gt; 2</span>. الخاصية: <span dir="ltr">log₂ x(x − 2) = 3</span> فـ <span dir="ltr">x² − 2x = 8</span> ومنها <span dir="ltr">(x − 4)(x + 2) = 0</span>، و ⁦−2⁩ مرفوض لأنه خارج المجال.</p></div>
+    <div class="q" data-u="5" data-l="math-u5-5-1"><span class="u">الوحدة 5</span><p>إذا كانت <span dir="ltr">A(1 , −2)</span> و <span dir="ltr">B(4 , 2)</span> فإن <span dir="ltr">‖AB⃗‖ =</span></p>
+      <div class="opts"><button data-ok>5</button><button>7</button><button>25</button><button><span dir="ltr">√7</span></button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">AB⃗ = &lt;4 − 1 , 2 − (−2)&gt; = &lt;3 , 4&gt;</span>، والمعيار <span dir="ltr">√(9 + 16) = 5</span>. الخيار 25 نسي الجذر.</p></div>
+    <div class="q" data-u="5" data-l="math-u5-5-3"><span class="u">الوحدة 5</span><p>قيمة k التي تجعل <span dir="ltr">&lt;2 , k&gt; ⊥ &lt;3 , −6&gt;</span> هي:</p>
+      <div class="opts"><button><span dir="ltr">−4</span></button><button><span dir="ltr">−1</span></button><button data-ok>1</button><button>4</button></div>
+      <p class="why" hidden>الصحيح: التعامد يعني الضرب الداخلي صفر: <span dir="ltr">2(3) + k(−6) = 0</span> فـ <span dir="ltr">k = 1</span>. الخيار ⁦−4⁩ هو شرط التوازي (الضرب بالتقاطع).</p></div>
+    <div class="q" data-u="6" data-l="math-u6-6-2"><span class="u">الوحدة 6</span><p>مجتمع حجمه 1200 مفردة مرقّمة، وأردنا عينة منتظمة حجمها 40. طول الفترة:</p>
+      <div class="opts"><button>40</button><button data-ok>30</button><button><span dir="ltr">1/30</span></button><button>48 000</button></div>
+      <p class="why" hidden>الصحيح: طول الفترة = حجم المجتمع ÷ حجم العينة = <span dir="ltr">1200 ÷ 40 = 30</span>. و <span dir="ltr">1/30</span> هو كسر المعاينة.</p></div>
+    <div class="q" data-u="6" data-l="math-u6-6-5"><span class="u">الوحدة 6</span><p>درجات طبيعية التوزيع متوسطها 70 وانحرافها المعياري 6. النسبة التقريبية للدرجات بين 58 و 82:</p>
+      <div class="opts"><button>68%</button><button data-ok>95%</button><button>99.7%</button><button>47.5%</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">58 = 70 − 2(6)</span> و <span dir="ltr">82 = 70 + 2(6)</span>، فهي الفترة <span dir="ltr">[x̄ − 2σ , x̄ + 2σ]</span> وفيها 95%.</p></div>
+  </div>
+</section>
+
+<!-- ===== Part 3: written problems ===== -->
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">الأسئلة المقالية</h2></div>
+  <p class="part">السؤال الثالث: حل كل مسألة على الورقة بخطواتها، ثم اكتب الجواب النهائي أو اختره.</p>
+
+  <div class="act" data-act="type" data-key="m-rad" data-u="1" data-l="math-u1-1-3" data-answer="8" data-tol="0"
+       data-ok="صح! افصل الجذر: ⁦√(x + 1) = x − 5⁩، والشرط ⁦x ≥ 5⁩. ربّع: ⁦x² − 11x + 24 = 0⁩ ⇒ ⁦(x − 3)(x − 8) = 0⁩، و 3 حل دخيل لأنه أقل من 5."
+       data-hint="افصل الجذر في طرف وحده، واكتب الشرط: الطرف الثاني ⁦x − 5⁩ لا يكون سالباً. ربّع، حلّل، ثم افحص كل حل بالشرط."
+       data-no="ليست هذه. إذا طلع لك 3 فهو حل دخيل: ⁦3 − √4 = 1⁩ لا 5. افحص بالشرط ⁦x ≥ 5⁩.">
+    <h3><span class="u">الوحدة 1</span>معادلة جذرية</h3>
+    <p>حل المعادلة <span dir="ltr">x − √(x + 1) = 5</span>، واكتب الحل.</p>
+  </div>
+
+  <div class="act" data-act="gap" data-key="m-conj" data-u="1" data-l="math-u1-1-1"
+       data-ok="صح! المرافق ⁦√7 + √2⁩: المقام ⁦7 − 2 = 5⁩، فيبقى ⁦10(√7 + √2) ÷ 5 = 2(√7 + √2)⁩.">
+    <h3><span class="u">الوحدة 1</span>اجعل المقام عدداً نسبياً</h3>
+    <p><span dir="ltr">10 ÷ (√7 − √2) =</span> <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="هذا ضرب في المقام نفسه. المرافق يقلب الإشارة بين الحدّين: ⁦√7 + √2⁩."><span dir="ltr">2(√7 − √2)</span></button><button class="pc" data-ok><span dir="ltr">2(√7 + √2)</span></button><button class="pc" data-no="المقام بعد الضرب ⁦(√7)² − (√2)² = 5⁩، لا 9. و ⁦10 ÷ 5 = 2⁩."><span dir="ltr">10(√7 + √2) ÷ 9</span></button></div>
+  </div>
+
+  <div class="act" data-act="type" data-key="m-vertex" data-u="2" data-l="math-u2-2-4" data-answer="-7" data-tol="0"
+       data-ok="صح! ⁦h = −b ÷ 2a = 12 ÷ 4 = 3⁩، و ⁦k = 2(9) − 36 + 11 = −7⁩، فـ ⁦y = 2(x − 3)² − 7⁩ والقيمة الصغرى ⁦−7⁩ لأن ⁦a &gt; 0⁩."
+       data-hint="احسب ⁦h = −b ÷ 2a⁩ أولاً، ثم عوّض h في الدالة لتطلع k."
+       data-no="ليست هذه. ⁦h = −(−12) ÷ (2 × 2) = 3⁩، ثم عوّض: ⁦2(3)² − 12(3) + 11⁩.">
+    <h3><span class="u">الوحدة 2</span>من الصورة العامة إلى صورة الرأس</h3>
+    <p>اكتب <span dir="ltr">y = 2x² − 12x + 11</span> بالصورة <span dir="ltr">y = a(x − h)² + k</span>. ما قيمة k، وهي القيمة الصغرى للدالة؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="m-cubic" data-u="3" data-l="math-u3-3-5" data-answer="-3" data-tol="0"
+       data-ok="صح! القسمة التركيبية على ⁦(x − 2)⁩: المعاملات ⁦1 , 2 , −5 , −6⁩ تعطي ⁦1 , 4 , 3⁩ والباقي 0، فـ ⁦x² + 4x + 3 = (x + 1)(x + 3)⁩ ومجموعة الحل ⁦{2 , −1 , −3}⁩."
+       data-hint="2 حل، يعني ⁦(x − 2)⁩ عامل. اقسم قسمة تركيبية بالعدد 2، ثم حلّل ناتج القسمة التربيعي."
+       data-no="ليست هذه. اقسم على ⁦(x − 2)⁩ بالقسمة التركيبية (نكتب 2 ونجمع)، ثم حلّل ⁦x² + 4x + 3⁩.">
+    <h3><span class="u">الوحدة 3</span>معادلة تكعيبية</h3>
+    <p>إذا علمت أن 2 أحد حلول <span dir="ltr">x³ + 2x² − 5x − 6 = 0</span>، أوجد مجموعة الحل. اكتب أصغر حل.</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="m-decay" data-u="4" data-l="math-u4-4-1" data-answer="6480" data-tol="0.5"
+       data-ok="صح! تناقص 10% يعني ⁦b = 1 − 0.1 = 0.9⁩، فـ ⁦y = 8000(0.9)ˣ⁩ و ⁦y(2) = 8000 × 0.81 = 6480⁩ ديناراً."
+       data-hint="عامل التضاؤل ⁦b = 1 − I⁩. اكتب ⁦y = abˣ⁩ وعوّض ⁦x = 2⁩."
+       data-no="ليست هذه. لا تطرح 10% مرتين من 8000: كل سنة تضرب في 0.9، يعني ⁦8000 × 0.9 × 0.9⁩.">
+    <h3><span class="u">الوحدة 4</span>تضاؤل أسي</h3>
+    <p>سيارة ثمنها 8000 دينار، وتنقص قيمتها 10% كل سنة. اكتب الدالة الأسية، ثم أوجد قيمتها بعد سنتين (بالدينار).</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="m-log" data-u="4" data-l="math-u4-4-5" data-answer="2.822" data-tol="0.005"
+       data-ok="صح! خذ log للطرفين: ⁦x log 4 = log 50⁩، فـ ⁦x = log 50 ÷ log 4 ≈ 2.822⁩."
+       data-hint="خذ لوغاريتم الطرفين، وخاصية القوى تنزّل x: ⁦x log 4 = log 50⁩."
+       data-no="ليست هذه. العدد فوق والأساس تحت: ⁦x = log 50 ÷ log 4⁩، لا ⁦log 4 ÷ log 50⁩.">
+    <h3><span class="u">الوحدة 4</span>معادلة أسية</h3>
+    <p>حل <span dir="ltr">4ˣ = 50</span>، وقرّب لأقرب ثلاث منازل عشرية.</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="m-ln" data-u="4" data-l="math-u4-4-6" data-answer="0.549" data-tol="0.005"
+       data-ok="صح! اعزل: ⁦5e^(2x) = 15⁩ ⇒ ⁦e^(2x) = 3⁩، ثم ln: ⁦2x = ln 3⁩ ⇒ ⁦x ≈ 0.549⁩."
+       data-hint="اعزل ⁦e^(2x)⁩ أولاً (اجمع 3 ثم اقسم على 5)، وبعدها خذ ln للطرفين."
+       data-no="ليست هذه. لا تأخذ ln قبل العزل: ⁦e^(2x) = 3⁩، ثم ⁦x = ln 3 ÷ 2⁩.">
+    <h3><span class="u">الوحدة 4</span>اللوغاريتم الطبيعي</h3>
+    <p>حل <span dir="ltr">5e^(2x) − 3 = 12</span>، وقرّب لأقرب ثلاث منازل عشرية.</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="m-dir" data-u="5" data-l="math-u5-5-1" data-answer="120" data-tol="0.5"
+       data-ok="صح! ⁦tan α = |2√3 ÷ (−2)| = √3⁩ ⇒ ⁦α = 60°⁩. المتجه في الربع الثاني ⁦(x &lt; 0 , y &gt; 0)⁩ فـ ⁦θ = 180° − 60° = 120°⁩."
+       data-hint="احسب زاوية الإسناد α من ⁦tan α = |y ÷ x|⁩، ثم حدّد الربع من إشارتي x و y."
+       data-no="ليست هذه. 60° هي زاوية الإسناد فقط. x سالبة و y موجبة: الربع الثاني، ⁦θ = 180° − α⁩.">
+    <h3><span class="u">الوحدة 5</span>اتجاه متجه</h3>
+    <p>أوجد قياس زاوية اتجاه المتجه <span dir="ltr">U = &lt;−2 , 2√3&gt;</span> بالدرجات.</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="m-angle" data-u="5" data-l="math-u5-5-3" data-answer="45" data-tol="0.5"
+       data-ok="صح! ⁦A · B = 3 + 2 = 5⁩، و ⁦‖A‖ = √5⁩، و ⁦‖B‖ = √10⁩، فـ ⁦cos(A , B) = 5 ÷ √50 = 1 ÷ √2⁩ والزاوية 45°."
+       data-hint="⁦cos(A , B) = A · B ÷ (‖A‖ ‖B‖)⁩. احسب الضرب الداخلي والمعيارين، ثم ⁦cos⁻¹⁩."
+       data-no="ليست هذه. الضرب الداخلي ⁦1(3) + 2(1) = 5⁩، والمعياران ⁦√5⁩ و ⁦√10⁩.">
+    <h3><span class="u">الوحدة 5</span>الزاوية بين متجهين</h3>
+    <p>أوجد قياس الزاوية بين <span dir="ltr">A = &lt;1 , 2&gt;</span> و <span dir="ltr">B = &lt;3 , 1&gt;</span> بالدرجات.</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="m-pie" data-u="6" data-l="math-u6-6-3" data-answer="90" data-tol="0"
+       data-ok="صح! التكرار النسبي ⁦15 ÷ 60 = 0.25⁩، والزاوية المركزية ⁦0.25 × 360° = 90°⁩."
+       data-hint="الزاوية المركزية = التكرار النسبي × 360°، والتكرار النسبي = 15 ÷ 60."
+       data-no="ليست هذه. 25% هي النسبة المئوية. الزاوية = ⁦0.25 × 360°⁩.">
+    <h3><span class="u">الوحدة 6</span>القطاعات الدائرية</h3>
+    <p>سألنا 60 طالباً عن رياضتهم المفضّلة، فاختار 15 منهم السباحة. ما قياس الزاوية المركزية لقطاع السباحة بالدرجات؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="m-sd" data-u="6" data-l="math-u6-6-4" data-answer="1.414" data-tol="0.01"
+       data-ok="صح! ⁦x̄ = (2 + 8 + 6) ÷ 4 = 4⁩، و ⁦v = (1(4) + 2(0) + 1(4)) ÷ 4 = 2⁩، و ⁦σ = √2 ≈ 1.414⁩."
+       data-hint="⁦x̄ = Σnᵢxᵢ ÷ Σnᵢ⁩، ثم ⁦v = Σnᵢ(xᵢ − x̄)² ÷ Σnᵢ⁩، وفي الآخر ⁦σ = √v⁩."
+       data-no="ليست هذه. إذا طلع لك 2 فهذا التباين v. الانحراف المعياري ⁦σ = √v⁩. واقسم على مجموع التكرارات 4، لا على 3.">
+    <h3><span class="u">الوحدة 6</span>الانحراف المعياري</h3>
+    <p>القيم 2 و 4 و 6 تكراراتها 1 و 2 و 1 على الترتيب. أوجد الانحراف المعياري σ، وقرّب لأقرب ثلاث منازل عشرية.</p>
+  </div>
+
+  <div class="act" data-act="gap" data-key="m-z" data-u="6" data-l="math-u6-6-6"
+       data-ok="صح! الفيزياء ⁦z = (82 − 74) ÷ 8 = 1⁩، والكيمياء ⁦z = (80 − 74) ÷ 4 = 1.5⁩. القيمة المعيارية الأكبر هي الأفضل: الكيمياء.">
+    <h3><span class="u">الوحدة 6</span>القيمة المعيارية</h3>
+    <p>طالب حصل على 82 في الفيزياء (المتوسط 74 والانحراف المعياري 8) وعلى 80 في الكيمياء (المتوسط 74 والانحراف المعياري 4). أداؤه أفضل في: <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="82 أكبر من 80، والفرق عن المتوسط 8 أكبر من 6، لكن الانحراف في الفيزياء ضعف الكيمياء. قارن بـ ⁦z = (x − x̄) ÷ σ⁩.">الفيزياء</button><button class="pc" data-ok>الكيمياء</button><button class="pc" data-no="المتوسطان متساويان، لكن الانحرافين مختلفان، فالقيمتان المعياريتان مختلفتان: احسب z لكل مادة.">متساويان</button></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sr">
+  <div class="sec-head"><span class="num">★</span><h2 id="sr">نتيجتك وخريطة أخطائك</h2></div>
+  <p id="mapNote">جاوب وبتتعبّى هنا: الصح من أول محاولة، ودرجتك التقديرية من 100، والدروس اللي تحتاج ترجع لها في كل وحدة.</p>
+  <div class="score" id="score" hidden>
+    <div><b id="scRight">0</b>صح من أول محاولة</div>
+    <div><b id="scMark">0</b>الدرجة التقديرية من 100</div>
+    <div><b id="scTime" dir="ltr">0:00</b>الوقت المستهلك</div>
+  </div>
+  <div class="map" id="map"></div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>قبل ما تسلّم الورقة</h2>
+    <ol>
+      <li>افحص كل حل بالشرط أو المجال: الحل الدخيل في المعادلة الجذرية، والحل خارج مجال اللوغاريتم.</li>
+      <li>راجع الإشارات: صفر <bdi dir="ltr" style="white-space:nowrap">(x + 1)</bdi> هو ⁦−1⁩، و <bdi dir="ltr" style="white-space:nowrap">h = −b ÷ 2a</bdi> فيها سالب، وربع المتجه من إشارتي x و y.</li>
+      <li>كمّل للآخر: <bdi dir="ltr" style="white-space:nowrap">σ = √v</bdi>، والتضاؤل يتكرّر كل سنة، والجواب بالوحدة أو التقريب المطلوب.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">دروس الرياضيات</h2></div>
+  <p>الوحدة اللي طلع فيها أكثر أخطاء هي أول شي تراجعه بكرة. ارجع لدرسها من هنا.</p>
+  <div class="wl" id="weekLinks"></div>
+  <div class="finish"><p id="finMsg">خلّصت الاختبار؟ سجّله لتظهر نتيجته في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الاختبار كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: دروس الرياضيات 1-1 إلى 6-6 من كتاب الطالب للصف الحادي عشر، ص 12 إلى 227 (أسئلة بأرقام جديدة على أنواع تمارين الكتاب)</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+var LESSON_ID=window.LESSON_ID="mock-math";
+(function(){
+"use strict";
+var CAT=(window.PLAN&&PLAN.catalog||[]).filter(function(c){return c.subject==="math";});
+var IDS=CAT.map(function(c){return c.id;});
+var UNITS=[];CAT.forEach(function(c){if(!UNITS.some(function(u){return u.n===c.unit;}))UNITS.push({n:c.unit,t:c.unitTitle});});
+var S=LAB.subjects;
+function unitOf(id){var m=/^math-u(\d+)-/.exec(id);return m?+m[1]:0;}
+function $(i){return document.getElementById(i);}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function node(id){var n=Lab.node(id,"../");if(!n)return "";var st='style="--sc:'+S.math.color+'"',ic=Lab.icon(S.math.icon,15);
+  return n.url?'<a class="node" '+st+' href="'+esc(n.url)+'">'+ic+esc(n.title)+(n.done?" ✓":"")+'</a>':'<span class="node soon" '+st+'>'+ic+esc(n.title)+'</span>';}
+
+/* exam clock, in its own row of the hero */
+var LIMIT=3600,used=0,tm=null;
+function mmss(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
+function show(){var left=LIMIT-used;$("tShow").textContent=(left<0?"+":"")+mmss(Math.abs(left));$("tShow").classList.toggle("late",left<0);$("scTime").textContent=mmss(used);}
+$("tGo").addEventListener("click",function(){
+  if(tm){clearInterval(tm);tm=null;this.textContent="كمّل الاختبار";return;}
+  this.textContent="أوقف المؤقّت";
+  tm=setInterval(function(){used++;show();if(used===LIMIT)$("tNote").textContent="انتهت الساعة! كمّل، والوقت الزائد يظهر بعلامة +.";},1000);
+});
+show();
+
+/* score and mistake map by unit: lesson.js sends each first try to Lab.check once */
+var QS=[].slice.call(document.querySelectorAll(".q")),RES={},TOT={};
+var ALL=QS.concat([].slice.call(document.querySelectorAll(".act[data-u]")));
+ALL.forEach(function(el){TOT[el.dataset.u]=(TOT[el.dataset.u]||0)+1;});
+var N=ALL.length;
+var orig=Lab.check;
+Lab.check=function(key,ok){
+  if(orig)orig.apply(Lab,arguments);
+  var el=/^q\d+$/.test(key)?QS[+key.slice(1)]:document.querySelector('.act[data-key="'+key+'"]');
+  if(el&&el.dataset.u){RES[key]={u:+el.dataset.u,l:el.dataset.l,ok:!!ok};drawMap();}
+};
+function drawMap(){
+  var keys=Object.keys(RES);if(!keys.length)return;
+  var right=keys.filter(function(k){return RES[k].ok;}).length;
+  $("score").hidden=false;$("scRight").textContent=right+" / "+N;$("scMark").textContent=Math.round(100*right/N);
+  $("mapNote").textContent=keys.length<N?"جاوبت "+keys.length+" من "+N+". كمّل، والدرجة تتحدّث مع كل جواب.":"خلّصت الأسئلة كلها. ابدأ مراجعتك من الوحدة صاحبة أقصر شريط.";
+  if(keys.length===N&&tm){clearInterval(tm);tm=null;$("tGo").textContent="انتهى الاختبار";$("tGo").disabled=true;}
+  $("map").innerHTML=[1,2,3,4,5,6].filter(function(u){return TOT[u]&&keys.some(function(k){return RES[k].u===u;});}).map(function(u){
+    var mine=keys.filter(function(k){return RES[k].u===u;}),ok=mine.filter(function(k){return RES[k].ok;}).length;
+    var back=[];mine.forEach(function(k){if(!RES[k].ok&&back.indexOf(RES[k].l)<0)back.push(RES[k].l);});
+    var pct=Math.round(100*ok/mine.length);
+    return '<div class="row5"><b>الوحدة '+u+'</b><span class="bar" role="img" aria-label="'+pct+'%"><i style="width:'+pct+'%"></i></span><span class="n" dir="ltr">'+ok+' / '+mine.length+'</span>'
+      +(back.length?'<div class="back"><span>ارجع إلى:</span>'+back.map(node).join("")+'</div>':'<div class="back" style="color:var(--ok)">ولا غلطة هنا حتى الحين.</div>')+'</div>';
+  }).join("");
+}
+
+/* links to every math lesson, by unit */
+$("weekLinks").innerHTML=UNITS.map(function(u){
+  var ids=IDS.filter(function(id){return unitOf(id)===u.n;});
+  return '<div class="lrow"><span>الوحدة '+u.n+': '+esc(u.t)+'</span>'+ids.map(node).join("")+'</div>';
+}).join("");
+})();
+Lesson.init({id:"mock-math"});
+</script>
+</body>
+</html>
