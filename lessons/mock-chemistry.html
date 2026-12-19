@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="chemistry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تجريبي كامل: الكيمياء · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr]{unicode-bidi:isolate;white-space:nowrap}
+.plan4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.plan4 div{padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14.5px}
+.plan4 b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink)}
+.rules{margin:12px 0 0;padding-inline-start:1.2em;font-size:15px;color:var(--muted)}
+.u{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:10px;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);margin-inline-end:6px;vertical-align:middle}
+.q .u{margin-bottom:4px}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 0}
+.clock b{font-family:var(--display);font-size:1.6rem;min-width:84px;text-align:center;padding:4px 14px;border-radius:18px;background:var(--card);box-shadow:var(--press);direction:ltr;font-variant-numeric:tabular-nums}
+.clock b.late{color:var(--bad)}
+.part{margin:0 0 6px;font-weight:700;color:var(--ink)}
+.given{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.given span{font-size:14px;font-weight:600;padding:4px 12px;border-radius:14px;background:var(--card);box-shadow:var(--clay-sm);direction:ltr;unicode-bidi:isolate}
+.eq{display:block;margin:4px 0;padding:6px 12px;border-radius:14px;background:var(--card);box-shadow:var(--press);direction:ltr;unicode-bidi:isolate;font-size:14.5px;overflow-wrap:anywhere}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:6px 0 14px}
+.score div{padding:12px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14px;color:var(--muted)}
+.score b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--text);font-variant-numeric:tabular-nums}
+.map{display:grid;gap:10px}
+.map .row5{display:grid;grid-template-columns:minmax(90px,auto) 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm)}
+.map .bar{height:12px;border-radius:9px;background:var(--p-mint);box-shadow:var(--press);overflow:hidden}
+.map .bar i{display:block;height:100%;border-radius:9px;background:var(--ok)}
+.map .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
+.map .back{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.wl{display:grid;gap:10px}
+</style>
+</head>
+<body style="--sc:#17b388">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الصفحة"><span class="chip">اختبار تجريبي · الكيمياء</span><span class="chip">10 دروس · ص 14 إلى 93</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">اختبار تجريبي · الوحدات 1 إلى 3</p>
+  <h1 id="t">الكيمياء في ساعة</h1>
+  <p>هذي بروفة الامتحان: صواب وخطأ، ثم اختيار، ثم مسائل تحلّها بخطواتها، من الوحدات الثلاث كلها. الأرقام جديدة، فما ينفعك إلا القانون والفهم. وفي الآخر تطلع لك أي وحدة تحتاج ترجع لها. <mark>لو كان امتحان الكيمياء اليوم، كم تطلع؟</mark></p>
+  <div class="plan4">
+    <div><b>9</b>صواب أو خطأ</div>
+    <div><b>15</b>اختيار من متعدد</div>
+    <div><b>12</b>مسألة</div>
+    <div><b>60 د</b>الوقت كله</div>
+  </div>
+  <ul class="rules">
+    <li>طاولة فاضية: ورقة وقلم وآلة حاسبة بس. الدروس والملخصات مسكّرة.</li>
+    <li>كل سؤال يتصحّح أول ما تجاوب، والمحاولة الأولى بس هي اللي تنحسب. اكتب المعلوم والقانون والوحدات على الورقة قبل ما تضغط.</li>
+    <li>إذا علقت في سؤال، اتركه وارجع له في الآخر، مثل الامتحان بالضبط.</li>
+  </ul>
+  <div class="clock"><button class="chk" id="tGo" type="button">ابدأ الاختبار</button><b id="tShow">60:00</b><span class="muted" id="tNote">ساعة كاملة لـ 36 سؤالاً</span></div>
+</section>
+
+<!-- ===== Part 1: true / false ===== -->
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">صواب أو خطأ</h2></div>
+  <p class="part">السؤال الأول: اختر «صحيحة» إذا كانت العبارة صحيحة، و«خاطئة» إذا كانت خاطئة.</p>
+  <div class="quiz">
+    <div class="q" data-u="1" data-l="chem-u1-1-1"><span class="u">الوحدة 1</span><p>يمكن أن تتكوّن الرابطة π بين ذرّتين بدون أن تسبقها رابطة σ.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. الرابطة π لا تتكوّن إلا بعد σ: الأحادية σ، والثنائية <span dir="ltr">σ + π</span>، والثلاثية <span dir="ltr">σ + 2π</span>.</p></div>
+    <div class="q" data-u="1" data-l="chem-u1-2-1"><span class="u">الوحدة 1</span><p>في جزيء الإيثين <span dir="ltr">C₂H₄</span> تهجين كل ذرة كربون <span dir="ltr">sp²</span>، والزاوية بين أفلاكها المهجّنة <span dir="ltr">120°</span>.</p>
+      <div class="opts"><button data-ok>صحيحة</button><button>خاطئة</button></div>
+      <p class="why" hidden>صحيحة. كل كربون عليه 3 روابط σ، ويبقى له فلك p غير مهجّن يكوّن π مع الكربون الآخر.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-1-1"><span class="u">الوحدة 2</span><p>الروابط الهيدروجينية بين جزيئات الماء ترفع ضغطه البخاري.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. الروابط الهيدروجينية تمسك الجزيئات ببعض فيصعب هروبها، فينخفض الضغط البخاري وترتفع درجة الغليان.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-1-3"><span class="u">الوحدة 2</span><p>جسيمات المعلّق تمرّ من ورقة الترشيح مثل جسيمات المحلول الحقيقي.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. جسيمات المعلّق كبيرة (<span dir="ltr">1000 nm</span> وأكبر) فتحجزها ورقة الترشيح، مثل البنّ في الماء. جسيمات المحلول والغروي هي اللي تمرّ.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-1-3"><span class="u">الوحدة 2</span><p>المحلول الحقيقي يُحدث ظاهرة تندال.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. جسيماته أصغر من أن تشتّت الضوء. الغروي والمعلّق يُحدثانها، ولهذا نستخدمها للتمييز بينهما وبين المحلول الحقيقي.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-2-2"><span class="u">الوحدة 2</span><p>الماء والإيثانول يمتزجان امتزاجاً كلّياً.</p>
+      <div class="opts"><button data-ok>صحيحة</button><button>خاطئة</button></div>
+      <p class="why" hidden>صحيحة. كلاهما قطبي، والأشياء المتشابهة تذوب بعضها مع بعض. أما الزيت والماء فعديما الامتزاج.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-2-3"><span class="u">الوحدة 2</span><p>الحجم V في قانون المولارية هو حجم المذيب وحده.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. V هو حجم المحلول كله (المذاب والمذيب معاً) باللتر. الكيلوجرام من المذيب وحده يدخل في المولالية.</p></div>
+    <div class="q" data-u="3" data-l="chem-u3-1-1"><span class="u">الوحدة 3</span><p>التفاعل الذي <span dir="ltr">ΔH = 0</span> له يسمى لاحرارياً، مثل تكوين الإستر من حمض الأستيك والإيثانول.</p>
+      <div class="opts"><button data-ok>صحيحة</button><button>خاطئة</button></div>
+      <p class="why" hidden>صحيحة. لا يطرد حرارة ولا يمتصّها. الطارد <span dir="ltr">ΔH &lt; 0</span> والماصّ <span dir="ltr">ΔH &gt; 0</span>.</p></div>
+    <div class="q" data-u="3" data-l="chem-u3-1-1"><span class="u">الوحدة 3</span><p>عند عكس المعادلة الحرارية تبقى إشارة <span dir="ltr">ΔH</span> كما هي.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. القيمة تبقى والإشارة تنعكس: لو كان التفاعل طارداً <span dir="ltr">−483.6 kJ</span> صار عكسه ماصّاً <span dir="ltr">+483.6 kJ</span>.</p></div>
+  </div>
+</section>
+
+<!-- ===== Part 2: multiple choice ===== -->
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">اختيار من متعدد</h2></div>
+  <p class="part">السؤال الثاني: اختر الإجابة الصحيحة.</p>
+  <div class="quiz">
+    <div class="q" data-u="1" data-l="chem-u1-2-1"><span class="u">الوحدة 1</span><p>اندماج فلك s مع ثلاثة أفلاك p يعطي:</p>
+      <div class="opts"><button>ثلاثة أفلاك <span dir="ltr">sp²</span></button><button data-ok>أربعة أفلاك <span dir="ltr">sp³</span></button><button>فلكين <span dir="ltr">sp</span></button></div>
+      <p class="why" hidden>الصحيح: عدد الأفلاك المهجّنة = عدد الأفلاك المندمجة، <span dir="ltr">1 + 3 = 4</span> أفلاك <span dir="ltr">sp³</span> بزاوية <span dir="ltr">109.5°</span>، مثل الميثان.</p></div>
+    <div class="q" data-u="1" data-l="chem-u1-2-1"><span class="u">الوحدة 1</span><p>جزيء خطّي، وتهجين ذرّتي الكربون فيه <span dir="ltr">sp</span>:</p>
+      <div class="opts"><button><span dir="ltr">CH₄</span></button><button><span dir="ltr">C₂H₄</span></button><button data-ok><span dir="ltr">C₂H₂</span></button><button><span dir="ltr">C₆H₆</span></button></div>
+      <p class="why" hidden>الصحيح: الإيثاين <span dir="ltr">H−C≡C−H</span>، كل كربون عليه رابطتا σ فقط فهو <span dir="ltr">sp</span> بزاوية <span dir="ltr">180°</span>. الميثان <span dir="ltr">sp³</span>، والإيثين والبنزين <span dir="ltr">sp²</span>.</p></div>
+    <div class="q" data-u="1" data-l="chem-u1-1-1"><span class="u">الوحدة 1</span><p>الروابط في جزيء النيتروجين <span dir="ltr">N₂</span>:</p>
+      <div class="opts"><button>ثلاث روابط σ</button><button data-ok>رابطة σ واحدة ورابطتا π</button><button>رابطتا σ ورابطة π واحدة</button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">N: 1s² 2s² 2p³</span> فيها 3 إلكترونات منفردة. <span dir="ltr">2px</span> تتداخل محورياً (σ)، و <span dir="ltr">2py</span> و <span dir="ltr">2pz</span> جانبياً (2π). ولا يمكن أن تكون بين ذرّتين أكثر من σ واحدة.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-1-1"><span class="u">الوحدة 2</span><p>جزيء الماء قطبي مع أن قطبية رابطتي <span dir="ltr">O−H</span> متساويتان، لأن:</p>
+      <div class="opts"><button>الهيدروجين أكثر سالبية كهربائية من الأكسجين</button><button data-ok>شكله زاوي (<span dir="ltr">104.5°</span>) فلا تلغي القطبيتان بعضهما</button><button>جزيئاته لا تكوّن روابط هيدروجينية</button></div>
+      <p class="why" hidden>الصحيح: الشكل الزاوي. لو كان خطّياً <span dir="ltr">180°</span> لألغت القطبيتان بعضهما وصار غير قطبي. والأكسجين هو الأكثر سالبية لا الهيدروجين.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-1-1"><span class="u">الوحدة 2</span><p>بلّورات كبريتات النحاس الزرقاء <span dir="ltr">CuSO₄·5H₂O</span> تحتوي على ماء لأن:</p>
+      <div class="opts"><button>البلّورات لم تجفّ جيداً</button><button data-ok>ارتباط الأيونات بجزيئات الماء قوي، فتتبلّر متّحدة به (ماء التبلّر)</button><button>الماء يتفاعل مع النحاس ويكوّن مركّباً جديداً</button></div>
+      <p class="why" hidden>الصحيح: ماء التبلّر. الأيونات مرتبطة بجزيئات الماء بقوة، فعند التبلّر تنفصل البلّورات ومعها الماء، ومثلها الجبس <span dir="ltr">CaSO₄·2H₂O</span>.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-1-2"><span class="u">الوحدة 2</span><p>في جهاز التوصيل أضاء المصباح إضاءة خافتة مع محلول <span dir="ltr">HgCl₂</span>. هذا المحلول:</p>
+      <div class="opts"><button>إلكتروليت قوي</button><button data-ok>إلكتروليت ضعيف</button><button>غير إلكتروليتي</button></div>
+      <p class="why" hidden>الصحيح: ضعيف، لأن قليلاً منه فقط يتأيّن. الضوء القوي للقوي مثل <span dir="ltr">NaCl</span>، ولا ضوء لغير الإلكتروليتي مثل الجلوكوز.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-1-2"><span class="u">الوحدة 2</span><p>كبريتات الباريوم <span dir="ltr">BaSO₄</span> مركّب أيوني، لكنها لا توصل التيار في الماء لأنها:</p>
+      <div class="opts"><button>مركّب تساهمي</button><button data-ok>لا تذوب في الماء</button><button>غير إلكتروليتية في كل الحالات</button></div>
+      <p class="why" hidden>الصحيح: لا تذوب، فالتجاذب في بلّورتها أقوى من الإماهة ولا تنطلق أيونات. لكنها إلكتروليت وتوصل وهي منصهرة.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-1-3"><span class="u">الوحدة 2</span><p>المايونيز نظام غروي من نوع:</p>
+      <div class="opts"><button>رغوة (غاز في سائل)</button><button data-ok>مستحلب (سائل في سائل)</button><button>أيروسول (سائل في غاز)</button><button>دخان (صلب في غاز)</button></div>
+      <p class="why" hidden>الصحيح: مستحلب، قطرات زيت منتشرة في سائل، مثل الحليب. الكريمة المخفوقة رغوة.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-1-3"><span class="u">الوحدة 2</span><p>الجسيمات الغروية لا تترسّب بسبب:</p>
+      <div class="opts"><button>ظاهرة تندال</button><button data-ok>الحركة البراونية</button><button>صغرها الذي يجعلها أصغر من <span dir="ltr">1 nm</span></button></div>
+      <p class="why" hidden>الصحيح: الحركة البراونية، حركة متعرّجة دائمة سببها اصطدام جزيئات السائل بالجسيمات فتمنعها من الترسّب. وجسيمات الغروي بين <span dir="ltr">1</span> و <span dir="ltr">1000 nm</span>.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-2-1"><span class="u">الوحدة 2</span><p>خلطنا محلول نيترات الرصاص <span dir="ltr">Pb(NO₃)₂</span> مع محلول يوديد البوتاسيوم <span dir="ltr">KI</span>. المعادلة الأيونية النهائية:</p>
+      <div class="opts"><button><span dir="ltr">K⁺(aq) + NO₃⁻(aq) → KNO₃(s)</span></button><button data-ok><span dir="ltr">Pb²⁺(aq) + 2I⁻(aq) → PbI₂(s)</span></button><button><span dir="ltr">Pb²⁺(aq) + I⁻(aq) → PbI(s)</span></button></div>
+      <p class="why" hidden>الصحيح: اليوديد لا يذوب مع <span dir="ltr">Pb²⁺</span>، فيترسّب <span dir="ltr">PbI₂</span>. و <span dir="ltr">K⁺</span> و <span dir="ltr">NO₃⁻</span> أيونات متشابهة تبقى ذائبة فتُحذف. والشحنات توزن: <span dir="ltr">2+</span> مع <span dir="ltr">2 × 1−</span>.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-2-2"><span class="u">الوحدة 2</span><p>محطّة ترجع ماءً ساخناً إلى البحر. تركيز الأكسجين المذاب في الماء القريب منها:</p>
+      <div class="opts"><button>يزيد، لأن الحرارة تزيد الذوبان</button><button data-ok>يقلّ، لأن ذوبانية الغازات تقلّ بارتفاع الحرارة</button><button>لا يتغيّر، لأن الحرارة لا تؤثّر في الغازات</button></div>
+      <p class="why" hidden>الصحيح: يقلّ، وهذا هو التلوّث الحراري الذي يضرّ الحياة المائية. الحرارة تزيد ذوبانية معظم الصلبة، لكنها تقلّل ذوبانية الغازات دائماً.</p></div>
+    <div class="q" data-u="2" data-l="chem-u2-2-2"><span class="u">الوحدة 2</span><p>ذوبانية الملح X عند <span dir="ltr">20 °C</span> تساوي <span dir="ltr">(32) g / 100 g H₂O</span>. أكبر كتلة منه تذوب في <span dir="ltr">(400) g</span> ماء عند الدرجة نفسها:</p>
+      <div class="opts"><button><span dir="ltr">(32) g</span></button><button><span dir="ltr">(8) g</span></button><button data-ok><span dir="ltr">(128) g</span></button><button><span dir="ltr">(432) g</span></button></div>
+      <p class="why" hidden>الصحيح: <span dir="ltr">400 ÷ 100 = 4</span> مرات، فـ <span dir="ltr">32 × 4 = 128 g</span>. الرقم 8 قسمة بدل ضرب، و 432 جمع الكتلتين.</p></div>
+    <div class="q" data-u="3" data-l="chem-u3-1-1"><span class="u">الوحدة 3</span><p>المعادلة <span dir="ltr">CH₄ + 2O₂ → CO₂ + 2H₂O + 890 kJ</span> تدل على أن التفاعل:</p>
+      <div class="opts"><button data-ok>طارد و <span dir="ltr">ΔH = −890 kJ</span></button><button>ماصّ و <span dir="ltr">ΔH = +890 kJ</span></button><button>طارد و <span dir="ltr">ΔH = +890 kJ</span></button></div>
+      <p class="why" hidden>الصحيح: الحرارة مكتوبة مع النواتج (بعد السهم)، يعني النظام يطردها للمحيط، فـ <span dir="ltr">ΔH</span> سالبة. لو كانت قبل السهم لكان ماصّاً.</p></div>
+    <div class="q" data-u="3" data-l="chem-u3-1-1"><span class="u">الوحدة 3</span><p>أيّ هذه حرارة تكوينها القياسية صفر؟</p>
+      <div class="opts"><button><span dir="ltr">C(diamond)</span></button><button data-ok><span dir="ltr">C(graphite)</span></button><button><span dir="ltr">Br₂(g)</span></button><button><span dir="ltr">CO(g)</span></button></div>
+      <p class="why" hidden>الصحيح: الجرافيت هو الحالة القياسية للكربون. الماس <span dir="ltr">+1.90</span>، وبخار البروم <span dir="ltr">+30.91</span> لأن الحالة القياسية للبروم سائلة، و <span dir="ltr">CO</span> مركّب.</p></div>
+    <div class="q" data-u="3" data-l="chem-u3-1-1"><span class="u">الوحدة 3</span><p>ينصّ قانون هس على أن حرارة التفاعل:</p>
+      <div class="opts"><button>تزيد كلما زاد عدد خطوات التفاعل</button><button data-ok>ثابتة سواء تمّ التفاعل في خطوة واحدة أو عدّة خطوات</button><button>تساوي حرارة تكوين المتفاعلات فقط</button></div>
+      <p class="why" hidden>الصحيح: ثابتة مهما كان الطريق. لذلك نقلب المعادلات ونضربها ونجمعها، ونعمل الشي نفسه في حراراتها.</p></div>
+  </div>
+</section>
+
+<!-- ===== Part 3: problems ===== -->
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">المسائل</h2></div>
+  <p class="part">السؤال الثالث: حل كل مسألة على الورقة بخطواتها، ثم اكتب الجواب النهائي أو اختره.</p>
+  <div class="given"><span>NaCl = 58.5 g/mol</span><span>C₆H₁₂O₆ = 180 g/mol</span><span>Kbp(H₂O) = 0.512 °C/m</span><span>Kfp(H₂O) = 1.86 °C/m</span></div>
+
+  <div class="act" data-act="type" data-key="p-sigma" data-u="1" data-l="chem-u1-2-1" data-answer="8" data-tol="0"
+       data-ok="صح! ⁦H₂C=CH−CH₃⁩ فيه 6 روابط ⁦C−H⁩ (6σ)، ورابطة ⁦C−C⁩ (1σ)، والثنائية ⁦C=C⁩ فيها σ واحدة و π واحدة. المجموع 8σ و 1π."
+       data-hint="ارسم كل الروابط وعُدّ ذرّات H أولاً. كل رابطة، أحادية أو ثنائية، فيها σ واحدة فقط."
+       data-no="ليست هذه. الثنائية تنحسب σ واحدة. عُدّ روابط C−H الست، ورابطة C−C، والثنائية.">
+    <h3><span class="u">الوحدة 1</span>عُدّ روابط σ</h3>
+    <p>البروبين <span dir="ltr">C₃H₆</span> تركيبه <span dir="ltr">H₂C=CH−CH₃</span>. كم رابطة σ في الجزيء كله؟</p>
+  </div>
+
+  <div class="act" data-act="gap" data-key="p-pi" data-u="1" data-l="chem-u1-1-1"
+       data-ok="صح! الثنائية ⁦C=C⁩ فيها π واحدة، والثلاثية ⁦C≡C⁩ فيها π اثنتان: ⁦1 + 2 = 3⁩. وروابط σ فيه 7.">
+    <h3><span class="u">الوحدة 1</span>عُدّ روابط π</h3>
+    <p>الجزيء <span dir="ltr">H₂C=CH−C≡CH</span> فيه من روابط π: <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="عددت رابطة π لكل رابطة متعدّدة. الثلاثية فيها π اثنتان لا واحدة."><span dir="ltr">2</span></button><button class="pc" data-ok><span dir="ltr">3</span></button><button class="pc" data-no="الثلاثية = σ + 2π، يعني ⁦π⁩ اثنتان بس، والثالثة σ. والثنائية فيها π واحدة."><span dir="ltr">5</span></button></div>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-mass" data-u="2" data-l="chem-u2-2-3" data-answer="10" data-tol="0.05"
+       data-ok="صح! كتلة المحلول ⁦15 + 135 = 150 g⁩، والنسبة ⁦15 ÷ 150 × 100 = (10)% (m/m)⁩."
+       data-hint="النسبة المئوية الكتلية = كتلة المذاب ÷ كتلة المحلول × 100، وكتلة المحلول = المذاب + المذيب."
+       data-no="ليست هذه. إذا طلع لك 11.1 فأنت قسمت على كتلة الماء وحده. اقسم على المحلول كله ⁦150 g⁩.">
+    <h3><span class="u">الوحدة 2</span>النسبة المئوية الكتلية</h3>
+    <p>أذبنا <span dir="ltr">(15) g</span> من ملح في <span dir="ltr">(135) g</span> ماء. كم النسبة المئوية الكتلية للملح في المحلول؟ (%)</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-M" data-u="2" data-l="chem-u2-2-3" data-answer="0.4" data-tol="0.005"
+       data-ok="صح! ⁦n = 11.7 ÷ 58.5 = (0.2) mol⁩، و ⁦V = 500 mL = 0.5 L⁩، فـ ⁦M = 0.2 ÷ 0.5 = (0.4) M⁩."
+       data-hint="حوّل الكتلة إلى مولات ⁦n = m ÷ M.wt.⁩، والحجم إلى لتر، ثم ⁦M = n ÷ V(L)⁩."
+       data-no="ليست هذه. خطوتان: ⁦11.7 ÷ 58.5 = 0.2 mol⁩، ثم اقسم على ⁦0.5 L⁩ لا على 500.">
+    <h3><span class="u">الوحدة 2</span>المولارية من الكتلة</h3>
+    <p>أذبنا <span dir="ltr">(11.7) g NaCl</span> في ماء وأكملنا حجم المحلول إلى <span dir="ltr">(500) mL</span>. كم مولارية المحلول؟ (M)</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-dil" data-u="2" data-l="chem-u2-2-3" data-answer="0.6" data-tol="0.005"
+       data-ok="صح! ⁦C₀ × V₀ = C₁ × V₁⁩ ⇒ ⁦C₁ = 3 × 40 ÷ 200 = (0.6) M⁩. الحجم صار 5 أضعاف، فالتركيز صار خُمس ما كان."
+       data-hint="التخفيف: ⁦C₀ × V₀ = C₁ × V₁⁩، والمجهول هنا ⁦C₁⁩ (التركيز بعد التخفيف)."
+       data-no="ليست هذه. ⁦3 × 40 = C₁ × 200⁩، ثم اقسم على 200. التركيز بعد التخفيف لازم يكون أصغر من 3.">
+    <h3><span class="u">الوحدة 2</span>التخفيف</h3>
+    <p>أخذنا <span dir="ltr">(40) mL</span> من محلول تركيزه <span dir="ltr">(3) M</span> وأضفنا ماءً مقطّراً حتى صار الحجم <span dir="ltr">(200) mL</span>. كم تركيز المحلول الجديد؟ (M)</p>
+  </div>
+
+  <div class="act" data-act="gap" data-key="p-X" data-u="2" data-l="chem-u2-2-3"
+       data-ok="صح! ⁦X = 2 ÷ (2 + 8) = 0.2⁩، وكسر الماء ⁦0.8⁩، والمجموع ⁦1⁩.">
+    <h3><span class="u">الوحدة 2</span>الكسر المولي</h3>
+    <p>محلول فيه <span dir="ltr">(2) mol</span> ميثانول و <span dir="ltr">(8) mol</span> ماء. الكسر المولي للميثانول: <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="هذا ⁦2 ÷ 8⁩: قسمت على مولات الماء فقط. اقسم على مجموع المولات 10."><span dir="ltr">0.25</span></button><button class="pc" data-ok><span dir="ltr">0.2</span></button><button class="pc" data-no="هذا الكسر المولي للماء ⁦8 ÷ 10⁩، لا للميثانول."><span dir="ltr">0.8</span></button></div>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-fp" data-u="2" data-l="chem-u2-2-4" data-answer="-0.372" data-tol="0.003"
+       data-ok="صح! ⁦n = 9 ÷ 180 = 0.05 mol⁩، و ⁦m = 0.05 ÷ 0.25 = 0.2 m⁩، و ⁦ΔTfp = 1.86 × 0.2 = 0.372⁩، فدرجة التجمّد ⁦(−0.372) °C⁩."
+       data-hint="ثلاث خطوات: المولات ⁦9 ÷ 180⁩، ثم المولالية ÷ ⁦0.25 kg⁩، ثم ⁦ΔTfp = Kfp × m⁩، ودرجة التجمّد تحت الصفر."
+       data-no="ليست هذه. الجواب سالب: ⁦0 − ΔTfp⁩. وتأكّد أنك استخدمت ⁦Kfp = 1.86⁩ لا ⁦Kbp⁩، و ⁦250 g = 0.25 kg⁩.">
+    <h3><span class="u">الوحدة 2</span>درجة التجمّد</h3>
+    <p>أذبنا <span dir="ltr">(9) g</span> جلوكوز <span dir="ltr">C₆H₁₂O₆</span> في <span dir="ltr">(250) g</span> ماء. عند أي درجة يتجمّد المحلول؟ (°C، لأقرب جزء من ألف)</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-mw" data-u="2" data-l="chem-u2-2-4" data-answer="180" data-tol="0.5"
+       data-ok="صح! ⁦m = ΔTbp ÷ Kbp = 0.128 ÷ 0.512 = (0.25) m⁩، و ⁦n = 0.25 × 0.1 = (0.025) mol⁩، و ⁦M.wt. = 4.5 ÷ 0.025 = (180) g/mol⁩."
+       data-hint="⁦m = ΔTbp ÷ Kbp⁩، ثم ⁦n = m × kg⁩ مذيب، ثم ⁦M.wt. = كتلة المذاب ÷ n⁩."
+       data-no="ليست هذه. استخدم ثابت الغليان ⁦0.512⁩ لأن السؤال عن الغليان، وحوّل ⁦100 g⁩ إلى ⁦0.1 kg⁩.">
+    <h3><span class="u">الوحدة 2</span>الكتلة المولية من الغليان</h3>
+    <p>أذبنا <span dir="ltr">(4.5) g</span> من مركّب غير متأيّن في <span dir="ltr">(100) g</span> ماء، فارتفعت درجة غليانه <span dir="ltr">(0.128) °C</span>. كم الكتلة المولية للمركّب؟ (g/mol)</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-henry" data-u="2" data-l="chem-u2-2-2" data-answer="0.2" data-tol="0.002"
+       data-ok="صح! ⁦S₂ = S₁ × P₂ ÷ P₁ = 0.6 × 1 ÷ 3 = (0.2) g/L⁩. قلّ الضغط إلى الثلث، فقلّت الذوبانية إلى الثلث."
+       data-hint="قانون هنري: ⁦S₁ ÷ P₁ = S₂ ÷ P₂⁩، والحرارة ثابتة."
+       data-no="ليست هذه. الضغط قلّ فالذوبانية تقلّ بالنسبة نفسها: ⁦0.6 × 1 ÷ 3⁩.">
+    <h3><span class="u">الوحدة 2</span>قانون هنري</h3>
+    <p>ذوبانية غاز في الماء <span dir="ltr">(0.6) g/L</span> عند ضغط <span dir="ltr">(3) atm</span>. كم تصير ذوبانيته عند <span dir="ltr">(1) atm</span> والحرارة ثابتة؟ (g/L)</p>
+  </div>
+
+  <p class="part">مسائل الوحدة 3: حرارات التكوين القياسية من جدول الكتاب (kJ/mol)</p>
+  <div class="given"><span>CH₄(g) = −74.86</span><span>CO₂(g) = −393.50</span><span>H₂O(l) = −285.80</span><span>CO(g) = −110.50</span><span>Fe₂O₃(s) = −822.1</span></div>
+
+  <div class="act" data-act="type" data-key="p-comb" data-u="3" data-l="chem-u3-1-1" data-answer="-890.24" data-tol="0.3"
+       data-ok="صح! النواتج ⁦−393.5 + 2 × (−285.8) = −965.1⁩، والمتفاعلات ⁦−74.86⁩ (و ⁦O₂⁩ صفر)، فـ ⁦ΔH° = (−890.24) kJ⁩. سالبة لأن الاحتراق طارد دائماً."
+       data-hint="⁦ΔH°(reaction) = ΔH°f(Products) − ΔH°f(Reactants)⁩، واضرب حرارة الماء في 2. وحرارة تكوين ⁦O₂⁩ صفر."
+       data-no="ليست هذه. لا تنسَ ضرب ⁦−285.8⁩ في 2، والطرح: ⁦−965.1 − (−74.86) = −965.1 + 74.86⁩. والجواب سالب.">
+    <h3><span class="u">الوحدة 3</span>حرارة احتراق الميثان</h3>
+    <p>احسب <span dir="ltr">ΔH°</span> بالـ <span dir="ltr">kJ</span> للتفاعل:</p>
+    <span class="eq">CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)</span>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-iron" data-u="3" data-l="chem-u3-1-1" data-answer="-26.9" data-tol="0.1"
+       data-ok="صح! النواتج ⁦3 × (−393.5) = −1180.5⁩ (و Fe صفر). المتفاعلات ⁦−822.1 + 3 × (−110.5) = −1153.6⁩. الفرق ⁦ΔH° = (−26.9) kJ⁩، طارد."
+       data-hint="حرارة تكوين ⁦Fe(s)⁩ صفر لأنه عنصر في حالته القياسية. اضرب حرارة CO وحرارة ⁦CO₂⁩ في 3."
+       data-no="ليست هذه. اضرب كل حرارة في مولاتها: ⁦3 × (−393.5)⁩ و ⁦3 × (−110.5)⁩، ثم النواتج ناقص المتفاعلات.">
+    <h3><span class="u">الوحدة 3</span>اختزال أكسيد الحديد</h3>
+    <p>في فرن الحديد يحدث التفاعل التالي. احسب <span dir="ltr">ΔH°</span> بالـ <span dir="ltr">kJ</span>:</p>
+    <span class="eq">Fe₂O₃(s) + 3CO(g) → 2Fe(s) + 3CO₂(g)</span>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-hess" data-u="3" data-l="chem-u3-1-1" data-answer="-198.2" data-tol="0.1"
+       data-ok="صح! اقلب الأولى واضربها في 2: ⁦2SO₂ → 2S + 2O₂⁩ و ⁦ΔH = +592.2 kJ⁩. اجمعها مع الثانية ⁦−790.4 kJ⁩ فينحذف ⁦2S⁩ و ⁦2O₂⁩، والناتج ⁦ΔH = (−198.2) kJ⁩."
+       data-hint="⁦SO₂⁩ في المطلوب متفاعل، وفي المعادلة الأولى ناتج: اقلبها (تنعكس الإشارة) واضربها في 2 (تتضاعف الحرارة)، ثم اجمع."
+       data-no="ليست هذه. القلب يعكس الإشارة: ⁦+296.1⁩، والضرب في 2 يعطي ⁦+592.2⁩. ثم أضف ⁦−790.4⁩.">
+    <h3><span class="u">الوحدة 3</span>قانون هس</h3>
+    <p>المطلوب حرارة التفاعل:</p>
+    <span class="eq">2SO₂(g) + O₂(g) → 2SO₃(g)</span>
+    <p>من المعادلتين:</p>
+    <span class="eq">S(s) + O₂(g) → SO₂(g)   ΔH = −296.1 kJ</span>
+    <span class="eq">2S(s) + 3O₂(g) → 2SO₃(g)   ΔH = −790.4 kJ</span>
+    <p>كم <span dir="ltr">ΔH</span> للتفاعل المطلوب؟ (kJ)</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sr">
+  <div class="sec-head"><span class="num">★</span><h2 id="sr">نتيجتك وخريطة أخطائك</h2></div>
+  <p id="mapNote">جاوب وبتتعبّى هنا: الصح من أول محاولة، ودرجتك التقديرية من 100، والدروس اللي تحتاج ترجع لها في كل وحدة.</p>
+  <div class="score" id="score" hidden>
+    <div><b id="scRight">0</b>صح من أول محاولة</div>
+    <div><b id="scMark">0</b>الدرجة التقديرية من 100</div>
+    <div><b id="scTime" dir="ltr">0:00</b>الوقت المستهلك</div>
+  </div>
+  <div class="map" id="map"></div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>قبل ما تسلّم الورقة</h2>
+    <ol>
+      <li>كل رابطة فيها σ واحدة بس، والثنائية تضيف π والثلاثية تضيف 2π. وعدد σ حول الكربون يعطي التهجين: 4 <bdi dir="ltr">sp³</bdi>، 3 <bdi dir="ltr">sp²</bdi>، 2 <bdi dir="ltr">sp</bdi>.</li>
+      <li>الوحدات قبل القانون: <bdi dir="ltr">mL → L</bdi> في المولارية، و <bdi dir="ltr">g → kg</bdi> مذيب في المولالية، والنسبة الكتلية على كتلة المحلول كله، ودرجة التجمّد بالسالب.</li>
+      <li>في <bdi dir="ltr">ΔH°</bdi>: النواتج ناقص المتفاعلات وكل حرارة × مولاتها، والعنصر في حالته القياسية صفر، وقلب المعادلة يعكس الإشارة.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">دروس الكيمياء</h2></div>
+  <p>الوحدة اللي طلع فيها أكثر أخطاء هي أول شي تراجعه. ارجع لدرسها من هنا، وحل أمثلته مرة ثانية بدون ما تشوف الحل.</p>
+  <div class="wl" id="weekLinks"></div>
+  <div class="finish"><p id="finMsg">خلّصت الاختبار؟ سجّله لتظهر نتيجته في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الاختبار كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: دروس الكيمياء 1-1 إلى 3-1 وأسئلة مراجعة الوحدات من كتاب الطالب للصف الحادي عشر، ص 14 إلى 93، وحرارات التكوين من جدول (11) ص 87 (أسئلة بأرقام جديدة على أنواع أسئلة الكتاب)</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+var LESSON_ID=window.LESSON_ID="mock-chemistry";
+(function(){
+"use strict";
+var CAT=(window.PLAN&&PLAN.catalog||[]).filter(function(c){return c.subject==="chemistry";});
+var IDS=CAT.map(function(c){return c.id;});
+var UNITS=[{n:1,t:"الإلكترونات في الذرة"},{n:2,t:"المحاليل"},{n:3,t:"الكيمياء الحرارية"}];
+var S=LAB.subjects;
+function unitOf(id){var m=/^chem-u(\d+)-/.exec(id);return m?+m[1]:0;}
+function $(i){return document.getElementById(i);}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function node(id){var n=Lab.node(id,"../");if(!n)return "";var st='style="--sc:'+S.chemistry.color+'"',ic=Lab.icon(S.chemistry.icon,15);
+  return n.url?'<a class="node" '+st+' href="'+esc(n.url)+'">'+ic+esc(n.title)+(n.done?" ✓":"")+'</a>':'<span class="node soon" '+st+'>'+ic+esc(n.title)+'</span>';}
+
+/* exam clock, in its own row of the hero */
+var LIMIT=3600,used=0,tm=null;
+function mmss(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
+function show(){var left=LIMIT-used;$("tShow").textContent=(left<0?"+":"")+mmss(Math.abs(left));$("tShow").classList.toggle("late",left<0);$("scTime").textContent=mmss(used);}
+$("tGo").addEventListener("click",function(){
+  if(tm){clearInterval(tm);tm=null;this.textContent="كمّل الاختبار";return;}
+  this.textContent="أوقف المؤقّت";
+  tm=setInterval(function(){used++;show();if(used===LIMIT)$("tNote").textContent="انتهت الساعة! كمّل، والوقت الزائد يظهر بعلامة +.";},1000);
+});
+show();
+
+/* score and mistake map by unit: lesson.js sends each first try to Lab.check once */
+var QS=[].slice.call(document.querySelectorAll(".q")),RES={},TOT={};
+var ALL=QS.concat([].slice.call(document.querySelectorAll(".act[data-u]")));
+ALL.forEach(function(el){TOT[el.dataset.u]=(TOT[el.dataset.u]||0)+1;});
+var N=ALL.length;
+var orig=Lab.check;
+Lab.check=function(key,ok){
+  if(orig)orig.apply(Lab,arguments);
+  var el=/^q\d+$/.test(key)?QS[+key.slice(1)]:document.querySelector('.act[data-key="'+key+'"]');
+  if(el&&el.dataset.u){RES[key]={u:+el.dataset.u,l:el.dataset.l,ok:!!ok};drawMap();}
+};
+function drawMap(){
+  var keys=Object.keys(RES);if(!keys.length)return;
+  var right=keys.filter(function(k){return RES[k].ok;}).length;
+  $("score").hidden=false;$("scRight").textContent=right+" / "+N;$("scMark").textContent=Math.round(100*right/N);
+  $("mapNote").textContent=keys.length<N?"جاوبت "+keys.length+" من "+N+". كمّل، والدرجة تتحدّث مع كل جواب.":"خلّصت الأسئلة كلها. ابدأ مراجعتك من الوحدة صاحبة أقصر شريط.";
+  if(keys.length===N&&tm){clearInterval(tm);tm=null;$("tGo").textContent="انتهى الاختبار";$("tGo").disabled=true;}
+  $("map").innerHTML=[1,2,3].filter(function(u){return TOT[u]&&keys.some(function(k){return RES[k].u===u;});}).map(function(u){
+    var mine=keys.filter(function(k){return RES[k].u===u;}),ok=mine.filter(function(k){return RES[k].ok;}).length;
+    var back=[];mine.forEach(function(k){if(!RES[k].ok&&back.indexOf(RES[k].l)<0)back.push(RES[k].l);});
+    var pct=Math.round(100*ok/mine.length);
+    return '<div class="row5"><b>الوحدة '+u+'</b><span class="bar" role="img" aria-label="'+pct+'%"><i style="width:'+pct+'%"></i></span><span class="n" dir="ltr">'+ok+' / '+mine.length+'</span>'
+      +(back.length?'<div class="back"><span>ارجع إلى:</span>'+back.map(node).join("")+'</div>':'<div class="back" style="color:var(--ok)">ولا غلطة هنا حتى الحين.</div>')+'</div>';
+  }).join("");
+}
+
+/* links to every chemistry lesson, by unit */
+$("weekLinks").innerHTML=UNITS.map(function(u){
+  var ids=IDS.filter(function(id){return unitOf(id)===u.n;});
+  return '<div class="lrow"><span>الوحدة '+u.n+': '+esc(u.t)+'</span>'+ids.map(node).join("")+'</div>';
+}).join("");
+})();
+Lesson.init({id:"mock-chemistry"});
+</script>
+</body>
+</html>
