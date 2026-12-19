@@ -18,6 +18,78 @@ window.LAB = {
   /* Lessons not published yet are looked up in PLAN.catalog (assets/plan.js), so links to them show as "قريباً". */
   lessons: [
     {
+      "id": "final-math-4",
+      "date": "2026-12-19",
+      "subject": "mixed",
+      "unit": "نموذج اختبار نهائي 4 · الرياضيات · الوحدات 1 إلى 6 · 60 درجة",
+      "title": "نموذج اختبار نهائي 4: الرياضيات",
+      "url": "lessons/final-math-4.html",
+      "minutes": 120,
+      "prereq": [],
+      "related": [
+        "final-math-1",
+        "final-math-2",
+        "final-math-3"
+      ],
+      "next": [],
+      "terms": [],
+      "gold": []
+    },
+    {
+      "id": "final-math-3",
+      "date": "2026-12-19",
+      "subject": "mixed",
+      "unit": "نموذج اختبار نهائي 3 · الرياضيات · الوحدات 1 إلى 6 · 60 درجة",
+      "title": "نموذج اختبار نهائي 3: الرياضيات",
+      "url": "lessons/final-math-3.html",
+      "minutes": 120,
+      "prereq": [],
+      "related": [
+        "final-math-1",
+        "final-math-2",
+        "final-math-4"
+      ],
+      "next": [],
+      "terms": [],
+      "gold": []
+    },
+    {
+      "id": "final-math-2",
+      "date": "2026-12-19",
+      "subject": "mixed",
+      "unit": "نموذج اختبار نهائي 2 · الرياضيات · الوحدات 1 إلى 6 · 60 درجة",
+      "title": "نموذج اختبار نهائي 2: الرياضيات",
+      "url": "lessons/final-math-2.html",
+      "minutes": 120,
+      "prereq": [],
+      "related": [
+        "final-math-1",
+        "final-math-3",
+        "final-math-4"
+      ],
+      "next": [],
+      "terms": [],
+      "gold": []
+    },
+    {
+      "id": "final-math-1",
+      "date": "2026-12-19",
+      "subject": "mixed",
+      "unit": "نموذج اختبار نهائي 1 · الرياضيات · الوحدات 1 إلى 6 · 60 درجة",
+      "title": "نموذج اختبار نهائي 1: الرياضيات",
+      "url": "lessons/final-math-1.html",
+      "minutes": 120,
+      "prereq": [],
+      "related": [
+        "final-math-2",
+        "final-math-3",
+        "final-math-4"
+      ],
+      "next": [],
+      "terms": [],
+      "gold": []
+    },
+    {
       "id": "mock-chemistry",
       "date": "2026-12-19",
       "subject": "mixed",

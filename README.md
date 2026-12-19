@@ -58,6 +58,16 @@ images (a ball, a lift, a car on cruise control), one idea at a time, little tex
 - Loads nothing from other domains; fonts come from `../assets/fonts.css`.
 - Include `../assets/plan.js`, `../assets/data.js` and `../assets/lab.js`, and set the id globally: `var LESSON_ID=window.LESSON_ID="<id>";` (lab.js uses it to log time spent and checks for the parent page).
 
+## Final-exam papers (pen or final answer)
+
+`lessons/final-math-<n>.html` are full mock finals built by `tools/build_exam.py` from `tools/exams/<id>.js`
+(original questions on the book's scope, never copied papers). The runtime is `assets/exam.js` + `assets/exam.css`:
+essay parts with a marking scheme, true/false and multiple choice, a clock and a per-unit result. Two modes:
+**pen** (an Apple Pencil pad under every part, saved in the browser, finger scrolls unless switched to write;
+after hand-in the student ticks the marking-scheme steps present in the work) and **final answer** (auto-checked:
+numbers like `3√2`, `5/2`, `ln(4)`, sets `2, -3`, pairs `3, -2`, or a choice). Publish them with
+`tools/publish.py --no-latest` so the session's `latest.html` stays as it is.
+
 ## Saturday
 
 No new lessons. Morning (`weekly-am`): the week's key symbols, laws and golden points as quick-fire cards.

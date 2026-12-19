@@ -18,6 +18,7 @@ def main():
     ap.add_argument("--date", required=True)
     ap.add_argument("--session", required=True, choices=["am", "pm"])
     ap.add_argument("--ready", required=True)
+    ap.add_argument("--no-latest", action="store_true", help="add the pages and entries but leave latest.html/latest.txt as they are (extra material outside the session plan)")
     ap.add_argument("ids", nargs="+")
     a = ap.parse_args()
     meta = json.load(open(os.path.join(a.ready, "entries.json"), encoding="utf-8"))
@@ -42,6 +43,9 @@ def main():
     js = re.sub(r",(\s*\n\s*\])", r"\1", js)  # no trailing comma before ]
     open(data_p, "w", encoding="utf-8").write(js)
 
+    if a.no_latest:
+        print("published", ", ".join(a.ids), "for", a.date, "(latest.html unchanged)")
+        return
     L = []
     L.append('<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">')
     L.append('<title>آخر درس · مسار · الصف الحادي عشر</title>')
