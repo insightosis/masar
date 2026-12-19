@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-subject="biology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تجريبي كامل: الأحياء · مسار</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script>try{var t=localStorage.getItem("masar.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+span[dir=ltr]{unicode-bidi:isolate;white-space:nowrap}
+.plan4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.plan4 div{padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14.5px}
+.plan4 b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink)}
+.rules{margin:12px 0 0;padding-inline-start:1.2em;font-size:15px;color:var(--muted)}
+.u{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:10px;background:var(--card);color:var(--text);box-shadow:var(--clay-sm);margin-inline-end:6px;vertical-align:middle}
+.q .u{margin-bottom:4px}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 0}
+.clock b{font-family:var(--display);font-size:1.6rem;min-width:84px;text-align:center;padding:4px 14px;border-radius:18px;background:var(--card);box-shadow:var(--press);direction:ltr;font-variant-numeric:tabular-nums}
+.clock b.late{color:var(--bad)}
+.part{margin:0 0 6px;font-weight:700;color:var(--ink)}
+.given{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.given span{font-size:14px;font-weight:600;padding:4px 12px;border-radius:14px;background:var(--card);box-shadow:var(--clay-sm);direction:ltr;unicode-bidi:isolate}
+.eq{display:block;margin:4px 0;padding:6px 12px;border-radius:14px;background:var(--card);box-shadow:var(--press);direction:ltr;unicode-bidi:isolate;font-size:14.5px;overflow-wrap:anywhere}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:6px 0 14px}
+.score div{padding:12px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm);font-size:14px;color:var(--muted)}
+.score b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--text);font-variant-numeric:tabular-nums}
+.map{display:grid;gap:10px}
+.map .row5{display:grid;grid-template-columns:minmax(90px,auto) 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-radius:20px;background:var(--card);box-shadow:var(--clay-sm)}
+.map .bar{height:12px;border-radius:9px;background:var(--p-mint);box-shadow:var(--press);overflow:hidden}
+.map .bar i{display:block;height:100%;border-radius:9px;background:var(--ok)}
+.map .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
+.map .back{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.wl{display:grid;gap:10px}
+</style>
+</head>
+<body style="--sc:#5fb02a">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot"></span>→ لوحة التتبع</a>
+  <nav class="nav" aria-label="معلومات الصفحة"><span class="chip">اختبار تجريبي · الأحياء</span><span class="chip">12 درساً · ص 14 إلى 133</span></nav>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <p class="eyebrow">اختبار تجريبي · النباتات والوراثة</p>
+  <h1 id="t">الأحياء في ساعة</h1>
+  <p>هذي بروفة الامتحان: صواب وخطأ، ثم اختيار، ثم مسائل تحلّها بخطواتها، من الوحدتين كلهما. الأمثلة والأرقام جديدة، فما ينفعك إلا الفهم ومربّع بانت. وفي الآخر تطلع لك أي جزء تحتاج ترجع له. <mark>لو كان امتحان الأحياء اليوم، كم تطلع؟</mark></p>
+  <div class="plan4">
+    <div><b>9</b>صواب أو خطأ</div>
+    <div><b>15</b>اختيار من متعدد</div>
+    <div><b>13</b>مسألة</div>
+    <div><b>60 د</b>الوقت كله</div>
+  </div>
+  <ul class="rules">
+    <li>طاولة فاضية: ورقة وقلم بس. الدروس والملخصات مسكّرة.</li>
+    <li>كل سؤال يتصحّح أول ما تجاوب، والمحاولة الأولى بس هي اللي تنحسب. في الوراثة اكتب الرموز والأمشاج وارسم مربّع بانت على الورقة قبل ما تضغط.</li>
+    <li>إذا علقت في سؤال، اتركه وارجع له في الآخر، مثل الامتحان بالضبط.</li>
+  </ul>
+  <div class="clock"><button class="chk" id="tGo" type="button">ابدأ الاختبار</button><b id="tShow">60:00</b><span class="muted" id="tNote">ساعة كاملة لـ 37 سؤالاً</span></div>
+</section>
+
+<!-- ===== Part 1: true / false ===== -->
+<section class="sec" aria-labelledby="s1">
+  <div class="sec-head"><span class="num">1</span><h2 id="s1">صواب أو خطأ</h2></div>
+  <p class="part">السؤال الأول: اختر «صحيحة» إذا كانت العبارة صحيحة، و«خاطئة» إذا كانت خاطئة.</p>
+  <div class="quiz">
+    <div class="q" data-u="1" data-l="bio-u1-1-1"><span class="u">حياة النبات</span><p>القمح من النباتات أحادية الفلقة، لذلك عروق أوراقه متوازية.</p>
+      <div class="opts"><button data-ok>صحيحة</button><button>خاطئة</button></div>
+      <p class="why" hidden>صحيحة. أحادية الفلقة: عروق متوازية وحزم مبعثرة وجذر ليفي. ثنائية الفلقة: عروق متفرّعة شبكية.</p></div>
+    <div class="q" data-u="1" data-l="bio-u1-1-1"><span class="u">حياة النبات</span><p>الحزم الوعائية في ساق النبات أحادي الفلقة مرتّبة في حلقة حول النخاع.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. في أحادية الفلقة الحزم مبعثرة في الساق. الحلقة حول النخاع هي ترتيب ثنائية الفلقة.</p></div>
+    <div class="q" data-u="1" data-l="bio-u1-1-2"><span class="u">حياة النبات</span><p>الأكسجين الذي تطلقه الورقة في البناء الضوئي مصدره جزيئات <span dir="ltr">CO₂</span>.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. مصدره شطر جزيئات الماء في التفاعلات الضوئية. أما <span dir="ltr">CO₂</span> فيُثبَّت في السكر في دورة كالفن.</p></div>
+    <div class="q" data-u="1" data-l="bio-u1-1-3"><span class="u">حياة النبات</span><p>شريط كاسبر في الجذر يسدّ الممرّ خارج الخلوي.</p>
+      <div class="opts"><button data-ok>صحيحة</button><button>خاطئة</button></div>
+      <p class="why" hidden>صحيحة. الماء اللي يمشي بين الجدر يوقفه شريط كاسبر، فيضطرّ يدخل الخلايا قبل ما يوصل للخشب.</p></div>
+    <div class="q" data-u="1" data-l="bio-u1-1-4"><span class="u">حياة النبات</span><p>النموّ الثانوي (زيادة العرض) يحدث في جميع النباتات.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. النموّ الأوّلي (الطول) في جميع النباتات، أما الثانوي فيحدث في الأشجار والشجيرات والكرمات بفعل الكمبيوم.</p></div>
+    <div class="q" data-u="2" data-l="bio-u1-2-1"><span class="u">التكاثر</span><p>تُسمّى الأعضاء المذكّرة في الحزازيات بالأرشيجونة.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. المذكّرة هي الأنثريدة وتنتج السابحات. الأرشيجونة هي العضو المؤنّث، شكلها مثل القارورة وفي قاعدتها البويضة.</p></div>
+    <div class="q" data-u="3" data-l="bio-u2-1-3"><span class="u">الوراثة</span><p>إذا كان أليل الصفة سائداً، فهي حتماً الصفة الأكثر انتشاراً بين الناس.</p>
+      <div class="opts"><button>صحيحة</button><button data-ok>خاطئة</button></div>
+      <p class="why" hidden>خاطئة. الغمّازات صفة سائدة، ومع ذلك أصحابها غالباً هم القلّة. السيادة تعني أن الأليل يظهر مع المتنحّي، لا أنه منتشر.</p></div>
+    <div class="q" data-u="3" data-l="bio-u2-1-4"><span class="u">الوراثة</span><p>الجينات المرتبطة ارتباطاً تامّاً تُورَث كأنها صفة واحدة.</p>
+      <div class="opts"><button data-ok>صحيحة</button><button>خاطئة</button></div>
+      <p class="why" hidden>صحيحة. هي قريبة جداً على الكروموسوم نفسه، فتنتقل دائماً إلى المشيج نفسه ولا تتوزّع مستقلّة.</p></div>
+    <div class="q" data-u="3" data-l="bio-u2-1-5"><span class="u">الوراثة</span><p>الذكر المصاب بعمى الألوان ورث أليل المرض من أمّه.</p>
+      <div class="opts"><button data-ok>صحيحة</button><button>خاطئة</button></div>
+      <p class="why" hidden>صحيحة. الذكر <span dir="ltr">XY</span> يأخذ X من أمّه و Y من أبيه، والأليل على X فقط.</p></div>
+  </div>
+</section>
+
+<!-- ===== Part 2: multiple choice ===== -->
+<section class="sec" aria-labelledby="s2">
+  <div class="sec-head"><span class="num">2</span><h2 id="s2">اختيار من متعدد</h2></div>
+  <p class="part">السؤال الثاني: اختر الإجابة الصحيحة.</p>
+  <div class="quiz">
+    <div class="q" data-u="1" data-l="bio-u1-1-1"><span class="u">حياة النبات</span><p>طبقة الشمع التي تغطّي سطح الورقة العلوي وتمنع تسرّب الماء هي:</p>
+      <div class="opts"><button>النسيج الإسفنجي</button><button data-ok>الكيوتيكل</button><button>البشرة السفلى</button></div>
+      <p class="why" hidden>الصحيح: الكيوتيكل. النسيج الإسفنجي فيه فراغات هوائية لتبادل الغازات، والبشرة السفلى فيها الثغور.</p></div>
+    <div class="q" data-u="1" data-l="bio-u1-1-2"><span class="u">حياة النبات</span><p>التفاعلات الضوئية في البناء الضوئي تحدث في:</p>
+      <div class="opts"><button data-ok>أغشية الثيلاكويد</button><button>الستروما</button><button>الخليتين الحارستين فقط</button></div>
+      <p class="why" hidden>الصحيح: أغشية الثيلاكويد، وفيها يُشطر الماء ويُنتَج <span dir="ltr">O₂</span> و <span dir="ltr">ATP</span> و <span dir="ltr">NADPH</span>. الستروما مكان دورة كالفن.</p></div>
+    <div class="q" data-u="1" data-l="bio-u1-1-2"><span class="u">حياة النبات</span><p>نبتة في ضوء أقل من نقطة التعويض لفترة طويلة:</p>
+      <div class="opts"><button>تنمو أسرع لأنها ترتاح من الضوء</button><button>لا تكسب ولا تخسر شيئاً</button><button data-ok>تستهلك سكراً أكثر مما تصنع فتضعف</button></div>
+      <p class="why" hidden>الصحيح: تحت نقطة التعويض التنفّس يستهلك أكثر مما يصنعه البناء الضوئي. عند النقطة نفسها المصنوع = المستهلك.</p></div>
+    <div class="q" data-u="1" data-l="bio-u1-1-3"><span class="u">حياة النبات</span><p>فرضية التدفّق بالضغط تفسّر:</p>
+      <div class="opts"><button>صعود الماء في الخشب</button><button data-ok>انتقال السكروز في اللحاء من المنبع إلى المصرف</button><button>دخول الأيونات إلى الجذر بالنقل النشط</button></div>
+      <p class="why" hidden>الصحيح: السكر في اللحاء، من المنبع (الورقة) إلى المصرف (الجذر أو الثمرة)، صعوداً أو نزولاً. صعود الماء في الخشب أساسه الشدّ النتحي.</p></div>
+    <div class="q" data-u="1" data-l="bio-u1-1-4"><span class="u">حياة النبات</span><p>البستاني يقصّ قمم فروع الشجيرة فتصير كثيفة، لأن القصّ:</p>
+      <div class="opts"><button data-ok>يوقف الأكسين القادم من القمّة فتنمو البراعم الإبطية</button><button>يزيد نشاط الكمبيوم الفلّيني</button><button>يجعل الجذور تمتصّ ماءً أكثر</button></div>
+      <p class="why" hidden>الصحيح: الأكسين يُفرَز في القمّة ويُبقي البراعم الإبطية نائمة. نشيل القمّة، فتصحى البراعم وتطلع فروع جانبية.</p></div>
+    <div class="q" data-u="1" data-l="bio-u1-1-4"><span class="u">حياة النبات</span><p>القلف في جذع الشجرة يتكوّن من:</p>
+      <div class="opts"><button>الخشب الثانوي والكمبيوم الوعائي</button><button data-ok>اللحاء الثانوي والكمبيوم الفلّيني والفلّين</button><button>خشب القلب فقط</button></div>
+      <p class="why" hidden>الصحيح: القلف كل ما هو خارج الكمبيوم الوعائي. الخشب الثانوي ينمو للداخل، وهو جزء من الخشب لا القلف.</p></div>
+    <div class="q" data-u="2" data-l="bio-u1-2-1"><span class="u">التكاثر</span><p>الانقسام الميوزي في النبتة الجرثومية <span dir="ltr">(2n)</span> ينتج:</p>
+      <div class="opts"><button>أمشاجاً مباشرة</button><button data-ok>جراثيم <span dir="ltr">(n)</span></button><button>زيجوتاً <span dir="ltr">(2n)</span></button></div>
+      <p class="why" hidden>الصحيح: جراثيم. الجرثومة تنمو إلى نبتة مشيجية <span dir="ltr">(n)</span>، وهي اللي تنتج الأمشاج بالانقسام الميتوزي. هذا الفرق عن الحيوانات.</p></div>
+    <div class="q" data-u="2" data-l="bio-u1-2-2"><span class="u">التكاثر</span><p>في الإخصاب المزدوج، النواة الذكرية الثانية تتّحد مع:</p>
+      <div class="opts"><button>الخلية البيضية فيتكوّن الزيجوت</button><button data-ok>النواتين القطبيتين فيتكوّن الأندوسبرم <span dir="ltr">(3n)</span></button><button>النواة الأنبوبية</button></div>
+      <p class="why" hidden>الصحيح: الأندوسبرم <span dir="ltr">(3n)</span>. النواة الأولى مع الخلية البيضية تعطي الزيجوت <span dir="ltr">(2n)</span>، والنواة الأنبوبية تساعد في نموّ الأنبوبة ثم تزول.</p></div>
+    <div class="q" data-u="2" data-l="bio-u1-2-2"><span class="u">التكاثر</span><p>زهرة التين فيها التراكيب الذكرية فقط أو الأنثوية فقط. تُسمّى:</p>
+      <div class="opts"><button>زهرة كاملة</button><button data-ok>زهرة ناقصة</button><button>زهرة عقيمة</button></div>
+      <p class="why" hidden>الصحيح: ناقصة، مثل النخيل والتوت. الكاملة فيها الأسدية والمتاع معاً، مثل المشمش والفول.</p></div>
+    <div class="q" data-u="2" data-l="bio-u1-2-3"><span class="u">التكاثر</span><p>التكاثر البكري هو:</p>
+      <div class="opts"><button>غرس جزء من الساق في التربة</button><button data-ok>نموّ جنين من بويضة غير مخصّبة</button><button>تطعيم طعم على أصل</button></div>
+      <p class="why" hidden>الصحيح: جنين بلا إخصاب. غرس جزء من الساق تعقيل، والطعم على الأصل تطعيم، وكلاهما تكاثر اصطناعي.</p></div>
+    <div class="q" data-u="3" data-l="bio-u2-1-2"><span class="u">الوراثة</span><p>ثور شورتهورن أحمر <span dir="ltr">RR</span> × بقرة بيضاء <span dir="ltr">WW</span>، فجاءت العجول <span dir="ltr">RW</span> بشعر أحمر وشعر أبيض معاً. هذا مثال على:</p>
+      <div class="opts"><button>السيادة التامّة</button><button>السيادة غير التامّة</button><button data-ok>السيادة المشتركة</button></div>
+      <p class="why" hidden>الصحيح: المشتركة، الأليلان يظهران كاملين منفصلين (بقع). في غير التامّة يصير الهجين وسطياً مخلوطاً، مثل حنك السبع القرنفلي.</p></div>
+    <div class="q" data-u="3" data-l="bio-u2-1-2"><span class="u">الوراثة</span><p>«ينفصل كل زوج من الجينات أثناء الانقسام الميوزي، فيحمل كل مشيج جيناً واحداً من الزوج.» هذا هو قانون:</p>
+      <div class="opts"><button data-ok>الانعزال</button><button>التوزيع المستقلّ</button><button>السيادة</button></div>
+      <p class="why" hidden>الصحيح: الانعزال. التوزيع المستقلّ عن أزواج الجينات المختلفة وتوزّعها عشوائياً، والسيادة عن ظهور السائد في الهجين.</p></div>
+    <div class="q" data-u="3" data-l="bio-u2-1-3"><span class="u">الوراثة</span><p>في سجلّ نسب، أبوان سليمان أنجبا ابناً مصاباً. هذا يدلّ على أن الصفة:</p>
+      <div class="opts"><button>سائدة</button><button data-ok>متنحّية، والأبوان حاملان</button><button>لا تُورَث</button></div>
+      <p class="why" hidden>الصحيح: متنحّية. الصفة اختبأت في الأبوين <span dir="ltr">Aa</span> وظهرت في الابن <span dir="ltr">aa</span>. الصفة السائدة لا تقفز جيلاً: كل مصاب له أب أو أم مصاب.</p></div>
+    <div class="q" data-u="3" data-l="bio-u2-1-4"><span class="u">الوراثة</span><p>اختار مورجان ذبابة الفاكهة لأبحاثه لأنها:</p>
+      <div class="opts"><button data-ok>تتكاثر بسرعة، وعندها 4 أزواج فقط من الكروموسومات الكبيرة</button><button>ليس لها كروموسومات جنسية</button><button>كل صفاتها جيناتها على كروموسومات مستقلّة</button></div>
+      <p class="why" hidden>الصحيح: سهلة التربية وسريعة التكاثر، وكروموسوماتها قليلة وكبيرة تُرى بالمجهر العادي. وفيها وجد الارتباط والجينات المرتبطة بالجنس.</p></div>
+    <div class="q" data-u="3" data-l="bio-u2-1-5"><span class="u">الوراثة</span><p>الصلع يظهر في الرجال والنساء لكن بدرجات مختلفة، وجينه على كروموسوم ذاتي. هو صفة:</p>
+      <div class="opts"><button>مرتبطة بالجنس على X</button><button>محدّدة بالجنس</button><button data-ok>متأثّرة بالجنس</button></div>
+      <p class="why" hidden>الصحيح: متأثّرة بالجنس، أليل الصلع B سائد مع الهرمونات الذكرية ومتنحٍّ مع الأنثوية. المحدّدة تظهر في جنس واحد فقط، مثل نموّ اللحية.</p></div>
+  </div>
+</section>
+
+<!-- ===== Part 3: problems ===== -->
+<section class="sec" aria-labelledby="s3">
+  <div class="sec-head"><span class="num">3</span><h2 id="s3">المسائل</h2></div>
+  <p class="part">السؤال الثالث: حل كل مسألة على الورقة بخطواتها، ثم اكتب الجواب النهائي أو اختره.</p>
+  <span class="eq">6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</span>
+
+  <div class="act" data-act="type" data-key="p-o2" data-u="1" data-l="bio-u1-1-2" data-answer="24" data-tol="0"
+       data-ok="صح! كل جلوكوز واحد يطلع معه 6 جزيئات أكسجين، فـ ⁦4 × 6 = 24⁩ جزيئاً."
+       data-hint="شوف المعادلة: جزيء جلوكوز واحد مع كم جزيء ⁦O₂⁩؟ ثم اضرب في 4."
+       data-no="ليست هذه. من المعادلة: 1 جلوكوز يقابله 6 أكسجين. اضرب 6 في 4.">
+    <h3><span class="u">حياة النبات</span>عُدّ من المعادلة</h3>
+    <p>صنعت ورقة <span dir="ltr">(4)</span> جزيئات جلوكوز. كم جزيء أكسجين أطلقت؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-phloem" data-u="1" data-l="bio-u1-1-3" data-answer="18" data-tol="0"
+       data-ok="صح! الزمن = المسافة ÷ السرعة = ⁦36 ÷ 2 = 18⁩ ساعة، يعني تقريباً يوم إلا ربع."
+       data-hint="أسرع نقل في اللحاء حوالي مترين في الساعة. كم مرة 2 في 36؟"
+       data-no="ليست هذه. اقسم الطول على السرعة: ⁦36 ÷ 2⁩.">
+    <h3><span class="u">حياة النبات</span>رحلة السكر</h3>
+    <p>أسرع معدّل للنقل في اللحاء حوالي <span dir="ltr">(2) m</span> في الساعة. كم ساعة على الأقل يحتاج السكر لينزل من أعلى جذع طوله <span dir="ltr">(36) m</span> إلى الجذور؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-rings" data-u="1" data-l="bio-u1-1-4" data-answer="32" data-tol="0"
+       data-ok="صح! كل سنة = نطاق فاتح (خشب ربيع) + نطاق داكن (خشب صيف)، فـ ⁦64 ÷ 2 = 32⁩ سنة."
+       data-hint="حلقة النمو الواحدة = نطاق فاتح + نطاق داكن = سنة واحدة."
+       data-no="ليست هذه. الـ 64 نطاق فاتح وداكن معاً، وكل اثنين منها سنة واحدة.">
+    <h3><span class="u">حياة النبات</span>عمر الجذع</h3>
+    <p>في مقطع جذع شجرة عددنا <span dir="ltr">(64)</span> نطاقاً من الخشب، فاتحاً وداكناً بالتناوب. كم عمر الشجرة تقريباً بالسنوات؟</p>
+  </div>
+
+  <div class="act" data-act="gap" data-key="p-endo" data-u="2" data-l="bio-u1-2-2"
+       data-ok="صح! الخلية البيضية ⁦n = 7⁩. الأندوسبرم ⁦3n⁩: نواة ذكرية + نواتان قطبيتان، فـ ⁦3 × 7 = 21⁩.">
+    <h3><span class="u">التكاثر</span>الإخصاب المزدوج</h3>
+    <p>في نبات زهري، الخلية البيضية فيها <span dir="ltr">(7)</span> كروموسومات. عدد الكروموسومات في خلية من الأندوسبرم: <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="هذا عدد الخلية البيضية نفسها (n)، والأندوسبرم 3n."><span dir="ltr">7</span></button><button class="pc" data-no="هذا عدد الزيجوت (2n). الأندوسبرم فيه النواتان القطبيتان مع نواة ذكرية: 3n."><span dir="ltr">14</span></button><button class="pc" data-ok><span dir="ltr">21</span></button></div>
+  </div>
+
+  <p class="part">مسائل الوراثة: الحرف الكبير سائد والصغير متنحٍّ.</p>
+  <div class="given"><span>T طويل · t قصير</span><span>Y أصفر · y أخضر</span><span>R أملس · r مجعّد</span><span>A سليم · a مهاق</span></div>
+
+  <div class="act" data-act="type" data-key="p-mono" data-u="3" data-l="bio-u2-1-2" data-answer="450" data-tol="0"
+       data-ok="صح! ⁦Tt × Tt⁩ يعطي ⁦TT : Tt : tt = 1 : 2 : 1⁩، فالطويل ⁦3/4⁩ و ⁦3/4 × 600 = 450⁩ نبتة."
+       data-hint="ارسم مربّع بانت ⁦Tt × Tt⁩. كم خانة من 4 فيها T واحد على الأقل؟"
+       data-no="ليست هذه. الطويل TT و Tt معاً: 3 خانات من 4. ⁦600 ÷ 4 × 3⁩.">
+    <h3><span class="u">الوراثة</span>هجين × هجين</h3>
+    <p>لُقّح نباتا بازلاء طويلان هجينان <span dir="ltr">Tt × Tt</span> فأعطيا <span dir="ltr">(600)</span> نبتة. كم نبتة نتوقّع أن تكون طويلة؟</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-di" data-u="3" data-l="bio-u2-1-2" data-answer="90" data-tol="0"
+       data-ok="صح! ⁦YyRr × YyRr⁩ يعطي ⁦9 : 3 : 3 : 1⁩. الأصفر المجعّد (Y_ rr) هو 3 من 16، فـ ⁦480 ÷ 16 × 3 = 90⁩ بذرة."
+       data-hint="النسبة ⁦9 : 3 : 3 : 1⁩ من 16. الأصفر المجعّد سائد في صفة ومتنحٍّ في الأخرى: أي رقم له؟"
+       data-no="ليست هذه. الأصفر المجعّد واحدة من مجموعتي الـ 3، لا الـ 9 ولا الـ 1: ⁦480 ÷ 16 = 30⁩، ثم ⁦× 3⁩.">
+    <h3><span class="u">الوراثة</span>تهجين ثنائي</h3>
+    <p>لُقّح نباتان <span dir="ltr">YyRr × YyRr</span> (أصفر أملس هجين في الصفتين) فأعطيا <span dir="ltr">(480)</span> بذرة. كم بذرة نتوقّع أن تكون صفراء مجعّدة؟</p>
+  </div>
+
+  <div class="act" data-act="gap" data-key="p-test" data-u="3" data-l="bio-u2-1-2"
+       data-ok="صح! تلقيح اختباري مع المتنحّي yy. ظهر الأخضر بنسبة قريبة من ⁦1 : 1⁩، فالنبات المختبَر أعطى y: هو هجين Yy.">
+    <h3><span class="u">الوراثة</span>التلقيح الاختباري</h3>
+    <p>نبات بذوره صفراء لُقّح مع نبات أخضر <span dir="ltr">yy</span>، فأعطى <span dir="ltr">(52)</span> نبتة صفراء و <span dir="ltr">(48)</span> خضراء. تركيب النبات الأصفر: <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="لو كان YY لجاءت كل الأبناء Yy صفراء، وما طلع ولا واحد أخضر."><span dir="ltr">YY</span></button><button class="pc" data-ok><span dir="ltr">Yy</span></button><button class="pc" data-no="yy بذوره خضراء، والنبات المختبَر بذوره صفراء."><span dir="ltr">yy</span></button></div>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-incomp" data-u="3" data-l="bio-u2-1-2" data-answer="25" data-tol="0"
+       data-ok="صح! ⁦RW × RW⁩ يعطي ⁦RR : RW : WW = 1 : 2 : 1⁩، يعني أحمر ⁦25%⁩ وقرنفلي ⁦50%⁩ وأبيض ⁦25%⁩."
+       data-hint="في حنك السبع RR أحمر و RW قرنفلي و WW أبيض. ارسم مربّع ⁦RW × RW⁩."
+       data-no="ليست هذه. الأحمر RR فقط، خانة واحدة من أربع. القرنفلي RW هو اللي له 50%.">
+    <h3><span class="u">الوراثة</span>السيادة غير التامّة</h3>
+    <p>في نبات حنك السبع لُقّحت زهرتان قرنفليتان <span dir="ltr">RW × RW</span>. كم النسبة المئوية للأزهار الحمراء في الأبناء؟ (%)</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-albino" data-u="3" data-l="bio-u2-1-3" data-answer="50" data-tol="0"
+       data-ok="صح! ⁦Aa × aa⁩: أمشاج الأب A و a، وأمشاج الأم a فقط. الأبناء ⁦Aa : aa = 1 : 1⁩، فاحتمال المهاق ⁦50%⁩."
+       data-hint="الأم المصابة aa تعطي a دائماً. فالمهم: ماذا يعطي الأب Aa؟"
+       data-no="ليست هذه. الأم aa كل أمشاجها a، والأب Aa نصف أمشاجه a. فخانتان من أربع aa.">
+    <h3><span class="u">الوراثة</span>سجلّ عائلة</h3>
+    <p>رجل سليم حامل للمهاق <span dir="ltr">Aa</span> تزوّج امرأة مصابة <span dir="ltr">aa</span>. ما احتمال أن يكون طفلهما مصاباً بالمهاق؟ (%)</p>
+  </div>
+
+  <div class="act" data-act="gap" data-key="p-link" data-u="3" data-l="bio-u2-1-4"
+       data-ok="صح! الارتباط تامّ: A مع B على كروموسوم، و a مع b على الكروموسوم المماثل. فالأمشاج نوعان فقط AB و ab، نصف لكل واحد.">
+    <h3><span class="u">الوراثة</span>أمشاج الجينات المرتبطة</h3>
+    <p>فرد تركيبه <span dir="ltr">AaBb</span>، فيه A و B على كروموسوم واحد، و a و b على الكروموسوم المماثل، والارتباط تامّ (بلا عبور). أمشاجه: <span class="gap"></span></p>
+    <div class="opts"><button class="pc" data-no="هذه الأربعة تطلع لو الجينان على كروموسومين مختلفين (توزيع مستقلّ)."><span dir="ltr">AB, Ab, aB, ab</span></button><button class="pc" data-ok><span dir="ltr">AB, ab</span></button><button class="pc" data-no="Ab و aB تراكيب جديدة لا تتكوّن إلا بالعبور، والارتباط هنا تامّ."><span dir="ltr">Ab, aB</span></button></div>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-hemo" data-u="3" data-l="bio-u2-1-5" data-answer="50" data-tol="0"
+       data-ok="صح! الأب المصاب يعطي كل بناته أليل المرض، والأم الحاملة تعطي نصفهن أليل المرض الثاني. فالبنات: نصفهن حاملات ونصفهن مصابات، ⁦50%⁩."
+       data-hint="البنت تأخذ X من الأب (دائماً X المرض هنا) و X من الأم (سليم أو مرض بالتساوي)."
+       data-no="ليست هذه. كل بنت أخذت أليل المرض من أبيها. فالسؤال: كم منهن أخذت أليل المرض من أمّها الحاملة؟ النصف.">
+    <h3><span class="u">الوراثة</span>الهيموفيليا</h3>
+    <p>امرأة حاملة للهيموفيليا <span dir="ltr">X<sup>N</sup>X<sup>n</sup></span> تزوّجت رجلاً مصاباً <span dir="ltr">X<sup>n</sup>Y</span>. ما النسبة المئوية المتوقّعة للمصابات بين بناتهما؟ (%)</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-color" data-u="3" data-l="bio-u2-1-5" data-answer="100" data-tol="0"
+       data-ok="صح! الأم المصابة ليس عندها إلا X عمى الألوان، وكل ولد يأخذ X من أمّه، فكل الأبناء الذكور مصابون ⁦100%⁩."
+       data-hint="الذكر يأخذ X من أمّه و Y من أبيه. ماذا تملك الأم المصابة من X؟"
+       data-no="ليست هذه. الأب السليم يعطي الذكور Y فقط، فلا يحميهم. الأم المصابة كل أمشاجها تحمل أليل المرض.">
+    <h3><span class="u">الوراثة</span>عمى الألوان</h3>
+    <p>امرأة مصابة بعمى الألوان <span dir="ltr">X<sup>c</sup>X<sup>c</sup></span> تزوّجت رجلاً سليماً <span dir="ltr">X<sup>C</sup>Y</span>. ما النسبة المئوية المتوقّعة للمصابين بين أبنائهما الذكور؟ (%)</p>
+  </div>
+
+  <div class="act" data-act="type" data-key="p-bald" data-u="3" data-l="bio-u2-1-5" data-answer="50" data-tol="0"
+       data-ok="صح! ⁦bb × Bb⁩ يعطي ⁦Bb : bb = 1 : 1⁩. في الذكور B سائد، فالذكر Bb أصلع و bb عادي: ⁦50%⁩."
+       data-hint="ارسم مربّع ⁦bb × Bb⁩، وتذكّر أن أليل الصلع B سائد مع الهرمونات الذكرية."
+       data-no="ليست هذه. الأب bb يعطي b فقط، والأم Bb تعطي B أو b بالتساوي. الذكور Bb صلع، و bb عاديون.">
+    <h3><span class="u">الوراثة</span>صفة متأثّرة بالجنس</h3>
+    <p>رجل شعره عادي <span dir="ltr">bb</span> تزوّج امرأة تركيبها <span dir="ltr">Bb</span>. ما النسبة المئوية المتوقّعة للصلع بين أبنائهما الذكور؟ (%)</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sr">
+  <div class="sec-head"><span class="num">★</span><h2 id="sr">نتيجتك وخريطة أخطائك</h2></div>
+  <p id="mapNote">جاوب وبتتعبّى هنا: الصح من أول محاولة، ودرجتك التقديرية من 100، والدروس اللي تحتاج ترجع لها في كل جزء.</p>
+  <div class="score" id="score" hidden>
+    <div><b id="scRight">0</b>صح من أول محاولة</div>
+    <div><b id="scMark">0</b>الدرجة التقديرية من 100</div>
+    <div><b id="scTime" dir="ltr">0:00</b>الوقت المستهلك</div>
+  </div>
+  <div class="map" id="map"></div>
+</section>
+
+<section class="sec">
+  <div class="sum">
+    <h2>قبل ما تسلّم الورقة</h2>
+    <ol>
+      <li>النبات: الضوئية في الثيلاكويد (الأكسجين من الماء) وكالفن في الستروما، والماء يصعد في الخشب بالشدّ النتحي، والسكر في اللحاء من المنبع إلى المصرف.</li>
+      <li>التكاثر: الزيجوت <bdi dir="ltr">2n</bdi> والأندوسبرم <bdi dir="ltr">3n</bdi>، والبويضة تصير بذرة والمبيض ثمرة، والسائد في الحزازيات المشيجي.</li>
+      <li>الوراثة: الأمشاج أولاً ثم مربّع بانت. <bdi dir="ltr">3 : 1</bdi> و <bdi dir="ltr">9 : 3 : 3 : 1</bdi> و <bdi dir="ltr">1 : 2 : 1</bdi>، والاختباري <bdi dir="ltr">1 : 1</bdi> يكشف الهجين، والذكر يأخذ X من أمّه.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sl">
+  <div class="sec-head"><span class="num">↔</span><h2 id="sl">دروس الأحياء</h2></div>
+  <p>الجزء اللي طلع فيه أكثر أخطاء هو أول شي تراجعه. ارجع لدرسه من هنا، وحل أسئلته مرة ثانية بدون ما تشوف الحل.</p>
+  <div class="wl" id="weekLinks"></div>
+  <div class="finish"><p id="finMsg">خلّصت الاختبار؟ سجّله لتظهر نتيجته في لوحة التتبع.</p><button id="finBtn" type="button">سجّل الاختبار كمنجز</button></div>
+</section>
+
+<footer><a href="../index.html">لوحة التتبع</a> · <a href="../plan.html">الخطة</a> · <a href="../review.html">المراجعة</a> · المصدر: دروس الأحياء 1-1 إلى 2-3 من الوحدة الأولى و 1-1 إلى 1-5 من الوحدة الثانية، وأسئلة مراجعة الوحدة 1، من كتاب الطالب للصف الحادي عشر، ص 14 إلى 133 (أسئلة بأمثلة وأرقام جديدة على أنواع أسئلة الكتاب)</footer>
+</div>
+
+<script src="../assets/plan.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/lab.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+var LESSON_ID=window.LESSON_ID="mock-biology";
+(function(){
+"use strict";
+var CAT=(window.PLAN&&PLAN.catalog||[]).filter(function(c){return c.subject==="biology";});
+var IDS=CAT.map(function(c){return c.id;});
+var UNITS=[{n:1,t:"الوحدة 1 · الفصل 1: حياة النبات"},{n:2,t:"الوحدة 1 · الفصل 2: التكاثر في النباتات"},{n:3,t:"الوحدة 2: علم الوراثة"}];
+var SHORT={1:"حياة النبات",2:"التكاثر",3:"الوراثة"};
+var S=LAB.subjects;
+function unitOf(id){var m=/^bio-u(\d+)-(\d+)-/.exec(id);if(!m)return 0;return m[1]==="2"?3:+m[2];}
+function $(i){return document.getElementById(i);}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function node(id){var n=Lab.node(id,"../");if(!n)return "";var st='style="--sc:'+S.biology.color+'"',ic=Lab.icon(S.biology.icon,15);
+  return n.url?'<a class="node" '+st+' href="'+esc(n.url)+'">'+ic+esc(n.title)+(n.done?" ✓":"")+'</a>':'<span class="node soon" '+st+'>'+ic+esc(n.title)+'</span>';}
+
+/* exam clock, in its own row of the hero */
+var LIMIT=3600,used=0,tm=null;
+function mmss(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
+function show(){var left=LIMIT-used;$("tShow").textContent=(left<0?"+":"")+mmss(Math.abs(left));$("tShow").classList.toggle("late",left<0);$("scTime").textContent=mmss(used);}
+$("tGo").addEventListener("click",function(){
+  if(tm){clearInterval(tm);tm=null;this.textContent="كمّل الاختبار";return;}
+  this.textContent="أوقف المؤقّت";
+  tm=setInterval(function(){used++;show();if(used===LIMIT)$("tNote").textContent="انتهت الساعة! كمّل، والوقت الزائد يظهر بعلامة +.";},1000);
+});
+show();
+
+/* score and mistake map by unit: lesson.js sends each first try to Lab.check once */
+var QS=[].slice.call(document.querySelectorAll(".q")),RES={},TOT={};
+var ALL=QS.concat([].slice.call(document.querySelectorAll(".act[data-u]")));
+ALL.forEach(function(el){TOT[el.dataset.u]=(TOT[el.dataset.u]||0)+1;});
+var N=ALL.length;
+var orig=Lab.check;
+Lab.check=function(key,ok){
+  if(orig)orig.apply(Lab,arguments);
+  var el=/^q\d+$/.test(key)?QS[+key.slice(1)]:document.querySelector('.act[data-key="'+key+'"]');
+  if(el&&el.dataset.u){RES[key]={u:+el.dataset.u,l:el.dataset.l,ok:!!ok};drawMap();}
+};
+function drawMap(){
+  var keys=Object.keys(RES);if(!keys.length)return;
+  var right=keys.filter(function(k){return RES[k].ok;}).length;
+  $("score").hidden=false;$("scRight").textContent=right+" / "+N;$("scMark").textContent=Math.round(100*right/N);
+  $("mapNote").textContent=keys.length<N?"جاوبت "+keys.length+" من "+N+". كمّل، والدرجة تتحدّث مع كل جواب.":"خلّصت الأسئلة كلها. ابدأ مراجعتك من الوحدة صاحبة أقصر شريط.";
+  if(keys.length===N&&tm){clearInterval(tm);tm=null;$("tGo").textContent="انتهى الاختبار";$("tGo").disabled=true;}
+  $("map").innerHTML=[1,2,3].filter(function(u){return TOT[u]&&keys.some(function(k){return RES[k].u===u;});}).map(function(u){
+    var mine=keys.filter(function(k){return RES[k].u===u;}),ok=mine.filter(function(k){return RES[k].ok;}).length;
+    var back=[];mine.forEach(function(k){if(!RES[k].ok&&back.indexOf(RES[k].l)<0)back.push(RES[k].l);});
+    var pct=Math.round(100*ok/mine.length);
+    return '<div class="row5"><b>'+SHORT[u]+'</b><span class="bar" role="img" aria-label="'+pct+'%"><i style="width:'+pct+'%"></i></span><span class="n" dir="ltr">'+ok+' / '+mine.length+'</span>'
+      +(back.length?'<div class="back"><span>ارجع إلى:</span>'+back.map(node).join("")+'</div>':'<div class="back" style="color:var(--ok)">ولا غلطة هنا حتى الحين.</div>')+'</div>';
+  }).join("");
+}
+
+/* links to every biology lesson, by unit */
+$("weekLinks").innerHTML=UNITS.map(function(u){
+  var ids=IDS.filter(function(id){return unitOf(id)===u.n;});
+  return '<div class="lrow"><span>'+esc(u.t)+'</span>'+ids.map(node).join("")+'</div>';
+}).join("");
+})();
+Lesson.init({id:"mock-biology"});
+</script>
+</body>
+</html>

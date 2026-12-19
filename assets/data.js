@@ -18,6 +18,34 @@ window.LAB = {
   /* Lessons not published yet are looked up in PLAN.catalog (assets/plan.js), so links to them show as "قريباً". */
   lessons: [
     {
+      "id": "mock-geology",
+      "date": "2026-12-19",
+      "subject": "mixed",
+      "unit": "اختبار تجريبي · الجيولوجيا · الوحدات 1 إلى 4 · 19 درساً",
+      "title": "اختبار تجريبي كامل: الجيولوجيا",
+      "url": "lessons/mock-geology.html",
+      "minutes": 60,
+      "prereq": [],
+      "related": [],
+      "next": [],
+      "terms": [],
+      "gold": []
+    },
+    {
+      "id": "mock-biology",
+      "date": "2026-12-19",
+      "subject": "mixed",
+      "unit": "اختبار تجريبي · الأحياء · النباتات والوراثة · 12 درساً",
+      "title": "اختبار تجريبي كامل: الأحياء",
+      "url": "lessons/mock-biology.html",
+      "minutes": 60,
+      "prereq": [],
+      "related": [],
+      "next": [],
+      "terms": [],
+      "gold": []
+    },
+    {
       "id": "final-math-4",
       "date": "2026-12-19",
       "subject": "mixed",
